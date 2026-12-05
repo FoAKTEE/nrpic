@@ -289,6 +289,9 @@ directories named.
 | T4. Evolution of the F6 deck to t = 3.2: the maximum of <\|M\|/[M]> over 0.2 <= t <= 3 is 0.19482 from today's slice and 0.19479 from the solved one (two draws: 0.19599 and 0.19598). After ONE step the two runs differ by 4 per cent in <\|M\|/[M]> (9.05e-3 against 8.65e-3) and from t = 0.25 on by less than 2e-3: the truncation error of section 4 takes over at once | the same, `fig_t4.png` |
 | T4. The first-order field is unchanged: the part of phi and of Pi odd in the amplitude (sign pairs) from the solved slice differs from today's by at most 2.9e-7 of its rms at the nine dumps to t = 3.2 (bound stated before: 1e-4) | the same |
 | T4. Where the band is resolved and the amplitude larger (\|n\| <= 4 at 32 cells, amplitude 10, two draws) the solve pays through the whole run: maximum of <\|M\|/[M]> 7.7e-4 against 5.8e-3; <\|H\|/[H]> 3.1e-10 against 1.07e-7 at t = 0.1 and 4.7e-10 against 6.9e-9 at t = 1; equal from t = 2 on | the same |
+| T5. With the option absent the branch writes the bytes of release core-v0.14: 75 of 75 items of the twelve set-ups; scalar-field regression @@R2@@ | runs core-20261205-165614-2085a7a, @@R2RUN@@ |
+| T6. A run from the solved slice continued from the restart file of cycle 10 writes the dump of cycle 20 and the ten later records of `.sf.hst` and `.sf.con.hst` byte for byte, and does not solve again. One MeshBlock against eight: the 20 variables of the dump of cycle 0 bit-identical. With `noise_kick_consistent` (which shares the transforms and the work array) the deck runs, both log lines present | run core-20261205-170738-3312c1e (the first, core-20261205-170633-633539b, failed on a missing table file of the test script) |
+| T7. Card check: NOT RUN. List, judge and both yardsticks are made: @@T7@@ | `tracks/core/analysis/vacuum_slice/{card.list,vs_card.py,vs_card_runs.py}`, twins @@T7RUN@@, queue entry @@QID@@ |
 
 Failed predictions and criteria kept (journal entries 2 to 4): the axis wave vectors
 (P-a4); the odd share at t = 3.2 (P-a2); the first twin criterion (relative to what the
@@ -299,3 +302,45 @@ t <= 0.5") is met on the F6 members by 4e-4 (H, one draw), 8e-4 (H, two draws) a
 slice is not better; the bound "a Hamiltonian-only solve changes M by less than 1e-5 of
 its rms" fails as written on the tensor example (1.7e-4) where M itself is 1.1e-11 and
 the change 1.9e-15, rounding.
+
+## 9. Limits and what is not done
+
+- A card run of the option (the build compiles for the card; the kernels use the
+  constructs of `scalar_field_kick2.cpp`): judged when the queue entry has run.
+- Several MPI ranks (the option stops; the solve needs the whole mesh in one array, as
+  the consistent kicks do: source item S6 of the plan would serve both), refined meshes,
+  `nfields > 1`, `noise_level = 2` (not tested, not stopped: the slice does not depend on
+  the noise level), meshes above 128 cells, cell numbers with a factor 3, 5 or 7.
+- Amplitudes where the iteration contracts slowly: every test here took one to three
+  corrections; the published set-up of arXiv:2412.19731 (H violated by 19 to 36 per cent,
+  decision 0077 item 4) was not run.
+- The alternatives of sections 3, 5 and 6 (another slicing; a second-order K; a cure of
+  the net momentum; a counter-term for the zero-point energy) are not implemented.
+- The lockstep background and the linear reference do not follow the shift of K_0.
+- The displacement rules of section 3 were derived on paper and tested by no run.
+- The 92-character line 327 of `scalar_field_slice_solve.cpp` exceeds the 90 of the
+  style check; left, so that the published executables are those of the tests.
+
+## 10. Published executables (decision 0013)
+
+`/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/`: `athena_gpu`, `athena_cpu`
+(source commit 2085a7a594a8172bfd966f881369539196095425), `COMMIT`, `SHA256SUMS`, `READY`
+(the three also in `tracks/core/analysis/vacuum_slice/`), `card.list`, `examples/`.
+`athena_cpu` is the executable of T5 and T6 and writes the bytes of the executable of
+T2 to T4 on the two members compared (the source changed in between only in the order of
+two box sums, journal entry 6). Script: `tracks/core/analysis/vacuum_slice/publish.sh`.
+
+## 11. How to rerun
+
+    A=tracks/core/analysis/vacuum_slice; X=$PWD/.work/build_cpu_vs/src/athena
+    harness/bin/nrpic-run submit --kind scouting --gate G2 --cores 6 --package $A -- \
+      python3 $A/vs_runs.py '$NRPIC_RUN_DIR' --exe $X --cores 6 <members of the journal>
+    harness/bin/nrpic-run submit ... -- python3 $A/cause.py --pair1 D+,D- --pairh D+,D- --ladder D16,D32,D64 --out '$NRPIC_RUN_DIR'
+    harness/bin/nrpic-run submit ... -- python3 $A/t2_twin.py --none D --solved D --label L --out '$NRPIC_RUN_DIR'
+    harness/bin/nrpic-run submit ... -- python3 $A/t34_read.py <members' run directory> --out '$NRPIC_RUN_DIR'
+    harness/bin/nrpic-run submit ... -- python3 $A/t6_restart.py '$NRPIC_RUN_DIR' --exe $X
+    harness/bin/nrpic-run submit ... -- python3 $A/vs_card_runs.py '$NRPIC_RUN_DIR' --exe $X --off <build with -ffp-contract=off>
+    python3 $A/vs_card.py OUT --card <card batch directory> --proc <twins' run directory>
+
+The member lists are in the manifests of runs core-20261205-161446-db7e198 and
+core-20261205-163835-a3403ea.
