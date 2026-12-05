@@ -521,3 +521,61 @@ out of 5. The module takes x_kmax (default 0.3) and derives x_m; the test below 
 - **P-V2.** Finest-level Hamiltonian residual at the centre from the 256^3 file (as entry 10): q = 1 at
   1.05 delta_c between 1e-3 and 5.6e-3 (less steep than 1.2 delta_c, which gave 5.6e-3); q = 3 at
   1.05 delta_c (C_m = 0.581, close to the 2/3 limit) between 2e-3 and 3e-2.
+
+## 2026-12-04 18:02 CST, entry 13: outcome of the member test (P-M1 to P-M5); one large failure and its reading; P-M6
+
+(The session was stopped by an account limit between the run and this entry; worktree and run were intact.)
+Run orch-20261204-183906-1ab37be (16 cores, 28 min, of which 12 in the peak finder with every candidate
+characterised: 118 peaks kept, 5578 edge maxima, 10832 removed by cloud-in-cloud; code at 62ecb9ffe).
+Test peak: the largest Cbar_l (0.269), at x = (3.23, -0.43, 11.05) cells; the finder's r_m (maximum of the
+averaged linear compaction) is 0.2147 of the box, its innermost shell maximum of C_l is at 0.0506 of the
+box (6.5 cells), and the script took the SHELL radius as r_m: box = 19.7 r_m, k_max r_m = 10.2, early start
+at 1/(H r_m) = 0.0295. (Which radius is "the" r_m of a lattice peak is the criterion agent's question; the
+path takes it as an input.)
+
+| Clause | Outcome |
+|---|---|
+| P-M1 reader's zeta | HOLDS: rms 0.1294 (zeta_1: 0.1286; rms difference 0.0059), maximum 0.736 (zeta_1: 0.618), minimum -0.481; variance above n = 32: 3.1e-5, above 48: 8e-7. (Above n = 16: 9.4 per cent; above 8: 28 per cent: the spectrum of the member is broad.) |
+| P-M2 256^3 below 1e-3 | HOLDS by three orders: 7.5e-7 (Hamiltonian), 2.1e-7 (momentum); worst point 4e-5. |
+| P-M2 native 128^3 between 2e-3 and 5e-2 | HOLDS: 5.0e-3 (momentum 1.0e-3). |
+| P-M2 fourth-order on 256^3 below 0.02 | HOLDS: 6.0e-3 and 3.7e-3 (native 128^3: 0.078 and 0.050, as for zeta_1). |
+| P-M3 C(r) of the data against the reader's C(r) within 0.02 of the maximum | **FAILS, grossly**: the data give C(r_m) = -0.047 where the reader's formula gives +0.107; largest difference 3.5 times the reader's maximum inside 1.5 r_m. The maximum sits at 0.964 r_m against 1.000. |
+| P-M4 late start: max contrast above 0.3 | **FAILS**: E/rho_b within [0.883, 1.067] at 1/(H r_m) = 0.1 (k_max/H = 1.02 with this small r_m, not 2.2); the early start gives [0.987, 1.006] (holds). Constraints equally good (8e-7). |
+| P-M5 deterministic | HOLDS: the 256^3 file written twice has the same sha256 (a98fd9d3...). |
+
+So the path works as a constraint solver on a real member: 256^3 data from a 128^3 member satisfy both
+constraints to better than 1e-6 of the perturbation source, and to 6e-3 as a fourth-order code sees them.
+
+**Reading of the P-M3 failure (to be tested, P-M6).** The two compactions are different objects on a
+non-spherical field. The reader's C(r) = C_l - (3/8) C_l^2 is built from the ANGULAR MEAN of zeta. The
+data's is the mass excess, (2 H^2/R) Int delta R^2 dR with delta = R[gamma]/(6 H^2): the angular mean of
+the full non-linear curvature. They agree for a spherical zeta (check (c), entry 7). For a general zeta,
+by parts,
+
+    <delta> H^2 = -(1/3) <e^(-2 zeta)(2 lap zeta + |grad zeta|^2)> = -(5/3) <e^(-2 zeta) |grad zeta|^2>  < 0
+
+over the box: the constant-mean-curvature slice K = -3H of a box with fluctuations has mean density
+BELOW 3 H^2/(8 pi) (negative mean curvature), and in the compaction this enters as (2/3) <delta> (H R)^2,
+which does not depend on the start time and grows as r^2. With sigma = 0.13 and a broad spectrum,
+<|grad zeta|^2> r_m^2 is of order 0.1: the size of the failure. Not a defect of the writer, and not
+small: it is the second-order gradient energy of the short modes, which the angular-mean formula drops.
+It matters for the paper: (i) the criterion variable on NR peaks must say which compaction it is;
+(ii) the collapse run does not care, it evolves the full data; (iii) rho_b of the file is 3 H^2/(8 pi)
+while the box mean of E is lower, which is correct general relativity for K = -3H, but any diagnostic
+"relative to the background" in the run must use the box mean at that time.
+
+**P-M6 (before the run; `scripts/member_compaction.py`, native 128^3 only, peak and radii from the JSON
+of the first run, no peak finder).**
+- (a) Box mean of the data's delta equals -(5/3) <e^(-2 zeta)|grad zeta|^2>/H^2 (spectral gradient of
+  the same zeta) within 2 per cent, at both starts.
+- (b) An independent code, `analysis/ricci_compaction.compaction_ricci` on gamma = e^(2 zeta) delta
+  of the reader's zeta (finite differences of order 4, proper areas, spheres by spline interpolation),
+  gives the data's C(r) within 0.02 (absolute) out to 1.5 r_m for the early start. This is the
+  validation of the path that P-M3 was meant to be.
+- (c) After removing the uniform term (2/3) <delta> (H R)^2 the data's C(r_m) differs from the reader's
+  angular-mean value by less than 0.05 in magnitude (what is left is the difference between the gradient
+  energy inside the ball and its box mean).
+- (d) The same three statements with r_m = the finder's 0.2147 of the box (radius 27 cells): (a)
+  unchanged; (b) within 0.05 out to 1.2 r_m; (c) the uniform term alone is larger than 1 in magnitude
+  at that radius (the compaction relative to 3H^2/8 pi is meaningless there), and after removing it the
+  two agree within 0.1.
