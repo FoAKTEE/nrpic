@@ -1,11 +1,17 @@
 # F6 of source item C1 as run by the core role (tracks/core/JOURNAL-delta-c1.md): the collapse
-# agent's proposed deck tracks/orch/delta/pbh/collapse/decks/f6_peak.athinput with four changes:
+# agent's proposed deck tracks/orch/delta/pbh/collapse/decks/f6_peak.athinput with five changes:
 #   <coord> a = 0.0     coordinates.cpp reads it without a default when a fluid lives on a
 #                       dynamical metric
 #   <problem> user_hist = true   the record of the lapse, chi and the energy density
 #   restart files every 20 instead of 10 (2.4 GB each)
 #   <refinementN> renamed <refined_regionN>: AthenaK reads the static regions under that name and
 #                       stops on a block name it does not know
+#   the static regions are the inner 2 x 2 x 2 MeshBlocks of the level above (half widths 23, 11.5,
+#                       5.75, 2.875 = 2.3, 1.15, 0.575, 0.29 r_m): 288 MeshBlocks of 16^3, 1.2e6 cells.
+#                       The proposed half widths (2.3, 1.725, 0.8625, 0.43 r_m) cut through MeshBlocks
+#                       of 16^3; AthenaK refines every block a region touches and then the neighbours
+#                       for the 2:1 rule, which gives 1856 MeshBlocks (7.6e6 cells, more than 48 GB),
+#                       not the 687 the deck expects (run orch-20261205-004458-9d282e7)
 # Everything else, and the description that follows, is the collapse agent's.
 #
 # (original header) F6 of source item C1 (request collapse-leg, tracks/orch/delta/pbh/outbox): a spherical peak of the
@@ -57,7 +63,7 @@ nx3       = 16
 
 <mesh_refinement>
 refinement       = static
-max_nmb_per_rank = 720      # 687 blocks expected (root 56, then 37, 189, 189, 216 leaves)
+max_nmb_per_rank = 320      # 288 blocks (56 on each of the levels 0 to 3, 64 on level 4)
 
 # Edges are set 0.1 inside the block faces they are meant to reach (block sizes 11.5, 5.75, 2.875,
 # 1.4375 on levels 1 to 4), so that rounding cannot pull in one more layer of blocks.
@@ -72,30 +78,30 @@ x3max = 22.9
 
 <refined_region2>
 level = 2
-x1min = -17.15
-x1max = 17.15
-x2min = -17.15
-x2max = 17.15
-x3min = -17.15
-x3max = 17.15
+x1min = -11.4
+x1max = 11.4
+x2min = -11.4
+x2max = 11.4
+x3min = -11.4
+x3max = 11.4
 
 <refined_region3>
 level = 3
-x1min = -8.525
-x1max = 8.525
-x2min = -8.525
-x2max = 8.525
-x3min = -8.525
-x3max = 8.525
+x1min = -5.65
+x1max = 5.65
+x2min = -5.65
+x2max = 5.65
+x3min = -5.65
+x3max = 5.65
 
 <refined_region4>
 level = 4
-x1min = -4.2125
-x1max = 4.2125
-x2min = -4.2125
-x2max = 4.2125
-x3min = -4.2125
-x3max = 4.2125
+x1min = -2.775
+x1max = 2.775
+x2min = -2.775
+x2max = 2.775
+x3min = -2.775
+x3max = 2.775
 
 <time>
 evolution  = dynamic

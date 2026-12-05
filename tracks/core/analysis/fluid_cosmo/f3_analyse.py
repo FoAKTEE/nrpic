@@ -60,7 +60,7 @@ def amps(x, w, f, nh=8):
 
 def one(run):
     r = {k: [] for k in ("t", "delta", "delta_s", "phi", "A", "dh", "ph", "H_mean", "H_c1",
-                         "H_rms_inh", "rho_mean", "ncell")}
+                         "H_rms_inh", "rho_mean", "ncell", "a_code")}
     fw = sorted(glob.glob(os.path.join(run, "tab", "*.mhd_w.*.tab")))
     fz = sorted(glob.glob(os.path.join(run, "tab", "*.z4c.*.tab")))
     fc = sorted(glob.glob(os.path.join(run, "tab", "*.con.*.tab")))
@@ -76,6 +76,8 @@ def one(run):
         r["delta"].append(cc[0]/m/ZETA)
         r["delta_s"].append(ss[0]/m/ZETA)
         r["dh"].append(np.sqrt(np.sum(cc[1:]**2 + ss[1:]**2))/m/ZETA)
+        cm, _, _ = amps(z["x1v"], z["w"], z["z4c_chi"])
+        r["a_code"].append(1.0/math.sqrt(cm))
         _, pc, ps = amps(z["x1v"], z["w"], -0.5*np.log(z["z4c_chi"]))
         r["phi"].append(pc[0]/ZETA)
         r["ph"].append(np.sqrt(np.sum(pc[1:]**2 + ps[1:]**2))/ZETA)
@@ -110,6 +112,13 @@ def main():
         at_ = np.interp(t, tb[:, 2], tb[:, 5])
         r["x"], r["delta_tab"], r["phi_tab"], r["A_tab"] = xx, dt_, pt_, at_
         rel = r["delta"]/dt_ - 1.0
+        # the same against the table at the code's own scale factor a = <chi>^(-1/2): this takes
+        # out the error of the background's time integration (the lapse lags the exact a = 1 + t)
+        xa = K*r["a_code"]
+        da_ = np.interp(r["a_code"], tb[:, 1], tb[:, 3])
+        pa_ = np.interp(r["a_code"], tb[:, 1], tb[:, 4])
+        r["xa"], r["delta_tab_a"], r["phi_tab_a"] = xa, da_, pa_
+        rela = r["delta"]/da_ - 1.0
         s = {"records": int(len(t)), "t_end": float(t[-1]), "x_end": float(xx[-1]),
              "cells_along_x": int(r["ncell"][0])}
         for lo, hi in ((0.05, 0.3), (0.3, 1.0), (1.0, 3.0), (3.0, 6.1), (0.1, 6.1)):
@@ -118,6 +127,12 @@ def main():
                 s["delta_rel_max_%g_%g" % (lo, hi)] = float(np.max(np.abs(rel[sel])))
                 s["phi_absdiff_max_%g_%g" % (lo, hi)] = float(np.max(np.abs(r["phi"][sel] - pt_[sel])))
                 s["A_absdiff_max_%g_%g" % (lo, hi)] = float(np.max(np.abs(r["A"][sel] - at_[sel])))
+        for lo, hi in ((0.05, 0.3), (0.3, 1.0), (1.0, 3.0), (3.0, 6.1), (0.1, 6.1)):
+            sel = (xa >= lo) & (xa <= hi)
+            if np.any(sel):
+                s["at_code_a_delta_rel_max_%g_%g" % (lo, hi)] = float(np.max(np.abs(rela[sel])))
+                s["at_code_a_phi_absdiff_max_%g_%g" % (lo, hi)] = float(np.max(np.abs(r["phi"][sel] - pa_[sel])))
+        s["a_code_over_1_plus_t_end"] = float(r["a_code"][-1]/(1.0 + t[-1]))
         s["delta_start"] = float(r["delta"][0])
         s["delta_tab_start"] = float(dt_[0])
         s["delta_end"] = float(r["delta"][-1])
@@ -170,7 +185,8 @@ def main():
         r = rs[lab]
         c = "C%d" % i
         ax[0, 0].plot(r["x"], r["delta"], c + "-", lw=1, label=lab)
-        ax[0, 1].semilogy(r["x"], np.abs(r["delta"]/r["delta_tab"] - 1.0) + 1e-12, c + "-", label=lab)
+        ax[0, 1].semilogy(r["x"], np.abs(r["delta"]/r["delta_tab"] - 1.0) + 1e-12, c + "-", label=lab + ", at the code's time")
+        ax[0, 1].semilogy(r["xa"], np.abs(r["delta"]/r["delta_tab_a"] - 1.0) + 1e-12, c + "--", label=lab + ", at the code's scale factor")
         ax[1, 0].plot(r["x"], r["phi"], c + "-", lw=1, label=lab)
         ax[1, 1].semilogy(r["x"], np.abs(r["phi"] - r["phi_tab"]) + 1e-12, c + "-", label=lab + ": phi")
         ax[1, 1].semilogy(r["x"], np.abs(r["A"] - r["A_tab"]) + 1e-12, c + "--", label=lab + ": lapse")

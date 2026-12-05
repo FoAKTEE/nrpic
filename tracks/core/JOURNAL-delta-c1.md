@@ -374,3 +374,17 @@ Hamiltonian norm stays below 1e-6 of 16 pi rho for a > 10 and is below 1e-7 at a
 1.8e-4); the error of alpha sqrt(chi) at a = 100 falls by more than a factor 3 from 9.4e-5. Refuted if
 the Hamiltonian norm at a = 100 is above 1e-5, in which case the damping does not act on this mode and
 the step is the only handle.
+
+## 2026-12-04 18:56 CST, entry 9: prediction P-F3f, written before the outcomes of F3 are recorded in full
+
+F3 (run orch-20261205-002559-1f56840, analyses there and in orch-20261205-005147-1a3e5c9) has ended;
+its table comes in the next entry. In short: the contrast is off the table by 2.7 to 4.8 per cent at 32
+cells and 2.2 per cent at 64 cells (at the code's time), the error falls by 4 from 32 to 64 cells
+(second order, not higher), and the step H_0 dt = 0.039 leaves the background 1.2 per cent behind at
+a = 120. The 1 per cent clause therefore failed in the runs as I set them up.
+
+**P-F3f.** The 64-cell wave at half the step (H_0 dt = 0.0196), to k/(aH) = 3 (t = 59): the contrast
+at k is within 1 per cent of the table at the code's time for 0.1 <= k/(aH) <= 3; my number 0.7 per
+cent (0.65 from the mesh, measured at the code's scale factor in the run at the full step, plus the
+background's lag of 0.06 per cent at a = 60). phi within 4e-3 of the table (units of zeta). Refuted
+above 1 per cent.
