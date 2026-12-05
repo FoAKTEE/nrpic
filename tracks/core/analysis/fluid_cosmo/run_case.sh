@@ -23,8 +23,8 @@ export OMP_NUM_THREADS=1
 # processor builds of Cray MPICH stop at start-up when card support is requested
 [[ $exe == *build_gpu* ]] || export MPICH_GPU_SUPPORT_ENABLED=0
 if [[ -n $np ]]; then
-  /usr/bin/time -v -o time.txt srun --jobid="${lane:?--lane}" --overlap -N1 -n "$np" -c 1 --mem="${MEMG:-32}"g \
-      --mpi=cray_shasta "$exe" -i "$deck" "$@" -d "$out" > athena.log 2>&1 < /dev/null
+  /usr/bin/time -v -o time.txt /usr/bin/srun --jobid="${lane:?--lane}" --overlap -N1 -n "$np" -c 1 --mem="${MEMG:-32}"g \
+      --mpi=cray_shasta --kill-on-bad-exit=1 "$exe" -i "$deck" "$@" -d "$out" > athena.log 2>&1 < /dev/null
 else
   /usr/bin/time -v -o time.txt "$exe" -i "$deck" "$@" -d "$out" > athena.log 2>&1 < /dev/null
 fi
