@@ -1,0 +1,111 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261205-170738-3312c1e",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "Vacuum slice S2 test T6 (second run): restart exact from the solved slice (cycle 10 of 20), MeshBlock division, with the consistent kicks; final branch processor build; about 0.1 GB",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/core/analysis/vacuum_slice/t6_restart.py",
+    "$NRPIC_RUN_DIR",
+    "--exe",
+    "/data/haiyangw/nrpic/wt/core-s2/.work/build_cpu_vs/src/athena"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "3312c1e8789d93e5f0bcbc1fe2d280059797cb99",
+    "branch": "core/vacuum-slice",
+    "dirty": false,
+    "package": [
+      "tracks/core/analysis/vacuum_slice"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "9451d6dc67193c031bbb2ed22a34451a41b1b58b",
+    "worktree": "wt/core-s2"
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "46f4d1a5cb5180239b029f570da0fc00850783ac62633032515229acbcfe2487",
+    "machine_file_sha256": "99c5020ad64a5ea9746f76ab05fd313ec7b5e713b9a1415a0fa80da2f6035443",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s2/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": ".work/build_cpu_vs/src/athena",
+      "role": "input",
+      "sha256": "7bb01bea62be0696f211ff7ab6d450307e5501398ee82f430e5afc0ce409dd7d",
+      "bytes": 290674712,
+      "tracked": false
+    },
+    {
+      "path": "tracks/core/analysis/vacuum_slice/t6_restart.py",
+      "role": "argv",
+      "sha256": "49cd70d0b31c8c7c77e13a8c7cccd82c9e7b41e2e367fd4ce61a1c22b9ea40a3",
+      "bytes": 5454,
+      "tracked": true
+    },
+    {
+      "path": ".work/build_cpu_vs/src/athena",
+      "role": "argv",
+      "sha256": "7bb01bea62be0696f211ff7ab6d450307e5501398ee82f430e5afc0ce409dd7d",
+      "bytes": 290674712,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261205-170738-3312c1e",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-05T17:07:42Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 22.0821,
+    "gpu_hours_reserved": 0.8,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 2088,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + 0088-rulings-after-batch-75.md"
+  }
+}
