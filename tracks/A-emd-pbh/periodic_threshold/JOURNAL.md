@@ -2747,3 +2747,18 @@ P0L 40.1-57.1 (A alone 46.7-57.1), P0K 44.6-55.4 (A 51.4-55.4), P0C 45.0-56.1 (A
   to t = 62.5, 3.2 to t = 92.5 [ESTIMATE]); asked in the outbox. PC2 is what this job can judge, at t = 10 and 20 (and
   30 if reached). Restart files every 5 code units (~10 minutes of wall) so that a continuation loses little.
 - Entered: ONE job, priority 2, wall 1 hour, athena -t 00:56:00, list lists/spread_p2c.list.
+
+### Outcome SC1, SC2 (run A-20261205-162138-0300b77 closed: 234 files, 18 GB; smoke.json) - 08:59 PST
+- SC1 HOLDS (all eight members exit 0; C8 = P2C-a's start-up, no refusal).
+- Cost per cycle on one core (nlim 6 minus nlim 1, over 5 cycles): K1 101.8 s, C1 108.9 s, K8 127.2 s, C8 215.2 s.
+  pcs/cic 1.69 at 8 ppc (SC2's 1.3-3.0 HOLDS) and 1.07 at 1 ppc: SC2's second clause ("within 30 per cent of the card's
+  1.7") FAILED: on processors the mesh dominates a cycle, on the card the deposit does, so the processor ratio does not
+  carry to the card. The per-cycle pcs surplus grows 12.6-fold from 1 to 8 ppc (7.0 s to 88.0 s) [VERIFIED, one core,
+  load ~25 on the machine].
+- What this means for q0183 [ESTIMATE]: the card's s/cycle for P2C-a lies between P2p's 0.27 x 1.69 = 0.46 (if the card
+  ratio at 8 ppc were the processor's) and 0.27 + 0.12 x 12.6 = 1.8 (if the card surplus grew like the processor
+  surplus): a 56-minute job reaches t ~ 16 to ~69. The 08:31 statement "cut at t ~ 20-30" was the middle of that band,
+  not a bound; PC1 MAY be judged in this job if the card cost is at the low end. Nothing else changes: PC1 and PC2 stand
+  as written at 08:21.
+- Disk: 18 GB (eight 8- and 1-ppc members each wrote a particle snapshot and restart files), not the "under 2 GB" of
+  the registration's purpose and DISK.md's first batch-77 line; corrected there.

@@ -878,4 +878,5 @@ Own work of this batch, checked by its own predictions (periodic_threshold JOURN
   fixed-title defect of batch 75 is fixed) looked at.
 - CR1, CR3, CR4 HOLD; CR2's 1e-6 clause FAILED (5.2e-4; the substantive clause holds). fig_continuum_ref.png looked at
   (panel (c)'s legend overlaps the P0L bars slightly; readable).
-- P2C-a: smoke test A-20261205-162138-0300b77 and one card job (see STATUS.md and HANDOFF.md for its queue id).
+- P2C-a: smoke test A-20261205-162138-0300b77 (SC1 holds; SC2 holds at 8 ppc, its card clause failed: the processor
+  ratio pcs/cic 1.07 at 1 ppc against the card's 1.7) and one card job, q0183 (reaches t ~ 16-69 [ESTIMATE]).

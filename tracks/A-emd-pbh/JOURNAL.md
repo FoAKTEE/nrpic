@@ -921,5 +921,6 @@ continuum, bracket over both: P0L 40.1-57.1, P0K 44.6-55.4, P0C 45.0-56.1, P0S 3
 pcs cloud's start-up surplus on processors scales with the particle count (34 s at 1 ppc, 268 s at 8 ppc).
 failed: PK1 as written (P0K far from P0C, equal to P0L); CR2's 1e-6 clause (5.2e-4). Withdrawn: the "initial data /
 evolution" split and the "13 points of sawtooth" (0089 item 4).
-open: q0183 (P2C-a, waiting in the queue at 08:31; expected to be cut at t ~ 20-30); its continuation and the
+open: q0183 (P2C-a, waiting in the queue at 08:59; reaches t ~ 16-69 [ESTIMATE from the smoke test], so it may be
+cut before its crossing; the outbox request's "t ~ 20-30" was the middle of that band); its continuation and the
 continuum reference wait for orch; (a) inner leg; (d); the Delta run list after the port tests; STAGE_REPORT of G2.

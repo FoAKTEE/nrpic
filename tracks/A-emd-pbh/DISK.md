@@ -117,7 +117,8 @@ q0174 rst/peak.00004-00009, the whole of A-20261204-041718-91b75c0 once q0175's 
 Batch 77 (2026-12-05 ~08:26 PST; du -sh by hand, not registered): q0175's second attempt A-20261204-062923-b2aaa21 is
 8.7 GB (38 snapshots, restart files; finished and checksummed: 405 files, 9.27 GB by nrpic-run's count); the readers
 A-20261205-161116-f2ce0d8, A-20261205-161846-7176a08, A-20261205-161711-036e9f1 under 0.01 GB; the smoke test
-A-20261205-162138-0300b77 under 2 GB [ESTIMATE before it ends]. P2C-a (one card job) will write about 15 GB (38
+A-20261205-162138-0300b77 18 GB (measured after it ended: eight members with a snapshot and restart files each;
+the estimate "under 2 GB" made before it ended was wrong). P2C-a (one card job) will write about 15 GB (38
 snapshots of 151 MB and restart files every 15). NOTHING deleted. Thinning candidates (the user's word first): the
 whole of A-20261204-041718-91b75c0 (6.6 GB, q0175's preempted attempt, read by nothing); P0K's intermediate restart
 files once P2C-a has been read.

@@ -32,14 +32,15 @@ section 28; `stage/G2/fresh_reader/README.md` (section "Report" = the fresh read
   about 13 points". The own-slice reference is named (the r0 = 0.30 shell, 56.83 for P0) with a bracket over the two
   central elements (OPEN.md table).
 - Smoke test of P2C-a (A-20261205-162138-0300b77, core/tracks-acf athena_cpu, 4 cores): SC1 holds (no refusal); the pcs
-  surplus scales with the particle count (start-up + 1 cycle: K1 2:26, C1 3:00, K8 3:12, C8 7:40). SC2 (per-cycle ratio
-  from the nlim 6 members): see the journal's last entry (written when the run ended) and run.log/smoke.json.
+  surplus scales with the particle count; per cycle on one core K1 101.8, C1 108.9, K8 127.2, C8 215.2 s: pcs/cic 1.69
+  at 8 ppc (SC2 holds), 1.07 at 1 ppc (SC2's card clause FAILED: the card ratio at 1 ppc is 1.7). q0183 reaches t ~ 16-69
+  in its job [ESTIMATE, card 0.46-1.8 s per cycle]. 18 GB of disk (DISK.md corrected).
 
 ## Card runs of A (shared queue)
 
 | queue | label | what | prediction | reader when it ends |
 |---|---|---|---|---|
-| q0183 | a-p2c-8ppc-pcs | P2C-a: P2p's 8-ppc data (A-20261201-172832-0d02a5e/P2p_mu0.3) on core/tracks-acf athena_gpu with inputs/peak_leak_pcs.athinput (pcs, uniform spread, deposit_ppc 2), tlim 92.5, snapshots every 2.5, restart every 5; list lists/spread_p2c.list; ONE job, wall 1 h, athena -t 00:56:00, priority 2. WAITING at 08:31 PST (five jobs of the account in Slurm). Expected to be CUT at t ~ 20-30 | PC1 (crossing in code (52.5, 62.5] if resolution; refuted at or after 80) cannot be judged by this job; PC2 (min J at t = 10, 20, 30 below P2p's by 0-35 per cent; refuted above by >5 or below by >50) can (periodic_threshold JOURNAL 2026-12-05 08:21, 08:31) | `nrpic-run finish <its run id>`; `a2_invariant.py --run <dir>/P2C --out ... --n 128 --label P2C-a`; compare with P2p's reader A-20261202-200859-69ca8b4/a2x.json at equal code time (same 128 lattice); P0C's a2x (n 64) only for the crossing bracket |
+| q0183 | a-p2c-8ppc-pcs | P2C-a: P2p's 8-ppc data (A-20261201-172832-0d02a5e/P2p_mu0.3) on core/tracks-acf athena_gpu with inputs/peak_leak_pcs.athinput (pcs, uniform spread, deposit_ppc 2), tlim 92.5, snapshots every 2.5, restart every 5; list lists/spread_p2c.list; ONE job, wall 1 h, athena -t 00:56:00, priority 2. WAITING at 08:59 PST (five jobs of the account in Slurm). Reaches t ~ 16-69 [ESTIMATE]; cut before its crossing unless the card cost is at the low end | PC1 (crossing in code (52.5, 62.5] if resolution; refuted at or after 80) is judged only if the job reaches ~62.5; PC2 (min J at t = 10, 20, 30 below P2p's by 0-35 per cent; refuted above by >5 or below by >50) can (periodic_threshold JOURNAL 2026-12-05 08:21, 08:31) | `nrpic-run finish <its run id>`; `a2_invariant.py --run <dir>/P2C --out ... --n 128 --label P2C-a`; compare with P2p's reader A-20261202-200859-69ca8b4/a2x.json at equal code time (same 128 lattice); P0C's a2x (n 64) only for the crossing bracket |
 
 If q0183 is preempted, the dispatcher retries it at most twice; then `nrpic-queue retry q0183` once (inside 0089 item 4)
 or mark it done with the reason. Continuation of P2C-a ONLY after orch approves (outbox 20261205T163137Z): from its last
@@ -48,8 +49,7 @@ with --keep-rst 3. The deposit_ppc = 16 variant is not entered before P2C-a is r
 
 ## Processor runs
 
-None running after this session (the smoke test is closed; if it is not, close it: `harness/bin/nrpic-run finish
-A-20261205-162138-0300b77`). Closed this session: A-20261205-161116-f2ce0d8, A-20261205-161711-036e9f1,
+None running after this session; the smoke test A-20261205-162138-0300b77 is closed (234 files, 18 GB). Closed this session: A-20261205-161116-f2ce0d8, A-20261205-161711-036e9f1,
 A-20261205-161846-7176a08 (1 core each).
 
 ## Next, in order
@@ -71,7 +71,7 @@ A-20261205-161846-7176a08 (1 core each).
 | `stage/G2/fresh_reader/` | finished (batch 76); report placed in its README (batch 77) | nothing |
 | `threshold_ball/` | entry 24 | smooth-profile bracket pair (approved, not built) |
 | `stage/G2/derivation_check/` | finished | c_sph in the global J (RISKS 74) |
-| `DISK.md` | batch-77 line (+8.7 GB) | nothing deleted |
+| `DISK.md` | batch-77 line (+26.7 GB: q0175 8.7, smoke 18) | nothing deleted |
 
 ## Traps
 

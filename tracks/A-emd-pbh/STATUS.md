@@ -26,10 +26,11 @@ last-result: batch 77 (08:03-~08:45 PST):
                about 13 points".
 cards:       q0183 a-p2c-8ppc-pcs (WAITING at 08:31 PST, five jobs in Slurm): P2C-a, P2p's 8-ppc data on P0C's
              executable (core/tracks-acf athena_gpu) and deck (pcs, uniform, deposit_ppc 2), ONE job of one hour,
-             priority 2; expected to be CUT at t ~ 20-30 (pcs at 8 ppc ~1.2 s per cycle [ESTIMATE], smoke test
-             A-20261205-162138-0300b77); read in part (PC2); continuation asked (outbox 20261205T163137Z). ~8 GB of
+             priority 2; it reaches t ~ 16-69 in its 56 minutes (card cost 0.46-1.8 s per cycle [ESTIMATE] from the smoke
+             test A-20261205-162138-0300b77); PC2 judged in any case, PC1 if it reaches ~62.5; continuation asked
+             (outbox 20261205T163137Z). ~8 GB of
              disk, 10.8 GiB on the card. The deposit_ppc = 16 variant is NOT entered before it is read. No chain of A.
-processors:  smoke test A-20261205-162138-0300b77 (4 cores, eight short runs; closed this session, see HANDOFF).
+processors:  none running. Smoke test A-20261205-162138-0300b77 closed (4 cores; SC1 holds, SC2 half failed).
 delta:       (decision 0087; nothing of it run here)
              Above 38 GB on the card (peak card memory, log footers on anta's 80 GB A100): only BALL members on mesh C
              (finest M/64): conv_ball C 41429-42127 MiB (A-20261121-083336-6a82131), C-R1.25 42255
@@ -52,4 +53,4 @@ needs:       orch: a ruling or second reader for continuum reference A (outbox 2
 offers:      continuum_ref.py (reference densities and crunches); spread_partial.py with --s-name/--s-label.
 budget:      card-hours closed this session: 0.47 (q0175 attempt 2). q0183 requested 1.0 (one job). Allotment to the
              next gate: 60 card-hours (nrpic-run budget).
-disk:        DISK.md batch-77 line: +8.7 GB (q0175 run directory, checksummed); P2C-a will add ~15 GB; nothing deleted.
+disk:        DISK.md batch-77 line: +26.7 GB (q0175 8.7, smoke test 18); q0183 will add ~8 GB; nothing deleted.
