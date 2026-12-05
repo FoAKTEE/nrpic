@@ -19,3 +19,7 @@ Disk: all on /data (94 per cent full, 7 TB free); the round writes about 77 GB w
 Batch 75 (2026-12-04): the 256^3 sign pair (q0169 E-f1-pair256p, run E-20261203-230847-1d537e6; q0170 E-f1-pair256m,
 run E-20261203-075439-80616ef; 1.07 card-hours, 35.8 GB) is read with `scripts/pair256.py` (self-test
 E-20261204-115336-33314b7; read E-20261204-115347-ede0262): JOURNAL entries 7-8, every prediction of entry 6 holds.
+Batch 76-77: a second agent read the pair from the dumps with its own reader (`check256/`, CHECK.md): (a)-(d) hold;
+four wordings of entry 8 are superseded by entry 10 (projector named; leak only on face/generic above |n| ~ 15; E at
+|n| 20-32 is mesh-converged induced power; separation at every shell). U1 (the odd part on the low shells and the
+axis/body classes is not the leak) is open: entry 9 predicts its order; second amplitude q0179/q0180 (s = +-1/2).

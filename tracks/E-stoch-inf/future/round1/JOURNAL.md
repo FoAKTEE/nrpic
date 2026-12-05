@@ -269,3 +269,23 @@ E-20261205-160933-194e5ab, `u1_stats.json`, `fig_u1_stats.png` looked at). Again
 Reader: not yet written. Before any read, a four-member reader (check256.py's NRSFDMP2 reader and continuum
 projector, plus the stencil projector of pair256.py for the face/generic rows) is tested on synthetic members with
 planted h1..h4 (recovered to 1e-10). Nothing in (P1), (K1)-(K3) changes after the outputs exist.
+
+## entry-10 (2026-12-05 16:20 UTC, lead of E, batch 77): entry 8 reworded after the second agent's read (decision 0089 item 3)
+
+check256/CHECK.md (runs E-20261204-134902-94ecb55, E-20261204-135530-3566e60) recomputed (a)-(d) of entry 6 from the
+dumps with its own reader: all four hold as written. Four sentences of entry 8 are superseded (entry 8 itself is left
+as written; this entry is the wording any later text uses):
+1. (b) names its transverse-traceless projector: 128^3 TT power over the 256^3 odd power on the 648 face/generic
+   class-shells with 16 < |n| <= 32 is minimum 465, median 2301 with the stencil projector (nghost 4, pair256.py) and
+   minimum 61.6 (n2 = 940), median 1536 with the continuum projector (check256.py); all above 30 either way.
+2. "The first-order part of a scalar-only run is the stencil leak" holds on face and generic shells above |n| of about
+   15 only. On the low shells (|n|^2 <= 40, all classes) and on the axis and body classes at every |n| <= 32 the odd
+   part is NOT the leak: 128^3 over 256^3 is 1.6 to 5 in power (U1, open; entry 9 enters the second amplitude).
+3. The "bump" of E at |n| 20-32 is mesh-converged induced power: E256 over the 128^3 second-order part B128 on the 524
+   face/generic class-shells with 20 < |n| <= 32 has median 0.986 (p10-p90 0.949-1.018); there is no bump per vector
+   (the shoulder of a fall that flattens from about |n|^-4.6 to |n|^-3, the check's [JUDGEMENT] on its figure).
+4. The pair separates the even from the odd part at every shell (by the sign symmetry); |n| = 23.5 is where the odd
+   power overtakes the even, not a limit of the separation. Like for like at 128^3 (A128 > B128) the crossover is
+   |n| = 11.40, a move by 2.06.
+Also corrected (CHECK.md section 4 item 5): E-20261204-120607-ee229ba recomputed (c) and (d) from pair256.json, not
+from the dumps; check256 is the first recomputation of all four from the dumps.
