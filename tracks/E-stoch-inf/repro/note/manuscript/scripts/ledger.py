@@ -81,6 +81,7 @@ F4J = "tracks/E-stoch-inf/future/f4/JOURNAL.md"                # Starobinsky kin
 TT2C = "tracks/E-stoch-inf/tt2/check/CHECK.md"             # second-agent check of the second-order TT reference (batch 64)
 FAMC = "tracks/E-stoch-inf/kick2/family_check/CHECK.md"     # second-agent check of the kick family (batch 65)
 F1KR = "tracks/E-stoch-inf/future/f1_kernel/README.md"      # radiation-era kernel (batch 64)
+C256 = "tracks/E-stoch-inf/future/round1/check256/CHECK.md"  # second agent's read of the 256^3 sign pair from its dumps (batch 76; decision 0089 item 3)
 GAPS = "tracks/E-stoch-inf/repro/gaps/note/ledger_rows_gaps.csv"  # rows of the reproduction gaps (batch 59), each with its run
 
 # Definitions behind the rows of each section (verifier, weakest point 2): printed under each table.
@@ -424,6 +425,13 @@ ROWS = [
     ("Beyond the two papers", "Kick family: local coefficient of zeta moved by the proper-time and equal-e-fold members; their separation; span of the family (32^3, |n| <= 8)", "q", (FAMC, 197, "1.3e-4 and 5.0e-4 of itself, 3.7e-4 apart", "1.3e-4, 5.0e-4; 3.7e-4; 2.9 per cent"), None, NONE),
     ("Beyond the two papers", "Kick family: level 2 of P1 against level 0, change of the local coefficient of zeta", "q", (FAMC, 29, "+4.43e-3 of itself", "4.4e-3"), None, NONE),
     ("Beyond the two papers", "Second-order TT field of sign pairs: independent route against the even part, |n|^2 <= 16, scalar sector; both sectors", "q", (TT2C, 137, "1-3e-4 (scalar, Q4)", "1e-4 to 3e-4; 8.8e-4"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pair: 128^3 TT power over the 256^3 odd power, 648 face/generic class-shells with 16 < |n| <= 32; stencil projector (minimum, median)", "q", (C256, 42, "min 465, median 2301", "465; 2301"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pair: the same with the continuum projector (minimum, median)", "q", (C256, 42, "min 61.6 (n2 = 940, generic; next 463), median 1536", "61.6; 1536"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pair: even part over the 128^3 TT power minus one on |n|^2 = 1, 2, 3, 4", "q", (C256, 43, "+2.3364e-4, +3.9632e-4, -4.1737e-5, -4.0268e-4", "2.3e-4, 4.0e-4, -4.2e-5, -4.0e-4"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pair: even part over the 128^3 second-order part, face/generic 20 < |n| <= 32 (median; p10 to p90)", "q", (C256, 73, "has median 0.986 (p10-p90 0.949-1.018)", "0.986; 0.949 to 1.018"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pair: first face/generic class-shell where the odd power exceeds the even, |n|", "q", (C256, 44, "n2 = 553, \\|n\\| = 23.52", "23.5"), None, NONE),
+    ("Beyond the two papers", "128^3 amplitude pair, like for like: first face/generic class-shell where the first-order part exceeds the second-order part, |n|", "q", (C256, 47, "A128 > B128 at \\|n\\| = 11.40", "11.4"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pair, low shells and axis/body classes: 128^3 first-order part over the 256^3 odd power, in power (U1, open)", "q", (C256, 62, "A128/O256 is 1.6 to 5 in power", "1.6 to 5"), None, NONE),
     ("Beyond the two papers", "Induced-wave kernel: monochromatic case against its closed form", "q", (F1KR, 45, "to 5.6e-13", "5.6e-13"), None, NONE),
     ("Beyond the two papers", "Induced-wave kernel: fraction of the induced spectrum a 256^3 box holds, k = 1 and k = 64", "q", (F1KR, 96, "0.79, 0.78", "0.79 to 0.24"), None, NONE),
     ("Beyond the two papers", "Hybrid non-Gaussian term at the G3 f_NL: change of Omega_GW at its peak", "q", (F1KR, 127, "Omega by 7.9e-4", "7.9e-4"), None, NONE),
