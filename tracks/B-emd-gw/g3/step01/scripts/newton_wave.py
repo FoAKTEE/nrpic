@@ -13,7 +13,10 @@ at the epochs; R = sqrt(P_028(a)/P_014(2a))/4 - 1 for both. Check: a constant so
 shell-1 mode against the closed form 1 + c1 j1(x)/x + c2 y1(x)/x (check_b123.hlin_exact).
 Predictions: ../JOURNAL.md, entry 2026-12-01 05:00.
 
-    python3 newton_wave.py OUTDIR [--np 3] [--stride 1]
+    python3 newton_wave.py OUTDIR [--np 3] [--stride 1] [--s014 DIR --s028 DIR]
+
+--s014/--s028 (batch 77): another pair of member directories in place of the seed-1 128^3 pair
+(the PM leg B-20261203-030147-148a354, 64^3 force mesh); everything else unchanged.
 """
 import argparse
 import json
@@ -122,7 +125,14 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--np", type=int, default=3)
     ap.add_argument("--stride", type=int, default=1)
+    ap.add_argument("--s014", default=None)
+    ap.add_argument("--s028", default=None)
     args = ap.parse_args()
+    if args.s014:
+        MEMBERS["s014"] = (args.s014, MEMBERS["s014"][1])
+    if args.s028:
+        MEMBERS["s028"] = (args.s028, MEMBERS["s028"][1])
+    print("members:", MEMBERS, flush=True)
     os.makedirs(args.out, exist_ok=True)
     b = box()
     msk = band_mask(b)
@@ -136,7 +146,8 @@ def main():
     check = max(abs(yc[t][0, 0].real - hlin_exact(KF, t)) for t in taus)
     print("integrator vs closed form", check, flush=True)
 
-    res = {"check_rk4_vs_closed_form": float(check), "members": {}, "epochs": []}
+    res = {"check_rk4_vs_closed_form": float(check), "members": {}, "epochs": [],
+           "member_dirs": {k: v[0] for k, v in MEMBERS.items()}}
     seq = {}
     for name, (d, tmax) in MEMBERS.items():
         files = []
