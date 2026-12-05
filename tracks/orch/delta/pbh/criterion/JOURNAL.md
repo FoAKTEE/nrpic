@@ -260,7 +260,7 @@ global maximum of Cbar_l[zeta] over centre and radius, every candidate's lambda_
   lambda_c(L1)]: 4 to 12 per cent. Refuted if fewer than 8 are ambiguous (then the list for C1 cannot
   discriminate and must be built differently).
 
-## Entry 5 (2026-12-04 19:02 CST): a relay from the collapse leg; my own derivation of its three coefficients, before reading its
+## Entry 5 (2026-12-04 18:56 CST): a relay from the collapse leg; my own derivation of its three coefficients, before reading its
 
 Runs C (`orch-20261205-002931-5979f6b`), D (`orch-20261205-004620-803fdae`) and the analysis
 (`orch-20261205-004945-fa1705c`) are done; their outcomes are entry 7. Before writing them up, a message
