@@ -5580,3 +5580,58 @@ merged form; one line at the end of RELEASE-v0.14.md (first line untouched: RELE
 scratch repositories under `scratch/harness/` (fixture's own place; nothing deleted). No card used, no queue entry, no
 local run of this session still running. Disk: 0.17 GB under scratch/core for the seven runs (M3's 153 MB of outputs
 and restart files is the largest; `du -sh`). Post to orch with the head and the empty diff.
+
+## Batch 77 (2026-12-05, from 08:03 PST, session core-lead-77): two small items of core's lead (decision 0089 items 1, 2, 7)
+
+Task: (1) `analysis/sf_mpi/t_mpi.py` and `athena_gpu_ranks.sh` start their ranks through `scripts/mpi_run.sh`
+instead of Open MPI's mpirun by its path; show on processors that the rank tests they drive give the bytes of the
+release; (2) rng.md section 6.2 of `coord/INTERFACES/` folded back into `tracks/core/interfaces/rng.md`; (3) two lines
+in `stage/G2/OPEN.md`. Processors only; nothing under `athenak/src`; the published directory
+`scratch/core/exe/core_nrpic_v14/` is not touched (the new wrapper lives under `analysis/sf_mpi/`; a note in the
+tracked copy of READY, `analysis/release_v14/READY`, says so).
+
+### Step 1 (08:11 PST): the change, and the prediction before any run
+
+The change (in the worktree, committed with this entry before the run):
+- `t_mpi.py`: a case on N >= 2 ranks runs `scripts/mpi_run.sh <case> <deck | rst> [extra]` with ATHENA_EXE = the
+  `--mpi` build, NP = N, CPUS = 1, GPUS_PER_RANK = 0, MPIRUN_EXTRA = `--oversubscribe` (the release's option), MPIRUN =
+  `--mpirun`, else `$MPIRUN`, else mpirun on PATH, else Open MPI of anta (the harness PATH does not hold it); no
+  mpirun at all: srun with SRUN_EXTRA = `--overcommit` [TO VERIFY ON DELTA]. One rank and the serial builds run as
+  before. A case's `athena.log` is now mpi_run.sh's (header, athena's output, footer); the launcher's own lines go to
+  `launch.log`; `outputs()` leaves out exactly the launcher's file names (`launch.log`, `athena.<stamp>.log`,
+  `.gpumem.csv`, `.exe`, `slurm-*.out`), so a comparison reads the same output files as before.
+- `athena_gpu_ranks.sh`: one rank unchanged (`exec` of the card build); N >= 2 ranks: parse `-i|-r <input>`, `-d
+  <run>` and the rest of the batch line, then `exec scripts/mpi_run.sh <run> <input> <rest>` with ATHENA_EXE =
+  SFMPI_EXE (default: the release's card build on anta), NP = N; under mpirun GPUS_PER_RANK = 0 and MPIRUN_EXTRA =
+  `--map-by :OVERSUBSCRIBE`, i.e. the release's line with its two options in another order and no per-rank binding;
+  under srun GPUS_PER_RANK = 1 (MPICH_GPU_SUPPORT_ENABLED = 1), GPU_REQUEST = none (the step shares the job's card),
+  CPUS = 1, SRUN_EXTRA = `--overcommit` [TO VERIFY ON DELTA, all of it]. Since the wrapper runs inside the batch
+  line's own `_athena_job.sh`, mpi_run.sh writes a second log; the wrapper waits until no `athena.<stamp>.log` of the
+  current second exists, so the two logs never share a name (`athena.log` then points to mpi_run.sh's, which holds
+  athena's output).
+- New: `analysis/sf_mpi/mpi_run_bytes.py` (the test below).
+
+Test MB (one registered processor run, 4 cores, release executables `core_nrpic_v14/athena_cpu`, `athena_cpu_mpi`,
+whose sha256 equal those of the rc builds the release's rank tests ran, `release_v14/SHA256SUMS` against
+`scratch/core/core-20261204-121624-19135a5/exe_sha256.txt`):
+- **A (t_mpi.py)**: the 2- and 4-rank cases of the byte group at 32 cells (sr/usr, levels 0 and 1; eight cases,
+  t_mpi's own names, decks and keys; on several ranks box_sums is `ordered`, its only value there) against the same
+  cases of the release's rank tests (run core-20261204-121624-19135a5, `r4_ranks/<case>`). PREDICTION: all eight end
+  with status 0; each has every output file of the release case with the same bytes (my count from the release's
+  directories: 9 files per sr/usr case without tensors, I expect the same number in each) and no further output
+  file; the deck text is byte-identical to the release's `deck.athinput`; the line that started the ranks, as
+  `_athena_job.sh` wrote it, is `<mpirun> --bind-to none -np N --oversubscribe <exe> -i <deck> -d <case>`, the
+  release's words in another order. Refuted if any file differs or is missing or extra, if a status is not 0, or if
+  the line has another word.
+- **B (athena_gpu_ranks.sh on processors)**: the three card decks of the card check (`core_nrpic_v14/examples/card/`,
+  SR1, US0, UT0) on 2 ranks through the wrapper, started exactly as a batch line starts it
+  (`scripts/_athena_job.sh <run> <run>/athena.<stamp>.log athena_gpu_ranks.sh -i <deck> -d <run> sfmpi_np=2`), with
+  SFMPI_EXE = `athena_cpu_mpi`. PREDICTION: status 0; two logs with different names, the outer one ending `# exit=0`;
+  the inner line `<mpirun> --bind-to none -np 2 --map-by :OVERSUBSCRIBE <exe> -i <deck> -d <run>`; every output file
+  equal to the processor twin with 2 ranks made for the card check (run core-20261204-003028-84f2121,
+  `twin_P2_<name>`, the branch's MPI build, whose bytes the release's MPI build repeats on the byte group,
+  `r4_branch_vs_merged.txt`) and, for SR1 and US0, to the release's byte-group case with the same keys
+  (`sr32L1_m2`, `usr32L0_m2`). Refuted as A. What B does not show: a card run through the wrapper (no card in this
+  task), the srun form (no srun here), a job's environment (NRPIC_SCRIPTS is set by hand as gpu_batch.sh sets it).
+- Cost: about 6 minutes on 4 cores (release case times 62 s on 2 ranks and 31 s on 4); disk about 0.3 GB (the
+  release's case directories hold dumps of 1 to 10 MB). One figure, looked at.
