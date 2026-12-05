@@ -1,0 +1,44 @@
+# longruns, batch 77 (2026-12-05): the collapse time t_c of the b = 0.1 member 0.56 (past the binding-energy maximum)
+# against particles per cell on mesh A (M/8), as ONE 48-hour job on one A100 of NCSA Delta (decision 0087; decision 0082
+# item 1(a); scope/SCOPE_G3.md section 0h; HANDOFF-DELTA.md section 7 step 4). A PLAN: nothing of it has run, here or there.
+#
+# Why on Delta: on anta the series stops at N = 1e6 to 600 M and at N/2, N/4 to 800 M (q-entries of batch 77). The law of
+# scope 0h (L1, t_c = t_0 + b ln N with b > 154.6 M) or its rival (L2, t_c growing as N) needs t_c at N, 2N, 4N, which lie
+# beyond 600 M if the N/8 point (278.61 M) and the bound at N (> 600 M) hold; so every member here runs to 1200 M, in ONE
+# build, all six members (N/8 to 4N) again, because a comparison never mixes releases.
+#
+# Before it runs (in this order): the port tests D1, D2, D4, D6(a) on Delta (HANDOFF-DELTA.md section 6); one release
+# build for every member (core-v0.14 or the newest release on Delta; its sha256 in this header); a 20-minute timing job of
+# member P4 (N = 4e6, 500 cycles) whose seconds per cycle replace the ESTIMATES below; the particle files made in a cpu job
+# (below); the reading of the anta members N/4 and N/2 (batch 77 queue entries) and a prediction in tracks/C-sidm/JOURNAL.md.
+#
+# Particle files (cpu job, one core, about 40 s per 250000 particles on anta, C-20261205-160656-8c51476):
+#   for n in 125000 250000 500000 1000000 2000000 4000000; do
+#     python3 tracks/C-sidm/longruns/scripts/make_ic_seeds.py --maker models --out DATAC/N$n --seeds 1 --N $n --tag tmb01_Z0p5600
+#   done
+# DATAC = scratch/C-sidm/<run id of that cpu job on Delta> (replace before the job). Paths relative to the clone root.
+# [TO VERIFY on Delta: how scripts/gpu_batch.sh resolves relative paths in a list.]
+#
+# Measured on anta (A100 80 GB; peak card memory from each log footer, gpu_mem_peak_MiB; card-hours from the manifests):
+#   mesh A, N = 125000, 600 M (collapsed at 279 M)    : 15253 MiB; 1.40 card-h   (C-20261202-165348-9a5f815, core-v0.10)
+#   mesh A, N = 1e6, 600 M (stable)                   : 15445 MiB; 2.56 card-h   (C-20261201-222241-029f6b3, core-v0.10)
+#                                                       15203 MiB; 2.63, 2.66    (C-20261128-140309-671b7ff, -150913-51d43ec, core-v0.8)
+#   mesh B, N = 1e6, 800 M (stable; 11 jobs)          : 17103 MiB               (C-20261203-024021-8922c3a, core-v0.10)
+# Memory model [ESTIMATE from the two mesh-A counts]: 15230 MiB + about 230 bytes per particle -> 4e6 about 16.1 GiB: every
+# member fits one 40 GB A100 with a wide margin. Card-hours [ESTIMATE: a line through the measured members, 1.23 + 1.37 N/1e6
+# per 600 M, doubled for 1200 M; a member that collapses costs less after its collapse]:
+#   P8 2.8, P4q 3.1, P2h 3.8, P1 5.2, P2x 7.9, P4x 13.4: 36.3 card-hours in all, inside one 48-hour job with 30 per cent margin.
+# Disk per member at 1200 M with restart files every 10 M: about 120 restart files of 1.11 GB (133 GB) if all are kept; keep
+# every third (the run list cannot thin them: delete nothing; on Delta set output2/dt=30 for this job, about 45 GB a member).
+# Outputs read with tracks/C-sidm/longruns/scripts/g3a_read.py and cd_read.py, as on anta.
+#
+# <rundir> <athinput> [extra athena args]     (base deck: the N/4 deck of batch 77; tlim, files and restart cadence overridden)
+P8   tracks/C-sidm/longruns/inputs/G3A_tmb01_Z0p5600_N250k_s1_kin.athinput -t 04:00:00 particles/particle_file=DATAC/N125000/s1/tmb01_Z0p5600_stratified_N125000_s1_kin.nrp problem/comp0_file=DATAC/N125000/s1/tmb01_Z0p5600_stratified_N125000_s1.tab time/tlim=1200 output2/dt=30
+P4q  tracks/C-sidm/longruns/inputs/G3A_tmb01_Z0p5600_N250k_s1_kin.athinput -t 04:00:00 particles/particle_file=DATAC/N250000/s1/tmb01_Z0p5600_stratified_N250000_s1_kin.nrp problem/comp0_file=DATAC/N250000/s1/tmb01_Z0p5600_stratified_N250000_s1.tab time/tlim=1200 output2/dt=30
+P2h  tracks/C-sidm/longruns/inputs/G3A_tmb01_Z0p5600_N250k_s1_kin.athinput -t 05:00:00 particles/particle_file=DATAC/N500000/s1/tmb01_Z0p5600_stratified_N500000_s1_kin.nrp problem/comp0_file=DATAC/N500000/s1/tmb01_Z0p5600_stratified_N500000_s1.tab time/tlim=1200 output2/dt=30
+P1   tracks/C-sidm/longruns/inputs/G3A_tmb01_Z0p5600_N250k_s1_kin.athinput -t 06:30:00 particles/particle_file=DATAC/N1000000/s1/tmb01_Z0p5600_stratified_N1000000_s1_kin.nrp problem/comp0_file=DATAC/N1000000/s1/tmb01_Z0p5600_stratified_N1000000_s1.tab time/tlim=1200 output2/dt=30
+P2x  tracks/C-sidm/longruns/inputs/G3A_tmb01_Z0p5600_N250k_s1_kin.athinput -t 10:00:00 particles/particle_file=DATAC/N2000000/s1/tmb01_Z0p5600_stratified_N2000000_s1_kin.nrp problem/comp0_file=DATAC/N2000000/s1/tmb01_Z0p5600_stratified_N2000000_s1.tab time/tlim=1200 output2/dt=30
+P4x  tracks/C-sidm/longruns/inputs/G3A_tmb01_Z0p5600_N250k_s1_kin.athinput -t 16:00:00 particles/particle_file=DATAC/N4000000/s1/tmb01_Z0p5600_stratified_N4000000_s1_kin.nrp problem/comp0_file=DATAC/N4000000/s1/tmb01_Z0p5600_stratified_N4000000_s1.tab time/tlim=1200 output2/dt=30
+# Wall time asked in all: 45.5 h of the 48. Not in this job (a second job, if the first reads as L1 or L2 predicts): mesh B
+# (M/16) at 8 N = 8e6 to 800 M, the remedy "more particles on the finer mesh" (scope 0g): about 18.6 GiB [ESTIMATE, 17103 MiB
+# + 7e6 x 230 bytes], about 34 card-hours [ESTIMATE: q0155's 8.7 card-hours at 1e6 to 800 M with its particle share scaled].
