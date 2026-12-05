@@ -870,3 +870,12 @@ paragraph on sign pairs and first reading (i)); seven ledger rows quote CHECK.md
 - R28 (run_all): exit 0, no ledger stop (every needle is on its line), 252 rows (245 + 7); the tables differ from R27's
   only by the seven rows of "Beyond the two papers". Refuted by a stop, another row count or any other changed row.
 - Compile: 0 undefined references, 45 or 46 pages; the sign-pair paragraph and reading (i) read on their page.
+
+## entry 48 (2026-12-05 16:24 UTC, lead of E, batch 77): outcome of R28 and the compile
+
+R28 (E-20261205-161212-cd3ea0a): exit 0, no ledger stop, 252 rows (predicted 252); with the run id normalised the
+tables differ from R27's only by the seven new rows of "Beyond the two papers"; the two figure PNGs present in both
+are pixel-identical (the PDFs differ in bytes; the manuscript keeps R27's figures). Compile E-20261205-161535-926b947:
+0 undefined references, 45 pages, 5.47 MB before ghostscript, 4.90 MB after. Page 21 read at 80 dpi: the sign-pair
+paragraph (projector named, the leak restricted, induced power mesh-converged, separation at every shell, U1 open,
+second amplitude entered) and reading (i) (11.4 to 23.5) are in place. Entry 47's predictions hold.
