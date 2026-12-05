@@ -64,7 +64,7 @@ def main():
         band = 2*np.sqrt(n_q) + 2
         row = {"a": a, "n_m8": cm["n_halos_common"], "n_q0060": n_q,
                "n_128": cb["n_halos_common"] if cb else None, "band": float(band),
-               "diff": cm["n_halos_common"] - n_q, "within": abs(cm["n_halos_common"] - n_q) <= band,
+               "diff": cm["n_halos_common"] - n_q, "within": bool(abs(cm["n_halos_common"] - n_q) <= band),
                "M1_m8": max(cm["masses"]) if cm["masses"] else None,
                "M1_q0060": max(cq["masses"]) if cq["masses"] else None,
                "n100own_m8": cm["n_halos_100"], "m_particle_m8": cm["m_particle"]}
