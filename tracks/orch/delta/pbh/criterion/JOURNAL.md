@@ -361,3 +361,128 @@ relayed numbers of the collapse leg's test peak: 0.107 - 0.072 at r = 0.32; I ha
   rises by more than 0.8 or leaves the sampled range.
 Refuted: the identities by more than 5 per cent (then my derivation or my spectral code is wrong); P-CR-16
 if more than a quarter of the members reach 2/5 under G; P-CR-17 if G' has a probit width below 1.
+
+## Entry 7 (2026-12-04 19:08 CST): outcomes of runs B, C, D (analysis run `orch-20261205-004945-fa1705c`)
+
+Runs: B `orch-20261205-002631-c2f7193` (86 members of TH-2), C `orch-20261205-002931-5979f6b` (384
+conditioned members, nu_t 5.0 to 9.5, both rungs, Gaussian band 32 and the same realisation cut to 16),
+D `orch-20261205-004620-803fdae` (128 screened seeds, R3). All numbers below are printed by the analysis
+run (scripts at 9cb35fec0); construction everywhere: the READER's (angular mean of zeta, entry 6).
+Figures looked at (all five PNGs of the analysis run opened): `fig_meanprofile`, `fig_repro`,
+`fig_candidates`, `fig_lambda`, `fig_profiles`; two have colliding labels and are redrawn in analysis 2.
+
+### Run A, the open item of entry 2
+**P-CR-4: PASSED.** d ln/d ln a at the A2 crossing, Gaussian mean profile: coordinate weight 0.495 (inside
+r_sh), 0.454 (rbar); areal weight 0.070 and -0.049. With the map: 0.727, 0.664 against 0.388, 0.313. The
+plateau is made by the areal weight. New: on the Gaussian mean profile Cbar_areal(r_sh) >= 2/5 holds ONLY
+for a in [0.885, 0.968] (nu 8.40 to 9.19); from 9.19 to the type-II amplitude (10.53) the profile is
+BELOW 2/5 again (0.389 at type II). The averaged criterion is not monotone in the amplitude.
+
+### Run B: the finding is REPRODUCED
+- zeta_g(0) equals TH-2's `zg0` exactly (max difference 0.0) for all 86: the same members.
+- Same peak as the file (X within 1e-4): 80 of 86 (R0), 79 of 86 (R3); on those max |dX| 2e-11 / 4e-7,
+  max |d Cbar| 3e-6 / 1.4e-4, max |dr/r| 2e-6 / 4e-4. Members with |d Cbar| > 2e-3: 5 / 6 (my code takes
+  the global maximum over centre and radius; the file's peak is another one there).
+- R0: Cbar(rbar) >= 0.4 for 54 of 86 (file: 54 events), type II 0. R3: 58, type II 12 (file 12), K0 on the
+  main peak 65 (file: 67 with any peak, 60 main peaks >= 0.4).
+- R0 bin means of Cbar(rbar), nu_t 5.5 to 9 in halves: 0.395, 0.401, 0.412, 0.413, 0.408, 0.418, 0.409
+  (file: 0.395, 0.400, 0.412, 0.414, 0.408, 0.419, 0.409); member scatter 0.021 to 0.033; largest 0.462.
+  Probit of K0: nu_c 5.81, w_c 4.36 (TH-2: 5.8, 4.4). Slope of Cbar against the peak's X: **0.070** (R0),
+  -0.014 (R3).
+- The real-space route (spheres, quintic splines) on 8 members: max |d Cbar| 3e-6.
+
+**P-CR-5: the reproduction PASSED; two sub-items FAILED.** (i) "at least 80 of 86 per rung on the same
+peak": R3 has 79. (ii) "slope against X between 0.1 and 0.3": it is 0.07 and -0.01, flatter than I said.
+Not a bug in either code: two independent implementations agree to 1e-6 on the same peak.
+**P-CR-6:** (a) PASSED (3e-6). (b) FAILED as stated: the members follow the mean-profile curve only on
+average (R0 mean residual -0.009, inside 0.012) but scatter about it by 0.024 (R0) and 0.038 (R3), largest
+0.076 and 0.11, and R3 sits 0.019 below it; I had said every member within 0.03. The scatter is as large as
+the whole excursion of the mean curve above 2/5 (0.026). (c) R0 PASSED (0.0023 rms for |n| <= 16), R3
+FAILED (0.011); and cutting to |n| <= 8 RAISES Cbar by 0.023 on average (rms 0.032 / 0.044): the modes
+with 8 < |n| <= 16 matter, I had said short modes do not. (d) R0 PASSED (0.36), R3 FAILED (0.27; in logs
+0.54 and 0.44). (e) FAILED: the innermost maximum of C_l lies below 0.7 r_sh for 21 per cent (18 of 86;
+22 per cent of run C's 384), not "more than 30".
+
+### Run C: every candidate on the same 384 members
+Probit of "lambda_c <= 1" against nu_t; nu_eff = nu_c / sqrt(1 + w_c^2); Q the Gaussian tail;
+P(f=1) = 1e-2 (nu_eff/7.822)^2 (TH-2's single-patch convention, Q = 2.6e-15). Band 32.
+
+| candidate | R0 nu_c | R0 w_c | R0 P(f=1) | R3 nu_c | R3 w_c | R3 nu_eff | R3 log10 Q | R3 P(f=1) |
+|---|---|---|---|---|---|---|---|---|
+| K0: pipeline decision (Cbar(rbar) >= 2/5 or type II) | 6.11 | 3.55 | - | 4.77 | 3.24 | 1.41 | -1.1 | - |
+| A1: first crossing of 2/5 inside rbar | 6.16 | 2.45 | - | 5.13 | 2.04 | 2.26 | -1.9 | - |
+| A2: the same inside r_sh (M1, literature) | 8.75 | 2.28 | - | 6.78 | 1.86 | 3.21 | -3.2 | - |
+| A2 on the profile of |n| <= 16 | 9.09 | 2.00 | - | 7.00 | 1.68 | 3.57 | -3.8 | - |
+| **A2 on the profile of |n| <= 8** | 7.05 | 0.33 | 7.3e-3 | 6.03 | 0.43 | 5.54 | -7.8 | 5.0e-3 |
+| B: C(r_sh) >= delta_c(q), full profile | 8.41 | 0.90 | 6.4e-3 | 7.13 | 0.63 | 6.03 | -9.1 | 5.9e-3 |
+| B, |n| <= 16 | 7.71 | 0.50 | 7.8e-3 | 6.44 | 0.66 | 5.38 | -7.4 | 4.7e-3 |
+| **B, |n| <= 8** | 7.19 | 0.28 | 7.9e-3 | 6.22 | 0.47 | 5.62 | -8.0 | 5.2e-3 |
+| S587: C(r_sh) >= 0.587, full profile | 6.24 | 0.55 | 4.9e-3 | 5.52 | 0.45 | 5.04 | -6.6 | 4.2e-3 |
+| **S587, |n| <= 8** | 7.40 | 0.28 | 8.3e-3 | 6.34 | 0.48 | 5.71 | -8.2 | 5.3e-3 |
+| L0: max_x Cbar_l(x; r_0) >= 0.883 | 8.19 | 0.08 | 1.09e-2 | 7.08 | 0.26 | 6.84 | -11.4 | 7.7e-3 |
+| L1: max_(x,r) Cbar_l >= 0.883 | 8.17 | 0.15 | 1.07e-2 | 6.97 | 0.36 | 6.56 | -10.6 | 7.0e-3 |
+| **L1 with the rung's mean-profile constant** (0.885 / 0.756) | 8.20 | 0.10 | 1.09e-2 | 5.87 | 0.37 | 5.51 | -7.7 | 5.0e-3 |
+| Z: zeta peak >= mean-profile value | 7.02 | 0.80 | 4.9e-3 | 4.69 | 0.83 | 3.62 | -3.8 | 2.1e-3 |
+| T2: type II, full profile | 10.4 (3 hits) | 0.71 | 1.2e-2 | 8.54 | 0.43 | 7.85 | -14.7 | 1.01e-2 |
+| T2, |n| <= 8 | none | - | - | 9.16 | 0.32 | 8.73 | -17.9 | 1.25e-2 |
+
+K0's collapse fraction by half-unit bins of nu_t from 5.0: R0 9/43, 17/42, 26/43, 32/43, 31/42, 30/43,
+32/43, 33/42, 28/43; R3 24/43, 28/42, 27/43, 36/43, 32/42, 31/43, 32/43, 39/42, 43/43. For the Gaussian
+rung it saturates at about three quarters and FALLS in the last bin: with 384 members the absence of a
+threshold is a measured shape, not a small-sample accident.
+
+What the members look like (band 32, R0 / R3): largest Cbar_areal(r_sh) over the scaling family below type
+II: 0.393 +- 0.037 / 0.403 +- 0.043; **207 / 171 of 384 members never reach 2/5 at any type-I amplitude**
+(inside rbar: 97 / 72). q_lin of the full profile 4.6 +- 2.4 / 3.9 +- 2.1 (mean profile: 2.45); of the
+profile of |n| <= 8: 1.17 +- 0.10 / 1.15 +- 0.07 (a sinc has 1.38); there 383 of 384 cross 2/5.
+The largest C_l of the full profile exceeds that of the |n| <= 8 profile by 0.127 +- 0.065 / 0.110 +- 0.074.
+r_sh/rbar = 0.856 +- 0.046 / 0.845 +- 0.056; rbar k_p = 2.86 +- 0.18 / 2.69 +- 0.21.
+
+X at threshold, X_c = lambda_c X, where a crossing exists: A2 on |n| <= 8: geometric mean **0.778 (R0),
+0.765 (R3)**, member scatter 3.4 / 3.2 per cent, reduced to 1.4 per cent by a linear fit on three
+cutoff-safe shape ratios (Cbar_l at 0.7 rbar and 1.2 rbar, zeta(0), all over X). A2 on the full profile:
+0.739 / 0.703 with scatter 11 per cent among the 177 / 213 that cross at all.
+
+Cutoff (Gaussian band 16 against 32 on the same realisation; mean and rms of d ln lambda_c; decisions
+changed of 384; R0 / R3): L1 +0.7 / +0.7 per cent, rms 1.3 / 1.2, changed 7 / 8 (3 / 5 with the rung
+constant); A2 on |n| <= 8: -0.1, rms 0.6 / 0.8, changed 7 / 1; B on |n| <= 8: -0.1, rms 0.6 / 0.8, 6 / 6;
+S587 on |n| <= 8: -0.2 / -0.1, rms 0.6 / 0.8, 2 / 2; A2 full: +4.2 / +3.6, rms 12 / 16, changed 38 / 46;
+B full: -8.0 / -11.0, rms 13 / 16, changed 75 / 65; S587 and T2 full: +2.8 / +2.9, rms 5.0, changed 26 / 24;
+Z: +6.1 / +8.1, changed 42 / 35; K0: 17 / 39.
+
+**P-CR-7 (widths, R3): 5 of 10 inside the range.** K0 3.24 (said above 2: PASSED). A1 2.04 (0.6 to 2.5:
+PASSED). A2 1.86 (0.4 to 1.5: FAILED, wider). B full 0.63 (PASSED). B8 0.47 (0.15 to 0.4: FAILED). S587
+0.45 (PASSED). **L0 0.26 (said below 0.12: FAILED, refuted by my own factor 1.5). L1 0.36 (below 0.15:
+FAILED, refuted). Z 0.83 to 0.96 (0.15 to 0.4: FAILED, refuted).** T2 0.43 (PASSED). What I had wrong: I
+took a linear functional of zeta to be sharp in nu_t. It is for the Gaussian rung (0.08, 0.10 to 0.15); with
+the map the non-linear zeta scatters against the Gaussian height (sd of ln lambda_c at fixed nu_t 0.043 to
+0.048), and 0.26 is the FLOOR of w_c in this conditioning variable for any criterion: no candidate can be
+sharper against nu_t than max_x Cbar_l(x; r_0) itself. Z: the largest lattice value of zeta near the peak
+is not the centre of the angular-mean profile; it carries the short modes.
+**P-CR-8 (thresholds): 5 of 8.** R3: L0 7.08 (7.0 to 7.3: PASSED); L1 0.10 below L0 (0.1 to 0.3: PASSED);
+A2 6.78 with no real threshold, on |n| <= 8 6.03 (6.0 to 7.0: PASSED); Z 5.07 (6.7 to 7.1: FAILED); S587
+5.52 (PASSED); T2 8.54 (PASSED). R0: L0 8.186 (8.2 to 8.4: FAILED by 0.014); S587 6.24 (6.6 to 7.0:
+FAILED, the largest C_l of a noisy profile is biased upwards by 0.13).
+**P-CR-9: the span PASSED, the central pair FAILED.** Candidates with w_c < 0.5 (R3): P(f=1) from 4.2e-3
+(S587) to 1.01e-2 (T2), a factor 2.4 (said 1.6 to 2.6), log10 Q from -6.6 to -14.7, 8.1 decades (said 5 to
+9); with T2 on |n| <= 8 a factor 3.0. L1 at 0.883 against A2/B on |n| <= 8: 7.0e-3 against 5.0e-3 and
+5.2e-3, factors 1.40 and 1.36 (said below 1.35).
+**P-CR-10: FAILED for the linear candidates.** L0, L1: rms 1.0 to 1.3 per cent, mean +0.6 to +0.7 (said
+below 0.5 rms): the modes 16 < |n| <= 32 carry 0.7 per cent of X. S587, T2: mean +2.8 per cent (said 1 to
+4, positive: PASSED), rms 5.0. B full: rms 13 to 16 per cent (said above 3: PASSED).
+
+### Run D: the screened members
+**P-CR-11: PASSED.** max |my nu_max - `s_full`| = 6e-15 over the 128: the fields are the listed members'.
+**P-CR-12: range FAILED, rest PASSED.** rbar k_p from 1.79 to 3.52 (said 1.7 to 3.1), median 2.57 (below
+2.89: PASSED); X/(sigma s_full) from 1.06 to 1.36 (PASSED); no trapped cell (PASSED); 3 of 128 Newton
+searches not converged (flagged NC, not used below).
+**P-CR-13: 9 of 12 cells.** lambda_c <= 1 by stratum (5, 6, 7, 8) of 32: L1 with 0.7558: 0, 6, 27, 32
+(said 0-10, 8-24, 24-32, 30-32: stratum 6 below my range); A2 on |n| <= 8: 0, 3, 27, 32 (said 0-6, 4-18,
+18-30, 28-32: stratum 6 below); L1 with 0.883: 0, 0, 0, 8 (said 0, 0-3, 1-10, 6-20: stratum 7 FAILED);
+type II on |n| <= 8: none (PASSED). Also: B on |n| <= 8: 0, 2, 24, 32; S587 on |n| <= 8: 0, 0, 11, 32; A2 on
+the full profile: 7, 10, 21, 20 (no order in the strata); pipeline radius A1: 16, 28, 27, 29.
+**P-CR-14: count FAILED, scatter PASSED.** Among {A2(8), B(8), L1(0.7558), Z} 69 members are "ambiguous"
+(said 15 to 50), but only because Z says "collapse" for 125 of 128: Z is not a criterion (see P-CR-7) and
+I drop it. sd of ln[lambda_c(A2,8)/lambda_c(L1)] = 3.7 per cent (said 2 to 6), mean +0.4; B(8) against L1:
+3.7 per cent, mean +1.8; Z against L1: 10.9 per cent, mean -27. The ambiguous range and the list for the
+collapse leg: entry 9, after analysis 2 counts them without Z.
