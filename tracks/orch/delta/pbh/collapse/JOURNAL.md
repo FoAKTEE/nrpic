@@ -607,3 +607,22 @@ per shortest wave) and to 384^3, orders 4 and 6, about the same peak, against th
 +0.070 towards the data's -0.047 and is within 0.03 of it at 384^3 with order 6, and the largest
 difference inside 1.5 r_m falls below 0.05. If it stays near +0.07, the cause is (2) or (3) and my
 compaction-from-data is suspect on non-spherical fields; the constraint checks do not depend on it.
+
+**18:38 CST, while P-M7 runs (its result not yet read): the figure of P-M6 points to cause (2), a weighting,
+not to resolution.** `fig/fig_member_compaction.png` (looked at): at both radii the geometric curve is
+the reader's curve plus about ONE FIFTH of the uniform term of the data (shell radius: 0.107 - 0.2 x 0.211
+= 0.065 against 0.070; finder's radius: 0.189 - 0.2 x 2.91 = -0.39 against -0.32). By parts, for
+R[e^(2 zeta) delta] = -e^(-2 zeta)(4 lap zeta + 2 |grad zeta|^2) on the torus:
+
+    coordinate mean   <R>            = -10 <e^(-2 zeta) |grad zeta|^2>     (my compaction-from-data: angular means of delta and of zeta taken separately)
+    area weight       <e^(2 zeta) R> =  -2 <|grad zeta|^2>                 (`compaction_ricci`: area-weighted mean on spheres, DESIGN (2.5))
+    volume weight     <e^(3 zeta) R> =  +2 <e^(zeta) |grad zeta|^2>        (proper-volume integral of the density excess)
+
+The three second-order terms are in the ratio -10 : -2 : +2. They differ because the curvature and the
+conformal factor are correlated on the short scales (R is about 4 k^2 zeta), so the mean of a product is
+not the product of means; in spherical symmetry about the centre there is nothing to correlate and all
+agree (check (c)). So: neither code is wrong, my `compaction_from_data` is the wrong comparator on a
+non-spherical field (it drops the correlation), and the prediction of P-M7 as written (resolution brings
+the geometric value to the data's) should FAIL: I now expect the geometric value at the shell radius to
+stay within 0.03 of +0.07 at 256^3 and 384^3. What P-M7 still tests: the recentring (native mesh about the
+sub-cell centre against the interpolated mesh about its origin must give the same geometric curve).
