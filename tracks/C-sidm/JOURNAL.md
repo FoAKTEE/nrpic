@@ -2716,7 +2716,7 @@ Q52B (stable to 800 M: no found search, alpha_min > 0.3, 20 M block means of alp
   surface on either grid (then a horizon the in-run finder missed exists at 800 M and Q52B's "no found
   search" is not a fate).
 
-## 2026-12-05T16:14Z  batch 77: outcomes Q52B (HOLDS), OF52B (holds), Q52B-CD (holds but for one block), Q52B-FL (holds)
+## 2026-12-05T16:11Z  batch 77: outcomes Q52B (HOLDS), OF52B (holds), Q52B-CD (holds but for one block), Q52B-FL (holds)
 
 q0155 = run C-20261203-024021-8922c3a (G3M16-52, 0.52 on mesh B, N = 1e6): chain DONE at tlim 800 M in 11 jobs
 (6136 to 6220). Its close (`nrpic-run finish`, started 16:03Z) was still hashing when the readers ran; they read
