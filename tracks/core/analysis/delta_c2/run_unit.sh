@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Unit test (a) of source item C2: a frozen lapse dip refines exactly the predicted blocks.
 #
-#   run_unit.sh <outdir> <serial exe> [<MPI exe>]
+#   run_unit.sh <outdir> <serial exe> [<MPI exe> [<lane job id> [<cpu list>]]]
 #
 # Cases (deck decks/unit_dip.athinput; prediction predict.py, written before each run):
 #   a1  ladder 0.9, 0.75, 0.6, hysteresis 0.1, three levels
@@ -13,7 +13,7 @@
 # the criterion's lines of 1 and 4 ranks, and of the serial executable, must be the same text.
 # Writes <outdir>/RESULT. Removes nothing.
 set -uo pipefail
-out=$(mkdir -p "$1" && cd "$1" && pwd); exe=$2; mpi=${3:-}
+out=$(mkdir -p "$1" && cd "$1" && pwd); exe=$2; mpi=${3:-}; lane=${4:-}; export CPUS=${5:-}
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 wt=$(cd "$here/../../../.." && pwd)
 res=$out/RESULT
@@ -49,7 +49,8 @@ case_run  a4 a4 "$exe" "$D" problem/id_file="$out/unit_nodip.bin"
 case_pred a5 --dip "${dip[@]}" --ladder 0.9 0.75 0.6 --hyst 0.1 --levels 3
 case_run  a5 a5 "$exe" "$D" problem/id_file="$out/unit_dip.bin" mesh_refinement/num_levels=3
 if [[ -n $mpi ]]; then
-  source "$wt/../../scratch/orch/alloc/current.env"; export LANE=${LANE_cpuint:?no processor lane}
+  if [[ -z $lane ]]; then source "$wt/../../scratch/orch/alloc/current.env"; lane=${LANE_cpuint:?no processor lane}; fi
+  export LANE=$lane
   for c in a1 a3; do
     deck=$D; [[ $c == a3 ]] && deck=$out/unit_dip_static.athinput
     NP=1 case_run $c ${c}_np1 "$mpi" "$deck" problem/id_file="$out/unit_dip.bin"

@@ -1,0 +1,119 @@
+# Dynamic test (b) of source item C2 (tracks/core/JOURNAL-delta-c2.md): an expanding periodic
+# vacuum box in which a lapse dip deepens, followed by <z4c_amr> method = lapse_ratio.
+# Spacetime: the Kasner universe with exponents (0, 0, 1) (flat spacetime in expanding
+# coordinates; K = -1/tau, K = -3 on the initial slice), written by make_id.py --kind kasner.
+# Slicing: d_t alpha = -(1/3) alpha^2 K, zero shift.  With a uniform initial lapse alpha = a =
+# sqrt(1 + 2 t).  The initial lapse has a Gaussian dip (depth 0.25, width sigma = 6, eighteen
+# times the length 1/|K| = 1/3 of the initial slice): the slice hangs back there, every point
+# keeps alpha/a_local, and where gradients do not matter the ratio to the mean falls from c to
+# c sqrt((1 + 2 c t)/(1 + 2 t)), towards c^(3/2).  The solution stays homogeneous in other
+# slices, so the constraints stay zero up to truncation.
+# Box [0, 72)^3, root 48^3 (cell 1.5), MeshBlocks 8^3 (216 root blocks of side 12).
+# Cases (run_dyn.sh): A this file; U z4c_amr/max_level=0 (the ladder cut to nothing: the
+# criterion only records the ratio); S static levels where A ends (dyn_static block).
+
+<comment>
+problem   = lapse dip in an expanding vacuum box, dynamic test of the lapse-ratio ladder
+
+<job>
+basename  = dyn
+
+<mesh>
+nghost    = 4
+nx1       = 48
+x1min     = 0.0
+x1max     = 72.0
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 48
+x2min     = 0.0
+x2max     = 72.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 48
+x3min     = 0.0
+x3max     = 72.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 8
+nx2       = 8
+nx3       = 8
+
+<mesh_refinement>
+refinement          = adaptive
+num_levels          = 4
+max_nmb_per_rank    = 1000
+ncycle_check        = 2
+refinement_interval = 4
+
+<amr_criterion0>
+method = user
+
+<z4c_amr>
+method        = lapse_ratio
+lapse_ratio_1 = 0.9
+lapse_ratio_2 = 0.72
+lapse_ratio_3 = 0.70
+hysteresis    = 0.05
+max_level     = 3
+verbose       = 2
+
+<z4c_guard>
+stop_nonfinite = true
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.02           # root step 0.03: the step resolves the expansion, not the cell
+nlim       = -1
+tlim       = 1.0
+ndiag      = 10
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.3333333333333333   # d_t alpha = -(1/3) alpha^2 K
+lapse_volume    = 0.0
+lapse_kdriver   = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_alpha2Gamma = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.5
+chi_div_floor   = 1.0e-8
+damp_kappa1     = 0.02
+damp_kappa1_over_alpha = false
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+dt_lightspeed   = 1.0
+
+<problem>
+pgen_name  = nrpic_cosmo
+id         = file
+id_file    = dyn_dip.bin
+hubble     = 1.0
+
+<output1>
+file_type = hst
+dt        = 0.01
+
+<output2>
+file_type = tab
+variable  = z4c_alpha
+dt        = 0.25
+slice_x2  = 38.7
+slice_x3  = 33.6
+
+<output3>
+file_type = tab
+variable  = con
+dt        = 0.25
+slice_x2  = 38.7
+slice_x3  = 33.6
+
+<output4>
+file_type = rst
+dt        = 0.2
