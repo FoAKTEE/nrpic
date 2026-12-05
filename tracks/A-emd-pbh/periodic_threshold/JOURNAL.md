@@ -2652,3 +2652,33 @@ If CR1-CR3 hold, the one reference is 1.4763 at the peak: the continuum the memb
 data were built, and the only choice for which the box mean density is rho_m, the background's), evaluated at the
 centre, where the central element and the probe particle sit; 1.4695 is a point 0.27 from the centre. The 4-7-point move
 of the reader would then not be a convention of psi_N but the evaluation point. [JUDGEMENT until the run]
+
+## 2026-12-05 08:21 PST (date printed 08:21:07) (lead of batch 77): P2C-a, the approved single test (decision 0089 item 4); prediction before the smoke test and the entry
+What: P2p's 8-ppc data (A-20261201-172832-0d02a5e/P2p_mu0.3: 128^3 particles, 2x2x2 per root cell, staggered so that
+one particle sits on the peak) on P0C's executable (scratch/core/exe/core_tracks-acf/athena_gpu, sha256 606aa112...)
+and deck (inputs/peak_leak_pcs.athinput: pcs cloud, uniform spread, deposit_adaptive, deposit_ppc 2), P0C's arguments
+(finder off, snapshots every 2.5, restart every 15), tlim 92.5. Name P2C-a ("a" for anta; the Delta list's P2C is the
+same configuration on another machine and build). ONE job, priority 2, not a chain; the deposit_ppc = 16 variant is NOT
+entered before this one is read.
+Cost (measured, not estimated): P2p (cic, v0.10) 0.27 s per cycle on the card at 8 ppc (chain seg001: 2000 cycles in
+540 s); P0C (pcs) against P0K (cic) at 1 ppc on the card 0.29 / 0.172 = 1.7. The processor smoke test below measures
+the pcs/cic ratio at 8 and at 1 ppc on one core; card s/cycle of P2C-a ~ 0.27 x (8-ppc ratio) x (card/processor
+correction from the 1-ppc pair). t = 60 needs ~6150 cycles, t = 92.5 ~9500 (dt 9.766e-3 after t ~ 7).
+Smoke test (scripts/spread_p2c_smoke.sh, core/tracks-acf athena_cpu, 4 cores, 8 short runs):
+- SC1: C8 (the member's start-up) exits 0 with nlim 1 and 6; no refusal of pcs + uniform with the 8-ppc data.
+- SC2: pcs/cic cost per cycle on one core between 1.3 and 3.0 at 8 ppc; at 1 ppc within 30 per cent of the card's 1.7.
+Prediction for P2C-a (a2_invariant.py --n 128, the lattice of P2p's reader A-20261202-200859-69ca8b4; probe = tag 0):
+- PC1 (the resolution reading: the lateness falls with particles per root cell, the cloud shape matters little at the
+  crossing): first J <= 0 in code (52.5, 62.5], probe tau in [48, 57] (P2p (55.0, 60.0], (51.39, 54.10]). Basis: P0C
+  (pcs) and P0K (cic) at 1 ppc cross in the SAME snapshot (85.0, 87.5] although pcs leads by 3-5 code units mid-time
+  (A-20261205-161846-7176a08); so pcs at 8 ppc should cross within one or two snapshots of P2p.
+- PC1 is REFUTED (not a resolution effect of the particle count at fixed deck) if P2C-a's first J <= 0 is at or after
+  code 80 (with P0C, 1 ppc, (85.0, 87.5]); anything in (62.5, 80) is a split, recorded as such.
+- PC2 (mid-time, for a job cut by its wall before the crossing): at t = 10, 20, 30, 40 P2C-a's min J (n = 128) lies
+  BELOW P2p's (pcs leads cic at 1 ppc: P0C below P0K by 4, 13, 23, 32 per cent at t = 10, 20, 30, 40) by 0-35 per cent.
+  Refuted: above P2p's by more than 5 per cent at any of them, or below by more than 50 per cent.
+- Lateness of P2C-a is quoted against BOTH continuum references (A 1.4763 at the peak: crunch 48.36-49.05; B 1.4695 at
+  the cell centre: 50.63-51.36; run A-20261205-161711-036e9f1) until the orchestrator accepts one.
+Disk: P2p's run directory (du, 08:22 PST) 14 GB: 22 snapshots of 151 MB (128^3 particles) and 10 GB of restart files.
+P2C-a at snapshots every 2.5 to t = 92.5 (38 x 151 MB = 5.7 GB) and restart files every 15 (about 7 x 1.25 GB): about
+15 GB, far below the 0.15 TB per entry. Card memory 10.8 GiB (P2p's peak 10781 MiB; fits a 40 GB A100).
