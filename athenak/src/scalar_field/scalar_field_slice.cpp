@@ -103,7 +103,14 @@ void ScalarField::InitialSlice(ParameterInput *pin, const Real phib0, const Real
     }
   }
 
+  // <problem> slice_constraints = solved (scalar_field_slice_solve.cpp; off when absent)
+  const bool solved = SliceSolveRequested(pin);
+
   if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
+    if (solved) {
+      SliceFatal("<problem> slice_constraints = solved is not implemented for several "
+                 "fields (nfields > 1)");
+    }
     if (printed) {
       SliceFatal("<problem> slice_delta_pi = printed is a control of the single field");
     }
@@ -233,6 +240,9 @@ void ScalarField::InitialSlice(ParameterInput *pin, const Real phib0, const Real
 
   // tensor part of the slice (scalar_field_noise_tensor.cpp): gt_ij and At_ij
   if (tens_active) { NoiseTensorSlice(windowed); }
+
+  // both constraints solved for chi, the homogeneous part of K and a longitudinal At_ij
+  if (solved) { SliceSolve(pin); }
 
   if (global_variable::my_rank == 0) {
     std::printf("ScalarField: initial slice with the perturbations of %d modes (window "

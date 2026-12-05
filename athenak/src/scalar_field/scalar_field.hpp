@@ -556,6 +556,10 @@ class ScalarField {
   // ---- initial slice of the stochastic-inflation runs (scalar_field_slice.cpp)
   void InitialSlice(ParameterInput *pin, const Real phib0, const Real pib0);
   bool slice_done = false;           // the stochastic sources were set up by InitialSlice
+  // both constraints solved on that slice (<problem> slice_constraints = solved;
+  // scalar_field_slice_solve.cpp)
+  bool SliceSolveRequested(ParameterInput *pin);
+  void SliceSolve(ParameterInput *pin);
   Real mode_scale = 1.0;             // factor on the mode functions of the mode file
 
   // ---- constraint magnitudes and extended dumps (scalar_field_diag.cpp)
