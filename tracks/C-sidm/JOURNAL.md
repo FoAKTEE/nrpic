@@ -2744,3 +2744,24 @@ of_grid_fig.py C-20261205-160957-aef541e (fig_of_grid.png looked at); a smaller 
   centre did before it ran away; below the binding-energy maximum the excess saturates.
 - Q52B-FL HOLDS: |int E_filtered / int E - 1| at most 2.92e-4 over 0-800 M (at 578 M; A-52 1.73e-4), never above
   3e-4 (B-56 before its collapse 2.34e-4).
+
+## 2026-12-05T16:13Z  batch 77: prediction PPC before the 0.56 member on mesh A at N/4 and N/2 (scope 0h, decision 0082 item 1(a))
+
+Decks G3A_tmb01_Z0p5600_N250k_s1_kin and _N500k_s1_kin (make_decks_g3e.py --N; particle files run
+C-20261205-160656-8c51476; tlim 800 M; release card build core-v0.10, the series' build). Known before: N/8 t_c
+278.61 M, t_H 288.0 M (q0164); N = 1e6 stable to 600 M in seeds 1 and 2; seed spread of t_c 11.4 M (0.60, three
+seeds). Seen before writing: nothing of these two members (not yet run). Smoke test SM77 runs now (three cycles each
+on processors; refuted if a deck, table or particle file fails to load or the finder writes no status file).
+- PPC.1 (N/4, 250000): collapses before 800 M with t_c in [295, 385] M [JUDGEMENT, 50 per cent]; stable to 800 M
+  [25 per cent]; collapses at t_c > 385 M [25 per cent]. Reason: the members oscillate radially with a period of
+  about 500-750 M (central-lapse block means of A-52, A-56, B-52); N/8 collapsed in the first compression; a
+  member that collapses at all with half the noise does so in the same compression, a little later, or survives it
+  and then holds to 800 M. Refuted: t_c < 279 M (earlier than N/8) by more than 11.4 M.
+- PPC.2 (N/2, 500000): stable to 800 M (no found search, alpha_min > 0.3) [JUDGEMENT, 65 per cent]. Refuted: a
+  found search before 800 M.
+- PPC.L1 (the law of decision 0082 as written in scope 0h): refuted [JUDGEMENT, 55 per cent], most likely through
+  t_c(N/4) < 385.8 M. Refuted (i.e. L1 survives) if t_c(N/4) >= 385.8 M and the other two clauses of scope 0h hold.
+- PPC.H: every collapsing member meets H1 with t_H - t_c between 5 and 15 M (q0164 9.39, q0132 9.11)
+  [JUDGEMENT, 80 per cent].
+- Cost: 2.1 (N/4) and 2.6 (N/2) card-hours to 800 M if stable (line through the measured members, scope 0h);
+  3 requested each. Disk about 36 and 39 GB with --keep-rst 3 and every third restart file named.
