@@ -468,7 +468,7 @@ catalogue is on disk. Prediction [JUDGEMENT]: each catalogue 8-20 min, both stre
 refuted (memory as the cause becomes likely) if a stream dies again. K3 itself stands as written
 (population/JOURNAL 2026-11-27 19:02); read with `k3_judge.py` over the five directories.
 
-## 2026-12-05 09:14 PST: outcomes of the PM leg (PM-a..e) and of the budget with e_pm (B-20261205-171234-35d33fc)
+## 2026-12-05 09:13 PST: outcomes of the PM leg (PM-a..e) and of the budget with e_pm (B-20261205-171234-35d33fc)
 
 Runs, all closed: PM leg B-20261203-030147-148a354 (closed 08:27, 1042 files, 113 GB hashed); reader 1
 `wave_seed.py` B-20261205-162823-384dc6d; reader 2 `newton_wave.py --s014 --s028` B-20261205-162828-75a7098

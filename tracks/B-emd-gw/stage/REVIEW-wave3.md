@@ -874,3 +874,23 @@ Departures on record: the M8 readings ran while its close (`nrpic-run finish`) h
 detached at the end (R46). The first PM-leg start (B-20261203-030017-e031838) had no restart files
 and was stopped after one minute and restarted with them; the first reader try was stopped for its
 read rate. All three are closed as stopped.
+
+## Batch 77 (lead, 2026-12-05 08:03-09:40 PST): the PM leg and K3 read from the artefacts
+
+No helper packages ran since batch 72. Both runs left running at the end of batch 72 had ended: M8's
+close (B-20261201-143118-79d4c7a, 0.93 TB hashed, committed 90c67a4fa) and the PM leg
+(B-20261203-030147-148a354, exit 0 at 13:20:42Z on 2026-12-03; closed this session, 113 GB hashed).
+Every reading below was registered, closed, and its figure looked at; predictions were committed first
+(2cb57520e).
+
+| Package / run | Confirmed | Not confirmed / wrong | What the track does |
+|---|---|---|---|
+| PM leg (B-20261203-030147-148a354) read by wave_seed.py (B-20261205-162823-384dc6d) and newton_wave.py (B-20261205-162828-75a7098) | PM-a (64^3 Fourier mesh with 128^3 particles runs, exit 0); PM-d (the readers agree, ng 64, to 5 digits); PM-e (PM 64 band 0.9954 of PM 128 at a = 64) | PM-b REFUTED (e_pm is 2.5-5 times below the GR mesh term at a = 25-66); PM-c REFUTED by its first clause (e_pm(25) = 0.0013 < 0.006) | e_pm enters e (B-20261205-171234-35d33fc); quoted alone, not as the same quantity as the GR mesh term |
+| Budget with e_pm (B-20261205-171234-35d33fc) | every A12 term measured; |Delta R|/e = 1.02 and 2.35 at a = 25, 32 (0.98, 1.66 with M8's term) | - | no claim (A12); X(32) = 0.037 (0.042); OPEN.md updated |
+| K3 routine (halo_sorted.py; test B-20261205-160651-2cb5752) | T1-T3: identical catalogue to the bit on a planted box, four clumps found, the 50-clump not | - | used for K3 |
+| K3 first try (B-20261205-161002-ff96350) | four catalogues computed; FoF 7-18 min each | a pool worker vanished at about 08:52 and its task was lost; nothing written | stopped, closed as stopped; second try in single-process streams |
+| newton_wave.py `--s014/--s028` switch | reproduces reader 1's ng 64 values to 5 digits on the new pair | - | committed (645135196) |
+
+Departures on record: the PM close ran detached (setsid) for 24 min while the K3 run read M8 beside it;
+no analysis of the PM leg started before its close ended. The first K3 try ran 55 min and is on record
+as stopped with its four timing lines.
