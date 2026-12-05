@@ -246,9 +246,12 @@ RNG_REQUIREMENTS.md`):
 | `mukhanov_sasaki` | 0 | the amplitudes alpha_n of the curvature perturbation: one draw for the initial slice (`<problem> id = stochastic`) and for the sources of Pi, Khat and At_ij | 0 |
 | `mukhanov_sasaki` with `noise_tensor = true` | 1, 2 | the amplitudes beta^+_n (dof 1, `kDofTensorPlus`) and beta^x_n (dof 2, `kDofTensorCross`) of the two tensor polarisations: one draw each for the initial slice and for the source of At_ij (`noise_tensor.md`; release core-v0.11); without the option they are not drawn | 0 |
 | `mukhanov_sasaki` with `nfields > 1` | 3, 4, 5 | the amplitudes a_n^alpha of quantum modes alpha = 2, 3, 4 (`StochasticFieldDof(row)` in `utils/rng_mesh.hpp`: quantum mode 1 on dof 0, alpha >= 2 on 1 + alpha; twin `python/nrpic/rng.py: stochastic_field_dof`; `multi_field.md`; release core-v0.12); with `nfields` absent or 1 they are not drawn | 0 |
+| `mukhanov_sasaki` with `noise_draws = independent` | 256 | the second amplitudes B_n of the curvature perturbation (quantum mode 1 with several fields): the draw that multiplies the imaginary part of the mode function, in the slice and in every source (`noise_draws.md`; release core-v0.13); without the option it is not drawn | 0 |
+| the same with `noise_tensor = true` | 257, 258 | the second amplitudes B^+_n, B^x_n of the two tensor polarisations | 0 |
+| the same with `nfields > 1` | 259, 260, 261 | the second amplitudes of quantum modes 2, 3, 4 | 0 |
 | `power` (test of the generator) | 0 | noise of phi | 0 with `noise_scheme = frozen`, `ncycle + 1` with `markov` |
 | `power` | 1 | noise of Pi (`noise_pi_dof = 1`; with 0 it reuses the amplitudes of dof 0) | as dof 0 |
-| any | 6 to 65535 | unassigned | |
+| any | 6 to 255, 262 to 65535 | unassigned (until core-v0.12: 6 to 65535) | |
 
 The two models never run together, so the meaning of dof 1 differs between them without a
 clash; the tensor sources of `mukhanov_sasaki` (`noise_tensor`, core-v0.11) take dof 1 and 2
@@ -263,6 +266,20 @@ of every field set, dof 1 and 2 stay the tensor polarisations and dof 3 to 5 car
 quantum modes 2 to 4, so the tensor and the several-field draws never share a dof; with
 `nfields` absent or 1 the draws of dof 0 are those of core-v0.11, bit for bit (R12, T12 in
 `tracks/core/RELEASE-v0.12.md`).
+
+Second draws (`<scalar_field> noise_draws = independent`, branch `core/noise-draws`; release
+core-v0.13). The second draw of the degree of freedom d is the degree of freedom d + 256 (bit 8 set:
+`StochasticSecondDraw(d)` in `utils/rng_mesh.hpp`, `kStochasticSecondDrawBit`; twin
+`python/nrpic/rng.py: stochastic_second_draw`, `STOCHASTIC_SECOND_DRAW_BIT`), with the entity
+of the mode, step 0 and draw 0 of the first draw. A degree of freedom below 256 is a first
+draw, and its numbers do not depend on the option: with `noise_draws` absent or `pair` no key
+with bit 8 is formed, and a run with `independent` uses the first draws of the run with
+`pair` and the same seed, so a pair of runs that differ in the ensemble alone shares them.
+The hemisphere of the mode set stays part of the model: the entity of -n is never drawn; the
+second draw of n is what the operator form calls the draw of -n, in the basis A = (a_n +
+conj(a_-n))/sqrt 2 (first draw), B = (a_n - conj(a_-n))/sqrt 2 (second draw). `noise =
+power` has no second draw (the option stops there). What is verified of the second draws:
+`rng_6.2_noise_draws.md` (the text of this change), section "Verified".
 
 ## 7. What is verified
 
