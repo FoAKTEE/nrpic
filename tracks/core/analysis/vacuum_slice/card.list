@@ -1,0 +1,18 @@
+# Card check of branch core/vacuum-slice (<problem> slice_constraints = solved; test T7 of
+# tracks/core/JOURNAL-vacuum-slice.md entry 5, prediction and judging rule there). Decks of the
+# published directory, 32^3, 20 or 12 cycles (to t = 0.6), a dump at the start and at the end,
+# records every cycle: C_F6n Track E's F6 deck with two draws and without the option (the control
+# of the rule), C_F6s the same with the solve, C_F6p one draw per pair with the solve (a large
+# rest), C_US the example deck (inflection potential, vacuum form, two draws), C_UT the tensor
+# example with the solve. Judged by vs_card.py against the processor twins P_* and their
+# yardsticks Pu_*, Pd_* (the step changed by 1e-12 either way) and Poff_* (a processor build
+# with -ffp-contract=off), all made by vs_card_runs.py BEFORE the card run. About 3 minutes of a
+# card, 0.2 GB.
+#   harness/bin/nrpic-queue add --label core-vs-card --priority 2 -- --kind scouting --gate G2 --launcher batch \
+#     --list tracks/core/analysis/vacuum_slice/card.list --exe /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/athena_gpu \
+#     --gpu-hours 0.3 --wall 00:20:00 --purpose "..."
+C_F6n /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/f6_largeNG_n32.athinput time/tlim=0.6 scalar_field/dump_dt=0.6 scalar_field/noise_draws=independent scalar_field/table_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/table_largeNG_h.txt scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/modes_largeNG_n225.txt
+C_F6s /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/f6_largeNG_n32.athinput time/tlim=0.6 scalar_field/dump_dt=0.6 scalar_field/noise_draws=independent problem/slice_constraints=solved scalar_field/table_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/table_largeNG_h.txt scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/modes_largeNG_n225.txt
+C_F6p /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/f6_largeNG_n32.athinput time/tlim=0.6 scalar_field/dump_dt=0.6 problem/slice_constraints=solved scalar_field/table_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/table_largeNG_h.txt scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/modes_largeNG_n225.txt
+C_US /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/usr_stochastic_solved.athinput time/tlim=0.6 scalar_field/dump_dt=0.6 scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/usr_stochastic_modes.txt
+C_UT /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/usr_stochastic_tensor_solved.athinput time/tlim=0.6 scalar_field/dump_dt=0.6 scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/usr_stochastic_modes.txt scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/examples/usr_stochastic_tensor_modes.txt

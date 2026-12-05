@@ -173,3 +173,24 @@ PREDICTIONS (registered runs follow; executable `.work/build_cpu_vs` of this com
 - T6: a run from the solved slice continued from the restart file of cycle 10 writes
   the dump and the records of cycle 20 of the uninterrupted run byte for byte.
 - T7 (card): written with its yardsticks in entry 5 before the card run.
+
+## Entry 5 (08:45): the card check T7, its rule and prediction, before any card run
+
+List `tracks/core/analysis/vacuum_slice/card.list` (five cases at 32 cells, 12 or 20
+cycles; about 3 minutes of a card, 0.2 GB), judge `vs_card.py`, processor twins and both
+yardsticks of decision 0083 item 5 by `vs_card_runs.py` (P the processor build; Pu, Pd
+the step changed by 1e-12 either way; Poff a processor build that differs by
+`-ffp-contract=off` alone), made BEFORE the card run. Rule: a quantity holds when
+|card - P| <= 10 max(|Pu - P|, |Pd - P|, |Poff - P|, floor).
+- K1 (slice, cycle 0): phi, Pi, chi, K, At_ij over the cells, floor 1e-14 (chi and K are
+  of order one, At_ij takes its rounding from them), yardstick Poff.
+- K2 (solve): the same number of corrections on the card as on processors, rms H of the
+  card's last iteration below 1e-11, the part of M that is not removed within 1e-5.
+- K3 (end of the run): every column of the last records of `.sf.hst` and `.sf.con.hst`,
+  floor 1e-13 |q_P| + 1e-15.
+- The case without the option (C_F6n) is the control of the rule.
+PREDICTION: every clause holds on all five cases. Before the card: the dry run of the
+rule with Poff in the card's place must PASS trivially (its D equals one of its
+yardsticks) and is run only to prove the scripts. What would refute: a card slice that
+differs from the processor slice by more than 1e-13 in chi or K (then the transforms or
+the stencil port behave differently on the device), or a different number of corrections.
