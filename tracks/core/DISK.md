@@ -413,3 +413,26 @@ used, `df -h` at 15:23 PST).
 Nothing deleted. Superseded once the branch is merged or dropped (the user's word first): the two regression
 directories (their verdicts are in the journal), the contraction-off build `wt/core-s1/.work/build_cpu_nofma_sfmpi`.
 No chain was run; no restart series exists.
+
+## Batch 77, source session vacuum-slice (branch core/vacuum-slice, worktree wt/core-s2)
+
+Read with one `du -s` at 09:18 PST on 2026-12-05 (not a registered run: sizes of this session's own
+directories only). `/data`: 3.3 TB free (97 per cent used, `df -h` at the same time).
+
+| Written by this session | Size |
+|---|---:|
+| byte regression core-20261205-165614-2085a7a (twelve set-ups, both builds) | 7.6 GB |
+| the same on the build before the last source change, stopped: core-20261205-165236-d16c325 | 4.3 GB |
+| members of T2 to T4, core-20261205-163835-a3403ea (32 members; the two 128-cell dumps are 0.7 GB of it) | 5.1 GB |
+| scalar-field regression core-20261205-170937-d0221ec, and its failed first start -170628-c64c4eb | 1.7, 0.19 GB |
+| cause test core-20261205-161446-db7e198; card twins -171214-23fd27e; restart tests -170738-3312c1e, -170633-633539b | 0.55, 0.49, 0.15, 0.05 GB |
+| five readings (-163438, -165058, -165118, -171616, -171656) | below 0.01 GB |
+| published `exe/core_vacuum-slice/` (two executables, examples) and debug passes `tmp/vs_*` | 0.4, 0.4 GB |
+| builds in the worktree `wt/core-s2/.work/build_{cpu,gpu}_vs`, `build_cpu_vs_off` | 2.6 GB |
+| card entry q0184 will write five runs of 32 cells with two dumps each | below 0.2 GB |
+
+20.2 GB of runs in all: twice what I had said in the purposes of the entries (I had not counted the two
+regressions at their 7.6 and 4.3 GB). Nothing deleted. Superseded once the branch is merged or dropped (the
+user's word first): the stopped regression -165236-d16c325 (a build that is not the published one), the failed
+starts -170628-c64c4eb and -170633-633539b, the debug passes `tmp/vs_*`, the contraction-off build after the
+card check is judged. No chain was run; no restart series exists.

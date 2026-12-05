@@ -290,9 +290,11 @@ executables published in `/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slic
    lattice modes goes into the mean expansion.
 3. ASKED of Track E (post `vacuum-slice-what-to-check`): three independent checks.
 4. No planned run of this item needs more than 38 GB on a card (the largest test was
-   128 cells on processors). Disk written by this session: 0.57 GB + 1.6 GB + 2 GB + 1 GB
-   + 0.3 GB + small, under `scratch/core/core-20261205-16*` and `-17*` (below 10 GB:
-   `tracks/core/DISK.md` not changed).
+   128 cells on processors). Disk written by this session, measured with `du` at 09:18:
+   20.2 GB of runs under `scratch/core/core-20261205-16*` and `-17*` (the two byte
+   regressions are 7.6 and 4.3 GB of it; my purposes had said less), 0.8 GB of
+   executables and debug passes, 2.6 GB of builds in the worktree: section "Batch 77" of
+   `tracks/core/DISK.md`. Nothing deleted.
 5. Not done, stated plainly: card run; several ranks; several fields; meshes above 128
    cells; the set-up of arXiv:2412.19731; any of the alternatives of sections 3, 5, 6 of
    the interface text; a release.
