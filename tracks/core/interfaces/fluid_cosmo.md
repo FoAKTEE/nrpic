@@ -150,7 +150,7 @@ constraint outputs and history norms change, their evolution does not.
 - **No step limit by the expansion rate.** Without particles the step is the Courant number times the
   finest cell. A box whose cells are wide in Hubble times integrates the background badly without a
   word: at Courant 0.25 the F3 box would take H dt = 0.98. Choose `cfl_number` so that H dt at the start
-  is a few per cent at most (the truncation of rk3 on the background is measured in F1).
+  is a few per cent at most, and less for a long run (section 10).
 - **rk4.** Not available with the fluid (stop).
 - **Particles with fluid.** Not implemented (stop).
 - **Magnetic field.** Zero; the generator has no key for one.
@@ -159,3 +159,50 @@ constraint outputs and history norms change, their evolution does not.
 - **Order of the interpolation.** Cubic, whatever the order of the differences.
 - **Refinement criteria.** Unchanged; a criterion that needs particles is not available with the fluid
   (item C2, not part of this work).
+
+## 9. What was tested, and what was not
+
+Every prediction was written before its run; the journal has them with the refuted ones. Run ids are
+directories under `scratch/orch/` with manifests under `tracks/orch/runs/`.
+
+| Test | What ran | Outcome | Runs |
+|---|---|---|---|
+| Stops and keys (S0) | 16 input cases, processor build | every stop of section 5 except `dyn_eos`; accepted cases start | orch-20261204-184353-44b61a9 (first attempt -183610-7b8daa8 failed on my test decks) |
+| Bytes without `<mhd>` | serial processor build against the core-v0.14 build: nine release decks (46 files) and `id = file` with NRCOSMO1, uniform and with one static level (21 files) | all files identical | orch-20261205-002538-d5ad765, -003146-4277e11, -002851-28b441b |
+| F1, homogeneous radiation | 8^3, one MeshBlock, a = 1 to 100, H_0 dt = 1/128 and 1/256, processor; the first on a card | third order in the step. At 1/128: alpha sqrt(chi) - 1 = -9.4e-5, radiation part of rho a^4 off by 1.6e-7, Hamiltonian norm 1.8e-4 of 16 pi rho at a = 100 and growing as a^2.5, momentum norm 1e-13. Card against processor: 1e-14 (yardsticks 4e-12 to 2e-11) | orch-20261205-002553-560a55e, -004258-dee0b5f, -004538-f4891d5 (damping 0.5), -005459-726c1e9, -005909-ea2b419 (card), -010044-b96c41e |
+| F2, file against `id = flrw` | 32^3, 64 steps, homogeneous NRCOSMO2 file | 14 output files identical (11 after removing the parameter dump) | orch-20261205-002620-7e0257f |
+| F3, plane wave | (32, 8, 8) and (64, 8, 8) cells, to k/(aH) = 6; 32 cells at half the step; 64 cells at half the step to k/(aH) = 3 | initial constraints converge at the order of the differences (ratio 15.96 with three ghost cells, 60 with four). The contrast converges at second order: 2.7 per cent off the table at 32 cells per wavelength, 0.7 at 64. The 1 per cent clause holds only at 64 cells with H_0 dt = 0.02 | orch-20261205-002559-1f56840, -005147-1a3e5c9, -005652-24a18b2, -011527-c9663a0 |
+| F4, the wave across a static level | 6 ranks, 18 MeshBlocks | as the uniform 32-cell run within 0.7 per cent; asymmetric part 4e-5 of the wave; the harmonic measure I planned is not valid on two cell sizes | orch-20261205-004028-eb71c76, -011711-6e406fc |
+| F5, restart | 40 steps against a restart at cycle 18, one rank | 40 of 40 files identical | orch-20261205-002613-ae7e468 |
+| F6, collapse of a peak | four card runs (1.2 and 0.8 delta_c, 256^3 and 64^3 files), 288 MeshBlocks, t = 0 to 60 | above: lapse ratio to 0.027, a trapped shell on the axis from t = 58, **no surface accepted by the horizon finder**; below: lapse ratio back to 0.92, nothing trapped. 9 minutes and 13 GiB per run | orch-20261205-010120-9a8be80, -011023-5ad6e63, -011033-3bf5dac, -011045-e8c2750, analysis -012010-35087dd; start on processors -005011-c3a5340 |
+
+Not tested, so not claimed:
+- byte identity without `<mhd>` for the MPI build and the card build (serial processor build only), and
+  for the release decks `dep` and `os` (their inputs are not on this machine);
+- the stop for `dyn_eos`;
+- homogeneity across MeshBlocks over a long run (F1 ran on one MeshBlock; the 32^3 run on a card is in
+  the queue as `12-c1-2-f1-card32`);
+- a restart of a run on more than one rank, or on a refined mesh;
+- another `gamma` (`fluid_any_gamma`) beyond its start;
+- the fluid inside a horizon for any length of time (the F6 runs end two time units after the first
+  trapped slice; the continuation to t = 90 is in the queue as `12-c1-5-f6-a256-ext`), and fluid
+  excision (`<coord> excise = true`).
+
+## 10. For whoever sets up a run
+
+- **Step.** The background's error is third order in H_0 dt and grows with a: at H_0 dt = 1/128 the
+  lapse is 1.6e-4 behind at a = 100, at 0.039 it is 1.2 per cent behind at a = 120. Raising
+  `damp_kappa1` from 0.02 to 0.5 moves the error from the lapse to the Hamiltonian norm and back; it
+  does not remove it. Halve the step to gain a factor 8.
+- **Resolution.** The fluid and its coupling are second order. A wave needs 64 cells per wavelength
+  for 1 per cent on the density contrast through horizon entry, 32 give 2.7 per cent.
+- **Static regions.** AthenaK refines every MeshBlock a `<refined_regionN>` touches (the block is
+  `<refined_regionN>`, not `<refinementN>`), then the neighbours for the 2:1 rule. Regions that cut
+  through MeshBlocks give many more blocks than their volume suggests (1856 where 687 were expected).
+  Put the edges on block faces.
+- **`<z4c> excise_chi = 0.0`.** Without it the constraint history is all zeros once chi < 1/16
+  everywhere (a > 4).
+- **Horizon finder.** With the settings of the F6 deck it does not converge at a of order 60 (section
+  9). A trapped surface of a spherical run can be read from an axis slice:
+  `tracks/core/analysis/fluid_cosmo/f6_analyse.py`.
+- **Constraint history with a fluid** is meaningful only from this branch on (section 7).
