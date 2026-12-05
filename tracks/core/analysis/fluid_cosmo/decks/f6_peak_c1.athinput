@@ -1,0 +1,208 @@
+# F6 of source item C1 as run by the core role (tracks/core/JOURNAL-delta-c1.md): the collapse
+# agent's proposed deck tracks/orch/delta/pbh/collapse/decks/f6_peak.athinput with three changes:
+#   <coord> a = 0.0     coordinates.cpp reads it without a default when a fluid lives on a
+#                       dynamical metric
+#   <problem> user_hist = true   the record of the lapse, chi and the energy density
+#   restart files every 20 instead of 10 (2.4 GB each)
+# Everything else, and the description that follows, is the collapse agent's.
+#
+# (original header) F6 of source item C1 (request collapse-leg, tracks/orch/delta/pbh/outbox): a spherical peak of the
+# reference family (q = 1) in a periodic radiation box, 20 per cent above or below the threshold
+# compaction, through horizon re-entry.  PROPOSED deck: it has not been run (C1 did not exist when it was
+# written); keys of <problem> marked C1 are those of the request.  Written by the collapse agent,
+# tracks/orch/delta/pbh/collapse/JOURNAL.md entries 9 and 10.
+#
+# Data: collapse/scripts/make_c1_inputs.py -> f6_q1_above_n64.nrcosmo2 (C_m = 1.2 delta_c = 0.58703) and
+#       f6_q1_below_n64.nrcosmo2 (C_m = 0.8 delta_c = 0.39135); checksums in collapse/c1_inputs/SHA256SUMS.
+# Units: G = c = 1, H_i = 1 at a_i = 1.  r_m = 10 (start at 1/(H_i r_m) = 0.1), box L = 9.2 r_m = 92,
+#       peak at the origin, which is a cell corner on every level.
+# Gauge: conformal-time lapse plus the driver towards constant mean curvature, zero shift: the gauge of
+#       Track A's peak runs (problems/cosmo_amr/peak_amr.athinput).  alpha = a = 1 + t on the background.
+# Mesh: root 64^3 (7 cells per r_m), blocks 16^3, four static levels about the peak with half widths
+#       2.3, 1.725, 0.8625, 0.43125 r_m; spacings r_m/14, /28, /56, /111.  687 blocks, 2.8e6 cells.
+# Clock: R_m H = 1 at a = 10 R_m/r_m = 18.1 (above, t = 17.1) and 12.6 (below, t = 11.6); tlim = 60 is 6 r_m of
+#       conformal time (sound radius 3.5 r_m against the half box 4.6 r_m).
+# Overrides per run: problem/id_file, job/basename, time/tlim.
+
+<comment>
+problem   = spherical radiation peak of the reference family, periodic box (C1 test F6)
+
+<job>
+basename  = f6
+
+<mesh>
+nghost    = 4
+nx1       = 64
+x1min     = -46.0
+x1max     = 46.0
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 64
+x2min     = -46.0
+x2max     = 46.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 64
+x3min     = -46.0
+x3max     = 46.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<mesh_refinement>
+refinement       = static
+max_nmb_per_rank = 720      # 687 blocks expected (root 56, then 37, 189, 189, 216 leaves)
+
+# Edges are set 0.1 inside the block faces they are meant to reach (block sizes 11.5, 5.75, 2.875,
+# 1.4375 on levels 1 to 4), so that rounding cannot pull in one more layer of blocks.
+<refinement1>
+level = 1
+x1min = -22.9
+x1max = 22.9
+x2min = -22.9
+x2max = 22.9
+x3min = -22.9
+x3max = 22.9
+
+<refinement2>
+level = 2
+x1min = -17.15
+x1max = 17.15
+x2min = -17.15
+x2max = 17.15
+x3min = -17.15
+x3max = 17.15
+
+<refinement3>
+level = 3
+x1min = -8.525
+x1max = 8.525
+x2min = -8.525
+x2max = 8.525
+x3min = -8.525
+x3max = 8.525
+
+<refinement4>
+level = 4
+x1min = -4.2125
+x1max = 4.2125
+x2min = -4.2125
+x2max = 4.2125
+x3min = -4.2125
+x3max = 4.2125
+
+<time>
+evolution  = dynamic
+integrator = rk3            # the fluid module's usual integrator; rk4 if dyn_grmhd accepts it with Z4c
+cfl_number = 0.25
+nlim       = -1
+tlim       = 60.0
+ndiag      = 50
+
+<coord>
+general_rel = true
+a           = 0.0
+excise      = false         # first runs without fluid excision; if the fluid fails inside the horizon
+                            # after the finder has accepted a surface, the acceptance test is already met
+
+<mhd>
+eos         = ideal
+dyn_eos     = ideal
+dyn_error   = reset_floor
+reconstruct = ppm4          # as in the shock-tube test of the radiation fluid (run orch-20261204-152922-b95636c)
+rsolver     = hlle
+gamma       = 1.3333333333333333
+dfloor      = 1.0e-30       # the tracer density is 1e-8 of rho; floors far below it
+tfloor      = 1.0e-30
+dthreshold  = 1.0
+dyn_scratch = 1
+fofc        = true
+
+<adm>
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.3333333333333333   # d_t alpha = -(1/3) alpha^2 K
+lapse_volume    = 0.0
+lapse_kdriver   = 1.0                  # driver towards constant mean curvature
+lapse_advect    = 0.0
+shift_Gamma     = 0.0                  # zero shift
+shift_alpha2Gamma = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.5
+chi_div_floor   = 1.0e-8
+damp_kappa1     = 0.5
+damp_kappa1_over_alpha = true
+damp_kappa2     = 0.0
+dt_lightspeed   = 1.0
+
+<z4c_amr>
+method          = trivial
+
+<z4c_guard>
+stop_nonfinite       = true
+stop_chi_nonpositive = true
+
+<fastflow>
+find_every        = 32
+metric_drvts      = interpolant
+num_horizons      = 1
+npunct            = 0
+ntheta            = 16
+lmax              = 8
+use_puncture_0    = -1
+center_x_0        = 0.0
+center_y_0        = 0.0
+center_z_0        = 0.0
+initial_radius_0  = 3.0      # 0.3 r_m, inside level 4 (half width 4.3)
+flow_iterations_0 = 400
+flow_alpha_beta_const_0 = 1.0
+hmean_tol_0       = 1.0e30   # see the note in problems/cosmo_amr/peak_amr.athinput
+mass_tol_0        = 1.0e-5
+start_time_0      = 10.0     # before the peak scale re-enters (t = 17 above threshold); nothing is trapped earlier
+stop_time_0       = 1000.0
+verbose           = false
+diagnostics       = true
+
+<problem>
+pgen_name    = nrpic_cosmo
+id           = file
+id_file      = f6_q1_above_n64.nrcosmo2
+hubble       = 1.0
+user_hist    = true
+# fluid_tracer, fluid_rho_ref: defaults of C1 (1e-8 rho_ref, 3 hubble^2/(8 pi))
+
+<output1>
+file_type = hst
+dt        = 0.1
+
+<output2>
+file_type = tab
+variable  = z4c
+dt        = 1.0
+slice_x2  = 0.001
+slice_x3  = 0.001
+
+<output3>
+file_type = tab
+variable  = mhd_w
+dt        = 1.0
+slice_x2  = 0.001
+slice_x3  = 0.001
+
+<output4>
+file_type = tab
+variable  = con
+dt        = 1.0
+slice_x2  = 0.001
+slice_x3  = 0.001
+
+<output5>
+file_type = rst
+dt        = 20.0
