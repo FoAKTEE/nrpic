@@ -1,0 +1,180 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261205-163835-a3403ea",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "Vacuum slice S2 tests T2 to T4: members without and with <problem> slice_constraints = solved (F6 deck at 32 and 64 cells, amplitudes 1 and 1/2, one and two draws per pair; tensor example deck; fixed-band ladder 32, 64, 128 cells; evolutions to t = 3.2 at 32 cells), branch processor build; about 1.5 GB",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/core/analysis/vacuum_slice/vs_runs.py",
+    "$NRPIC_RUN_DIR",
+    "--exe",
+    "/data/haiyangw/nrpic/wt/core-s2/.work/build_cpu_vs/src/athena",
+    "--cores",
+    "6",
+    "E4n_p:scale=1.0,ddt=0.4",
+    "E4n_m:scale=-1.0,ddt=0.4",
+    "E4s_p:scale=1.0,ddt=0.4,padd=slice_constraints = solved",
+    "E4s_m:scale=-1.0,ddt=0.4,padd=slice_constraints = solved",
+    "E4ni:ddt=0.4,add=noise_draws = independent",
+    "E4si:ddt=0.4,add=noise_draws = independent,padd=slice_constraints = solved",
+    "R4n:band=16,window=false,scale=10.0,ddt=0.4,add=noise_draws = independent",
+    "R4s:band=16,window=false,scale=10.0,ddt=0.4,add=noise_draws = independent,padd=slice_constraints = solved",
+    "C128n:n=128,band=36,window=false,tlim=0.01,add=noise_draws = independent",
+    "C128s:n=128,band=36,window=false,tlim=0.01,add=noise_draws = independent,padd=slice_constraints = solved",
+    "N32p1:tlim=0.05",
+    "S32p1:tlim=0.05,padd=slice_constraints = solved",
+    "N32ph:tlim=0.05,scale=0.5",
+    "S32ph:tlim=0.05,scale=0.5,padd=slice_constraints = solved",
+    "N32i1:tlim=0.05,add=noise_draws = independent",
+    "S32i1:tlim=0.05,add=noise_draws = independent,padd=slice_constraints = solved",
+    "N32ih:tlim=0.05,scale=0.5,add=noise_draws = independent",
+    "S32ih:tlim=0.05,scale=0.5,add=noise_draws = independent,padd=slice_constraints = solved",
+    "N64p1:n=64,band=961,sigma=38.564783022224624,modes=modes_largeNG_n961.txt,tlim=0.02",
+    "S64p1:n=64,band=961,sigma=38.564783022224624,modes=modes_largeNG_n961.txt,tlim=0.02,padd=slice_constraints = solved",
+    "N64ph:n=64,band=961,sigma=38.564783022224624,modes=modes_largeNG_n961.txt,tlim=0.02,scale=0.5",
+    "S64ph:n=64,band=961,sigma=38.564783022224624,modes=modes_largeNG_n961.txt,tlim=0.02,scale=0.5,padd=slice_constraints = solved",
+    "N64i1:n=64,band=961,sigma=38.564783022224624,modes=modes_largeNG_n961.txt,tlim=0.02,add=noise_draws = independent",
+    "S64i1:n=64,band=961,sigma=38.564783022224624,modes=modes_largeNG_n961.txt,tlim=0.02,add=noise_draws = independent,padd=slice_constraints = solved",
+    "N64ih:n=64,band=961,sigma=38.564783022224624,modes=modes_largeNG_n961.txt,tlim=0.02,scale=0.5,add=noise_draws = independent",
+    "S64ih:n=64,band=961,sigma=38.564783022224624,modes=modes_largeNG_n961.txt,tlim=0.02,scale=0.5,add=noise_draws = independent,padd=slice_constraints = solved",
+    "TN:deck=problems/scalar/usr_stochastic_tensor.athinput,copy=usr_stochastic_modes.txt;usr_stochastic_tensor_modes.txt,tlim=0.05",
+    "TS:deck=problems/scalar/usr_stochastic_tensor.athinput,copy=usr_stochastic_modes.txt;usr_stochastic_tensor_modes.txt,tlim=0.05,padd=slice_constraints = solved",
+    "C32n:band=36,window=false,tlim=0.05,add=noise_draws = independent",
+    "C32s:band=36,window=false,tlim=0.05,add=noise_draws = independent,padd=slice_constraints = solved",
+    "C64n:n=64,band=36,window=false,tlim=0.02,add=noise_draws = independent",
+    "C64s:n=64,band=36,window=false,tlim=0.02,add=noise_draws = independent,padd=slice_constraints = solved"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "a3403ea0e0dabd150d555237a69833b495b50f80",
+    "branch": "core/vacuum-slice",
+    "dirty": false,
+    "package": [
+      "tracks/core/analysis/vacuum_slice"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "9451d6dc67193c031bbb2ed22a34451a41b1b58b",
+    "worktree": "wt/core-s2"
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "46f4d1a5cb5180239b029f570da0fc00850783ac62633032515229acbcfe2487",
+    "machine_file_sha256": "99c5020ad64a5ea9746f76ab05fd313ec7b5e713b9a1415a0fa80da2f6035443",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s2/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/vacuum_slice/inputs/sigw_largeNG_f6_n32.athinput",
+      "role": "input",
+      "sha256": "c6ff276105eeb4a55970931a23f5c9f10aed4bfda067c2a6e35e3718b2cf4b5e",
+      "bytes": 3186,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/vacuum_slice/inputs/table_largeNG_h.txt",
+      "role": "input",
+      "sha256": "00a14dc37978639bc0724d4f991a67fbd0230d6de4f0bd38509c5a948e601a40",
+      "bytes": 1199687,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/vacuum_slice/inputs/modes_largeNG_n225.txt",
+      "role": "input",
+      "sha256": "a54298126db5923359309316541e702e25cff42ef3688cbb5dd46f818eea8b96",
+      "bytes": 19509,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/vacuum_slice/inputs/modes_largeNG_n961.txt",
+      "role": "input",
+      "sha256": "e4d5cc0f19cbc0289a0671a5645f098882a0173db2b9fdbce75929536a1e4015",
+      "bytes": 82066,
+      "tracked": true
+    },
+    {
+      "path": "problems/scalar/usr_stochastic_tensor.athinput",
+      "role": "input",
+      "sha256": "351a7bf5ea64b4cc50ce9a7358b80ea932a9e673ffd219e722ea06bb50328534",
+      "bytes": 3994,
+      "tracked": true
+    },
+    {
+      "path": ".work/build_cpu_vs/src/athena",
+      "role": "input",
+      "sha256": "9e393cb1ab692a6b3da93fb7ea27ddee02657b78b49c532819638cbf444935f9",
+      "bytes": 290699288,
+      "tracked": false
+    },
+    {
+      "path": "tracks/core/analysis/vacuum_slice/vs_runs.py",
+      "role": "argv",
+      "sha256": "ed29cc24ce0f4ec7889ea668a6bae7af8f8793b27ae8bf09c586bd0bd9304e9f",
+      "bytes": 7812,
+      "tracked": true
+    },
+    {
+      "path": ".work/build_cpu_vs/src/athena",
+      "role": "argv",
+      "sha256": "9e393cb1ab692a6b3da93fb7ea27ddee02657b78b49c532819638cbf444935f9",
+      "bytes": 290699288,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 6,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261205-163835-a3403ea",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-05T16:38:39Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 22.0821,
+    "gpu_hours_reserved": 0.8,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 2081,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + 0088-rulings-after-batch-75.md"
+  }
+}
