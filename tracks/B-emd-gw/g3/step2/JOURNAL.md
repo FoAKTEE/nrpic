@@ -467,3 +467,34 @@ output directory (t14 t18 t21 | t16 t20), so a lost worker loses one time only a
 catalogue is on disk. Prediction [JUDGEMENT]: each catalogue 8-20 min, both streams end within 60 min;
 refuted (memory as the cause becomes likely) if a stream dies again. K3 itself stands as written
 (population/JOURNAL 2026-11-27 19:02); read with `k3_judge.py` over the five directories.
+
+## 2026-12-05 09:14 PST: outcomes of the PM leg (PM-a..e) and of the budget with e_pm (B-20261205-171234-35d33fc)
+
+Runs, all closed: PM leg B-20261203-030147-148a354 (closed 08:27, 1042 files, 113 GB hashed); reader 1
+`wave_seed.py` B-20261205-162823-384dc6d; reader 2 `newton_wave.py --s014 --s028` B-20261205-162828-75a7098
+(newton_wave.png looked at: the PM 64 curves follow the PM 128 ones; R_wave 0.1575 at a = 49, 0.0593
+at 66); budget B-20261205-171234-35d33fc (budget_pm.png looked at: the two references lie on one
+another in panel 1; e_pm sits a factor 2.5-11 below the GR mesh term in panel 2; |Delta R|/e above one
+at a = 25 (barely) and 32 in panel 3, the curves with and without e_pm on top of each other).
+- PM-a HOLDS (both members ran on the 64^3 Fourier mesh with the 128^3 particles; exit 0; s014 10.3 h).
+- e_pm (ng 128, the budget's reader) = 0.0001, 0.0013, 0.0014, 0.0065, 0.0109 at a = 16, 25, 32, 49, 66;
+  on ng 64 and by reader 2 (identical to 5 digits) 0.0001, 0.0005, 0.0001, 0.0062, 0.0088.
+- PM-b REFUTED: e_pm/(GR mesh 64/128 term) = 0.24, 0.20, 0.40, 0.19 at a = 25, 32, 49, 66: outside a
+  factor three at a = 25, 32, 66. The Newtonian force-mesh error of the reference is 2.5-5 times smaller
+  than the relativistic mesh error of R_rel; the two are not the same quantity, and e_pm is quoted alone.
+- PM-c REFUTED by its first clause: e_pm(25) = 0.0013 < 0.006, so e_pm does not bring e up to |Delta R|
+  at a = 25 (|Delta R|/e = 1.02 with e_pm; 0.98 only with M8's term beside it, as before). Its second
+  clause holds: e_pm(32) = 0.0014 < 0.024; a = 32 is not covered.
+- PM-d HOLDS: the readers agree on ng 64 at a = 49, 66 (the only epochs where both exceed 0.002).
+- PM-e HOLDS: the s014 band amplitude at t = 14 (a = 64) on PM 64 is 0.9954 of PM 128.
+- Budget: e with e_pm = 0.0450, 0.0171, 0.0112, 0.0223, 0.0625; with M8's term as well (e_m8_pm) 0.0450,
+  0.0179, 0.0159, 0.0257, 0.0625. |Delta R| = 0.004, 0.017, 0.026, 0.009, 0.023, so |Delta R|/e = 0.09,
+  1.02, 2.35, 0.38, 0.37 and |Delta R|/e_m8_pm = 0.09, 0.98, 1.66, 0.33, 0.37. Against the PM 64
+  reference Delta R would read -0.019 and -0.028 at a = 25, 32 (same sign, slightly larger).
+Reading as written (A12): "No relativistic departure is claimed from these runs, whatever they show."
+With every measured term in, |Delta R| at a = 32 is 2.35 e (1.66 e with M8's term): a departure CANNOT be
+claimed (A12 forbids it, and the terms not measured remain: the shift's presence after a ~ 30, CHECK.md
+B2). The statement at a = 32 is the bound X(32) = |Delta R| + e = 0.037 (0.042 with M8's term).
+What this rules out [JUDGEMENT]: the reference's own force mesh is not the cause of the a = 25-32
+offset; the measured terms left that could be are none; unmeasured: the shift's share after a ~ 30 and
+a second GR mesh member at 0.028 (M8b).
