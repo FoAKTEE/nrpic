@@ -190,3 +190,44 @@ Candidates on the mean profile (nu_c; band 32 / band 64 where they differ by mor
 (L0, L1, Z take their constants 0.883 and 0.8214 from the R0 column by construction.) B moves by 5 per cent
 with the band on the Gaussian profile (q_lin = 2.45 against 1.97: the second derivative of C_l at its maximum
 is fed by the k^-1 tail); the averages do not (0.3 per cent).
+
+## Entry 3 (2026-12-04 18:25 CST): derivations made while the processor lane was down (no run)
+
+The lane expired at 18:00 and its replacement (24996087) was still pending at 18:18; no step could be
+started. What follows is algebra, labelled [DERIVED]; numbers quoted are those of run A.
+
+1. **The average of the 2/5 criterion is over the areal radius, inside the radius of the maximum of C**
+   [DERIVED, by reproducing the closed form]. With C(R) = C_m (R/R_m)^2 exp[(1 - (R/R_m)^(2q))/q] the average
+   (3/R_m^3) int_0^R_m C R^2 dR equals C_m (3/2) e^(1/q) q^(5/(2q) - 1) gamma(5/(2q), 1/q) (substitute
+   t = (R/R_m)^(2q)/q), and setting it to 2/5 gives delta_c(q) = (4/15) e^(-1/q) q^(1 - 5/(2q)) /
+   gamma(5/(2q), 1/q): the published formula, and the series of `crit_lib.delta_c`. That family is
+   C = (2/3) K(R) R^2 with K = K_0 exp[-(R/R_m)^(2q)/q] in the metric dR^2/(1 - K R^2), whose radial coordinate
+   is the comoving AREAL radius. So the weight is R^2 dR with R = r e^zeta in the zeta gauge, and the radius is
+   that of the largest C (r_sh here), not the radius where the averaged LINEAR compaction is largest.
+   \verify{Escriva, Germani and Sheth 2020, arXiv:1907.13311: the basis K(r) = A exp[-(r/r_m)^(2q)/q], the
+   average over the areal volume inside r_m, and the value 2/5}. This settles TH-2's open question "which
+   radius, which average" in favour of the M1 agent's reading and against `peaks.characterise`'s radius.
+2. **2/5 is the top of the range, not a generic value** [DERIVED]. The q -> infinity member is C = C_m
+   (R/R_m)^2 (constant K: a cap of a closed Friedmann model), average (3/5) C_m. It reaches 2/5 only at
+   C_m = 2/3, the type-II limit. For any profile the average is C_m times a shape factor
+   f = <C/C_m>_areal, with f = 3/5 for the uniform cap and f > 3/5 only if C/R^2 falls outwards inside R_m.
+   A crossing of 2/5 needs C_m >= (2/5)/f. As the profile approaches type II the weight of the shell where
+   C is largest goes to zero: dR/dr = e^zeta (1 - 3 C_l/4), and dC/dC_l = 1 - 3 C_l/4 too. So under
+   zeta -> lambda zeta both the integrand at r_sh and its weight stall, f FALLS with lambda, and
+   Cbar(lambda) has a maximum before type II. Run A: maximum 0.4007 (Gaussian mean profile), 0.4171 (with the
+   map). A profile whose maximum is below 2/5 is declared stable at every type-I amplitude.
+3. **The shell criterion near type II** [DERIVED]. With eps = 1 - 3 C_l(r_sh)/4: C_m = (2/3)(1 - eps^2), the
+   non-linear shape parameter is q = q_lin / [(1 - 3C_l/8)(1 - 3C_l/4)] = 2 q_lin / [eps (1 + eps)], and
+   delta_c(q) = (2/3)(1 - 1/q + 3/q^2 + O(q^-3)) (expand the incomplete gamma function). C_m = delta_c(q) gives
+   eps_c = 1/(2 q_lin - 1) at leading order: **the threshold of C_l is a function of q_lin alone, C_l,c =
+   (4/3)[1 - 1/(2 q_lin - 1)], the crossing is transversal (it exists for every q_lin > 1), and all of the
+   shape dependence is in one second derivative.** With the next order and q_lin = 2.454: eps_c = 0.209,
+   C_l,c = 1.055; run A found 1.048 (C_l(r_sh) = 1.0631 at a = 0.8849, B at a = 0.8726). Doubling the band
+   changes q_lin from 2.45 to 1.97 and B's nu_c from 8.28 to 7.86 (run A): B is sharp in amplitude and NOT
+   cutoff-safe; A2 is cutoff-safe (8.40 against 8.42) and flat. Neither is both.
+4. **The criterion's own tolerance in decades** [DERIVED from run A and TH-2's slopes]. Criterion values
+   0.392 to 0.408 (the 2 per cent of item 1's reference, \verify{same paper}) are, on M1's mean profiles,
+   a_c = 0.634 to 0.709 with the map (-5.0, +6.3 per cent) and 0.779 to "type II at 1.110" without. With
+   d log10 beta / d ln c_c = -19 (R3) and -31 (R0) at 1e-2 (TH-2): +1.0 / -1.2 decades for R3; +3.9 / at
+   least -7.0 decades for R0. This is before any lattice effect and is the floor of what a compaction
+   criterion can say for this spectrum without a collapse run.
