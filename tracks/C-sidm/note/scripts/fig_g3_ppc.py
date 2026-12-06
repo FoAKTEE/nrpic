@@ -90,7 +90,7 @@ def main():
           f"t_c(N/2) {t4 + b_fit * math.log(2):.1f} M, t_c(N) {t8 + b_fit * math.log(8):.1f} M")
 
     rows = []
-    for m in ms:
+    for m in sorted(ms, key=lambda x: (MEMBERS[x["label"]][0], x["label"])):
         n, name = MEMBERS[m["label"]]
         tc = f"{m['t_c']:.2f}" if m["t_c"] is not None else f"$>{m['t_end']:.0f}$"
         th = f"{m['t_H']:.1f}" if m["t_H"] is not None else "--"
@@ -99,13 +99,13 @@ def main():
     with open(os.path.join(tab_dir, "ledger_g3.tex"), "w") as f:
         f.write("% written by scripts/fig_g3_ppc.py from g3a_read.json of run "
                 f"{cm.RUNS['g3_read']}\n")
-        f.write("\\begin{table}\n\\caption{Ledger of Sec.~\\ref{sec:g3}: the member $Z(0)=0.56$ "
-                "on mesh A, collapse time $t_c$ (lapse marker) and first found horizon $t_H$, "
+        f.write("\\begin{table*}\n\\caption{Ledger of Sec.~\\ref{sec:g3}: the member $Z(0)=0.56$ "
+                "on the standard mesh, collapse time $t_c$ (lapse marker) and first found horizon $t_H$, "
                 f"read by run \\texttt{{{cm.RUNS['g3_read']}}}.}}\n\\label{{tab:ledgerG3}}\n"
                 "\\begin{ruledtabular}\n\\begin{tabular}{lrrrl}\n"
                 "Member & $N$ & $t_c/M$ & $t_H/M$ & Run\\\\\n\\hline\n")
         f.write("\n".join(rows) + "\n")
-        f.write("\\end{tabular}\n\\end{ruledtabular}\n\\end{table}\n")
+        f.write("\\end{tabular}\n\\end{ruledtabular}\n\\end{table*}\n")
     print(f"{STEM}: wrote {tab_dir}/ledger_g3.tex ({len(rows)} rows)")
     cm.report_checks(STEM)
 
