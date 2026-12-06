@@ -1,4 +1,4 @@
-# What G2 of A-emd-pbh still lacks (lead of batch 62, 2026-12-02 ~03:05 PST; updated by the leads of batch 63, ~04:40 PST, batch 64, ~06:22 PST, batch 68, ~12:20 PST, batch 72, ~19:10 PST, batch 74, 2026-12-03 ~14:40 PST, batch 75, 2026-12-04 ~04:10 PST, and batch 77, 2026-12-05 ~08:40 PST)
+# What G2 of A-emd-pbh still lacks (lead of batch 62, 2026-12-02 ~03:05 PST; updated by the leads of batch 63, ~04:40 PST, batch 64, ~06:22 PST, batch 68, ~12:20 PST, batch 72, ~19:10 PST, batch 74, 2026-12-03 ~14:40 PST, batch 75, 2026-12-04 ~04:10 PST, batch 77, 2026-12-05 ~08:40 PST, and batch 78, 2026-12-06 ~06:30 PST)
 
 Gate G2 was NOT passed on the independent review (coord/GATES.md; decision 0047; GATE_REVIEW.md) and stays not passed.
 The second review is limited to conditions (a)-(d) of decision 0047 item 2 ((e) is done). Rulings: 0051 item 4, 0052
@@ -23,6 +23,7 @@ first test approved as scouting at priority 2, no gate result before core's card
 | RR2-F2 = the finder offline on RR2's restart file at t = 343.9 (inside the crossing bracket), (b), 0075 item 8 | A-20261202-200938-c531c8c | DONE, closed batch 68 (processors, v0.10 threaded build, 3 cores, grids 16/8 and 17/16) | G1-G3 HOLD (deck rule reason 4 as in the run; start_scan + trapped_tol reason 8; every round sphere r = 0.01-0.3 positive); G3's low-confidence clause REFUTED (the sphere integrals are smaller at 343.9 than at 360) |
 | S0 = the spread at t = 0 on processors (core/tracks-acf athena_cpu; P0 and P2p data; cic uniform, pcs uniform, pcs shape) | A-20261202-122719-9f59c46 (first attempt A-20261202-122611-49d79c6 FAILED: key not in the deck) | DONE, closed (batch 63) | steps 16.6 and 7.8 times smaller with the shape spread (S0a' holds); the peak source RISES 1.1 per cent (S0c' REFUTED); the filtered integral moves by 9.4e-6 (asked of core); journal 2026-12-02 04:37 |
 | P0S + P0C = the spread pair (pcs both; shape against uniform), (c) | A-20261202-220619-cbbdd1b (q0165, job 6109, 0.90 card-hours) | RAN, BOTH CUT by the 27-min wall before the crossing: P0S at t = 32.27, P0C at t = 53.30 (shape spread 0.51 s per cycle on the card, uniform 0.29). P0C continued on the same build (0074 item 9): q0172, A-20261203-181313-c67390c, job 6156, to t = 97.5, 0.36 card-hours. P0S continued on its own build (0083 item 6): q0174, A-20261204-012854-2a002f8, job 6176, from t = 32.27 to 97.5 in one job (0.89 card-hours; not cut), closed batch 75. P0K, the cic twin of P0C on core-v0.13 (0083 item 6): q0175 DONE, run A-20261204-062923-b2aaa21, job 6192 (28 min, 0.47 card-hours; first attempt A-20261204-041718-91b75c0 preempted after 24 min, closed as failed; processor smoke test A-20261203-222124-75985a3), closed batch 77 | PS2' HOLDS (card t = 0 tabs equal processor S0); PJ1 REFUTED: P0C 4.5-5.1 code units AHEAD of P0L at t = 35-55 (cloud or build, not separated), the lead closing to 3.4 by t = 75; PJ2 HOLDS: P0S ahead of P0C by 0.94 at t = 30 and growing (A-20261203-030330-be45d4d); P0C's first J <= 0 in code (85.0, 87.5], probe tau (74.49, 75.50] (A-20261203-221538-974ef8f, joined parts): PS1' P0C HOLDS, P0C-cont FAILED late by one snapshot (A-20261203-221809-55ce82c). Batch 75: P0S's first J <= 0 in code (75.0, 77.5], probe tau (67.18, 68.33] (joined reader A-20261204-115456-b8eca29), FOUR snapshots before P0C on the same executable; lead at equal min J 8.4 at t = 70, rising (A-20261204-115545-4a29881). PS1' P0S HOLDS (earlier by 1-5 snapshots, tau in [64, 74]); PSc2 HOLDS (8.3, 10.2 per cent below P0C at t = 32.5, 35); PSc1 FAILED early (predicted code (80, 87.5]). Batch 77 (readers A-20261205-161116-f2ce0d8, A-20261205-161846-7176a08): P0K's first J <= 0 in code (85.0, 87.5], probe tau (74.25, 75.18], and P0K EQUALS P0L to 1e-14..3e-13 relative at every P0L snapshot t = 10-90: PK1 FAILED as written and is refuted in favour of the cloud (P0C's mid-time lead over P0L is the cubic cloud's, not the build's). Latenesses: section "Latenesses against the references" below (the batch-75 "own slice" numbers alone are withdrawn, 0089 item 4) |
+| P2C-a = P2p's 8-ppc data on P0C's executable and deck (pcs, uniform spread, deposit_ppc 2), (c) | A-20261205-171255-c7546e2 | DONE (q0183, job 6258, one job, 0.93 card-hours, cut by its wall at t = 46.99), closed batch 78. Continuation from its own restart file at t = 46.99 on the same executable (0090 item 8, up to 3.2 card-hours): q0186, WAITING at 06:10 PST, one job, priority 2, ~10 GB | reader A-20261206-140044-af63d85 (a2_invariant --n 128): no J <= 0 to t = 45 (min J 0.0153); comparison A-20261206-140412-4eab712 (p2c_compare.py, figure looked at): PC2 REFUTED, P2C-a's min J ABOVE P2p's by 20, 49, 100, 252 per cent at t = 10, 20, 30, 40; at equal min J it LAGS P2p by 2.0, 4.3, 6.2, 7.7, 8.5 at t = 10-45, while at 1 ppc P0C LEADS P0K by 0.8-5.1 (the sign of the cloud's effect reverses between 1 and 8 ppc). PC1 (crossing in (52.5, 62.5]) not reached; PC1' (written before q0186): (62.5, 75.0] |
 | ID2 (GR data at mesh and lattice 128) | A-20261201-172359-61173d5 | DONE | (i), (ii) HOLD |
 | NB, N2, N-P0, N-q128 (Newton) | A-20261201-172403-ac06e1b, -182112-b4bcbab, -125233-f505653, -124942-504bda2 | DONE | both measures: table below |
 | NP (Newton, particles halved) | A-20261202-054520-4963fc5 | DONE, closed | REFUTED as predicted at 21:45: (4.689, 4.863] t_H, the same J bracket as N-P0 |
@@ -37,26 +38,28 @@ first test approved as scouting at priority 2, no gate result before core's card
 |---|---|---|---|
 | (a) section-3 ratio < 0.1 at detection, whole exterior, every normalisation, both meshes (decision 0075 item 8: stays as written and not met; not re-normalised) | Approved and not yet built: the smooth-profile bracket pair (0056 item 3: 1.7 card-hours with DL, of which DL used 0.70). DL (faces at 64) read in batch 64: the OUTER leg of 0051 item 4 now holds (outer part 0.0089 of box E(0) at detection against 0.0323 with faces at 32; 2.6-4.0x smaller at every row 40-48); the INNER part is identical to RT2a-B's (0.9723 of the exterior E at detection) and did not fall with the mesh (RB6). As written: B 0.977, DL 0.973, A 0.907 | **NOT MET** (inner leg) | the smooth-profile bracket pair (APPROVED by 0056 item 3, about 1.0 card-hours left of its 1.7; not built: data with a smoothed edge, deck, smoke test and predictions first; one chain slot of A is free, P2p holds the other) |
 | (b) finder finds the trapped surface on the restart files, no false acceptance | triaxial part met on v0.10 by RR1 (found from 169.28, repeated offline on 16/8, 17/16, 32/16); periodic chain's part: decision 0069 item 5 rules that RR1 plus the reading of P0L6's restart files, each labelled with its build, suffices (no rerun) | **MET AS WRITTEN** (judgement for the reviewer): RR2 ended; 512 searches t = 40-360, found 0, all reason 4 after 2 iterations. Strong form at BOTH restart files RR2 has after its first crossing (decision 0075 item 8): t = 343.9 (RR2-F2, A-20261202-200938-c531c8c, grids 16/8 and 17/16) and t = 360 (RR2-F, A-20261202-142005-3900379): the offline repeat reproduces the run's search, start_scan + trapped_tol 0.05 ends at reason 8, every round sphere r = 0.01-0.3 about the centre has a positive expansion integral | nothing: waits only for the second review. No file before the crossing is needed (0075 item 8) |
-| (c) cause of the lag of the triaxial crossing named within the class | Newtonian controls (six spherical, re-read by the fresh reader, R5 HOLDS): the lateness is a resolution effect of the SOURCE scale (mesh), converging at about first order when particles and mesh are refined together (64.3 -> 27.6 at h_m = h_p; 29.0 -> 11.2 at h_m = h_p/2); at fixed mesh the particle spacing does not move it (N-P0 = NP); NM overshoots. GR: P0L (1 ppc) and P2p (8 ppc) differ in data sampling, particle spacing and (through deposit_adaptive) source scale at once; the direction "less late at 8 ppc" is supported by ONE pair (fresh reader R6). Batch 77: (i) P0K (cic, core-v0.13) equals P0L (cic, core-v0.6) to 3e-13, so the build carries nothing on this deck and P0C's mid-time lead over P0L is the cubic cloud's (question (vi) answered; RISKS 81 does not apply between v0.6 and v0.13 on cic decks); at the crossing pcs and cic fall in the same snapshot ((85.0, 87.5]). (ii) The continuum: 1.4763 rho_m (peak) and 1.4695 (cell centre r = 0.27) BOTH remove the box mean of psi_N (cosmo/ic/make_field.py:38-39, 117-119; run A-20261205-161711-036e9f1); reference named by the lead [JUDGEMENT, not yet read by a second agent]: A = 1.4763 at the peak, crunch 48.36-49.05; until accepted, latenesses against the continuum are the bracket over A and B (B = 1.4695, crunch 50.63-51.36): table below. (iii) WITHDRAWN (0089 item 4): the split of the lateness into "initial data" and "evolution" points and "the uniform spread's sawtooth carries about 13 points"; the "own slice" reference is named below with the other two carried as a bracket. (iv) The approved single test P2C-a (P2p's 8-ppc data on P0C's executable and deck) is entered (see the card table) | **NOT JUDGED** (0061 item 7; 0089 item 4: not judged, the second review not asked) | P2C-a (single job, priority 2); then, only after it is read, the deposit_ppc = 16 variant (0089 item 4); the second reader of the continuum reference (request to orch, batch 77) |
+| (c) cause of the lag of the triaxial crossing named within the class | Newtonian controls (six spherical, re-read by the fresh reader, R5 HOLDS): the lateness is a resolution effect of the SOURCE scale (mesh), converging at about first order when particles and mesh are refined together (64.3 -> 27.6 at h_m = h_p; 29.0 -> 11.2 at h_m = h_p/2); at fixed mesh the particle spacing does not move it (N-P0 = NP); NM overshoots. GR: P0L (1 ppc) and P2p (8 ppc) differ in data sampling, particle spacing and (through deposit_adaptive) source scale at once; the direction "less late at 8 ppc" is supported by ONE pair (fresh reader R6). Batch 77: (i) P0K (cic, core-v0.13) equals P0L (cic, core-v0.6) to 3e-13, so the build carries nothing on this deck and P0C's mid-time lead over P0L is the cubic cloud's (question (vi) answered; RISKS 81 does not apply between v0.6 and v0.13 on cic decks); at the crossing pcs and cic fall in the same snapshot ((85.0, 87.5]). (ii) The continuum reference is the density at the PEAK, 1.4763 rho_m (crunch 48.36-49.05; decision 0090 item 8, accepted, no second reader); the latenesses below are against it. (iii) WITHDRAWN (0089 item 4): the split of the lateness into "initial data" and "evolution" points and "the uniform spread's sawtooth carries about 13 points"; the "own slice" reference is named below with the other two carried as a bracket. (iv) Batch 78, P2C-a read to t = 45 (q0183): at 8 ppc the cubic cloud LAGS the linear one (8.5 code units at equal min J at t = 45, growing), at 1 ppc it LEADS (5.1 at t = 50): the cloud's effect changes sign with the particle count, and at 8 ppc it is already a quarter to a third of P2p's 25-32.5-unit lead over P0K at the crossing. Its crossing (continuation q0186) is what PC1 judges | **NOT JUDGED** (0061 item 7; 0089 item 4: not judged, the second review not asked) | q0186 (P2C-a's continuation to its crossing, one job, priority 2); then, only after it is read, the deposit_ppc = 16 variant (0089 item 4) |
 | (d) one triaxial phase-1 run to a found horizon with the bound met | RR1 on v0.10: horizon from 169.28; ratio outside the horizon at detection 0.514 (bound 0.1) | **NOT MET** | a member with a finer source: RR1 with the spread option and the cubic cloud (after q0165 is read and q0163 judged; about 1.1 card-hours), or S1L's data at 8 particles per root cell (P2p shows the spherical member at 8 ppc within about a tenth of the continuum; cost not estimated: P2p took 0.84 card-hours to t = 105); neither is queued (batch 68 enters nothing) |
 | (e) corrections | done in batch 31 | MET | |
 
-## Latenesses against the references (batch 77; decision 0089 item 4)
+## Latenesses against the references (batch 77; reference fixed by decision 0090 item 8 in batch 78)
 
 Probe-tau brackets of the first global J <= 0 (fresh reader R1, A-20261204-134023-d789d1d; P0K A-20261205-161116-f2ce0d8).
-Continuum (run A-20261205-161711-036e9f1): A = 1.4763 rho_m at the peak, crunch 48.36-49.05 (analytic or
-finite-difference divergence of the slice); B = 1.4695 rho_m at the cell centre nearest the peak, crunch 50.63-51.36.
-Named reference: A [JUDGEMENT, the lead's: the zero-mean psi_N is how the data were built and the only choice with box
-mean density rho_m; the central element and the probe sit at r = 0; B tends to A as h -> 0]. Until the orchestrator or a
-second reader accepts it, the bracket over A and B is the number to quote.
+The continuum reference is the density at the PEAK of the analytic profile, 1.4763 rho_m (box mean of psi_N removed, as
+the data were built), crunch 48.36-49.05 (analytic or finite-difference divergence of the slice; run
+A-20261205-161711-036e9f1); decision 0090 item 8 accepts it without a second reader. Every lateness is quoted against it.
+Named once, as such: the value at the CELL CENTRE nearest the peak (r = 0.27 on the 64^3 mesh) is 1.4695 rho_m (crunch
+50.63-51.36); it tends to the peak value as h^2 and is a property of the mesh, not a reference (against it P0L would be
+40.1-50.1 and P2p 0.0-6.9 per cent; same run).
 
-| member (ppc, cloud, build) | probe tau | vs continuum, bracket A and B | A alone | vs own slice: bracket of three |
-|---|---|---|---|---|
-| P0L (1, cic, v0.6) | (71.95, 76.00] | 40.1-57.1 | 46.7-57.1 | 18.0-33.7 |
-| P0K (1, cic, v0.13) = P0L to 3e-13 | (74.25, 75.18] | 44.6-55.4 | 51.4-55.4 | not computed (P0's slice: as P0L, 2.5-unit snapshots) |
-| P0C (1, pcs uniform, tracks-acf) | (74.49, 75.50] | 45.0-56.1 | 51.9-56.1 | 21.5-32.8 |
-| P0S (1, pcs shape, tracks-acf) | (67.18, 68.33] | 30.8-41.3 | 37.0-41.3 | 16.3-26.8 |
-| P2p (8, cic uniform, v0.10) | (51.39, 54.10] | 0.0-11.9 | 4.8-11.9 | 8.6-20.8 |
+| member (ppc, cloud, build) | probe tau | late against the continuum (peak, 1.4763) | vs own slice: bracket of three |
+|---|---|---|---|
+| P0L (1, cic, v0.6) | (71.95, 76.00] | 46.7-57.1 | 18.0-33.7 |
+| P0K (1, cic, v0.13) = P0L to 3e-13 | (74.25, 75.18] | 51.4-55.4 | not computed (P0's slice: as P0L, 2.5-unit snapshots) |
+| P0C (1, pcs uniform, tracks-acf) | (74.49, 75.50] | 51.9-56.1 | 21.5-32.8 |
+| P0S (1, pcs shape, tracks-acf) | (67.18, 68.33] | 37.0-41.3 | 16.3-26.8 |
+| P2p (8, cic uniform, v0.10) | (51.39, 54.10] | 4.8-11.9 | 8.6-20.8 |
+| P2C-a (8, pcs uniform, tracks-acf) | no crossing to t = 45 (cut at 46.99; q0186 continues it) | not yet (PC1' expects ~20-45) | not computed |
 
 "Own slice" (0089 item 4 (ii)): the named one is the LTB crunch of the r0 = 0.30 shell from the slice's METRIC (56.83 for
 P0's data; CHECK.md 2.2, reproduced to the printed digits by the derivation check), because it is the evolution of what
@@ -77,13 +80,29 @@ ppc", supported by ONE pair on two executables (batch 77: the build part of that
 units against 5.6-18.7).
 Not confirmed: (1) the continuum reference 48.3-49.1 (the reader's 50.6-50.9 from 1.4695 and a Richardson value of
 deposits); batch 77 shows both densities remove the box mean and differ in the evaluation point, and names A with its
-reason; the bracket stands until a second reader accepts it; (2) the split into "initial data" and "evolution" points
+reason; decision 0090 item 8 (batch 78) accepts A, the peak value, as the one reference (no bracket any more); (2) the split into "initial data" and "evolution" points
 (R3's 16-17, batch 75's 13 points of sawtooth): withdrawn; (3) that the P0S-P0C difference is evolution: the reader finds
 it consistent with the t = 0 source difference (1.4436 -> 1.4606 rho_m moves the as-started crunch by -7.4, the crossing
 by -7.2) [its JUDGEMENT; not tested]. Not done by the reader: an independent rebuild of the continuum profile (done in
 batch 77 by the lead, so it is not independent), LTB shell crunches, c_sph in the global J (CHECK.md 2.5; RISKS 74), card
 scatter of one member. Particle count is not separated from source scale (deposit_adaptive ties them): P2C-a and then the
 deposit_ppc = 16 variant do that. Condition (c) stays NOT JUDGED.
+
+### Item (c) after batch 78: the lateness against particles per root cell and against the cloud
+
+Shown [VERIFIED, one member each, runs named in the tables above]: (1) at one particle per root cell the build carries
+nothing (P0K = P0L to 3e-13, core-v0.6 and core-v0.13) and the cloud moves the mid-time collapse but hardly the crossing
+(P0K and P0C cross in the same snapshot, code (85.0, 87.5]; against the peak 51.4-55.4 and 51.9-56.1 per cent); the shape
+spread (P0S) moves the crossing by four snapshots (37.0-41.3); (2) with the linear cloud, eight particles per root cell
+make the member far less late (P2p 4.8-11.9 against P0L/P0K 46.7-57.1); (3) with the cubic cloud at eight particles per
+root cell the member LAGS its linear twin by 8.5 code units at t = 45 and the lag still grows (P2C-a against P2p), while at
+one particle the cubic cloud LEADS by up to 5.1: the cloud's effect on the timing changes sign between 1 and 8 ppc.
+Not shown: (i) P2C-a's crossing and lateness (q0186); (ii) why the sign changes (no run in which a cause could have
+failed; candidates in periodic_threshold/JOURNAL.md 2026-12-06 06:05, untested); (iii) particle count separated from the
+source scale (deposit_adaptive ties them: the deposit_ppc = 16 variant, not entered before P2C-a is read); (iv) a second
+member of any pair (card scatter of one member); (v) a builds-and-deck identity for v0.10 against tracks-acf on the pcs
+deck. So the statement "the lateness falls with particles per root cell" holds for the linear cloud (one pair) and is
+open for the cubic cloud until q0186 is read. Condition (c) stays NOT JUDGED.
 
 ## Every Newtonian control in both crossing measures (A-20261202-110046-9bb3966; risk 70 closed)
 
@@ -181,12 +200,15 @@ Give a verifier who made none of them, as artefacts and not as conclusions:
 Not yet (0089 item 4: the second review is not asked for): (a) has its outer leg of 0051 item 4 shown (DL) but not its
 inner leg, and stays as written (0075 item 8); (b) is met as written (RR2; strong form at t = 343.9 and 360, the two
 restart files after the crossing); (c) is not judged: the fresh reader has run (batch 76), its findings are answered in
-batch 77 (P0K read, continuum reference named with a bracket, the decomposition withdrawn), and the approved single test
-P2C-a is entered; its cause in GR is not named before P2C-a is read and the continuum reference is accepted; (d) is not
+batch 77 (P0K read, the decomposition withdrawn), the continuum reference is fixed (0090 item 8), P2C-a is read to t = 45
+(PC2 refuted; batch 78) and its continuation q0186 is entered; its cause in GR is not named before P2C-a's crossing is read; (d) is not
 met on v0.10 (0.514).
 
 ## Failed criteria and predictions that stay on record
 
+Batch 78: PC2 (P2C-a's min J below P2p's by 0-35 per cent at t = 10-40; measured 20-252 per cent ABOVE: refuted at every
+time; I carried the sign of the cloud's effect from 1 ppc to 8 ppc, and it reverses). The right-panel title of
+fig_p2c_compare.png (A-20261206-140412-4eab712) is cut at the edge (cosmetic, recorded, not rerun).
 Batch 77: PK1 (P0K within 5 per cent of P0C at t = 10-50; measured 4-70 per cent above P0C and equal to P0L to 3e-13:
 the cubic cloud, not the build, carries P0C's mid-time lead; I had argued that a wider cloud delays the collapse); CR2's
 clause "the data file's central particle agrees with the spline value to 1e-6" (5.2e-4: the masses were not formed
