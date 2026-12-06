@@ -328,8 +328,12 @@ def smooth_orbits(t_orbs: np.ndarray, y: np.ndarray, win_orbs: float = 3.0) -> n
     if w < 3:
         return y.copy()
     half = w // 2
-    padded = np.pad(y, (half, half), mode="edge")
-    return np.convolve(padded, np.ones(w, dtype=np.float64) / w, mode="valid")
+    n = len(y)
+    cs = np.concatenate(([0.0], np.cumsum(y, dtype=np.float64)))
+    idx = np.arange(n)
+    lo = np.maximum(0, idx - half)
+    hi = np.minimum(n, idx + half + 1)
+    return (cs[hi] - cs[lo]) / (hi - lo)
 
 
 def main():
@@ -584,7 +588,7 @@ def main():
                 rf"$Q={q_tex}$ radial $\dot{{J}}(r)$ ({', '.join(tag_parts)}, $\bar{{t}}={tmax:.0f}\,T_{{\rm orb}}$)",
                 fontsize=10.5, pad=5,
             )
-            ax_j.legend(loc="best", ncol=2, fontsize=7.6, frameon=False)
+            ax_j.legend(loc="lower left", ncol=2, fontsize=7.5, frameon=False)
         else:
             ax_j.text(0.5, 0.5, "Awaiting radprof.dat", transform=ax_j.transAxes, ha="center", va="center")
             ax_j.set_title(rf"$Q={q_tex}$ radial $\dot{{J}}(r)$", fontsize=10.5, pad=5)
@@ -610,20 +614,21 @@ def main():
 
         ax_d.axvline(1.0, color="grey", ls="--", lw=0.9, alpha=0.6)
         ax_d.axhline(1.0, color="grey", ls=":", lw=0.9, alpha=0.6)
+        ax_j.set_xscale("log")
+        ax_j.set_xlim(0.22, 9.0)
         ax_d.set_xscale("log")
         ax_d.set_xlim(0.22, 9.0)
         ax_d.set_xticks([0.3, 0.5, 1.0, 2.0, 4.0, 8.0])
         ax_d.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
         ax_d.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
+        ax_j.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
         ax_d.set_xlabel(r"$r / r_{\rm orb}$", labelpad=1)
         if col_idx == 0:
             ax_d.set_ylabel(r"$\dot{M}(r) / \dot{M}_0$")
         if ax_d.get_legend_handles_labels()[0]:
-            ax_d.legend(loc="best", ncol=2, fontsize=7.3, frameon=False)
-        ax_j.set_xscale("log")
-        ax_j.set_xlim(0.22, 9.0)
-        ax_j.set_xticks([0.3, 0.5, 1.0, 2.0, 4.0, 8.0])
-        ax_j.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
+            ymin_d, ymax_d = ax_d.get_ylim()
+            ax_d.set_ylim(ymin_d, ymax_d * 1.15)
+            ax_d.legend(loc="upper right", ncol=2, fontsize=7.3, frameon=False)
 
     out2 = fig_dir / "sink_study_radprof.png"
     fig2.savefig(out2, dpi=220)
