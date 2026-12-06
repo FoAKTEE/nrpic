@@ -1,0 +1,105 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261206-144941-06deacb",
+  "track": "E-stoch-inf",
+  "gate": "G3",
+  "kind": "scouting",
+  "purpose": "vacuum_slice_check check 3c rerun: K_0 shift from the mode file with the corrected second-difference symbol (E-20261206-144520-d919d9c had q^2 twice too large; it enters Psi and the curvature term only)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/E-stoch-inf/future/vacuum_slice_check/scripts/predict_k0.py",
+    "--out",
+    "$NRPIC_RUN_DIR",
+    "--fig",
+    "tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_predict_k0.png"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "06deacba57cd043cd1bc6b91306e82cd54e8b360",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/future/vacuum_slice_check"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "4ecebf731d27f37b4d1331eb07502c1ddb5c3e0d",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "46f4d1a5cb5180239b029f570da0fc00850783ac62633032515229acbcfe2487",
+    "machine_file_sha256": "99c5020ad64a5ea9746f76ab05fd313ec7b5e713b9a1415a0fa80da2f6035443",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/E-stoch-inf/future/vacuum_slice_check/scripts/predict_k0.py",
+      "role": "argv",
+      "sha256": "3fd8a7b541fc12fd9d0403b4d7c0b1e08d42772b827d30d6b262b9c94ed6a6e6",
+      "bytes": 6518,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_predict_k0.png",
+      "role": "argv",
+      "sha256": "8d852c80d7ab5c23e3f65ce6598c1b097e18fa72a8091d42ca49e383a2ba4a65",
+      "bytes": 45483,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261206-144941-06deacb",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-06T14:49:41Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 17.5749,
+    "gpu_hours_reserved": 3.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 745,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + 0088-rulings-after-batch-75.md"
+  }
+}
