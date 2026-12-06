@@ -82,6 +82,7 @@ TT2C = "tracks/E-stoch-inf/tt2/check/CHECK.md"             # second-agent check 
 FAMC = "tracks/E-stoch-inf/kick2/family_check/CHECK.md"     # second-agent check of the kick family (batch 65)
 F1KR = "tracks/E-stoch-inf/future/f1_kernel/README.md"      # radiation-era kernel (batch 64)
 C256 = "tracks/E-stoch-inf/future/round1/check256/CHECK.md"  # second agent's read of the 256^3 sign pair from its dumps (batch 76; decision 0089 item 3)
+BANDS = "tracks/E-stoch-inf/stage/BANDS.md"  # band rule of decision 0090 item 2 over every quoted deck family (batch 78)
 GAPS = "tracks/E-stoch-inf/repro/gaps/note/ledger_rows_gaps.csv"  # rows of the reproduction gaps (batch 59), each with its run
 
 # Definitions behind the rows of each section (verifier, weakest point 2): printed under each table.
@@ -432,6 +433,14 @@ ROWS = [
     ("Beyond the two papers", "256^3 sign pair: first face/generic class-shell where the odd power exceeds the even, |n|", "q", (C256, 44, "n2 = 553, \\|n\\| = 23.52", "23.5"), None, NONE),
     ("Beyond the two papers", "128^3 amplitude pair, like for like: first face/generic class-shell where the first-order part exceeds the second-order part, |n|", "q", (C256, 47, "A128 > B128 at \\|n\\| = 11.40", "11.4"), None, NONE),
     ("Beyond the two papers", "256^3 sign pair, low shells and axis/body classes: 128^3 first-order part over the 256^3 odd power, in power (U1, open)", "q", (C256, 62, "A128/O256 is 1.6 to 5 in power", "1.6 to 5"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pairs at s = 1 and 1/2: odd power at half over full amplitude, median over the 80 U1 class-shells", "q", (R1J, 325, "has median 1.027", "1.03"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pairs at s = 1 and 1/2: per-vector cosine of the two odd fields, median over U1", "q", (R1J, 335, "has median 0.9996 on U1", "0.9996"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pairs at s = 1 and 1/2: even power at half over full amplitude, the 15 class-shells |n|^2 <= 16", "q", (R1J, 333, "lies in 0.0623-0.0625", "0.0623 to 0.0625"), None, NONE),
+    ("Beyond the two papers", "256^3 sign pairs: odd over even power on U1, median", "q", (R1J, 340, "P(O)/P(E) median 1.7e-3", "1.7e-3"), None, NONE),
+    ("Constraints", "Band rule: largest band at which constraints or second-order quantities count as converged, in units of the Nyquist wave number", "q", (BANDS, 7, "band at 3/8 of the Nyquist wave number or below", "3/8"), None, NONE),
+    ("Constraints", "Truncation error of the evolution: largest constraint violation, of its terms, at 3/8 and 3/16 of the Nyquist wave number (core, decision 0090 item 2)", "q", (BANDS, 9, "is 8e-3 of the terms at 3/8 of Nyquist and 2e-4 at 3/16", "8e-3; 2e-4"), None, NONE),
+    ("Constraints", "Band of the papers' set-up and of the G2 runs at 256^3 (|n| <= 64), in units of the Nyquist wave number", "q", (BANDS, 36, "| 4096, 64 (1024, 32) | **0.50** |", "0.50"), None, NONE),
+    ("Constraints", "Band of the tail runs at 128^3 (|n| <= 32), in units of the Nyquist wave number", "q", (BANDS, 26, "| 1024, 32 | **0.50** |", "0.50"), None, NONE),
     ("Beyond the two papers", "Induced-wave kernel: monochromatic case against its closed form", "q", (F1KR, 45, "to 5.6e-13", "5.6e-13"), None, NONE),
     ("Beyond the two papers", "Induced-wave kernel: fraction of the induced spectrum a 256^3 box holds, k = 1 and k = 64", "q", (F1KR, 96, "0.79, 0.78", "0.79 to 0.24"), None, NONE),
     ("Beyond the two papers", "Hybrid non-Gaussian term at the G3 f_NL: change of Omega_GW at its peak", "q", (F1KR, 127, "Omega by 7.9e-4", "7.9e-4"), None, NONE),

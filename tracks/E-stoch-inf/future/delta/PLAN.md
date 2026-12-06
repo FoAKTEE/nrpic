@@ -1,6 +1,6 @@
 # Track E on NCSA Delta: run lists of programs P1 and P4
 
-Lead of E, batch 75 (2026-12-04). Decision 0087; `HANDOFF-DELTA.md` sections 6 and 7 (port tests D1-D10, production
+Lead of E, batch 75 (2026-12-04); band rule applied in batch 78 (2026-12-06, decision 0090 item 2: P1-128 became P1-192). Decision 0087; `HANDOFF-DELTA.md` sections 6 and 7 (port tests D1-D10, production
 order: step 2 is P1, step 3 is P4); programs from `coord/PLAN-cluster-stochastic-inflation.md` section 4. **Nothing
 here has been run on Delta.** Every cost below is a measurement on `anta`'s A100 80 GB with its run id, or is labelled
 [ESTIMATE]; Delta's own seconds per cycle come from port test D10 and rescale the card-hours. Predictions for every set:
@@ -26,7 +26,8 @@ here has been run on Delta.** Every cost below is a measurement on `anta`'s A100
 
 | Mesh | Peak card memory (fit) | One A100 40 GB | One A40 48 GB | One H200 141 GB | Note |
 |---|---|---|---|---|---|
-| 128^3 | 3.3 GiB | yes | yes | yes | P1-128, P4 |
+| 128^3 | 3.3 GiB | yes | yes | yes | P4 |
+| 192^3 | 8.6 GiB (8851 MiB measured) | yes | yes | yes | P1-192 (batch 78, band rule) |
 | 256^3 | 18.8 GiB (19243 MiB measured) | yes | yes | yes | P1-256 |
 | 320^3 | 35.8 GiB | yes, barely (largest: about 325^3) | yes | yes | |
 | 384^3 | 61.1 GiB | no | no | yes | or two A100 with MPI (core-v0.14) |
@@ -43,6 +44,14 @@ until core makes that option run on several ranks (a distributed Fourier solve),
 
 ## 3. Program P1: the size of the second-order ambiguity (findings F1 and F2)
 
+**Band rule (decision 0090 item 2; amended batch 78, JOURNAL.md entry 4).** P1 quotes constraints (the box-mean
+momentum constraint) and second-order quantities (kick-member differences, the even TT part), so every P1 member ends
+its band at 3/8 of Nyquist or below (|n| <= 3N/16). The band |n| <= 32 is 0.50 of Nyquist at 128^3 (out), 0.333 at
+192^3 and 0.25 at 256^3 (in). The 128^3 set of batch 75 is therefore replaced by a 192^3 set with the same seeds,
+signs, draws, kicks and band; P1-256 is unchanged. Rejected: 128^3 with |n| <= 24 (no same-band pair with P1-256 or
+G3) and 180^3 (0.356; never run, cost and memory unmeasured). Stage table of every band this track has quoted:
+`stage/BANDS.md`.
+
 Common to every member: deck `inputs/p1_base.athinput` (the G3 inflection deck of Track E, `noise_level = 0`, geodesic
 slicing, no restart output; `noise_draws = independent` in the deck so that a fresh start accepts the key; `con_signed
 = true`); band nmax2 = 1024 (|n| <= 32) with `usr/inputs/modes_usr_n1024.txt`; dumps at t = 0 and tlim =
@@ -53,8 +62,8 @@ first seeds, so the one-draw k-free twins exist in G3 and in kick2/dn_pairs).
 
 | Set | Members | Seeds i | Signs | Draws | Kick member | Card memory | Card-hours a member (anta) | Lists (one job each) | Wall a job (anta speed) | Disk a member | Disk set | Card-hours set |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P1-128-one | 96 | 0-15 | +1, -1 | pair (paper B's printed form) | k, time, pi | 3.3 GiB (+ < 0.2 GiB kick arrays) [ESTIMATE] | 0.038 (0.0351 + 8 per cent) | `p1_128_one.list` | 3.6 h | 0.57 GB (2 dumps x 17 x 16.8 MB) | 55 GB | 3.6 |
-| P1-128-two | 96 | 0-15 | +1, -1 | independent | k, time, pi | same | 0.038 | `p1_128_two.list` | 3.6 h | 0.57 GB | 55 GB | 3.6 |
+| P1-192-one | 96 | 0-15 | +1, -1 | pair (paper B's printed form) | k, time, pi | 8.6 GiB (8851 MiB measured, 192^3 G3 member) + kick arrays [ESTIMATE] | 0.189 (0.175 + 8 per cent; q0153 0.70 for four, E-20261202-133728-43736bf) | `p1_192_one_a.list`, `p1_192_one_b.list` (48 each) | 9.1 h each | 1.93 GB (2 dumps x 17 x 56.6 MB) | 185 GB | 18.1 |
+| P1-192-two | 96 | 0-15 | +1, -1 | independent | k, time, pi | same | 0.189 | `p1_192_two_a.list`, `p1_192_two_b.list` (48 each) | 9.1 h each | 1.93 GB | 185 GB | 18.1 |
 | P1-256-one | 16 | 0-3 | +1, -1 | pair | k, time | 18.8 GiB + up to 2 GiB [ESTIMATE] | 0.58 (0.537 + 8 per cent) | `p1_256_one.list` | 9.3 h | 4.57 GB (2 x 17 x 134 MB) | 73 GB | 9.3 |
 | P1-256-two | 16 | 0-3 | +1, -1 | independent | k, time | same | 0.58 | `p1_256_two.list` | 9.3 h | 4.57 GB | 73 GB | 9.3 |
 | P1-512 | 4 | 0 | +1, -1 | pair, independent | k | 143 GiB + kick arrays | about 9 a member on one card-equivalent (N^4 from 0.537) [ESTIMATE] | not written | - | 18.3 GB a dump | - | about 36 [ESTIMATE] |
@@ -63,9 +72,10 @@ P1-512 is **not runnable** (section 2). A substitute that runs after core-v0.14 
 first-order kick (no `noise_kick_consistent`) on four A100 of one node with `box_sums = ordered`; it serves F1 (net
 momentum at the papers' band) but not F2. Not listed until core-v0.14 is released and D9 holds.
 
-Runnable P1 in total: 224 members, 25.8 card-hours at anta's speed, 256 GB, every member below 22 GiB on the card.
-Why 256^3 drops `pi`: decision 0076 item 2 (`pi` corresponds to no slicing; it stays in the 128^3 set as the bracket
-member).
+Runnable P1 in total: 224 members, 54.9 card-hours at anta's speed (25.8 before the band rule), 0.52 TB (0.26 TB
+before), every member below 22 GiB on the card. Why 256^3 drops `pi`: decision 0076 item 2 (`pi` corresponds to no
+slicing; it stays in the 192^3 set as the bracket member). Smoke test of one changed line (tKp000 of
+`p1_192_two_a.list`, 192^3, two cycles, release processor build): JOURNAL.md entry 4.
 
 ## 4. Program P4: tails of zeta at 10^4 boxes
 
@@ -73,7 +83,12 @@ member).
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | P4 | 10080 (5040 sign pairs) | 0-5039 | +1, -1 | `inputs/p4_base.athinput`: the G3 deck, one draw per pair and first-order kicks as G3, band nmax2 = 1024, dumps at t = 0 and tlim with phi, Pi, chi, K, alpha | 3.3 GiB | 0.0351 | `p4_00.list` .. `p4_29.list`, 336 members each | 11.8 h | 0.168 GB | 1.69 TB | 354 |
 
-Seeds 0-143 repeat G3's 288 boxes (run on release core-v0.7 at anta): a recorded, not blocking, comparison per pair
+Band (decision 0090 item 2): |n| <= 32 is 0.50 of Nyquist at 128^3, above the 3/8 of the rule, but P4 quotes only
+one-point statistics of zeta from the local delta-N map of (phi, Pi) and writes no constraint field
+(`dump_constraints=false`), so the rule as written does not touch it; the list headers say so. Qualifier: the band top
+24 < |n| <= 32 carries a first-order discretisation error that already shows in (V) (box variance/lattice sum - 1:
+2.713e-3 at 128^3, 2.162e-3 at 160^3; stage/G3/EVIDENCE.md line 19); a (T) detection by P4 is checked on a 192^3
+subset before it is called physics (JOURNAL.md entry 4). Seeds 0-143 repeat G3's 288 boxes (run on release core-v0.7 at anta): a recorded, not blocking, comparison per pair
 (machine and release differ; port test D3 says how such differences are judged). The tail statement stays the G3
 statement (T) at about 35 times the boxes; the variance (V) is not part of P4 (G3 OPEN.md: its mesh dependence first).
 Five dump variables are what the zeta table map and the health check read (`g3/read_pilot.py` reads phi, Pi, chi, K);
@@ -93,13 +108,14 @@ Reading: about 30 s a member on one core, about 85 core-hours for 10080 members,
 - Commands, on Delta, from the clone root ROOT, after the port tests named in section 6 hold [TO VERIFY there]:
 
       python3 tracks/E-stoch-inf/future/delta/gen_lists.py scratch/E-stoch-inf/delta_lists --root "$ROOT"
-      harness/bin/nrpic-queue add --label E-p1-128-one --priority 5 -- --kind production --gate G3 --launcher batch \
-        --list scratch/E-stoch-inf/delta_lists/p1_128_one.list --exe <Delta card build of the release> \
-        --gpu-hours 5 --wall 08:00:00 --package tracks/E-stoch-inf/future/delta \
-        --preregistered tracks/E-stoch-inf/future/delta/JOURNAL.md#entry-2 \
-        --purpose "P1-128 one draw (future/delta/PLAN.md section 3)"
+      harness/bin/nrpic-queue add --label E-p1-192-one-a --priority 5 -- --kind production --gate G3 --launcher batch \
+        --list scratch/E-stoch-inf/delta_lists/p1_192_one_a.list --exe <Delta card build of the release> \
+        --gpu-hours 11 --wall 20:00:00 --package tracks/E-stoch-inf/future/delta \
+        --preregistered tracks/E-stoch-inf/future/delta/JOURNAL.md#entry-4 \
+        --purpose "P1-192 one draw, seeds 0-7 (future/delta/PLAN.md section 3)"
 
-  and likewise `p1_128_two` (5 card-hours, 08:00:00), `p1_256_one` and `p1_256_two` (12 card-hours, 20:00:00 each),
+  and likewise `p1_192_one_b`, `p1_192_two_a`, `p1_192_two_b` (11 card-hours, 20:00:00 each; 2 x the anta estimate
+  of 9.1 h until D10), `p1_256_one` and `p1_256_two` (12 card-hours, 20:00:00 each),
   `p4_NN` (14 card-hours, 24:00:00 each). The lists must be written on Delta (`--root`), because AthenaK opens the
   mode file by the path it is given; the decks carry anta's path and every list line overrides it.
 
@@ -108,8 +124,8 @@ Reading: about 30 s a member on one core, about 85 core-hours for 10080 members,
 1. Port tests D1, D2, D4, D5, D6(a) and D8 for the noise_draws and kick_family card lists (handoff section 6); D10
    gives seconds per cycle of this deck at 128^3 and 256^3 on an A100 40 GB (rescale the card-hours above).
 2. `smoke_p1.sh` again with Delta's processor build (expected: the same rc, names and byte relations; not the same
-   bytes as anta), and ONE P1-128 member on a Delta card with its memory footer (prediction: 3.3-3.6 GiB).
-3. P1-128 (two lists), read; then P1-256 (two lists), read; then P4 in lists of 336.
+   bytes as anta), and ONE P1-192 member on a Delta card with its memory footer (prediction: 8.6-9.5 GiB).
+3. P1-192 (four lists of 48), read; then P1-256 (two lists), read; then P4 in lists of 336.
 4. Owed before a note quotes P1: the second reader of kb's novelty search (decision 0086 item 4) and the second-agent
    check of `sf_tt2_mean` (CLAUDE.md, core-v0.13); before P4 is quoted: nothing new (the readers are G3's, verified).
 5. Owed by Track E to core before a 512^3 member rests on v0.14: the independent byte check of one G3 deck on four
@@ -128,6 +144,6 @@ Reading: about 30 s a member on one core, about 85 core-hours for 10080 members,
 
 ## 8. Which planned members need more than 38 GB on the card
 
-None of P1-128, P1-256 or P4 (largest 18.8 GiB measured, up to about 21 GiB with the consistent kick's arrays
+None of P1-192, P1-256 or P4 (largest 18.8 GiB measured, up to about 21 GiB with the consistent kick's arrays
 [ESTIMATE]). Above 38 GB: every 384^3 box (61 GiB) and every 512^3 box (143 GiB: P1-512, P2, P3), which no single
 Delta card holds at 512^3.

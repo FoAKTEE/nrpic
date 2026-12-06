@@ -345,7 +345,7 @@ dumps at t = 10.437508874065651, cycle 1702 (names and times checked in the read
   spacing of doubles is 2.2e-16 above 1 and 1.1e-16 below), so a rounding bias of g_ij = delta_ij + h_ij, alpha, chi
   follows the sign pattern of the first-order field and not its amplitude; flipping s flips the pattern (an odd part),
   halving s keeps it (R_O = 1, cosine 1), and the 128^3 amplitude pair (both s > 0) carries it as 4b - b = 3b with a
-  positive sign, as A128 does. Its level, O per vector about 1e-33 (a per-cell field of order 1e-13 in real space,
+  positive sign, as A128 does. Its level, O per vector about 1e-33 (summed over the shells a real-space field of order 1e-14 to 1e-13,
   some hundred ulp after 1702 cycles), is that of accumulated rounding. Not named as the cause.
 - The single processor run that locates it (not run; prediction to be written before it runs): one registered list at
   32^3 on the release processor build (the usr256_pair deck reduced to 32^3, nmax2 = 36), six members s = +-1, +-1/2,
