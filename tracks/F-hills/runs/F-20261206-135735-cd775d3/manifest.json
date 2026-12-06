@@ -1,0 +1,99 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "F-20261206-135735-cd775d3",
+  "track": "F-hills",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "b76_pair80 --check30: reader test (prediction R78-0, JOURNAL batch 78): b76_pair80.py's own difference code on the 30-M data must reproduce every number of b75_pair12.json (F-20261204-114833-4a5537b)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/F-hills/stage/review_wave3/b76_pair80.py",
+    "--out",
+    "$NRPIC_RUN_DIR",
+    "--check30",
+    "/data/haiyangw/nrpic/scratch/F-hills/F-20261204-114833-4a5537b/b75_pair12.json"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "cd775d39ff9675b00d6cb0be12256ce217914fc3",
+    "branch": "track/F-hills",
+    "dirty": false,
+    "merge_base_main": "4ecebf731d27f37b4d1331eb07502c1ddb5c3e0d",
+    "worktree": "wt/F-hills"
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "46f4d1a5cb5180239b029f570da0fc00850783ac62633032515229acbcfe2487",
+    "machine_file_sha256": "99c5020ad64a5ea9746f76ab05fd313ec7b5e713b9a1415a0fa80da2f6035443",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/F-hills/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/F-hills/stage/review_wave3/b76_pair80.py",
+      "role": "argv",
+      "sha256": "e1075ded91524c8a6277457fad6a36cf4c784d2493035df4a097113355c79b7c",
+      "bytes": 19987,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/F-hills/F-20261204-114833-4a5537b/b75_pair12.json",
+      "role": "argv",
+      "sha256": "dc0e4ee4071c31f9a6e2ce5e9a6fd2cb2cc6baac0b446b1ae5ef3ac8e9ce6e09",
+      "bytes": 12408,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/F-hills/F-20261206-135735-cd775d3",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-06T13:57:42Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 70.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 53.7442,
+    "gpu_hours_reserved": 11.8,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 321,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + 0088-rulings-after-batch-75.md"
+  }
+}
