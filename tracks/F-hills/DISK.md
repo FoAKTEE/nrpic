@@ -141,3 +141,14 @@ Nothing deleted. Added or reserved:
 | q0178 F-clump-alone-m2 (clump alone, 0-1600 M) | at dispatch | newest 3 | 0.97 GB per restart file: below 0.01 TB (P76-3e) |
 | clump-alone smoke test (processors) | F-20261204-133725-31ae175 | two restart files (t = 0, 1 M) | 1.95 GB (15 files hashed) |
 Below 0.02 TB in all; scratch/F-hills about 2635 GiB (batch 75's estimate plus these; not measured).
+
+## Batch 78 update (2026-12-06 14:10 UTC; two chains closed, three readings)
+
+Nothing deleted. Closed by `nrpic-run finish` (every byte hashed):
+| entry | run | outputs hashed | restart files left |
+|---|---|---:|---|
+| q0177 F-m24r12-to80 | F-20261204-133539-46cbefe | 14.50 GB (120 files) | hills.00031-00033.rst (00033 at t = 80 M), 4.78-4.89 GB each |
+| q0178 F-clump-alone-m2 | F-20261204-135740-5868ebb | 3.27 GB (183 files) | clump.00014-00016.rst (+ .prt), 0.97 GB each; 00016 at t = 1600 M |
+Readings F-20261206-135735-cd775d3, -135821-3a00e1e, -140026-c8fccae, -140219-ac12539: below 1 MB each.
+scratch/F-hills about 2650 GiB (batch 76's estimate plus 17.8 GB; not measured). /data had 3047 GiB free
+at 13:54 UTC. Nothing entered by this session.

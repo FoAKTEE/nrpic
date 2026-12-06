@@ -615,3 +615,28 @@ the lead from artefacts:
   tested: alpha_probe may sample a cell centre rather than r = 0 [TO VERIFY]), and the profile's end radius equals rbar_s (8.94 M). fig_clump.png read.
 - Verdicts: P76-3a MET. P76-1, P76-2 and P76-3 wait for q0177 and q0178.
 - G0 and G1 are signed. G2 is not complete (EVIDENCE.md, OPEN.md, PLAN section 11).
+
+## Batch 78 (2026-12-06, lead session; no helper packages)
+
+No helper package finished since batch 76. Checked by the lead from artefacts, not from earlier text:
+- New reader `stage/review_wave3/b76_pair80.py` (from b75_pair12.py, which is kept unchanged). Before use
+  it was run on the 30-M data alone and compared number by number with b75_pair12.json of
+  F-20261204-114833-4a5537b: 169 numbers, max difference 0.0 (F-20261206-135735-cd775d3, R78-0 met).
+- The join of q0162 (0-30 M) and q0177 (30-80 M): 61464 tracker samples, largest gap one step (1.30e-3 M),
+  none across the join; the live tracker file of q0177 holds only the last segment (32 rows), the rest
+  comes from `trk_keep/` copies, as for every chain on core-v0.5. bin_m16's first minimum, recomputed
+  from its trackers cut at 80 M, repeats the quoted 73.9 M and 3.120 M (73.906 M, 3.1199 M).
+- P76-1 judged on the m/24 tracker times as written, and on bin_m16's tracker times as b75 did: the
+  maxima agree to 2e-4 deg and 2e-9 M. Figures fig_b76_pair80.png and fig_b76_cost.png read.
+- The clump-alone reading: read_clump.py as written (F-20261206-135821-3a00e1e) and a judge script
+  b78_clump.py (F-20261206-140026-c8fccae) that recomputes the r10 slope from the same radii (difference
+  0.0) and evaluates every sub-clause of P76-3b..e. fig_clump.png and fig_b78_clump.png read.
+- A defect of my own, recorded: P76-3b and P76-3d were written without reading docs/TESTLOG.md, which
+  already records a core oscillation of this very model (y_c 0.819, 1e4 particles, compensated filter)
+  that saturates at a lapse half-swing of 0.015-0.022 after 500 M. The run repeats it (0.018-0.023 at
+  400-1000 M). The lapse band of P76-3b (0.80-0.82) and the expectation of P76-3d were therefore wrong
+  beforehand; the clauses are judged as written all the same.
+- Verdicts (JOURNAL batch 78): R78-0 MET; P76-1 HOLDS in all four clauses (expectation bands refuted);
+  P76-2 HELD (card-hour and tree bands missed low); P76-3b FAILED (lapse clause), P76-3c FAILED, C8
+  FAILED by P76-3d, P76-3e HELD.
+- G0 and G1 are signed. G2 is not complete (EVIDENCE.md, OPEN.md, PLAN section 12).

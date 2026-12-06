@@ -292,3 +292,17 @@ What G2 still lacks, item by item: OPEN.md sections 1-3. In order: (1) read q017
 C7 and the shape of G2); (2) read q0178 against P76-3; then the 1e5-particle member (about 1-2 card-hours,
 fits the 3.18 free if q0177 ends below its cap) if C8 is undecided; (3) C9 first clump passage, the gauge
 leg and the M/4 clump member do not fit the allotment beside them; (4) the package items without cards.
+
+## 12. State after batch 78 (2026-12-06 14:30 UTC, lead), written after the readings it reports
+
+- q0177 (the 80-M member, F-20261204-133539-46cbefe, 9.20 card-hours) read by b76_pair80.py
+  (F-20261206-140219-ac12539; the reader reproduces the 30-M reading exactly, F-20261206-135735-cd775d3):
+  **P76-1 holds in all four clauses** (4.144 deg, 0.0822 M, dt -0.043 M, depth -0.082 M against 5 deg,
+  0.15 M, 2 M, 0.15 M); P76-2 held. m/16 is admissible for the pair to 80 M; C7 is judged on the m/16
+  family and is stated to 80 M; the passage's pericentre about M lies beyond it (EVIDENCE, C7 row).
+- q0178 (the clump alone, F-20261204-135740-5868ebb, 0.73 card-hours) read by read_clump.py and
+  b78_clump.py (F-20261206-135821-3a00e1e, F-20261206-140026-c8fccae): **C8 FAILED by its rule** (t_relax
+  1259 M, 2-sigma 800-2954 M against 16000 M); C4 met as a run; the profile changes within one passage
+  time (the core oscillation of this model, on record in docs/TESTLOG.md).
+- Budget: 62.94 used, 0 reserved, 7.06 free of 70. Nothing entered: the rule calls for the 1e5 member
+  only when C8 is UNDECIDED. What could follow, and the rulings asked: OPEN.md section 1.

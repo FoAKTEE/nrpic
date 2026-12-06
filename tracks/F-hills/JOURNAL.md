@@ -2988,3 +2988,18 @@ agree on (decision 0059 item 3(b): the difference as the error, the time up to w
   passage mesh (m/24 passage, more than 25 card-hours per 100 M and more than one 80-GB card by the
   measured 26.3 MiB per slot) or a passage whose encounter falls inside the admissible time (PHASE_PLAN
   options: a later or wider start). Neither fits the 7.06 card-hours left.
+
+### Close of batch 78 (14:30 UTC)
+
+- Established: P76-1 = P60-1 holds as written: m/16 is admissible for the pair to 80 M (m/24 at 1.2 m,
+  4.14 deg and 0.082 M; F-20261206-140219-ac12539); C7 judged on the m/16 family is stated to 80 M and is
+  not met for the passage's encounter with M. The clump alone runs to 1600 M on core-v0.13 (C4 met as a
+  run) but fails C8 by its rule (t_relax 1259 M; F-20261206-140026-c8fccae).
+- Failed predictions: P76-3b (lapse clause), P76-3c, C8 by P76-3d; expectation bands of P76-1 (all four),
+  P76-3d and P76-2 (card-hours, tree). Failed runs: none. Defect of my own: P76-3 written without the
+  TESTLOG record of the model (R38).
+- Written: b76_pair80.py, b78_clump.py; stage/G2 EVIDENCE, OPEN, CHECKLIST, PLAN section 12; REVIEW-wave3,
+  DISK, RISKS, STATUS, HANDOFF; outbox b78-c7-c8-read; three notices acknowledged.
+  `nrpic-stage verify F-hills G2 --no-rerun`: PASS (0 failed checks).
+- Card-hours: none used by this session (the two closed runs used 9.20 and 0.73 under batch 76's entries);
+  G2 62.94 of 70, 7.06 free. Processors: 1 core for minutes. Nothing entered; no local run left writing.
