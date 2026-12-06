@@ -1,4 +1,50 @@
-# G3 of C-sidm: what is still lacking, item by item (batch 77, 2026-12-05)
+# G3 of C-sidm: what is still lacking, item by item (batch 78, 2026-12-06; batch 77 below)
+
+## Batch 78: the collapse time against particles per cell on mesh A (scope 0h, criterion C-PPC)
+
+Decision 0090 item 9: G3 goes to review when q0181 (N/4) and q0182 (N/2) are read, with the table of the
+collapse time at N/8, N/4, N/2 and the verdict on the law written before the runs; the series N to 4N on Delta
+extends it and is not its condition. Member: b = 0.1, Z(0) = 0.56 (past the binding-energy maximum 0.5404),
+kicked 1 per cent inward, mesh A (M/8), release card build core-v0.10, finder ntheta 33, lmax 32 every 2 M.
+
+| Member | N | t_c / M (alpha_min = 0.3) | t_H / M (H1) | t_H - t_c | Run | Reader |
+|---|---:|---:|---:|---:|---|---|
+| N/8 | 125000 | 278.61 | 288.0 | 9.39 | C-20261202-165348-9a5f815 (q0164) | C-20261206-140312-6d89973 |
+| N/4 | 250000 | 300.54 | 310.0 | 9.46 | C-20261205-162439-c71aa28 (q0181) | C-20261206-140312-6d89973 |
+| N/2 | 500000 | none to 783 M (PARTIAL; tlim 800 M) | none in 392 searches | - | C-20261205-162440-7a2af1e (q0182, continuing as q0185) | C-20261206-140312-6d89973 (partial) |
+| N, seed 1 | 1000000 | none to 600 M | none in 600 searches | - | C-20261128-140309-671b7ff | C-20261206-140312-6d89973 |
+| N, seed 2 | 1000000 | none to 600 M | none in 300 searches | - | C-20261201-222241-029f6b3 | C-20261206-140312-6d89973 |
+
+Verdict on L1 as written before the runs (scope 0h; JOURNAL 2026-12-05T16:13Z prediction PPC.L1, outcome
+2026-12-06T14:04Z): **L1 REFUTED** by its first clause, t_c(N/4) = 300.54 M < 385.8 M. L1 fitted through N/8 and
+N/4 (b = 31.6 M) puts t_c(N/2) at 322.5 M and t_c(N) at 344.4 M, against N/2 holding to 783 M (partial) and N
+holding 600 M in two seeds. "t_c grows with particles per cell" holds (N/4 21.9 M after N/8). The equal-steps
+clause cannot be read (N/2 has no t_c). What the table shows instead [JUDGEMENT]: N/8 and N/4 collapse in the
+first compression of the radial oscillation (both before 310 M); N/2 and N survive it; N/2 enters a second,
+deeper compression near tlim (central-lapse block mean -0.021 at 770 M, below its first minimum -0.012).
+Horizon of N/4 at t_H + 100 = 410 M: in-run 0.99951 (ntheta 33, lmax 32); offline C-20261206-140233-9bfe1fb (see
+JOURNAL outcome OF56N4). Figure: note `fig_g3_ppc` (central-lapse block means; t_c against N with L1's lines).
+
+What the package still lacks for the review of decision 0090 item 9:
+1. N/2 to 800 M: q0185 (continuation of q0182 from cc.00081.rst, one segment, about 0.2 card-hours, waiting in
+   the queue); then close q0182 (`nrpic-run finish C-20261205-162440-7a2af1e`), rerun g3a_read.py and cd_read.py
+   with the label G3A-56-N2 (not PARTIAL), judge PPC.2 and L1's third clause, offline horizon at t_H + 100 if it
+   collapses, and rerun the note figure (common.RUNS["g3_read"] to the new reader run).
+2. The stage files the harness asks for: CHECKLIST.md (`nrpic-stage collect C-sidm G3`), EVIDENCE.md and
+   STAGE_REPORT.md (`report`), `verify` on the committed tip. None exists yet for G3.
+3. An independent check of the table (decision 0009: a result that matters is checked by a second agent given
+   the artefacts): the five histories and status files, g3a_read.py, and the law's numbers of scope 0h.
+4. The note section `sec:g3` (written this session, figure and ledger table from a registered run) recompiled
+   after item 1.
+Not conditions (0090 item 9): the Delta series (`longruns/lists/delta_ppc.list`), F4, K2-K4, S5, B1(c).
+
+## Card-hours after batch 78
+
+`nrpic-run budget` 14:10Z: G3 used 37.96 (q0181 closed: 1.9294 over 3 jobs), reserved 2.95 (q0182, three
+segments of 50 min run, not closed), left 39.09. q0185 adds about 0.2.
+
+# Batch 77 state (kept)
+
 
 Scope: `scope/SCOPE_G3.md` (sections 0, 0b, 0c, 5) after the independent review
 (`g3/scope_review/SCOPE_REVIEW.md`) and rulings 0048, 0056, 0057, 0059, 0064. Allotment: 80

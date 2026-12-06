@@ -97,6 +97,9 @@ RUNS = {
     "g2_b324e1": "C-20261126-130519-1a79a66",        # y0 0.324 kicked in, N 1e6, M/8, shift_eta 1
     "g2_b344n5": "C-20261122-220118-ab099ac",        # y0 0.344 kicked in, N 1e5, M/8 (A344s1i)
     "g2_b324n5": "C-20261123-221955-a773578",        # y0 0.324 kicked in, N 1e5, M/8 (A324s1i)
+    # ---- gate G3 (decision 0082 item 1(a); scope 0h): t_c of the b = 0.1 member 0.56 on mesh A
+    # against N; the reader run of batch 78 (N/8, N/4, N/2 PARTIAL to 783 M, N seeds 1 and 2) ----
+    "g3_read": "C-20261206-140312-6d89973",          # g3a_read.py, JOURNAL 2026-12-06T14:04Z
 }
 
 # cluster runs: case name -> run key
