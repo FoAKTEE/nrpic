@@ -266,3 +266,25 @@ a factor 1.2.
 **Check 1 strict count (rerun E-20261206-145019-e5f47db):** the odd power with n^2 > 64 is
 0.99592 at t = 1.80 (both amplitudes); 0.974 at t = 0 (rounding), 0.988, 0.999, 0.984 at the
 later dumps.
+
+## Entry 4, 2026-12-06 14:53 UTC (date): core's tests and journal read; comparison
+
+Read only now: sections 7 to 13 of `vacuum_slice.md` and core's
+`JOURNAL-vacuum-slice.md` entries 2 and 4 (origin/core/vacuum-slice). Supplement run
+E-20261206-145159-34a6c28 (`fig/fig_ladder_read.png`, looked at): the code's records of
+core's fixed-band ladder read with my own reader give max <|M|/[M]> over 0.2 <= t <= 3 of
+0.1703, 8.120e-3, 1.882e-4 at 16, 32, 64 cells (factors 20.98, 43.14): core's numbers.
+
+Comparison (details in `CHECK.md`): every number core quotes for the three checks that I
+re-measured agrees with mine to the digits quoted (H rms before/after the solve, the box mean
+-3.708e-7, the remainders 0.406/0.411/0.0109/0.0044, the K_0 shifts -3.766e-7, -3.805e-7,
+-6.0125e-6, the ratio 15.97, the cause numbers at t ~ 1.8). Differences: (i) core's
+displacement rule for delta K (section 3) has the wrong sign of k^2/a^2 (my run
+E-20261206-145001-17d475d; core's section 9 says it was tested by no run); (ii) after ultra
+slow roll the odd part is third order (core reports only that the even part dominates at
+t = 3.2); (iii) with two draws the remainder is mostly Nyquist corners. Core's T2 agrees with
+my statement that the code's diagnostic is reproduced to 3e-13 by an independent evaluation.
+
+Not done by me: section 5's second-order freedom, T3 order of the solution, T4 evolutions,
+T5 to T7, section 13, several ranks or fields, the tensor example, a card. Nothing was run on
+a card (0 card-hours). No local run is left writing into the worktree.
