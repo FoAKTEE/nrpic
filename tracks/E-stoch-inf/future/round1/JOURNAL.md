@@ -290,7 +290,7 @@ as written; this entry is the wording any later text uses):
 Also corrected (CHECK.md section 4 item 5): E-20261204-120607-ee229ba recomputed (c) and (d) from pair256.json, not
 from the dumps; check256 is the first recomputation of all four from the dumps.
 
-## entry-11 (2026-12-06 14:05 UTC, lead of E, batch 78): q0179 and q0180 ended; the four-member reader u1read.py and its test (before any read)
+## entry-11 (2026-12-06 13:57 UTC (date), lead of E, batch 78): q0179 and q0180 ended; the four-member reader u1read.py and its test (before any read)
 
 - q0179 E-f1-half256p: job 6252, run E-20261205-161035-ef2ab3d; q0180 E-f1-half256m: job 6253, run
   E-20261205-161037-c720b39. batch.list.status: `rc=0` for both (09:12:10 and 09:44:31 PST 2026-12-05); five lean dumps
