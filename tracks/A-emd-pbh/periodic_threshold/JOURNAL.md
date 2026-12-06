@@ -2776,3 +2776,42 @@ What this reading judges, unchanged from 2026-12-05 08:21 (PC2) and 08:59 (PC1 o
 - PC1 cannot be judged: the job stopped at t = 46.99, before its window (52.5, 62.5]. One clause CAN fail now: if
   P2C-a's first J <= 0 lies at or before t = 45 (an earlier crossing than PC1's window, which PC1 did not foresee), PC1 is
   refuted on the early side and recorded so.
+
+### Outcome PC2 (reader A-20261206-140044-af63d85, a2_invariant.py --n 128, fig_a2x.png looked at; comparison A-20261206-140412-4eab712, p2c_compare.py, fig_p2c_compare.png looked at) - 06:05 PST (date printed 06:05:05)
+- No J <= 0 to t = 45 (min J forward 0.0153 at t = 45.0, centred 0.0203; lattice one-to-one at every snapshot; W_max 4.14).
+  PC1's early-side clause does not fail; PC1 itself is not reached (cut at 46.99).
+- PC2 FAILED, REFUTED as written at every time: P2C-a's min J is ABOVE P2p's by +20.3, +49.2, +99.7, +252 per cent at
+  t = 10, 20, 30, 40 (refutation clause: above by more than 5 per cent). At equal min J P2C-a LAGS P2p by 2.0, 4.3,
+  6.2, 7.7, 8.5 code units at t = 10, 20, 30, 40, 45 (lag still growing, ~0.8 per 5 units at the end). At 1 ppc the same
+  pair of clouds goes the other way: P0C (pcs) LEADS P0K (cic) by 0.8, 2.8, 4.1, 4.8, 5.1 at t = 10-50 (min J 4-41 per
+  cent below). [VERIFIED, one member each; the two pairs differ in the particle count only (decks peak_leak vs
+  peak_leak_pcs differ in deposit_shape and deposit_cap_spread = uniform, which is the legacy spread for cic: P0K = P0L
+  to 3e-13); builds: P2p core-v0.10, P2C-a core/tracks-acf (sha256 606aa112...), P0K core-v0.13, P0C core/tracks-acf;
+  v0.6 and v0.13 agree to 3e-13 on the cic deck, v0.10 not run on it (JUDGEMENT that it agrees too)]
+- Why my prediction failed: I carried the SIGN of the cloud's effect from 1 ppc to 8 ppc. It reverses: the cubic cloud
+  advances the collapse at one particle per root cell and delays it at eight. Cause NOT named (no run in which a cause
+  could have failed). Candidates, untested [JUDGEMENT]: the 8-ppc lattice reaches finer levels under the level cap
+  (deposit_ppc 2) where the cubic cloud's wider support smooths the central peak more; at 1 ppc the linear cloud's
+  lattice noise (the sawtooth) lowers the central density it deposits.
+- Defect of the figure (cosmetic, not rerun): the right panel's title is cut at the right edge.
+- Consequence for item (c): the lateness against particles per root cell cannot be read from P2p alone; at 8 ppc it
+  depends on the cloud by about 8.5 code units at t = 45 already, more than P2p's whole lead over P0K at the crossing
+  (P2p first J <= 0 in (55, 60], P0K in (85, 87.5]: 25-32.5 units) is not, but a fifth to a third of it is.
+
+## 2026-12-06 06:06 PST (lead of batch 78): prediction before the continuation of P2C-a (decision 0090 item 8)
+What: P2C-a continued from its own newest restart file (A-20261205-171255-c7546e2/P2C/rst/peak.00010.rst, t = 46.99,
+written at the wall cut; the .prt with block NRPDEP01 beside it) on the SAME executable (core/tracks-acf athena_gpu,
+sha256 606aa112..., checked against the run's batch.list.exe), tlim 92.5 as stored, snapshots every 2.5 as stored;
+restart output every 9 code units instead of 5 (output7/dt = 9.0 on the command line; 922 cycles = 9.7 minutes at the
+measured 0.63 s per cycle) to keep the disk at ~10 GB. ONE job of one hour (athena -t 00:56:00), priority 2, not a chain:
+4660 cycles to t = 92.5 at 0.63 s = 49 minutes [ESTIMATE from athena.log; constant from t = 20 to 47]. If cut before
+its crossing, ONE more single job from its newest restart file (total within the 3.2 card-hours of 0090 item 8).
+PC1 stays AS WRITTEN (08:21 yesterday): first J <= 0 in code (52.5, 62.5] holds; at or after 80 refutes; (62.5, 80) is
+a split. After PC2's refutation I expect it to FAIL as a split: PC1' (written now, before the run): P2C-a's first
+J <= 0 in code (62.5, 75.0], i.e. 7.5-15 units after P2p's (55, 60], since the lag at equal J is 8.5 at t = 45 and
+still growing; its probe tau ~ (58, 70] and its lateness against the continuum reference A (1.4763 rho_m at the peak,
+crunch 48.36-49.05; decision 0090 item 8) between P2p's 4.8-11.9 and P0C's 51.9-56.1 per cent, ~20-45 per cent.
+Refuted: first J <= 0 at or before 62.5, or after 77.5. The run is a no-op for the physics of restarts (deposit_adaptive
+continued exactly from core-v0.10 on, from its own files, one rank).
+Disk: ~10 GB (restart files at t = 54, 63, 72, 81, 90 and the final one, 6 x 1.19 GB; 19 snapshots x 151 MB); /data
+had 3047 GiB free at 05:53 PST. A gate waits for it (G2 condition (c); decision 0090 items 8 and 12).

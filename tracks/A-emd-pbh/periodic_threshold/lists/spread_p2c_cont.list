@@ -1,0 +1,7 @@
+# periodic_threshold, batch 78: the continuation of P2C-a approved by decision 0090 item 8 (up to 3.2 card-hours,
+# priority 2): q0183 (run A-20261205-171255-c7546e2) from its own newest restart file, t = 46.99 (written at its wall
+# cut), on the SAME executable (scratch/core/exe/core_tracks-acf/athena_gpu, sha256 606aa112...). The restart file
+# holds tlim = 92.5, snap_dt = 2.5, pcs uniform spread, deposit_adaptive, finder off. Restart output every 9 code
+# units (~9.7 minutes of wall) instead of 5, to keep the disk at ~10 GB. Prediction: JOURNAL 2026-12-06 06:06 PST
+# (PC1 as written, expected to fail as a split; PC1' first J <= 0 in (62.5, 75.0]).
+P2C_cont /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261205-171255-c7546e2/P2C/rst/peak.00010.rst -t 00:56:00 output7/dt=9.0
