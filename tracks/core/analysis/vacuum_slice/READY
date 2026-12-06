@@ -4,8 +4,9 @@ release core-v0.14 with the run scripts of core/delta-port), source commit in CO
 wt/core-s2:
   athena_cpu  serial processor build (g++ 11.4.0, Kokkos Serial)       sha256 in SHA256SUMS
   athena_gpu  card build (nvcc 12.6, A100)                              sha256 in SHA256SUMS
-Scouting executables (decision 0013), NOT a release: the card check has not run (entry
-core-vs-card of the shared queue; judge and both yardsticks are ready).
+Scouting executables (decision 0013), NOT a release. Card check PASS as written (q0184,
+judged 2026-12-06); a release still needs Track E's independent check (decision 0090
+item 3). Conditions of use: decision 0090, interface text section 12 (and 3. below).
 Interface text: tracks/core/interfaces/vacuum_slice.md (branch core/vacuum-slice); journal
 tracks/core/JOURNAL-vacuum-slice.md.
 
@@ -25,7 +26,7 @@ tracks/core/JOURNAL-vacuum-slice.md.
    Stops: several MPI ranks; refined or non-periodic mesh; MeshBlocks in more than one pack;
    nfields > 1; couple = false; a cell number with a prime factor above 7; an iteration that
    does not converge.
-   Use it with <scalar_field> noise_draws = independent (see 3).
+   Use it with <scalar_field> noise_draws = independent (see 3; decision 0090 item 4).
    Example (examples/; run from there, or give the mode files absolutely):
      ../athena_cpu -i usr_stochastic_solved.athinput time/tlim=1.0 -d <outdir>
    Other decks of the card list: f6_largeNG_n32.athinput (Track E's F6 deck with the keys
@@ -42,9 +43,12 @@ tracks/core/JOURNAL-vacuum-slice.md.
      180 of 180 scalar-field files);
    - restart exact (dump and records of cycle 20 from the restart file of cycle 10); one
      against eight MeshBlocks bit-identical; runs with noise_kick_consistent.
-   Card: NOT TESTED. The check is entry q0184 (core-vs-card) of the shared queue; judge
-   tracks/core/analysis/vacuum_slice/vs_card.py with the twins of run
-   core-20261205-171214-23fd27e (both yardsticks made before the card run).
+   Card: PASS as written on five cases at 32 cells (q0184, card run
+   core-20261205-174518-bb22c19, job 6260; judge core-20261206-135446-1354f27 with the twins
+   and both yardsticks of run core-20261205-171214-23fd27e, made before the card ran): the
+   slice equals the processors' to 8.9e-16, the same number of corrections, end records
+   within 6.2 times the yardstick or floor (bound 10). Not on a card: meshes above 32 cells,
+   long runs, several cards.
 
 3. What it does NOT do (read before planning a run)
    - The first-order violation of the momentum constraint of the F6 form (0.2 to 0.35 of its
@@ -57,7 +61,16 @@ tracks/core/JOURNAL-vacuum-slice.md.
      cent (32 cells) and 0.44 per cent (64 cells). A ruling is asked.
    - The box mean of H goes into the mean expansion: K_0 changes by -3.8e-7 at 32 cells and
      -6.0e-6 at 64 cells of the F6 form (fourth power of the cut-off: the zero-point energy of
-     the lattice modes). The lockstep background does not follow it.
-   - Not run: a card; several ranks (stops); nfields > 1 (stops); noise_level = 2; meshes above
+     the lattice modes). Every deck states the shift the log prints (decision 0090 item 5).
+     The lockstep background does not follow it: the expansion rates differ by
+     |dK_0/K_0| at t* (1.3e-7 at 32 cells), the difference falls by 1e-2 within one e-fold
+     and leaves the mesh's e-fold clock ahead of the lockstep's by 0.168 |dK_0/K_0|
+     (2.1e-8 at 32 cells; run core-20261206-135811-725b0d7); extrapolated, not run: 1.4e-3
+     e-folds at 512 cells (interface text section 13).
+   - Band rule (decision 0090 item 2): a run whose constraints or second-order quantities
+     are quoted ends its band at 3/8 of the Nyquist wave number or below. The two slicing
+     choices (zero shear at first order; the second-order momentum constraint all into
+     At_ij) are the scouting default until Track E's check (item 6).
+   - Not run: several ranks (stops); nfields > 1 (stops); noise_level = 2; meshes above
      128 cells; the published set-up of arXiv:2412.19731.
    Memory during the solve: 29 doubles per cell on the device, released at its end.
