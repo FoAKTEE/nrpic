@@ -2785,3 +2785,20 @@ on processors; refuted if a deck, table or particle file fails to load or the fi
 - open: q0181, q0182 (waiting/running); requests A, B; B1(c) waits for the conservative filter and core's
   record on large spheres; the g3a_read legend string.
 - card-hours: closed this session 7.98 (q0155); G3 used 36.03 of 80; 6 requested by q0181, q0182.
+
+## 2026-12-06T13:54Z  batch 78: q0182 cut at 783.19 M by its segment cap; continuation entered; q0181 ended (seen before writing: events.log only)
+
+Seen before writing: chain/events.log of both runs only (no history, status or probe column read).
+- q0182 (G3A-56-N2, run C-20261205-162440-7a2af1e, N/2): three segments of 50 min (jobs 6255, 6262, 6267, each
+  exit 0:0), wall-clock stops at t = 262.16, 521.59, 783.19 M; chain/STATUS FAILED only because MAX_SEGMENTS = 3
+  was reached (the run did not fail). Measured speed: 261.6 M per segment (segment 3: 521.59 -> 783.19 M in
+  50 min; segment 2 259.4 M). Remaining 16.8 M: about 3.3 min of card time, ONE segment. Continuation by
+  `longruns/scripts/continue_chain.sh C-20261205-162440-7a2af1e 4` (dry run read: newest restart cc.00081.rst,
+  exe sha256 a26c33771408 = chain/athena, KEEP_RST=3 and the list passed on from chain/config.sh), priority 5,
+  0.2 card-hours. Expected further disk: two restart files of 1.15 GB and particle outputs, about 3 GB, the
+  chain's retention then trims to about 37 GB in all.
+  Prediction for the continuation (CONT82): the chain reaches tlim 800 M in segment 4 (STATUS DONE) without
+  a found search in 783-800 M [JUDGEMENT, 85 per cent: a segment ends cleanly in all three so far]. Refuted:
+  STATUS other than DONE after segment 4, or a found search after 783 M. PPC.2 stands as written
+  (2026-12-05T16:13Z) and is judged on the whole run once it has ended; what is read before is labelled PARTIAL.
+- q0181 (G3A-56-N4, N/4): ended (queue: done). Its close comes next, then the readers and PPC.1, PPC.L1, PPC.H.
