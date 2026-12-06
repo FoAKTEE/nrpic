@@ -2826,3 +2826,44 @@ g3a_read.py as written. Added now, before the readers:
   per cent in three or more blocks before 250 M, or within 3 per cent of A-56-s1 to t_c - 20 M.
 - FL4: |int E_filtered / int E - 1| up to t_c - 10 M lies between A-56-s1's maximum (1.74e-4) and N/8's
   (4.56e-4) [JUDGEMENT, 55 per cent]. Refuted: above 1e-3 before t_c - 10 M.
+
+## 2026-12-06T14:04Z  batch 78: outcomes PPC.1 (holds), PPC.L1 (L1 REFUTED, as predicted), PPC.H (holds), CD4.1 (holds), CD4.2 (failed as worded in two blocks), FL4 (holds); N/2 read PARTIAL to 783 M
+
+q0181 = run C-20261205-162439-c71aa28 (G3A-56-N4) closed 14:02Z (completed; 1.9294 card-hours over jobs 6254, 6261, 6266;
+170 files, 34.57 GB). Readers after the close: g3a_read.py C-20261206-140312-6d89973 (fig_g3a.png looked at: N/4's
+lapse minimum leaves the full-particle members at about 150 M and falls through 0.3 about 22 M after N/8's; its
+central-lapse block means follow N/8's to about 230 M; panel d's legend now names each member's own end, "found
+horizon at 310 M", "no horizon to 783 M"); cd_read.py C-20261206-140330-242cde1 (fig_cd.png looked at). The N/2 member
+(q0182, C-20261205-162440-7a2af1e) is read in both as G3A-56-N2-PARTIAL: its chain stopped at 783.19 M (segment cap),
+the run is not closed and its continuation q0185 waits; every N/2 number below is PARTIAL to 783 M.
+- PPC.1 HOLDS: N/4 collapses with t_c = 300.54 M (alpha_min = 0.3), inside the predicted [295, 385] M. H1: the first
+  found search at t_H = 310.0 M, all 245 searches from 310 to 798 M found, none lost; the 155 before "mean radius
+  negative". Central-lapse 20 M block means fall monotonically from -0.002 to -0.203 (290 M), not turned back.
+  In-run area mass (ntheta 33, lmax 32): 0.697 at t_H, 0.98641 at t_H + 50, 0.99951 at t_H + 100, maximum 0.99982 at
+  440 M, largest relative fall after it 1.83e-3 at 756 M (S8 bound 1e-2), 0.99823 at the last search (798 M);
+  residual rms(H) m median 0.0491, maximum 0.0511 (30 per cent of the found searches above 0.05, all late).
+- PPC.H HOLDS: t_H - t_c = 9.46 M (predicted 5 to 15; N/8 9.39, q0132 9.11).
+- PPC.L1: L1 (scope 0h) is REFUTED, as predicted (55 per cent), by its first clause: t_c(N/4) = 300.54 M < 385.8 M.
+  Through N/8 and N/4 the law gives b = 21.92 / ln 2 = 31.6 M (s = 0.0158 per M) and puts t_c(N/2) at 322.5 M and
+  t_c(N) at 344.4 M, against N/2 without a found search to 783 M (PARTIAL) and N stable to 600 M in two seeds. The
+  clause "t_c grows with particles per cell" HOLDS (N/4 21.9 M after N/8, not earlier by more than 11.4 M). The
+  equal-steps clause cannot be read (N/2 has no t_c); its third clause (N/2 stable to 800 M while L1 puts t_c(N/2)
+  below 777 M) is met to 783 M and is judged when q0185 has run.
+- PPC.2 PARTIAL (not judged): N/2 to 783.19 M: 392 searches, none found (all "mean radius negative"), alpha_min >=
+  0.6177 (at 783 M, falling), central-lapse block means between -0.021 and +0.021, turned back at 450 M. Reading
+  [JUDGEMENT]: N/2 survives the first compression (about 150-200 M) that N/8 and N/4 collapse in, as PPC's reason
+  expected; but its lapse minimum falls from 0.665 near 500 M to 0.618 at 783 M and its central-lapse block mean is at
+  -0.021 at 770 M, already below its first-compression minimum (about -0.012 near 150 M): a second, deeper compression
+  is under way at tlim. 800 M does not settle whether N/2 holds; the series to 1200 M (Delta list) does.
+- CD4.1 HOLDS: scatter of single central probe samples, median before 200 M, 1.72 times A-56-s1's (predicted 1.4-2.8;
+  N/8 2.42, seed 2 0.81, N/2 PARTIAL 1.15).
+- CD4.2 FAILED as worded, refutation not met: N/4 / A-56-s1 block means 0.998, 0.996, 1.032, 1.015, 1.019, 1.050 at 10
+  to 110 M (the 50 M and 110 M blocks exceed the stated 3 per cent), then 1.035, 1.092, 1.105, 1.152, 1.210, 1.328,
+  1.503, 1.928, 3.891 to 290 M; N/4 / N/8 1.004, 1.010, 1.031, 0.981, 0.990, 1.056, 0.973, 0.999, 0.995, 0.958,
+  0.935, 0.896, 0.752 at 10 to 250 M: above N/8 by more than 3 per cent in two blocks (50 and 110 M), not the three
+  of the refutation. Reading: N/4 runs with N/8 to about 170 M and then falls behind it, as its t_c says.
+  N/2 PARTIAL / A-56-s1: 0.982 falling to 0.892 at 290 M; seed 2 / seed 1 0.997 to 0.935 at 290 M: the seeds at N
+  already differ by 6.5 per cent at 290 M, so the central density does not order N/2 against N.
+- FL4 HOLDS: |int E_filtered / int E - 1| up to t_c - 10 M at most 3.01e-4 on N/4 (between A-56-s1's 1.74e-4 and
+  N/8's 4.56e-4); above 3e-4 first at 290.25 M, above 1e-3 at 298.75 M (t_c - 1.8 M), as on every collapsing
+  member. N/2 PARTIAL: at most 2.63e-4 to 783 M.
