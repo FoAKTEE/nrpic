@@ -2934,3 +2934,57 @@ only when C8 is UNDECIDED, so that member is NOT entered. What the record sugges
 would not lengthen the drift by ten if it is the N-independent core oscillation; a less compact clump
 (y_c 0.900) or the y_c 0.819 clump at 1e5 would separate model from particle noise. Proposed to the
 orchestrator (outbox), not entered.
+
+### Outcome P76-1 and P76-2 (q0177 F-m24r12-to80, run F-20261204-133539-46cbefe, closed; reading F-20261206-140219-ac12539; fig_b76_pair80.png and fig_b76_cost.png read)
+
+Chain: 12 counted segments (jobs 6202-6263), tlim 80 reached at cycle 61464 in segment 12 after 36 s of
+it; 9.2006 card-hours by sacct (9.1975 from the chain events). Closed: 120 files, 14.50 GB hashed.
+Tracker join (q0162 0-30 M + q0177 30-80 M, trk_keep copies included): 61464 samples 0-79.9989 M, largest
+gap 1.30e-3 M (one step), none across the join (1559 samples in 29-31 M).
+
+P76-1 as written (m/24 at the 1.2-m region against bin_m16, on the m/24 tracker times):
+- (a) max |dphi| 4.144 deg at 79.998 M (<= 5): HOLDS. At 75 M 3.14 deg, at 70 M 2.05 deg; it grows at
+  about 0.2 deg per M at the end of the record.
+- (b) max |ds| 0.0822 M at 73.49 M (<= 0.15): HOLDS.
+- (c) first minimum (b56 rule): m/24 3.0377 M at 73.863 M, bin_m16 3.1199 M at 73.906 M (the quoted
+  73.9 M, 3.120 M repeat to 0.006 M and 1e-4 M); dt -0.043 M (<= 2): HOLDS. Neither is an edge.
+- (d) depth difference -0.0821 M (<= 0.15): HOLDS.
+**P76-1 HOLDS in all four clauses.** On bin_m16's tracker times (b75's grid) the same maxima are 4.143 deg
+and 0.0822 M. Elements (fits, last at 77.75 M): da(m/24 - m/16) grows to -0.066 M at 75 M, de peaks at
++0.0098 at 60 M. Context: bin_m12 - bin_m16 crosses the bounds at 42.1 M (separation) and 58.7 M (phase)
+again, 34.8 deg and 1.04 M by 80 M.
+My expectation [JUDGEMENT] is **refuted in all four bands**, three times on the large side: max |dphi| 4.14
+deg (band 0.3-2), max |ds| 0.082 M (0.01-0.08), |ds_min| 0.082 M (0.005-0.06); and |dt_min| 0.043 M below
+its band (0.1-1). The room I wrote, "2.5x or more on each", is 1.2x on the phase, 1.8x on separation and
+depth. The m/24 orbit is closer than m/16's (da linear in t to about 50 M, then faster); the phase
+difference grows as the pair passes its pericentre. The minimum comes at the same time on both meshes
+(0.04 M), so the period is not what moves; the depth is.
+
+P76-2 as written: card-hours 9.20 (refuted only above 12): HELD; my band 9.6-10.5 missed on the low side
+(0.184 per M against 0.192). Tree 1812-2134 MeshBlocks at the segment starts, never above 3000: HELD (the
+band 1950-2300 missed at its lower end by two reports, 1855 and 1812). Peak card memory 73033-73125 MiB per
+segment, within 73125 +- 0.5 per cent: HELD. Disk: 14.5 GB in the run directory, three restart files of
+4.78-4.89 GB kept (< 0.02 TB): HELD. The chain needed all 12 segments, as P76-2 allowed.
+Finders of the joined member: 2561 searches each, none failed, member masses 0.12721-0.12744 and
+0.12730-0.12769. Volume rms of H at most 2.51e-5 to 80 M (bin_m16 6.21e-5 over the same time).
+
+### C7 judged on the m/16 family (decision 0072 item 5: P76-1 passed)
+
+A pass means the passage at D = 1.23 stays a gate item and is judged on the m/16 family by what the meshes
+agree on (decision 0059 item 3(b): the difference as the error, the time up to which it holds stated).
+- What holds [VERIFIED]: m/16 is an admissible mesh for the pair to 80 M, through the pair's own first
+  pericentre (3.12 M), with error at most 4.14 deg in phase and 0.082 M in separation (this reading); the
+  region does not matter at m/16 to 30 M (P61-3, F-20261204-114833-4a5537b). The two passage meshes (m/12
+  C + C2, m/16 A + A2) agree within 1.35 deg and 0.08 M to 40 M (b46, b56 readers).
+- What does not hold: in the passage the pair's own pericentre is 2.110 M at 76.37 M (A2, batch 25), deeper
+  than the 3.12 M the test covered; the encounter with M comes after 80 M (centre of mass 13.06 M from M at
+  96.25 M and still closing at 133 M; m1 enters M at 137.5 M; m2's closest approach 8.733 M at 134.3 M).
+  No second admissible mesh covers the encounter or the fate, which therefore stay unverified (0059 item
+  3(a)).
+- C7 as worded for G2 (0054 item 1: one pericentre on two meshes, difference reported) is NOT MET for the
+  pericentre of the passage about M; it is met for the pair's own pericentre in the pair-alone proxy to 80
+  M. Status stays FAIL with that statement; whether the 80-M statement is a sufficient capability for G3
+  is for the independent gate review (0059 item 3(b)), not for me. What would meet it: a second admissible
+  passage mesh (m/24 passage, more than 25 card-hours per 100 M and more than one 80-GB card by the
+  measured 26.3 MiB per slot) or a passage whose encounter falls inside the admissible time (PHASE_PLAN
+  options: a later or wider start). Neither fits the 7.06 card-hours left.
