@@ -1,0 +1,201 @@
+{
+ "result": {
+  "A-emd-pbh:lead": {
+   "paused": false,
+   "summary": "A-emd-pbh lead, batch 46 (2026-12-01, 04:33 to 05:20 PST). Branch track/A-emd-pbh pushed (8b1bd90fb). G2 is still NOT PASSED: (a) not met, (b) waits on its rerun, (c) is half explained, (d) not met.\n\nEstablished:\n- Queued first, on the core-v0.10 card build at priority 2, each with its prediction written before it was queued. The finder in all four decks uses flow = shear, polishing and diagnostics, on the angular grid ntheta 16, lmax 8:\n  - RR1 = q0124 (run A-20261201-123639-06316f0, job 5995, pending)\n  - RR3 = q0125, RR2 = q0126 (waiting)\n  - DL, the ball on mesh B with the outer faces at 64, = q0130 (waiting)\n  None started: both cards were running another user's jobs. Card-hours used: 0. About 4.3 card-hours are queued.\n- DL smoke test DL0 held (A-20261201-123921-551e8f4). The new deck tracks/A-emd-pbh/threshold_ball/decks/nest64f_L32_fr.athinput matches mesh B inside |x| < 29 at t = 0.\n- tracks/A-emd-pbh/stage/G2/DERIVATION_C.md:\n  - The lag is first order in zeta, because GR and Newton agree at linear order for dust in an EdS background.\n  - In spherical symmetry the lag is set by the initial data alone: c1 = 18/25 + 27/(50 eps_i^2) + 4 eps_i^2/25 - 2/5 = 1.02.\n  - At the members' amplitudes this gives c = 0.67-0.93 (c_sph.py, A-20261201-124915-6a23d9b; analytic and finite-difference values agree to 1e-4; figure looked at).\n  - The measured c is 1.06-1.78, so about half of the lag is explained.\n- FG held (A-20261201-125919-3034cec, reader A-20261201-131253-0e37274, figure looked at). From RT2a-B's restart file at t = 48, the ball's horizon mass on ntheta 32, lmax 16 is 2.3e-4 higher than on 16/8 (decision 0057 item 3, ball part).\n- Condition (a) is now reported in every normalisation on both meshes in stage/G2/OPEN.md.\n\nFailed:\n- P0X: predicted (50, 60], measured (80, 90] (A-20261201-125233-f505653, part 1). The spherical member P0L crosses at proper time 72-76. The exact evolution of its own spectral initial slice crunches at 56.8-61.5, so the code is 27-34 per cent late. In c-units that delay is 0.53-0.65, which together with the data map gives 1.2-1.3, inside S1L's measured range. The remainder of (c) may therefore be the code's own late collapse; the first suspect is the re-deposit of the particles on the mesh. This is a judgement, not a named cause.\n- FG first attempt failed (A-20261201-125540-b9fe3fd). I took the restart file at t = 40 instead of t = 48, stopped it by process id and reran from the right file.\n\nGate status: G0 and G1 signed. G2 not passed; the second review should not be asked for yet.\n\nStill running on processors (outputs under scratch/A-emd-pbh/<id>/):\n- N-q128, A-20261201-124942-504bda2, about 3-4 h\n- N-P0, part 2 of A-20261201-125233-f505653, about 80 min more\n\nNext three actions:\n1. Judge N-P0, N-q128, then RR3, RR1, DL and RR2 against their written predictions, including RR1's offline 32/16 finder repeat.\n2. For (c), compare the code's deposited central density at t = 0 with the spectral one, then run P0L's centre finer; predictions first.\n3. For (a), build the smooth-profile bracket pair on meshes A and B with a smoke test, and queue it once a slot in the four frees.\n\nRequest to orch: a fresh-context check of DERIVATION_C.md (outbox b46-derivation-c-fresh-check).",
+   "gates_complete": [],
+   "failed": [
+    "P0X: P0L's spherical first crossing was predicted in (50, 60] and measured in (80, 90] coordinate time. On the dust clock that is 72-76 against the exact LTB crunch at 56.8-61.5 (A-20261201-125233-f505653).",
+    "FG first attempt A-20261201-125540-b9fe3fd: wrong restart file (index 00012 is t = 40, not 48). Stopped by process id; rerun A-20261201-125919-3034cec held.",
+    "c_sph.py was dry-run once before its prediction entry; recorded as such in the journal.",
+    "Journal entry times were mistyped three times and corrected in separate commits."
+   ],
+   "next": [
+    "Judge N-P0 and N-q128 (processors), then RR3, RR1, DL and RR2 (cards), against their written predictions, including RR1's offline finder repeat on ntheta 32, lmax 16",
+    "Condition (c): compare the code's deposited central E at t = 0 with the spectral E of P0's data, then run P0L's centre on a finer mesh or with more particles (predictions first)",
+    "Condition (a): build the smooth-profile bracket pair on meshes A and B (prep_bh smooth_tophat, smoke test, predictions) and queue it once one of the four entries ends"
+   ],
+   "requests_to_orch": [
+    "Fresh-context check of tracks/A-emd-pbh/stage/G2/DERIVATION_C.md (decision 0056 item 1); section 8 lists what to redo (outbox 20261201T125938Z__to-orch__b46-derivation-c-fresh-check.md)"
+   ],
+   "runs_pending": [
+    "q0124 a-rr1-s1lf: A-20261201-123639-06316f0, Slurm job 5995 pending, output scratch/A-emd-pbh/A-20261201-123639-06316f0/",
+    "q0125 a-rr3-s1l: waiting in the shared queue (registered at dispatch)",
+    "q0126 a-rr2-s1lq: waiting in the shared queue",
+    "q0130 a-dl-faces64: waiting in the shared queue",
+    "N-q128 A-20261201-124942-504bda2: processors, background, about 3-4 h, output scratch/A-emd-pbh/A-20261201-124942-504bda2/N-q128/",
+    "N-P0, part 2 of A-20261201-125233-f505653: processors, background, about 80 min, output scratch/A-emd-pbh/A-20261201-125233-f505653/N-P0/"
+   ]
+  },
+  "core:g2-c2-read": {
+   "status": "done",
+   "established": [
+    "q0122 (C2 second job, run core-20261129-104950-05a1a89, job 5835) COMPLETED by sacct (23:34, three lines rc=0); closed with nrpic-run finish (d13970df)",
+    "c2_read.py extended (several --run dirs; lines n33, l9eta1; slopes over 18-25 M; block counts and card time from logs; C2a'-C2d'); registered reader core-20261201-123725-1e1c64f, figure looked at",
+    "C2-OS2: C2a' HOLDS as written (|n26-n33| 2.40e-4 > |n33-n41| 3.6e-5; t_first(n33)=16.2002 inside range) but apparent order 2.7 is not credible [JUDGEMENT]: particle leg agrees within 2.4e-4, no rate; C2b' HOLDS as written (|l9-n26| 8.4e-6 < 4.9e-5); C2d' HOLDS (0.39 card-hours, max 512 blocks); C2c' ratio 0.995 but NO CONCLUSION: level 9 appears only at 17.76 M and covers |x_i| < 0.61 M, inside the horizon (mean coordinate radius 1.27 M), so l9/l9eta1 refine only the interior (block model reproduces 456 and 512 blocks); the eta1 drift (-5.9e-4/M vs -1.1e-4 deck) starts at the first find, before excision at 19.03 M",
+    "Item C2: met = particle leg agreement within 2.4e-4; mesh leg only partly at the horizon; gauge leg open. Next member queued: q0131 (label core-c2-os3, priority 2, 0.4 card-hours, card build v09): n41eta1 (does the eta1 drift fall with N) and h7 (radius rule puts whole horizon on level 7; model 624 blocks); prediction C2-OS3 (C2e, C2f, C2g) in JOURNAL; set-up run core-20261201-124749-e2d212e (smoke tests exit 0). After it: h8 (model 1240 blocks, ~0.87 card-hours, chain or tlim 22 M) and possibly h8eta1",
+    "V10 HOLDS: release build .work/build_cpu_v10/src/athena (f6a6640a) byte-identical to core_nrpic_v10/athena_cpu (5be57988) on 75 of 75 items, run core-20261201-123540-b455ed1, figure core-20261201-125700-9e390ec looked at; section added to RELEASE-v0.10.md",
+    "Finder defaults [VERIFIED, fastflow.cpp lines 59-61]: ntheta 5, lmax 4, global to all horizons (nphi = 2 ntheta, 50 points)",
+    "FG run core-20261201-125949-0be431b (Track D V-1L vacuum puncture, mass 1, M/8, dumps 100 and 500 M; figure looked at): area mass 0.99526/1.00008/1.00082/1.00103 at (5,4)/(9,8)/(13,12)/(17,16); same surface (mean radius equal to 1e-7) but area 49.789 vs 50.368: default under-counts mass by 0.58 per cent, ~5x the M/8 mesh error, opposite sign. FG1 (prediction that a round horizon is grid-independent) REFUTED; FG2 held (offset 0.25 M adds only 5e-4 at default, 6.7e-6 at 17/16). Mechanism in source [TO VERIFY], NEXT_SOURCE item added",
+    "Recommended values ntheta 17, lmax 16 plus one offline repeat on (21,20) from a restart file; cost ~0.4 s per polished search on a card [JUDGEMENT, scaled]; written in tracks/core/interfaces/finder_stop.md section 8 with READY text for next release; posted to all (outbox 20261201T132241Z) and to orch",
+    "OPEN.md first section rewritten: C1/C7 (row 3 ~4.6 card-h + merge; row 4 ~1 card-h + 2.5 h), C2 (~2.2 card-h after q0131), C6 (verify ~1 h processors + orch waiver); total ~7.8 of 18.5 card-hours left",
+    "All committed and pushed to origin core/nrpic (tip a16646b74); no local run open; worktree clean"
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/c2_os/c2_read.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/c2_os/make_c2c.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/finder_grid/grid_probe.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.10.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/finder_stop.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/NEXT_SOURCE.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/stage/G2/OPEN.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/stage/G2/CHECKLIST.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261201T132241Z__to-orch__g2-state-c2-third-job-and-waivers.md",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-123725-1e1c64f/fig_c2_os.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-125700-9e390ec/fig_regress_v04.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-125949-0be431b/fig_finder_grid.png"
+   ],
+   "failed_or_open": [
+    "q0131 (core-c2-os3) waiting in the shared queue (five account jobs in Slurm at queueing); to be read against C2-OS3 next session after adding h7 and n41eta1 to c2_read.py LINES",
+    "C2 still FAIL: mesh leg at the horizon needs h8 (~0.87 card-hours, chain or tlim 22 M); gauge leg open (eta1 drift) pending n41eta1, possibly h8eta1 or a ruling for a boundary leg",
+    "Mechanism of the finder's area loss at small ntheta not read in source [TO VERIFY: integrals[iarea] near fastflow.cpp:1696]; NEXT_SOURCE item suggests a (17,4) vs (5,4) check",
+    "C6 needs orch's waiver line (four republished-executable runs) and a word on whether registered row-2 reruns retire row 2's pre-program directory (asked in outbox to orch)",
+    "First C2 set-up try core-20261201-124244-6a3f30a closed completed although its h7 smoke failed (command-line radius parameter refused); recorded in journal, fixed by deck copy in second try",
+    "Journal headings C2-OS2/C2-OS3 were first written with estimated times and corrected from commit times"
+   ],
+   "commits": [
+    "d13970df6 core(run): finish core-20261129-104950-05a1a89 (completed)",
+    "b455ed155 Journal: prediction V10",
+    "c2_read.py commit (reads both C2 jobs)",
+    "6a3f30a2b C2-OS2 judged; prediction C2-OS3 and set-up script",
+    "deck-copy fix of make_c2c.sh and journal time corrections",
+    "9cbef5479 V10 held; C2 third job queued (q0131)",
+    "0be431bc2 Finder grid: defaults read, prediction FG and probe script",
+    "802df9bc2 OPEN.md: state after core-v0.10, C1, C2, C6, C7 with closure and cost",
+    "cf3d2d26d Finder grid FG outcome, finder_stop.md section 8, outbox, CHECKLIST C2",
+    "a16646b74 Records of batch 46: STATUS, HANDOFF, journal close"
+   ],
+   "requests": [
+    "orch: waiver line for runs core-20261124-130250-0a4a7cb, core-20261125-001339-5005deb, -001824-536b23f, -003008-668d147 (C6), and whether n26 of core-20261129-041101-63301bc retires row 2's pre-program directory",
+    "all owners: set <fastflow> ntheta = 17, lmax = 16 in decks whose horizon mass enters a result, state the grid, repeat once offline on (21,20) (outbox 20261201T132241Z)"
+   ]
+  },
+  "C-sidm:lead": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 46 (2026-12-01, 12:33-13:37 UTC). Branch track/C-sidm pushed at 1105ad95b. Working tree is clean and no local run is left.\n\nEstablished:\n- The step-1a horizon deficit (0.886) was caused by the horizon finder's angular grid. On G3A-60's restart file at 340 M the area mass is 0.977, 0.986, 0.993, 0.998, 1.0006 and 1.0023 at lmax 16, 20, 24, 28, 32 and 36 (runs C-20261201-125625-4f54979, -130613-5c0c582). The ADM mass of the same slice, measured in shells at 100-200 M, is 1.0012 (C-20261201-125719-05de10b). The same method reads back the table's mass of 1 at t=0, to 2e-4 with the shell estimate and 1e-13 with the conformal-factor monopole.\n- Converged grid by the SCOPE_G3 0b rule: ntheta 33, lmax 32. K1b holds on mesh A (deficit -0.0006). K1 stays FAILED as written.\n- q0117 (mesh B, M/16) is closed, 3.88 card-hours (g3a_read run C-20261201-125629-810b6d6, figure looked at). It collapsed: lapse marker at 179.96 M, first horizon at 189 M, so M16.1 held. In-run horizon mass 0.8722 at t_H+100, so M16.2 failed. The in-run finder stops converging from 272 M on.\n- Mesh B offline (C-20261201-123803-2294019, -125618-d3f9ef5, -131455-c5ea121): the finder's surface stops converging (reason 6) at lmax 4-28. At lmax 32 with 2000 iterations it converges at 0.9642, which is 0.036 below mesh A on the same grid, so K1b fails on mesh B on that one reading.\n- Ruling 0057 item 3: no G2 number is a horizon mass. The G2 member N6b344 has an apparent horizon at t_c+98, area mass 0.991 at lmax 28 (C-20261201-130659-3e811b4). Recorded in stage/G2/OPEN.md.\n- Grid figure: C-20261201-132541-b74dda5 (looked at).\n- Other work: new wrapper longruns/scripts/continue_chain.sh; particle files for seeds 2 and 3 (tables byte-identical to seed 1); new decks made by make_decks_g3d.py, smoke test passed (C-20261201-132059-18a35fa); SCOPE_G3 section 0c; REVIEW-wave3 section 22; RISKS rows 30 and 33 updated, 34 and 35 new.\n- Outbox: to core (finder grid, mesh-B finder, ADM shell scripts) and to orch (summary). Acknowledged 5 inbox messages.\n\nFailed predictions: M16.2, OB.3, OB.5, OB.6, OB.7 (at lmax 4 and 16), OA.1 (step sizes), the OA.2 refutation clause (met marginally), AD.2, and G2.F in part. No run failed. q0116 stopped on its segment cap, not on a code fault.\n\nGates: G0, G1 and G2 are already signed. G3 is not packaged: K1b is open on meshes B and C, and steps 1b and 1c are queued.\n\nCard-hours: none run this session. G3 has used 15.13 of 80; about 18-22 are queued.",
+   "gates_complete": [],
+   "failed": [
+    "M16.2 refuted: in-run horizon mass on mesh B at t_H+100 is 0.8722 (deficit 0.128 > 0.6 x A's 0.114)",
+    "OB.3 refuted: mesh-B residual at lmax>=12 is 0.12-0.14, not below 0.040 (surfaces not converged)",
+    "OB.5 refuted: mesh-B deficit 0.036 at lmax 32 against mesh A's -0.0006; K1b fails on B on that reading",
+    "OB.6 refuted: at 270 M on mesh B every grid lmax 8-28 ends with reason 6",
+    "OB.7 refuted at lmax 4 and 16: 2000 iterations give the same unconverged surfaces (lmax 32 converges)",
+    "OA.1 refuted: grid steps 0.0073, 0.0049 at lmax 24, 28 do not fall geometrically",
+    "OA.2 refutation clause met marginally: lmax 36 reads 1.0023 > 1.002 (0.1 per cent above the ADM shell mass)",
+    "AD.2 refuted: shells at 25-50 M disagree (trumpet slice); remaining deficit after the grid smaller than predicted",
+    "G2.F in part: at lmax 4 and 16 the N6b344 surfaces are not trapped to 0.05; trapped only at lmax 28",
+    "q0116 chain stopped on its segment cap (MAX_SEGMENTS=1) at 532.75 M; no code failure; continued as q0123"
+   ],
+   "next": [
+    "When q0123 ends: close the run, judge M4.1/M4.2 with g3a_read.py, and run offline_grid.sh on mesh C at t_H+100 (lmax 4-32, 16 cycles per M). Then judge K1b over meshes C, A and B.",
+    "Settle the mesh-B horizon reading: core's answer on the finder not converging (outbox 20261201T132107Z); lmax 36 on mesh B; lmax 32 with 400 iterations; a later restart file. Until then, mesh-B fates rest on the first found horizon (H1) and the lapse marker only.",
+    "As q0132-q0135 end: close each and judge Q56B, Q56S2, Q60S2, Q60S3 against F1. Queue the fifth member G3A-56-s3 (deck already written). Then the deck generator for the monoenergetic family."
+   ],
+   "requests_to_orch": [
+    "No ruling needed now. Batch summary posted as tracks/C-sidm/outbox/20261201T133550Z__to-orch__batch46-finder-grid-meshb-queued.md. If core's answer on the mesh-B finder takes longer than one batch, the track will report mesh-B fates by the first found horizon and the lapse marker only, and say so in SCOPE_G3."
+   ],
+   "runs_pending": [
+    "q0123 G3M4-60-cont: continues run C-20261129-104548-586c485 (0.60, mesh C) from 532.75 M to 600 M through longruns/scripts/continue_chain.sh. Outputs in /data/haiyangw/nrpic/scratch/C-sidm/C-20261129-104548-586c485/. Read for M4.1, M4.2 and K1b.",
+    "q0132 G3M16-56 (0.56, mesh B, 800 M, 10 card-hours asked). Prediction Q56B.",
+    "q0133 G3A-60-s2 (0.60, seed 2, mesh A). Prediction Q60S2.",
+    "q0134 G3A-56-s2 (0.56, seed 2, mesh A). Prediction Q56S2.",
+    "q0135 G3A-60-s3 (0.60, seed 3, mesh A). Prediction Q60S3.",
+    "Common to q0132-q0135: core-v0.10 card build, priority 2, finder lmax 32 searching every 2 M. Run ids are assigned at dispatch; outputs go to /data/haiyangw/nrpic/scratch/C-sidm/<run id>/. At 13:36 UTC five jobs from other owners were already pending (one of them started at 13:34) and both cards were in use by another user's jobs."
+   ]
+  },
+  "D-bh-dress:lead": {
+   "paused": false,
+   "summary": "D-bh-dress, lead of batch 46 (2026-12-01, 04:33-05:45 PST). Branch track/D-bh-dress is pushed (85c7b81a0).\n\nEstablished:\n- I queued q0128 (G-8-e1, the gauge leg: chain, cap 3.5, core-v0.10, priority 2) first, with its prediction in g3/amend entry 14.\n- I closed T-6u (q0110), G-12u (q0111) and G-8-4N (q0112) with nrpic-run finish before reading them.\n- T-6u did not find the horizon at t = 0 on the card either (reason 6), so G-6u is not run. The mesh leg is G-8 and G-12u, with no order.\n- Reader D-20261201-133352-d1a0523 (legs_read.png, looked at):\n  - G3-G1 holds in every bin: M/12 +0.04 to +0.13 %, M/8 +0.17 to +0.25 %, M/8 with 4N +0.22 to +0.24 %.\n  - G3-G5 holds: slope within 4.4e-3.\n  - From M/8 to M/12 the deviation falls 2.1-3.5x in every window.\n  - Mesh error (no order): |e8 - e12| <= 1.7e-3 raw, 9.9e-4 after the vacuum offsets. It is a horizon-mass offset set in the first 20 M.\n- Ruling 0057 item 3 (D-20261201-124242-d313a1c, figure D-20261201-133715-bd0780f):\n  - Every deck states ntheta 16, lmax 8.\n  - That grid gives masses 2.2e-4 below the (48,24) grid at both meshes, equal to within 3e-6. The offset cancels between members.\n  - The polished re-search reproduces the card's own search to 4.3e-7.\n- Vacuum probes (D-20261201-125406-d4a8a2d) reproduce G2's tight finder values to 7e-9.\n- K4 (D-20261201-124227-ba1334a): core-v0.10 gives byte-identical outputs to core-v0.8 on the G-8 deck.\n- Written: stage/G3/OPEN.md (each item with its card-hours), REVIEW-wave3 section 29, and a dated note under A6 in SCOPE_G3. The note section \"Growth law on two meshes\" is in note/main.tex and compiles; ledger rows are still owed, and the rebuilt main.pdf (1.34 MB) was not committed.\n\nFailed:\n- The mesh-difference band (measured 1.7e-3 against [1e-4, 8e-4]).\n- The particle-leg direction: 4N lies 2-3e-4 above N late, and the rms band failed with it.\n- G-12u's predicted bin band at its low end (0.040 %).\n- PR1 on G-8 could not be tested as written: G-8 has no search of its own at 400 M.\n- The first K4 submission was cut by my own 60 s timeout (D-20261201-124101-171bc5d, failed).\n\nGates: G0, G1 and G2 are signed; G3 is not complete. Card-hours used toward G3: 15.15 of 60 (G-12u 8.55 and G-8-4N 2.87 this time).\nRequest to orch: outbox g3-mesh-leg-read-and-a6-reading.\nPending: q0128 D-G3-G8-e1 is first in the queue (Slurm 3 of 5). Its output goes to scratch/D-bh-dress/<run_id>/; read it with legs_read.py.",
+   "gates_complete": [],
+   "failed": [
+    "Entry 14 mesh-difference band [1e-4, 8e-4]: measured max |e8 - e12| = 1.69e-3 raw, 9.9e-4 after the vacuum offsets (reader D-20261201-133352-d1a0523)",
+    "Entry 14 particle leg: predicted e-bar_4N below e-bar_N; measured 4N above N in 7 of 8 windows after 100 M, by 1.8-3.2e-4 after 200 M (three windows beyond 3 standard errors); N - 4N rms band [1e-5, 3e-4] exceeded after 100 M (up to 6.6e-4)",
+    "Entry 10 G-12u bin band [+0.05, +0.25] %: lowest bin at +0.040 % (G3-G1 itself holds)",
+    "Entry 10 Q1 (T-6u finds the horizon at t = 0): refuted on the card, reason 6 (D-20261129-010630-a0fa938); entry 11's 'not found' held",
+    "PR1 on G-8 not testable as written: the run has no search of its own at 400 M (entry 15)",
+    "First K4 submission D-20261201-124101-171bc5d cut by my own 60 s timeout on the submit call (failed, on record; its orphaned process stopped by pid)"
+   ],
+   "next": [
+    "Read G-8-e1 (q0128) when its chain is DONE: nrpic-run finish, add the member to legs_read.py, judge G3-E1 (window means within 3e-4 of G-8's) against g3/amend entry 14",
+    "Processor work: A2's per-particle lead reader (t = 0 map test, D1* from FN4 on G2's snapshots, committed before any G3 snapshot is read), then Claim N probes (ES-1L, V-1L at M/8 and M/16, 100-300 M) with polish_probe.py",
+    "G-8-16N: data by esf_data.py at h/2.52, processor smoke test with memory, prediction, queue (chain, cap 8) for G3-G4; then ledger rows and a note-style figure for the new note section"
+   ],
+   "requests_to_orch": [
+    "Confirm or correct my item-by-item reading of A6's rule (G3-G1 and G3-G5 of G-12u read before A5's processor work; the mesh error read with re-searched vacuum offsets; G3-G3 lapses without G-6u; Claim D and G3-L1 unread): tracks/D-bh-dress/outbox/20261201T133709Z__to-orch__g3-mesh-leg-read-and-a6-reading.md"
+   ],
+   "runs_pending": [
+    "q0128 D-G3-G8-e1 (chain, cap 3.5 card-hours, core-v0.10, priority 2): first in the shared queue at 05:40 PST (Slurm 3 of 5); output under scratch/D-bh-dress/<run_id>/ (run id appears in nrpic-queue list); read with g3/amend/tools/legs_read.py against g3/amend entry 14"
+   ]
+  },
+  "F-hills:lead": {
+   "paused": false,
+   "summary": "F-hills lead, batch 46 (2026-12-01, 04:33-05:41 PST). Branch track/F-hills pushed at eb14a0853.\n\nWhat is established:\n- q0113 is closed. C2 (F-20261126-131751-89eaff8) reached 200 M, status completed, 17.47 card-hours over 37 jobs, 8.10 of them in this continuation.\n- The two meshes give different fates (reader F-20261201-124822-9949682, figure read):\n  - m/12: the two members merge with each other at 137.75 M (area mass 0.2445 on grid ntheta 16, lmax 8). M captures nothing, and the merged pair stays bound to M at 5.9-10.3 M.\n  - m/16: m1 merges with M at 137.5 M.\n  - Newton from the same deck gives a third fate.\n- Two-mesh differences (no order claimed): the pair's phase differs by under 1.4 deg up to 40 M, then -47 / -71 / -94 deg at 80 / 100 / 120 M (F-20261201-130203-a828483, F-20261201-124414-d5e5447). The H rms is about 2.5-3 times higher at m/12.\n- Finder grid (decision 0057 item 3): every horizon mass of this track used ntheta 16, lmax 8. At A2's 110-M restart file the finer grid (32, 16) raises the polished masses by 1.70e-4 (M), 1.76e-4 (m1) and 1.89e-4 (m2), relative (F-20261201-124133-a982379, figure F-20261201-132708-494b444). core-v0.10 reproduces core-v0.9's polished mass to 1e-10.\n- Wrote `clump_alone/DESIGN.md`; filled the G2 checklist (C7 FAIL as amended, C19 and C20 PASS). Updated PLAN section 6 with what G2 still lacks, item by item: 23-41 card-hours needed against 25 left.\n\nWhat failed:\n- Predictions C42-1, C42-2, C42-3; N46-1 (its +-15-deg clause); N46-3 (its second band).\n- Both finder runs at 200 M, so G46-2 is not judged. One case got a SIGTERM from outside the session; the next was stopped by me at the session's end.\n- C2 has one unexplained history row at 123.281 M with rms H of 1.0e-2. Asked of core.\n\nGates: G0 and G1 are already signed. G2 is not complete.\n\nCard-hours: none used by new runs this session.\n\nNext actions:\n1. Judge P46 when q0129 ends (job 5998).\n2. Rerun the 200-M finder cases when the machine has at least 100 GB free, or as card jobs.\n3. Clump-alone deck, prediction, then queue it.\n\nRequests to orch are in the outbox and summarised in requests_to_orch.",
+   "gates_complete": [],
+   "failed": [
+    "C42-1 refuted: no common horizon with M at m/12; the members merge with each other at 137.75 M (F-20261201-124822-9949682)",
+    "C42-2 refuted: m2-M minimum 5.86 M at 156.85 M (outside 6.0-8.7 M and 110-140 M); 8.31 M at 186 M (outside 10-18)",
+    "C42-3 refuted: no M+m1 remnant; rms H above 1e-4 on schedule (max 1.445e-4) and one off-schedule row at 1.0e-2 (123.281 M)",
+    "C42-4 met by its refutation clauses, but its bands missed low (10 segments, 8.10 card-hours)",
+    "N46-1 refuted in its +-15-deg clause: the Newtonian fate does not change within +-15 deg (F-20261201-124414-d5e5447)",
+    "N46-3 refuted in its second band: NR phase m/12-m/16 is -71 deg at 100 M (band 10-60)",
+    "Finder-grid run F-20261201-124133-a982379 failed at the 200-M cases: restart files at tlim take no step; stopped by the lead",
+    "Finder rerun F-20261201-130045-178e763 failed: A2@200:G got an outside SIGTERM (exit 143); A2@200:F stopped by the lead at the session's end; G46-2 not judged"
+   ],
+   "next": [
+    "When q0129 (F-20261201-132855-a0e2e04, Slurm job 5998) ends: nrpic-run finish, add it to b11_cards RUNS, judge P46 (does the m/12 pair merge alone by 140 M, i.e. is m/12 an admissible mesh?)",
+    "Rerun the 200-M finder-grid cases (A2 remnant, C2 merged pair) with b46_finder_grid.py --prior on a quiet machine (100 GB free) or as one-cycle card jobs; judge G46-2",
+    "Clump alone (G2 item 4.4): deck from clump_alone/DESIGN.md (y_c 0.819 cluster, 1600 cluster masses, finder grid named, core-v0.10), processor smoke test, prediction, queue at priority 2; then act on orch's ruling (gauge leg or D >= 2 passage)"
+   ],
+   "requests_to_orch": [
+    "Rule what G2's passage item is judged on, now that m/12 and m/16 give different fates at D = 1.23. Proposal: the fate is reported as unresolved, the passage is judged on quantities before about 60 M with the mesh difference as the error, and the fate goes to G3 (outbox 20261201T125233Z b46-g2-passage-fates-differ-between-meshes, plus info addendum b46-pair-phase-and-finder-grid-addendum)",
+    "Decide whether the D >= 2 passage at two meshes should come back to G2. It costs about 54 card-hours, beyond the 25 left of the 60 allotted, so it needs a new allotment or stays in G3",
+    "Say whether the held gauge leg is still wanted at G2, and on which quantity: its criterion compared the capture against the mesh difference, and the meshes no longer agree on the capture"
+   ],
+   "runs_pending": [
+    "q0129 F-B12-to140 = F-20261201-132855-a0e2e04, Slurm job 5998 (pending): pair alone at m/12 from R12's restart (21.06 M) to 140 M on bc-ak05-gpu; output scratch/F-hills/F-20261201-132855-a0e2e04/; read with b46_two_res.py pair_alone; prediction P46 (JOURNAL batch 46)"
+   ]
+  },
+  "B-emd-gw:lead": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 46 (2026-12-01, 04:33-06:06 PST). Everything is committed and pushed (fd41aa8af). Predictions and outcomes are in tracks/B-emd-gw/g3/step01/JOURNAL.md.\n\nUnblocking the queue:\n- The stranded file tracks/B-emd-gw/population/results/analysis_n128s028.json (from B-20261129-084952-09bf2f4) is committed (1957b7ec3). q0118-q0121 then dispatched at 04:36.\n- Lapse leg q0121 (ruling 0057 item 2): its partner is gd1, B-20261124-210431-6bf48af.\n- The 256^3, 8 ppc initial data (B-20261128-030420-33ccdca, 42.9 h) are closed. Checks I1-I4 hold. M8 is queued as q0127 (priority 2, v0.9 card build, at most 20 card-h, about 0.64 TB of disk).\n\nStep 0 (processors):\n- Reader test RE-R passes at 2e-15 (B-20261201-124722-8226f3c).\n- N6: the early band power is second order, ratio 16.4-19.5 (B-20261201-124340-b919c7c).\n- The Newtonian wave reference R^{N,wave} is now computed per mode: -0.208, +0.013, -0.002, -0.035, -0.004, +0.164, +0.050 at a = 4-66 (B-20261201-124716-b4fcace).\n- The GR zero-shift pair follows it within 0.011 at a <= 16 (B-20261201-130237-fcf6527).\n- The batch-45 constant-source estimate (+0.158 at a = 16) is withdrawn; it came from the shell approximation. Recorded as scope amendment A11.\n\nStep 1 (cards, 0.80 card-h; all four runs closed and read):\n- S-a against gd1: Delta R = R_rel(GR) - R^{N,wave} is +0.009, +0.008, +0.004, -0.024, -0.034, +0.015, -0.045 at a = 4-66 (B-20261201-133735-2a562a1). The a = 49 excess (+0.179) is matched by the Newtonian wave reference (+0.164).\n- Changing the shift's damping from eta 1 to eta 2 changes R_rel by at most 0.0017 at every epoch (B-20261201-134455-b3b4cef).\n- The volume lapse changes the band strain by at most 0.2 per cent after a = 49, but by up to 3.2 per cent at a = 25 (B-20261201-135554-ff56904).\n- Plainly, on what the gauge legs show after a = 50: neither damping nor slicing moves the band, so the numbers there are robust within the Gamma-driver family. But the excess is a propagation effect that Newtonian sources also produce, and what remains (|Delta R| <= 0.045) lacks the error terms of A5 and the slicing leg L4. No relativistic departure is claimed. Whether a shift is present at all still moves the band by 5-41 per cent (R_s).\n\nFailed predictions: RE-R1 and RE-R2 as written (7e-12; cause tested and fixed); W0 in the first R^{N,wave} run (bug, fixed); W2; W3; A2 second part (eta difference 0.0008 and 0.0017, predicted >= 0.06); L2 (R_l = 0.968 at a = 25). Failed runs on record: B-20261201-124531-a3abc1e (stopped) and B-20261201-130237-fcf6527 (failed in its figure; rerun).\n\nGates: G0, G1 and G2 are signed. G3 is open and not ready for review. stage/G3/CHECKLIST.md is collected; all items are open.\n\nRequests to orch: outbox 20261201T132240Z (a reader for section 13, A1-A11, before step 2; M8 disk and card time). Three inbox messages acknowledged.\n\nStill running:\n- q0127 M8 (waiting; output in scratch/B-emd-gw/<run id>/).\n- 0.028 initial data at 128^3, 8 ppc: B-20261201-124121-61d2b30, one core, 4-8 h, output in scratch/B-emd-gw/B-20261201-124121-61d2b30/gr_L8_n128.",
+   "gates_complete": [],
+   "failed": [
+    "RE-R1/RE-R2 as written: 7.2e-12 and 8.1e-12, not within 1e-12 (B-20261201-124332-b13d2bc); cause, float64 cancellation in the synthetic 1 + h, tested in RE-R1' (2e-15)",
+    "W0 in the first R^{N,wave} run B-20261201-124531-a3abc1e (1.2e-2 against the closed form; output-time bug in rk4; run stopped, failed on record; fixed, W0' 7e-7)",
+    "W2: R^{N,wave}(16) = -0.002, not +0.06 to +0.20 (refuted)",
+    "W3: |R^{N,wave} - R^{N,qs}| = 0.154 at a = 49, bound 0.05 (refuted)",
+    "A2 second part: eta difference of R_rel 0.0008 and 0.0017 at a = 49, 66, predicted >= 0.06",
+    "L2: R_l = 0.979 (a = 16) and 0.968 (a = 25), outside 0.98-1.02; not refuted (all within 5 per cent)",
+    "Run B-20261201-130237-fcf6527 failed in its figure (empty log axis) after writing step1.json; reran as B-20261201-131027-e015f8f",
+    "Batch-45 readings found wrong: the constant-source transient estimate +0.158 at a = 16 (withdrawn); R_rel at a = 25 that mixed shift gauges (+0.026; same-gauge pairs give -0.059 to -0.074)"
+   ],
+   "next": [
+    "After the reader of section 13 (decision 0057 item 2): step 2. When B-20261201-124121-61d2b30 ends, judge J1-J4, then queue the 0.028 member at 8 ppc (A2), L4 (0.028 with the volume lapse) and seed 2, at priority 2",
+    "Measure the error terms of A5 (e_M from the 64^3 pair or M8b, e_seed, e_N of the Newtonian wave reference) so that Delta R against R^{N,wave} (|Delta R| <= 0.045) can be called significant or bounded; consider a shift_Gamma leg, since eta does not probe the shift",
+    "When q0127 (M8) ends: nrpic-run finish, then judge K1-K3, G3-2 and E2' (population/JOURNAL 2026-11-27 19:02 and 2026-12-01 04:39)"
+   ],
+   "requests_to_orch": [
+    "Decision 0057 item 2: a reader who did not write section 13 of tracks/B-emd-gw/scope/SCOPE_G3.md checks A1-A11 (A11 is new: Delta R is taken against the per-mode Newtonian wave reference) before step 2 (outbox 20261201T132240Z)",
+    "Note q0127 (M8): 8-16 card-h expected, at most 20; about 0.64 TB of scratch disk; restarts every 1.0 in t, about 33 card-minutes apart (relies on SIGTERM restarts)"
+   ],
+   "runs_pending": [
+    "q0127 M8 (b-g3-M8-s014-256p8): waiting in the shared queue; chain on the v0.9 card build; output under scratch/B-emd-gw/<run id>/",
+    "B-20261201-124121-61d2b30: 0.028 initial data, 128^3, 8 ppc, one core (setsid), started 04:41 PST, 4-8 h; output scratch/B-emd-gw/B-20261201-124121-61d2b30/gr_L8_n128/"
+   ]
+  }
+ }
+}

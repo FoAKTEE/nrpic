@@ -1,0 +1,28 @@
+[
+ {
+  "label": "E-stoch-inf:repro/ablation",
+  "r": {
+   "status": "partial",
+   "established": [
+    "I checked core's six 256^3 ablation decks (git show core/noise-level2:tracks/core/analysis/noise_level2/inputs/ablation/*) against repro/scope/inputs/{sr,usr}_paper.athinput by diff. They differ only in basename, noise_level and the added noise_mode_eq = mesh, so audit items 1-17 and 20-26 of SETUP_AUDIT.md are unchanged. Items 18 and 19 are the two things the ablation varies (tracks/E-stoch-inf/r",
+    "I changed the output options only, for the figure. Core's decks wrote 35/41 dumps with constraint and magnitude fields: 0.83 TB for the six runs. The copies write a dump every 0.5 (SR) or every tlim/20 (USR), which is 18/21 dumps with the last at N_f, drop those fields and turn on noise_rmodes_dump. That is about 0.28 TB. The time steps do not change (repro/scope JOURNAL entry 0).",
+    "Processor parse check X0 passed (run E-20261123-034420-0fe3c95). All eight edited or new decks exit 0 with the branch athena_cpu at 32^3 for 2 cycles. Each writes its t=0 dump and a .rmodes file with 1054 modes, and the logs name the right path for each level.",
+    "Predictions are in JOURNAL.md entry 1, written before any submission. Slow roll: level 1 vs level 0 on the mesh below 1e-8 at every shell; level 2 vs level 0 at most 2e-4 per shell with no common sign. Inflection: level 1 vs level 0 below 1e-5; level 2 vs level 0 rms between 1e-5 and 1e-3, max 3e-3. The paper's bound is about 1e-4 (PRD_v2.tex:520, 777-790). The implementation counts as refuted by ",
+    "The card smoke is ready as batch T5SMK (inputs/smoke.list) but not yet submitted. It holds core's four T5 decks byte for byte, plus sr64_l1m and usr64_l0m, which run the mesh path at levels 1 and 0 and the per-mode writer. scripts/smoke_check.py compares cycles 0-30 with core's processor run core-20261123-030705-6b6a4bd and writes verdict.json and a figure. I tested the script on core's processor "
+   ],
+   "open": [
+    "No card run of this package has been submitted. Two E jobs (SMALL 4929, USF256 4931) were pending in Slurm at hand-over. The sequencer will submit T5SMK at the next free slot, then the scope runs, then the six 256^3 ablation runs, which also wait for the smoke check to pass. Pending runs: T5SMK, AL2",
+    "Core's card smoke T5 has not run yet, so there is no outcome to report. outbox_draft/core_t5.md has blank outcome lines to fill from SMOKECHK's verdict.json and smoke_check.png before posting. The branch card executable has still run no step on a card.",
+    "None of the predictions P-T5 or P-A1 to P-A3 has an outcome yet, and the ablation has no figure; that is repro/figs' job after the runs.",
+    "Deviation from core's advice: core's outbox message says to leave noise_rmodes_dump off at 256^3. I kept it on, as a judgement: about 60 MB per dump against 2.3 GB for the dump itself, and it gives the per-mode level difference at 256^3. This is stated in the outbox draft so core can object before t",
+    "With the ablation lines appended after the six scope lines, the 256^3 ablation runs will likely wait days in the queue."
+   ],
+   "requests": [
+    "lead of E-stoch-inf: post repro/ablation/outbox_draft/core_t5.md to core. Fill in the outcome from the SMOKECHK run's verdict.json and smoke_check.png, or post it marked pending.",
+    "lead of E-stoch-inf: RL1 and UL1 in the scope queue (level 1 on shells, about 1.1 card-hours actual, two queue slots) are superseded for Fig. 9 by AL1S/AL1U under decision 0031 item 1. To drop them, append 'RL1\\t-\\tskipped\\t<date>' and 'UL1\\t-\\tskipp",
+    "lead of E-stoch-inf: repro/scope/HANDOFF.md still gives the old scope sequencer's restart command. Point it to tracks/E-stoch-inf/repro/ablation/scripts/sequencer.sh, which replaced it; never run both at once.",
+    "lead of E-stoch-inf: push track/E-stoch-inf (this helper did not push; manifests committed by the sequencer also need pushing)."
+   ]
+  }
+ }
+]

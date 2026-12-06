@@ -134,9 +134,7 @@ void ScalarField::DrawsInit(ParameterInput *pin) {
     DrawsFatal("<scalar_field> noise_draws = " + d + " needs noise = mukhanov_sasaki "
                "(noise = power has no mode function whose parts could carry two draws)");
   }
-  if (global_variable::nranks > 1) {
-    DrawsFatal("<scalar_field> noise_draws = " + d + " runs on a single MPI rank");
-  }
+  // several MPI ranks: scalar_field_mpi.cpp (draws and syntheses are local to a rank)
   if (pmy_pack->pmesh->multilevel) {
     DrawsFatal("<scalar_field> noise_draws = " + d + " needs a uniform mesh");
   }

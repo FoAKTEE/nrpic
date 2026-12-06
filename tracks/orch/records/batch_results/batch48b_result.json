@@ -1,0 +1,117 @@
+{
+ "result": {
+  "A-emd-pbh:stage/G2/derivation_check": {
+   "status": "done",
+   "established": [
+    "Part 1, DERIVATION_C.md sections 2-5: every step agrees. sympy gives c1 = 18/25 + 27/(50 eps_i^2) + 4 eps_i^2/25 - 2/5 exactly (difference 0); finite differences give 1.01988; the cycloid crunch time matches a direct Raychaudhuri + continuity integration to 1.7e-12. Finite-amplitude c is 0.931/0.846/0.673 (same-amplitude Newton) and 0.692/0.766/0.673 (scaled Newton), against the document's 0.93/0.85/0.67 and 0.69/0.77/0.67 (run A-20261201-142451-ca57a5d; CHECK.md section 1).",
+    "The central-shell closure of section 3 holds more generally than stated: cubic symmetry alone kills the shear on the central worldline, so the periodic box's image masses and lapse cannot change the central element's proper time to crunch [derivation].",
+    "Two table entries of DERIVATION_C section 1/6 differ. From the printed numbers S1L gives c = 1.14-1.57; the document's lower end 1.06 cannot be reproduced. S1L-q's 1.45-1.78 uses the interpolated crossing 34.99; the printed bracket gives 1.39-1.86 (A-20261201-142451-ca57a5d).",
+    "Clock: P0L's probe proper time equals the integral of alpha_probe dt to 4e-8 (71.949 at t = 80). Each tracked shell is compared on its own proper time (trajmet column 13) with the LTB proper time of the same shell (A-20261201-142506-b190f2d).",
+    "Map to the exact solution: my own Misner-Sharp mass, LTB energy and crunch time, computed from fields.bin and the particle momenta, reproduce the lead's reference B. The r0 = 0.30 shell crunches at 56.83 and the r0 = 0.60 shell at 61.45. Bang times are -0.58 to -0.61 against the background's -2/3 (A-20261201-142506-b190f2d).",
+    "Closed-Friedmann central crunch for three densities (A-20261201-142506-b190f2d): 49.05 for the continuum target 1.4763 rho_m (48.42 with the analytic velocity divergence); 58.70 for my re-deposit as the initial-data solve forms it, 1.4512 rho_m, which reproduces id.json to 1e-12; 62.01 for the code's own E at t = 0, 1.4442 rho_m. B is therefore already 16-17 per cent later than the continuum data, because psi was solved with the smoothed deposit.",
+    "P0X lateness holds, with another number: 33.5 per cent. The first-crossing shell (r0 = 0.30) passes the centre at its own proper time 75.87 against its LTB crunch at 56.83. The central cell's Jacobian becomes non-positive between t = 90.125 and t = 90.281 (tau 75.870-75.915). The lower end of 27 per cent is an artefact of the 10-unit snapshot spacing (A-20261201-142506-b190f2d, A-20261201-142716-8307a10).",
+    "The coordinate Jacobian's magnitude does not measure compression. At t = 80 the offset-1 shell had gamma_yy = 4286 and areal radius R = 2.50 R0 while its coordinate distance was 0.045 r0; at t = 60, R = 6.87 R0. The lead's 'compressed 1e4-fold' reading is wrong (A-20261201-142716-8307a10).",
+    "The lateness is confined to the inner lattice spacings: 33.5 / 23.5 / 12.4 / 4.6 per cent for r0 = 0.30 / 0.60 / 0.91 / 1.21, and 0.2 per cent for r0 = 1.52 (time at which R = R0 on the way in). The inner shells feel 5-11 per cent less mass from tau ~ 5 on (felt mass -R^2 R'' / M: 0.89 for r0 = 0.30), and turn around later and larger (35.6 against 28.1; 9.04 R0 against 7.85 R0). Outer shells (r0 >= 2.1) turn around 1.7 per cent earlier than LTB (A-20261201-142506-b190f2d).",
+    "Newtonian control N-P0 (the lead's run, read with my own snapshot reader): the central cell first crosses at eta in (6.3, 6.4], i.e. (4.863, 5.041] t_H. Against the continuum central collapse of its own data (3.716 t_H) that is 31-36 per cent late. This refutes the lead's N-P0 prediction [3.4, 4.2] t_H (A-20261201-142506-b190f2d).",
+    "The code's spherical GR/Newton pair gives c_sph = 0.985-1.067, not the 1.2-1.3 the P0X addendum adds up. Decomposition: 0.672 continuum data map, plus 0.356 for B against the continuum (deposit smoothing in the GR initial-data solve), plus 0.643 for the GR code against B, minus 0.605-0.686 for the Newtonian code's own lateness (A-20261201-142506-b190f2d; CHECK.md section 2.5).",
+    "Verdict [JUDGEMENT]: the cause is under-resolution of the peak by the particle lattice and its deposit, common to both codes, not the periodic box (no effect at the centre by symmetry; the resolved shells follow LTB; the outer shells err the other way) and not the lapse (all clocks compared are proper times). The cheapest refuting tests are named in CHECK.md section 2.6: GR initial data rebuilt at n = 128 without evolution; the Newtonian control at 2x particles; the Newtonian control in a 2L box.",
+    "The code's deposited E at t = 0 (v0.6, deposit_adaptive) is below the initial-data solve's deposit at the peak (1.4442 against 1.4512 rho_m) and has steps of 2-3 per cent at the root-cell faces x = +-0.3125, +-0.625 (tab tmunu_E at t = 0; figures/fig_p0l_centre.png)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/CHECK.md",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/README.md",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/scripts/c1_check.py",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/scripts/p0l_check.py",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/figures/fig_c1_check.png",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/figures/fig_p0l_shells.png",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/derivation_check/figures/fig_p0l_centre.png",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261201-142451-ca57a5d/manifest.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261201-142506-b190f2d/manifest.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261201-142716-8307a10/manifest.json",
+    "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261201-142451-ca57a5d/c1_check.json",
+    "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261201-142716-8307a10/p0l_check.json"
+   ],
+   "commits": [
+    "b06f587a7 derivation_check: predictions D1-D4 and Q1-Q5 before any registered run (decision 0059 item 4)",
+    "ca57a5d97 derivation_check: readers c1_check.py and p0l_check.py (own code), figstyle copy; dry runs recorded",
+    "8307a1029 derivation_check: p0l_check.py records coordinate distance and areal radius of each shell at fixed coordinate times",
+    "15ee64851 derivation_check: DERIVATION_C agrees (c1 exact, finite amplitude reproduced); P0X lateness holds at 33.5 per cent for the first-crossing shell, confined to r0 < 1.2, and the Newtonian control is late by 31-36 per cent, so the code's spherical pair gives c = 0.99-1.07",
+    "(nrpic-run register/finish commits for the three runs: d86d36278, b4a4978c1, d076a6c39, 1b1b2bebd and those of A-20261201-142451-ca57a5d)"
+   ],
+   "failed_or_open": [
+    "Prediction Q3, clause 'continuum central crunch 48.4 +- 0.5', failed narrowly: 49.05 with the finite-difference velocity divergence, 48.42 with the analytic one. Recorded in JOURNAL.md.",
+    "Prediction Q4, first clause ('code shells within 5 per cent of LTB up to tau ~ 30'), is refuted: the innermost shell is 6 per cent off at tau = 20 and 14 per cent off at tau = 30. The departure starts in the expansion phase.",
+    "No new simulation was run (0 card-hours; scope about 90 minutes). The tests named in CHECK.md section 2.6 were not run: GR initial data rebuilt at n = 128 and B recomputed; the Newtonian control at 2x particles per direction; the Newtonian control in a 2L box; the GR P0L at 2x particles, which is a card run.",
+    "No continuum LTB per shell was computed (mass from the target density rather than from psi); only the central element's continuum limit was.",
+    "The early turnaround of the outer shells (r0 >= 2.1, 1.7-6 per cent earlier than LTB) is noted as a box-effect candidate and not tested.",
+    "The anisotropic part of DERIVATION_C section 6 ((A) and (B)) was not addressed.",
+    "The N-P0 run itself (deck, the code's Newtonian time conversion) was not re-checked beyond the snapshot reading and the conversion t_c = (2/3)(1 + eta/2)^3.",
+    "Commits are not pushed (helper rule)."
+   ],
+   "requests": [
+    "To the A-emd-pbh lead: correct the DERIVATION_C section 1/6 table. With the printed numbers S1L gives 1.14-1.57 (1.06 cannot be reproduced). For S1L-q, say that 1.45-1.78 uses the interpolated 34.99; the printed bracket gives 1.39-1.86.",
+    "To the A-emd-pbh lead: correct P0X in the periodic_threshold JOURNAL (04:55 and 05:14 entries), DERIVATION_C section 7 and OPEN.md row (c). Use 33.5 per cent for the first-crossing shell (23.5 per cent for r0 = 0.60). Drop 'compressed 1e4-fold', since the coordinate Jacobian's magnitude is not compression. Replace '0.67 + 0.53-0.65 = 1.2-1.3' with the measured code pair 0.99-1.07. Record N-P0's crossing at (4.863, 5.041] t_H, which refutes the [3.4, 4.2] prediction. Note that B is 16-17 per cent later than the continuum data because of the initial-data deposit.",
+    "To the A-emd-pbh lead, for condition (c): with the code's spherical pair at about 1.0, the triaxial excess left to explain is 0.1-0.5. About 0.36 of the spherical value is numerical (deposit smoothing in the GR initial-data solve). The cheapest test that can refute this is the GR initial data rebuilt at n = 128, with B recomputed and no evolution.",
+    "To core, through the lead (decision 0059 item 4): in P0L (v0.6, deposit_adaptive, deposit_ppc 2) the deposited E at t = 0 is below the initial-data solve's deposit of the same particles (1.4442 against 1.4512 rho_m) and has 2-3 per cent steps at root-cell faces on the finer levels. Is this the level cap plus prolongation, and does core-v0.10 still do it?",
+    "To core, through the lead: the late spherical collapse appears to be a resolution effect present in both codes. Whether the GR evolution converges to LTB needs P0L at 2x particles per direction, which is a card run and a matter for core's gate as well."
+   ]
+  },
+  "B-emd-gw:g3/scope_check2": {
+   "status": "done",
+   "established": [
+    "Verdict in tracks/B-emd-gw/g3/scope_check2/CHECK.md: 'Step 2 may be queued as written' (A2 at 8 ppc, L1, L4, seed 2). Each run can still fail on something (survival, G3-1 at 0.028, the Mr trigger, the size of the slicing term), but the science outcome is fixed in advance: no relativistic departure can be claimed whatever the runs show. R1-R5 should go into the scope before G3-6 is judged.",
+    "B1 -> A1 ANSWERED [VERIFIED, B-20261201-141359-c3ea71b]. My own dump parser and full-FFT TT band read a plane wave as A^2 to 4e-16, with shell weight q = 1 and 2 exactly. On the step-1 members q runs from 1.306 to 1.469, and the files' form divided by c_f a moves R_rel by up to 0.050, so withdrawing both forms was needed. My eta-1 R_rel (-0.1990, +0.0219, +0.0016, -0.0593, -0.0381, +0.1791, +0.0050 at a = 4-66) is within 0.0009 of the lead's.",
+    "B2 -> A2/A11 ANSWERED IN PART [VERIFIED, same run]. The eta difference of R_rel is <= 0.0017 at every epoch (the lead's numbers reproduced). But eta does not probe whether a shift is present at all. Only the zero-shift pair does, and it exists only to a = 25, where it moves R_rel by <= 0.014. After a = 25 the shift's share in R_rel is unmeasured. A11's 'no relativistic claim' is what makes this harmless.",
+    "B3 -> A3/A11 ANSWERED [VERIFIED, B-20261201-141229-a17e8db]. An exact Green's-function propagation (self-test 2.4e-14) reproduces R^{N,wave} within 5e-4 at all seven epochs. The Newtonian wave reference does produce +0.164 at a = 49. That value is shell 1's (+0.208 alone; shells 2-8 give +0.038) and sits at the crest of one oscillation (+0.08 at a = 40, +0.05 at a = 66).",
+    "Own error of R^{N,wave} [VERIFIED, B-20261201-141229-a17e8db]. Propagation scheme <= 5e-4; interpolation and snapshot cadence <= 1e-4. The analysis mesh (ng 128 vs 64) moves it by <= 0.008 at a <= 49 but 0.022 at a = 66, half the residual there (Delta R(66) goes from -0.045 to -0.024). Seed and Newtonian particle-mesh terms are not measured by any existing run. The half-mode jackknife scatters R^{N,wave} by 0.011-0.068.",
+    "Lapse leg reproduced [VERIFIED, B-20261201-141359-c3ea71b]. R_l raw and corrected are within 0.0005 of the lead's at a = 16-132. L2 failed but was not refuted; L3 holds.",
+    "Item 3 [VERIFIED, B-20261201-142636-0c4d0c6]. The Gamma-driver band equals the Newtonian-propagated band of its own particles: within 1.5% to a = 49 and 9% to a = 132 (0.014), and within 2.7% to a = 32 and 10.5% to a = 66 (0.028). The zero-shift raw band departs from it from a ~ 49 (x1.11, 1.56, 4.5, 8.7 at a = 49, 64, 100, 132). So R_s's 5-41% is the zero shift diverging, not an uncertainty of the driver band. The driver band is a well-identified coordinate observable, not a gauge-invariant one.",
+    "Item 2 [arithmetic/JUDGEMENT]. A5's significance threshold with the unmeasured terms filled as stated is 0.047-0.11 at a = 16-32 and 0.12-0.19 at a = 49-66, against a measured |Delta R| <= 0.045. A2 at 8 ppc cannot move Delta R (RE1: 1e-5), and L4 and seed 2 only add threshold terms. Step 2 can therefore end only in a bound X(a), and at a >= 49 not even that until e_M(0.028) is measured."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/g3/scope_check2/CHECK.md",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/g3/scope_check2/README.md",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/g3/scope_check2/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/g3/scope_check2/scripts/own_wave.py",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/g3/scope_check2/scripts/own_band.py",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/g3/scope_check2/scripts/own_abs.py",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/g3/scope_check2/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/runs/B-20261201-141215-bf0765f/manifest.json",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/runs/B-20261201-141229-a17e8db/manifest.json",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/runs/B-20261201-141359-c3ea71b/manifest.json",
+    "/data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/runs/B-20261201-142636-0c4d0c6/manifest.json",
+    "/data/haiyangw/nrpic/scratch/B-emd-gw/B-20261201-141229-a17e8db/own_wave.png",
+    "/data/haiyangw/nrpic/scratch/B-emd-gw/B-20261201-141359-c3ea71b/own_band.png",
+    "/data/haiyangw/nrpic/scratch/B-emd-gw/B-20261201-142636-0c4d0c6/own_abs.png"
+   ],
+   "commits": [
+    "3e441380b predictions W-a..W-f, G-0..G-d before any run",
+    "own_wave.py commit and failed-run record (B-20261201-141215-bf0765f, own self-test bug, fixed)",
+    "eb5cb5af7 G-0 held; prediction A-1/A-2; own_abs.py",
+    "79d4c7a64 own band reader reproduces R_rel, R_l, eta difference; q moves R_rel by up to 0.05",
+    "a06d6c323 R^{N,wave} reproduced by Green's function; analysis-mesh 0.022 at a = 66",
+    "3cdd2eec6 driver band equals Newtonian-propagated band within 9-10.5 per cent; zero shift diverges",
+    "cfe1b8b00 CHECK.md: step 2 may be queued as written; requests R1-R5",
+    "fdcd65eb3 CHECK.md cross-reference fix"
+   ],
+   "failed_or_open": [
+    "Failed run on record: B-20261201-141215-bf0765f. My closed-form self-test solved a stacked 2x2 system; it was fixed and rerun as B-20261201-141229-a17e8db.",
+    "Failed predictions (as written, not refuted): W-c (the analysis mesh moves R^{N,wave} by 0.022 at a = 66; the bound was 0.01) and W-f (half-mode jackknife std at a = 49 is 0.026; the bound was 0.03).",
+    "Not measured by anyone: the seed scatter of Delta R (no seed-2 Newtonian pair at L = 8), the Newtonian member's own particle-mesh error, e_M(0.028), and the slicing difference of R_rel (L4 not run). The thresholds in CHECK.md section 4 use stated fills for these.",
+    "Not checked by me: Delta R in the corrected rather than the raw band, A6's Mr values, A4's mesh and gauge numbers (taken from the text, arithmetic only), and the first-source items (A8).",
+    "No local runs are left running. Commits were not pushed, as instructed (helper)."
+   ],
+   "requests": [
+    "To the lead of B-emd-gw, R1: add the reference's own error to A5's e (analysis mesh, measured 0.022 at a = 66; Newtonian particle mesh, unmeasured; a processor run of the same particles on a 64^3 Fourier mesh [TO VERIFY that run_newton.sh accepts it]). Quote Delta R on ng = 128 or justify 64.",
+    "To the lead, R2: a seed-2 Newtonian pair at 128^3, L = 8, on processors (about 12.5 h per member on one core) scheduled with the GR seed-2 members, so that e_seed is the scatter of Delta R rather than of R_rel.",
+    "To the lead, R3: put A5's 64^3/128^3 pair at both amplitudes (0.1 card-h) into step 2, to measure R_rel's mesh change directly instead of adding e_M in quadrature.",
+    "To the lead, R4: write the step-1 outcomes into SCOPE_G3 section 13 (A2 parts, L2 failed not refuted, L3 held), and name A11 in the pointers of sections 2 and 10 for G3-6.",
+    "To the lead, R5: before the step-2 numbers are read, state the expected size of the leading relativistic correction to the band at a = 16-66, with a locator (kb), so that the bound X(a) can be compared with something.",
+    "To the lead: include the disk line of decision 0059 item 7 when queueing A2 at eight per cell.",
+    "None to core. To orch only if the lead disputes the step-2 line."
+   ]
+  }
+ }
+}

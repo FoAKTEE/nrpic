@@ -1,0 +1,128 @@
+{
+ "result": {
+  "kb:lead": {
+   "paused": false,
+   "summary": "kb lead, batch 62 (2026-12-02, about 20 minutes of work; 0 card-hours). Everything is committed and pushed on kb/main (4f17a0124). The worktree is clean and no kb run is still going.\n\nWhat is established:\n- The gauge_tt2 package was reviewed from its own files; the write-up is the batch 62 section of tracks/kb/stage/REVIEW-wave3.md.\n  - Rerunning its gauge check (run G) gave the helper's numbers exactly; only the wall time differed (rerun kb-20261202-105456-6a5b413, original kb-20261202-092018-22535c4).\n  - I read the script before relying on it. It builds the new metric directly from the coordinate-change law, not from the shortcut rule it is meant to test. So the 1.9e-15 agreement is a real check of core's equation (9.1).\n  - I looked at the figure from the rerun.\n  - The numbers in claims 1005 and 1006 are in the output of run S (kb-20261202-092032-3a4a920).\n- Three sources ingested: 2512.15704, 2006.03450 and 1909.12708, all parsed \"ok\" (run kb-20261202-105443-7468e23). They are now in the additions manifest (87 rows; count test updated and passing).\n- Claims 990-1006 were checked by a reading that did not write them (run kb-20261202-105622-d021c8d; ledger tracks/kb/lead_b62/work/verdicts.tsv).\n  - Seven claims were picked by id before reading, as the task asked: 996, 997, 992, 995, 998, 1000, 1001. Three more were drawn with a fixed seed: 994, 991, 990.\n  - 8 of 10 are right as worded.\n  - 996 is right, but its locator started at L1737 instead of L1735. It was moved, and GAUGE.md was fixed.\n  - 1000 was wrong in one clause: beyond-Horndeski theories are in the paper's formalism (L1219), only not in its examples. It also quoted an arXiv id that appears only in the bibliography. It is replaced by 1007.\n  - 1004's agreement range was printed loosely (the run gives 7.0e-12 to 1.4e-7). A note is attached; the text is kept.\n  - The corrections were applied in run kb-20261202-105813-b3dcf57.\n- Snapshot kb-20261202-4b450e2 with its QA (run kb-20261202-105820-1298d16): 1007 claims, all 1384 locators resolved, parse rate 96.5 %, golden questions 28/32 papers and 23/32 locations, equation check 39/41. I looked at all three QA figures.\n- The SURVEY.md F1 sentence crediting (2/3)^4 for the review's infrared ratio is withdrawn, dated, with the earlier wording kept.\n- arXiv 403: I read the fetch tool and arXiv's three public pages on automated access (API terms, robots, bulk data), and sent nothing to arXiv.\n  - The tool sends only a generic User-Agent, no personal or project detail, and keeps 3 s between requests machine-wide.\n  - It departs from the terms in one clear way: it downloads e-prints from arxiv.org, while the bulk-data page reserves export.arxiv.org for programmatic access.\n  - After the API 403 at 05:39 UTC, three e-print requests went to arXiv at 09:06 UTC. The robots page treats requests after a denial as hostile.\n  - The note to the orchestrator is outbox 20261202T110028Z.\n- DISK.md is updated (run kb-20261202-110117-49f05d3): kb-data 24.2 GB, scratch/kb 5.0 GB, nothing deleted.\n\nFailed predictions:\n- S1 (claims): two defects where I allowed one.\n- S2, in part: claim 1004's printed range.\n- Q1, in part: I used the wrong denominator for the parse rate (the three new papers counted as extras), and predicted 1006 claims; the snapshot has 1007 because of my own correction.\nNo run failed apart from two refused registrations (missing gate argument; uncommitted worktree), both retried.\n\nGates: KB-G0 to KB-G3 are already signed; no kb gate is open.\nCard-hours: 0. Nothing is pending.",
+   "gates_complete": [],
+   "failed": [
+    "S1: claims 990-1006 sample had 2 defects (996 locator started at L1737, not L1735; 1000 clause and quote wrong), prediction allowed at most 1",
+    "S2 in part: claim 1004 prints its agreement range as 4e-11 to 1e-7; run G gives 7.0e-12 to 1.4e-7",
+    "Q1 in part: parse-rate denominator predicted as 771 (QA counts the 768 manifest papers; the three new ones were extras); claim count 1007, not 1006 (successor 1007 written after the prediction)",
+    "Two registrations of the ingest run refused (missing --gate G0..G4; then uncommitted worktree); third attempt completed (kb-20261202-105443-7468e23)"
+   ],
+   "next": [
+    "Wait for the orchestrator's ruling on the fetch tool (export.arxiv.org as host, a stop marker after any 403). Until then send no arXiv API request, and fetch e-prints only when a task needs a paper",
+    "Track E's open items 2-5 (two-field spectrum, curvaton f_NL, Florio-Shellard units, Artigas mapping), each answered at its locator",
+    "Leftovers of gauge_tt2: check the tensor part of Matarrese-Mollerach-Bruni (astro-ph/9707278) against (9.1), write claims on 1909.12708, then the older reading queue (198 unread claims of class R, second-agent sample of claims5)"
+   ],
+   "requests_to_orch": [
+    "Rule on the arXiv fetch tool (outbox 20261202T110028Z, decision 0069 item 7). (a) Send e-print and PDF requests to export.arxiv.org instead of arxiv.org. (b) After any 403 from an arXiv host, write a machine-wide marker and refuse all further arXiv requests until a person removes it. (c) Keep the generic client string; do not change it to get past the block. (d) Use INSPIRE for metadata until the group has contacted arXiv. (e) Use the S3 buckets for any bulk growth. Nobody but the group contacts arXiv"
+   ],
+   "runs_pending": []
+  },
+  "A-emd-pbh:lead": {
+   "paused": false,
+   "summary": "Lead of A-emd-pbh, batch 62 (2026-12-02 02:53 to 03:40 PST). Gate G2 is still NOT PASSED. The second review should not be asked for yet. Nothing ended on the cards; all the work was on processors.\n\nEstablished (all runs registered and closed, figures looked at):\n- Every Newtonian control is now stated in both crossing measures, so risk 70 is closed. In J (the minimum over the lattice, the measure the GR readers use), lateness against the continuum collapse at 3.716 t_H is: N64 64.3%, NP64 42.8%, N-P0 29.0%, NP 27.6%, N2 11.2%, NM -32.2% (early). Readers A-20261202-105640-a3215a1, -105929-b9e7a1b, -111003-bda1e6d, -113647-b9f7be5; summary A-20261202-113803-fdcfd09 (fig_newton_measures.png). Only N-P0 and NB move, one snapshot earlier in J. The triaxial references keep their brackets, so every c of S1L and S1L-q stands.\n- What the six spherical controls show: the lateness comes from resolution of the peak. It falls at about first order only when particles and mesh are refined together (64.3 -> 27.6% with mesh = particle spacing; 29.0 -> 11.2% with mesh = half the particle spacing). Neither alone cures it:\n  - more particles help only on the coarse mesh the root cap uses (64.3 -> 42.8%), not at mesh 0.156 (29.0 -> 27.6%);\n  - a finer mesh alone helps down to about half the particle spacing, then overshoots (NM is early).\n- For the GR members [judgement]: P0L's 55% against the GR continuum matches its Newtonian twin N64. P2p's twin NP64 is about a third less late.\n- RR2 (q0139, A-20261202-062750-f188241) has reached t = 343.9; segment 3 is pending as job 6075, so it is not read. None of its finder searches was accepted, but every one stopped early (reason 4, mean radius negative) before any test for a trapped surface, so \"no false acceptance\" only holds in that weak sense (RISKS 73).\n- Core's continuous spread of capped clouds (decision 0072 item 7): the test is ready, with predictions written in the journal at 03:04, plus spread_s0.sh for the processor stage. First member is P0S with its control P0C (P0's data, one batch entry, about 1.0 card-hours, priority 2): predicted tau 59-67 against P0L's 75.87. Then P2pS, then RR1 with the option for (d). Nothing is entered until core publishes the executables.\n- Also updated: OPEN.md (what (a)-(d) wait for, with queue ids, and the list for the fresh reader once P2p has run), review section 21, RISKS 70-74, DISK.md (981 GB, nothing deleted), STATUS, HANDOFF, JOURNAL. The G2 stage report was regenerated; verify fails only on runs still going. Five inbox messages acknowledged; everything is pushed.\n\nFailed predictions:\n- NP and NM (2026-12-01 21:45). The reading I attached to NM's clause (\"the mesh alone cures it\") is withdrawn: NM is 32% early.\n- NP64 (03:02 PST): it came four snapshots before N64, not within one. With it, my 03:02 reading \"the mesh, not the particles\" and my expectation that P2p fails its prediction (ii') are both withdrawn; (ii') stands as written.\n- Four journal headings carried planned times instead of the printed ones; all corrected.\n\nGates: none complete for review.\n\nCard-hours dispatched this session: 0.\n\nRequests to the orchestrator: approve P0S + P0C when core's executables exist (outbox 20261202T112417Z, corrected by 20261202T113922Z).\n\nStill going:\n- q0139 RR2: segment 3, job 6075 pending; output in scratch/A-emd-pbh/A-20261202-062750-f188241/.\n- q0140 DL: job 6072 pending; output in scratch/A-emd-pbh/A-20261202-102910-0e8d04c/.\n- q0144 P2p: waiting; its run id is assigned at dispatch.",
+   "gates_complete": [],
+   "failed": [
+    "NP prediction of 2026-12-01 21:45 ([3.95, 4.45] t_H): measured (4.689, 4.863], refuted (A-20261202-054520-4963fc5)",
+    "NM prediction of 2026-12-01 21:45 ([4.60, 5.10] t_H): measured (2.445, 2.558], early; the reading 'the mesh alone cures it' is withdrawn (A-20261202-055650-2153618)",
+    "NP64 prediction of 03:02 (within one snapshot of N64): four snapshots earlier, 42.8 against 64.3 per cent (A-20261202-110312-33d57a0)",
+    "My 03:02 reading 'the lateness comes from the mesh, not the particles' and my 03:02 expectation that P2p fails (ii') are both withdrawn after NP64",
+    "Four journal headings carried planned times instead of the printed ones; corrected in separate commits",
+    "No run failed"
+   ],
+   "next": [
+    "P2p (q0144) when it runs: judge it against (ii') [47, 56] and the twin scaling (tau about 55-57), then give the fresh reader the list in stage/G2/OPEN.md",
+    "When scratch/core/exe/core_tracks-acf/READY exists: run spread_s0.sh on processors (S0a-S0d), then enter P0S + P0C as one batch entry at priority 2 (about 1.0 card-hours)",
+    "RR2 (q0139) when it ends: the crossing against (340, 345] and the no-acceptance clause (weak: every search stopped at reason 4); DL (q0140) for condition (a)"
+   ],
+   "requests_to_orch": [
+    "Approve one batch entry at priority 2 for condition (c), P0S + P0C (about 1.0 card-hours), once core publishes the core/tracks-acf executables with the continuous spread of capped clouds (outbox 20261202T112417Z__to-orch__b62-newton-mesh-spread-test.md, items 1-2 corrected by 20261202T113922Z__to-orch__b62-correction-np64.md)"
+   ],
+   "runs_pending": [
+    "q0139 RR2 A-20261202-062750-f188241: t = 343.9 reached; segment 3 queued as job 6075 (pending); output in scratch/A-emd-pbh/A-20261202-062750-f188241/",
+    "q0140 DL A-20261202-102910-0e8d04c: job 6072 pending; output in scratch/A-emd-pbh/A-20261202-102910-0e8d04c/",
+    "q0144 P2p: waiting in the shared queue (priority 2); run id assigned at dispatch"
+   ]
+  },
+  "core:tracks-acf": {
+   "status": "partial",
+   "established": [
+    "All three source items (A, C, B) are written, tested on processors and pushed on branch core/tracks-acf (from main 7e506fca, release core-v0.12). The card check is entered as q0163 and has NOT run; nothing here is verified on a card.",
+    "Byte regression with the options absent: 75 of 75 items identical with release core-v0.12 on the published processor build (run core-20261202-121135-156e029); the same before the warning was reworded (core-20261202-112132-473b42e).",
+    "(A) design check, done before writing the code: the lead's claim 'continuous across lattice faces' does NOT hold for cic. The spread is the leaf-cell average of the particles convolved with the cloud SHAPE, one degree below the assignment function; with k particles per cap cell on a lattice compressed by eps the ripple is about eps^n/k. One-dimensional model, run core-20261202-110235-bc21433: cic with shape has leaf-to-leaf jumps of 0.63 (k=1) and 0.36 (k=2) against 0.080 and 0.043 for today's rule.",
+    "(A) implemented as <particles> deposit_cap_spread = uniform | shape (absent: uniform). Flat test deck, run core-20261202-112116-314c2c7: sums per lattice cell equal today's to 2.0e-15 (cic), 3.5e-15 (tsc), 4.8e-15 (pcs); conservation identity at most 2.1e-14; no negative weight; MeshBlocks of 8 against 16 cells differ by 3.3e-16; threaded build against serial 6.0e-15. A regular lattice deposits uniformly to 1.7e-15 (run core-20261202-111428-44b5130).",
+    "(A) restart with deposit_adaptive, pcs, shape: the 20 rows of nrpic.hst after the restart at t = 2 are identical as text to the uninterrupted run's, NRPDEP01 present (run core-20261202-113643-d613eaa).",
+    "(A) Track A's periodic member at t = 0 (deck peak_leak, P0 data, no filter; run core-20261202-112116-314c2c7), jumps of rho_c at x = +-0.3125 and +-0.625: cic 2.42 and 4.73 per cent today, with shape sheets of +47 per cent at the cube faces (worse); tsc 2.59 and 4.86 today, 2.38 and 1.95 with shape; pcs 2.47 and 4.80 today, 0.15 and 0.46 with shape, largest leaf-to-leaf step 1.04 per cent (1.03 with the deck's two binomial passes). The option serves Track A with deposit_shape = pcs only.",
+    "(A) cost per particle and deposit at 16^3 leaf cells per lattice cell, one core (same run, group K): cic 0.50 ms with shape against 2.64 ms uniform, tsc 2.9 against 8.3, pcs 8.5 against 15.1; pcs with shape is 3.2 times today's cic.",
+    "(A) the option stops with deposit_fine_shape = true and on several MPI ranks; with cic it runs and prints a note at start-up.",
+    "(B) the source list's test T1 was wrong: the ADM surface integral of a puncture at finite radius is M(1 + M/2r)^3, not M. The file <basename>.adm_mass.txt therefore holds, per sphere, M_adm, the conformal-factor integral M_psi (equal to M outside the matter of a conformally flat slice) and m_out (rest mass of particles outside, positions of the start of the step). Options <z4c> adm_mass_nrad, adm_mass_radius_<k>, adm_mass_dt, adm_mass_ntheta, adm_mass_nstencil, adm_mass_center_x1..3.",
+    "(B) puncture of mass 1, 8-point stencil (runs core-20261202-111428-44b5130, -112116-314c2c7): error of M_adm at r = 10, 20, 40: cell size 2: -7.0e-5, 6.8e-7, -2.2e-9; cell size 1: 5.9e-7, -2.4e-9, 2.9e-11. Centre moved off the puncture by (3,2,1): error at r = 10 falls from 3.2e-4 (4 points in theta) to 2.8e-6 (8 points), then sits on the mesh floor near 1e-6.",
+    "(B) Track C's table cluster (b = 0.1, Z = 0.56, 10^6 particles) at t = 0: M_psi = 0.99999999 at r = 25, 50, 100, 200 against the table's M_ADM = 1 (Track C's offline shells read 1 to 2e-4); M_adm = (1 + 1/2r)^3 to 1e-8; m_out at r = 10 is 0.038309783184679 against 0.038309783184684 summed from the particle file (runs core-20261202-112116-314c2c7, -113643-d613eaa).",
+    "(B) a continued run appends: with periodic faces the file is byte-identical to the uninterrupted run's; with outflow faces the continued records differ by 8.3e-15 (the Z4c state after a restart there). Step changed by 1e-12 either way: last record moves by 7.7e-14 (run core-20261202-113643-d613eaa).",
+    "(C) one log line '### WARNING fastflow: the angular grid of the horizon finder is not the deck's ...' when ntheta or lmax is not set in the deck AND the grid is below 17 and 16. It also fires for values a problem generator sets (16 and 8 seen with finder_polish.athinput). Seven cases behave as predicted (run core-20261202-113643-d613eaa): deck without keys 1 line, both keys 0, one key 1, two horizons 1, restart 1, restart of the deck with keys 0, restart with both keys on the command line 0. No LOGKEYS word in the text; no default changed.",
+    "Published: /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/ (athena_cpu, athena_gpu, COMMIT, SHA256SUMS, READY, examples/). Processor twins of the card list: run core-20261202-115215-6906bf3. Card time used: none; processors at most 6 cores.",
+    "Shared source lines touched: particles/particles.hpp (one field), particles/nrpic.cpp (option read, NrpicShapeCdf, one flag, one array and one branch in the deposit kernel), particles/nrpic_mpi.cpp (one stop), z4c/fastflow.cpp (constructor only), z4c/z4c.hpp (one block of members), z4c/z4c.cpp, z4c/z4c_tasks.cpp and driver/driver.cpp (one call each), CMakeLists.txt (one line)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/z4c/z4c_adm_mass.cpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/particles/nrpic.cpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/particles/particles.hpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/particles/nrpic_mpi.cpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/z4c/fastflow.cpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/z4c/z4c.hpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/z4c/z4c.cpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/z4c/z4c_tasks.cpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/driver/driver.cpp",
+    "/data/haiyangw/nrpic/wt/core-s6/athenak/src/CMakeLists.txt",
+    "/data/haiyangw/nrpic/wt/core-s6/problems/tests/deposit_cap_spread.athinput",
+    "/data/haiyangw/nrpic/wt/core-s6/problems/tests/adm_mass_puncture.athinput",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/JOURNAL-tracks-acf.md",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/interfaces/deposit.md",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/interfaces/diagnostics.md",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/interfaces/finder_stop.md",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/interfaces/CHANGELOG-tracks-acf-draft.md",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/analysis/tracks_acf/spread_model.py",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/analysis/tracks_acf/acf_tests.py",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/analysis/tracks_acf/acf_card.py",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/analysis/tracks_acf/card.list",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/analysis/tracks_acf/acf_disk.sh",
+    "/data/haiyangw/nrpic/wt/core-s6/tracks/core/disk/DISK-tracks-acf.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/athena_cpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/athena_gpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/SHA256SUMS",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-112116-314c2c7/fig_acf_trackA.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-112116-314c2c7/fig_acf_trackA_deck.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-112116-314c2c7/fig_acf_deposit.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-112116-314c2c7/fig_acf_adm_mass.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-110235-bc21433/fig_spread_model.png"
+   ],
+   "commits": [
+    "6906bf399 tracks-acf: third test run, card list and prediction K (source of the three items is final at this commit or earlier; the exact source commit is in scratch/core/exe/core_tracks-acf/COMMIT)",
+    "37aa8cffb tracks-acf: disk reading of the package (core-20261202-121725-c06b38c)",
+    "bcfca588a core(ctx): info to A-emd-pbh: deposit-cap-spread-shape-use-pcs-not-cic",
+    "3fef72c26 core(ctx): info to C-sidm: adm-mass-record-read-m-psi",
+    "763932dd0 core(ctx): info to orch: tracks-acf-closed-card-q0163-pending (branch tip, pushed to origin/core/tracks-acf)"
+   ],
+   "failed_or_open": [
+    "Card check NOT RUN: queue entry q0163 (core-acf-card, priority 2, batch, 0.25 card-hours asked), clauses K1 to K5 in journal entry 4. Judge with tracks/core/analysis/tracks_acf/acf_card.py judge <card dir> scratch/core/core-20261202-115215-6906bf3 --base scratch/core/core-20261202-113643-d613eaa/B_rst_A --plus .../B_cflp --minus .../B_cflm. That judge script has never been run on a card directory (log names are taken by glob; K4 and K5 may need reading by hand).",
+    "Not done for (B): the Oppenheimer-Snyder collapse to 25 M with the mass record (T3 of the source list) was not run and is not in the card list; no run through a collapse, so Track C's question (scope review S9) is still unanswered; several MPI ranks not run.",
+    "Not done for (A): any coupled run with the option beyond t = 0 (only Track A's t = 0 deposit and flat-space runs of 2 to 40 steps); Track A's eight-particle data (P2p); more than 16 leaf cells per lattice cell; cost on a card (K5 pending); several ranks (the option stops there).",
+    "The threaded executable is not published: it was used in one test and predates the rewording of the finder warning.",
+    "Not done, the lead's: release file, merge into core/nrpic, update of tracks/core/DISK.md. My disk reading is in its own file tracks/core/disk/DISK-tracks-acf.md: 27.9 GB, of which 12.3 GB named superseded (mostly four build directories of the slot's previous occupant); nothing deleted.",
+    "Failed predictions, all recorded in the journal: M2 one range (tsc face jump at k=1 was zero); M3 undecided (my reference curve carried 1/64 sampling noise); B1 bound 'below 1e-6 at cell size 2' failed at r = 10 (7.0e-5) and the 4-point order range failed; B3 (outflow restart not byte-identical, 8.3e-15); A: tsc bound at +-0.3125 (0.92 of uniform, not 1/2), pcs leaf-to-leaf step 1.04 per cent against 1, filtered step 1.03 against 0.5, and the identity bound 1e-12 failed for the release's own uniform rule with tsc and pcs (2.1e-12, 2.7e-12); K: pcs with shape cheaper than my range; C2: size of m_out at r = 10 (3.7 per cent of the rest mass, not 5 to 90).",
+    "Test-script errors of mine, on record: the first model run measured the seam of a non-periodic displacement (core-20261202-110214-b596d2a); the first finder test used a deck needing a particle file I had not made; the first restart reading looked for a header a continued run does not write; the first attempt at the final regression was refused because the worktree was dirty (nothing ran).",
+    "The first version of the finder warning labelled values set by a problem generator, or given on a restart's command line, as defaults; rule and text were changed and retested (W2)."
+   ],
+   "requests": [
+    "orch: a ruling on cic with deposit_cap_spread = shape. The code prints a note and runs; it is worse than the release at one or two particles per cap cell (sheets of +47 per cent on Track A's data). Should it refuse instead?",
+    "core lead: judge q0163 when it has run (command above); decide whether T3 (Oppenheimer-Snyder with the mass record) goes into a second card entry; correct NEXT_SOURCE items 0 and 14 (T1 expects M where the integral is M(1 + M/2r)^3; 'continuous across lattice faces' holds for pcs, not for cic).",
+    "A-emd-pbh: plan the spread-option tests with deposit_shape = pcs, not cic; a pcs cloud at 16 leaf cells per root cell costs 3.2 times today's cic deposit per capped particle on a processor. Which members are rerun is Track A's and the orchestrator's call.",
+    "C-sidm: compare with the M_psi column, not M_adm, against the table mass; keep spheres 10 cells or more from a puncture; the record through a collapse has not been looked at by anyone yet."
+   ]
+  }
+ }
+}

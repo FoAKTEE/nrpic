@@ -1,0 +1,176 @@
+{
+ "result": {
+  "kb:lead": {
+   "paused": false,
+   "summary": "kb lead, batch 67 (decision 0077 item 1(i) and 0076 item 3). Everything is committed and pushed to kb/main (601e6cb2e). No helper packages ran in this batch. My own work is reviewed in tracks/kb/stage/REVIEW-wave3.md, section \"Batch 67\".\n\n1. Fetch of 2506.11797: one call, stored as v2, no refusal marker. It is not \"USR on the lattice II\". It is Caravano's InflationEasy code paper, cited in 2604.03628 as Caravano:2025klk (its main.bib L465-473).\n   - \"USR on the lattice II\" is 2506.11795, and paper I is 2410.23942. Both were already in the store and the manifest (L629-630), so Track E's SPEC was wrong on the id and on \"not in the corpus\".\n   - Answers at locators are in tracks/kb/lead_b67/TRACK_E_ANSWERS.md, posted to E-stoch-inf at 18:15Z before the rest of the session:\n     - Box: 512^3, 0.22 <= k/k_ref <= 45, N = -2 to 5 (2410.23942 L475-480; 2506.11795 L352-357).\n     - Joins: tanh steps of width 0.5 e-fold with N_in = 0, plus the V(N) and phi(N) reconstruction integrals (2410.23942 L147-264). N_in - N_CMB is not printed.\n     - Lattice delta N: each cell evolved from the N = 5 lattice by the separate-universe equation to a constant-phi surface at the final box's minimum-energy point (2506.11795 L218-233).\n     - Initial slice: every lattice mode in the Bunch-Davies state built on the lattice momentum k_eff, Rayleigh-distributed amplitude, velocity from the same random numbers, no window (2506.11797 L205-242).\n     - The large-NG model's box and joins are printed nowhere [TO VERIFY].\n   - Check run kb-20261202-181259-56bceba (figure fig_band.png, read): L k_ref = 2pi/0.22 = 28.56; first shell at 0.2200 k_ref; the |m| = N/2 shell has mean k_eff 43.81, and 45 is reached at |m| = 263; the box mode has k/aH = 1.63 at N = -2.\n\n2. F12 papers: astro-ph/0504045, astro-ph/0603799 and astro-ph/0511041, one call each, all stored, no marker.\n   - The four new sources were ingested in run kb-20261202-181708-9e6173d (4 of 4 ok; 779 papers).\n   - Answers are in F12_ANSWERS.md, posted to Track E. Claims 1023-1026 were applied in run kb-20261202-181934-7ff60d8 (15 of 15 locator rows resolved). Main findings:\n     - Lyth-Rodriguez use -(6/5) f_NL = N_I N_J N_IJ/(N_K N_K)^2; Track E's README writes +(6/5), the opposite sign convention.\n     - Vernizzi-Wands give -(6/5) f_NL = 0.016 (about 1/60) for mass ratio 1/9.\n     - Rigopoulos-Shellard-van Tent v4 show mass ratio 12, not 9; ratio 9 belongs to their earlier astro-ph/0506704.\n\n3. QA and snapshot (run kb-20261202-181952-a5ff9f7): snapshot kb-20261202-3a107e1. Parse 752 of 779 (96.5 %); golden questions with the hybrid search 28/32 papers and 23/32 locations; 1026 claims, 1445 locators all resolved. Figures read.\n\n4. DISK.md updated from run kb-20261202-182459-05831ec: kb-data grew 1.04 GB (one snapshot); nothing deleted.\n\n5. Posts: E-stoch-inf \u00d72, orch \u00d71. Inbox: 3 messages acknowledged.\n\nFailed predictions: P-B1 held only by its refutation bound (43.81 against the expected 44-46). P-K1 miscounted the locator rows (15, not 13). No failed runs.\n\nGates: KB-G0 to KB-G3 are already signed and nothing this session changes them. Card-hours used: 0. No queue entries, and no run is still going.",
+   "gates_complete": [],
+   "failed": [
+    "P-B1 (JOURNAL b67-1): the |m| = N/2 shell mean k_eff came out at 43.81 k_ref, below the expected 44-46. It held only by its refutation bound [43.5, 46.5], so reading the printed 45 as that shell is a JUDGEMENT good to 3 per cent (run kb-20261202-181259-56bceba)",
+    "P-K1 (JOURNAL b67-4): predicted 13 locator rows, the plan has 15. All 15 resolved, so the criterion held (run kb-20261202-181934-7ff60d8)"
+   ],
+   "next": [
+    "Read Track E's replies to the two posts: the SPEC id correction (2506.11797 is the code paper; the box is in 2410.23942/2506.11795) and the f_NL sign convention plus the mass ratio of 12 instead of 9 in astro-ph/0511041v4",
+    "Fetch astro-ph/0506704 (Rigopoulos-Shellard-van Tent, mass ratio 9, one call) if a task names it, so Track E can cite the peak f_NL during the turn for its m2/m1 = 9 run",
+    "Batch-63 list: curvaton originals (Lyth-Rodriguez curvaton f_NL is at astro-ph/0504045 main.tex L609-643; not yet a claim), Artigas:2021zdk, gauge_tt2 leftovers, a second-agent sample of claims5"
+   ],
+   "requests_to_orch": [
+    "For the record (outbox 20261202T182530Z): four fetches in one-id calls, all stored, no refusal marker. 2506.11797 as named in decision 0077 item 1(i) is the InflationEasy code paper; the box and joins the ruling asked for are in 2410.23942 and 2506.11795, which were already in the store, so no further fetch was needed",
+    "The box and joins of 2604.03628's large-NG model are printed in none of the four texts; per 2604.03628 L614 they are in its Zenodo data package, which our arXiv-only fetch tool cannot reach. Fetching it would need a ruling by the group"
+   ],
+   "runs_pending": []
+  },
+  "core:tt2-ensemble": {
+   "status": "partial",
+   "established": [
+    "Branch core/tt2-ensemble (worktree /data/haiyangw/nrpic/wt/core-s4, created from origin/core/nrpic with main 5e5353574 merged and sf_tt2.py, tt_second_order.md taken from origin/core/defects), pushed, head 108e62bec. No line of athenak/src changed (git diff core-v0.12 -- athenak is empty); no card entry; every AthenaK run is the release processor executable .work/build_cpu_v12/src/athena.",
+    "Derivation written before code (tracks/core/JOURNAL-tt2-ensemble.md entry 1): the mean of |X_q|^2 as a sum over unordered pairs of modes of one deterministic response each (stencil symbols, scheme and step of the code); only the connected Wick pairings contribute for q != 0; exact variance of one realisation's shell power including the connected eight-point part; a general second-order gauge rule and from it the flat-gauge map X(flat) = X(Poisson) - TT[d_i Psi d_j Psi]/(aH)^2 + TT[(Psi/H)(2H h + h')]; the decoupling-limit part as a separate output; noise assumptions (level 0, scalar alone / both sectors / tensors alone, kicks all on or all off) with refusals.",
+    "Module python/nrpic/sf_tt2_mean.py (its own file; sf_tt2.py unchanged). Unit tests tracks/core/analysis/tt2_ensemble/t_mean_unit.py: 56 checks, none of the judged ones failed (run core-20261202-192234-f5157f9; earlier core-20261202-183430-99120bb).",
+    "R1 held: one pair of plane waves on de Sitter against the closed form, error 4.56e-8 at step 0.01, ratio 16.93 per halving (99120bb).",
+    "Strongest check of the pair sum: with the draws of a seed the pair responses reproduce the per-realisation reference sf_tt2.Reference wave vector by wave vector to 1e-15 to 2e-15 (scalar sector, matter channel, both sectors at 16 and 32 cells, aliased pairs with a control at 3.6e-2, kicks off).",
+    "R2 held: eight seeds of sign pairs at 32 cells on the slow-roll and inflection decks (26 new members, run core-20261202-181603-e396f23, plus the predecessor's 125400-767e4c2 and 133553-c6c7361; the 64-cell members are not members: another mesh). Seed mean of the measured even-part power within 3 standard errors on 14 of 14 shells |n|^2 <= 16 at t = 0.98, 1.96, 2.95 on both decks, largest |z| 1.88 (readings core-20261202-183635-733d3a0, -183700-9cbd5ff; mean references -182933-cf58ab3, -182936-79358bb). Controls fail as they must: one Wick pairing dropped passes on 1, 0, 0 shells; disconnected pairing kept on 8, 3, 2 (9, 4, 3).",
+    "The variance of one realisation is not Gaussian: exact formula against 4000 random draws 0.94 to 1.02; seed variance over the exact formula 0.98 to 1.20 (shell mean) but 2.6 to 5.9 times the Gaussian estimate. One pair of runs fixes a shell's power only to 20 per cent (48 wave vectors) to 71 per cent (shell 1).",
+    "R3 held: Poisson forms G1 and 91 against sf_tt2.poisson_terms and flat forms F1, F2 against a mesh evaluation to 6e-15; with continuum symbols (G.1)+(F.1) equals the literal second-order rule to 2e-15; exact time-shifted FLRW gives X(flat) = 0. Band between lattice forms in the mean power at 32 cells: Poisson at most 1.1e-4, flat at most 3.7e-8.",
+    "R4 held: metric terms over the gradient-stress term scale as eps1: ratio 3.88 to 4.21 on every shell in the code's and the flat gauge for an eps1 ratio 4.07 to 4.20 (run core-20261202-184537-fa6c1a3; one wave vector per lattice orbit).",
+    "R5 FAILED as I predicted it, and is explained by tests that could have failed: on the F6 deck (problems/scalar/f6_scalar.athinput, 32 cells, kicks off) doubling the window wave number raises the shell-1 mean power by 27.5 (28.8 for the wave vector (1,0,0) alone), not by the 9.7 of the quantum emission integral (core-20261202-184259-f345b9c). A run is one classical realisation whose low-q pair kernel is at the difference frequency; the same discrete sum with that kernel gives 27.7 (29.1), with the three axes of shell 1 at 0.9241, 1.0356, 1.0402 of their mean against the reference's 0.9245, 1.0354, 1.0400 (runs 1c32620, 363ad4e, 32c4a8a, 6e12701, f02e7a8, cb9eadb).",
+    "F6 (kicks-off) path against AthenaK: sign pair of the F6 deck (core-20261202-184025-dd3007a) departs from the second-order synthesis by 1.8e-3 at t = 0.4 rising to 7.3e-2 at t = 2 (my prediction of 1e-2 failed); at a tenth of the amplitude (core-20261202-185330-0c06855, reading -185754-5a1cbbb) exactly one hundredth, d <= 7.3e-4: the remainder is the run's fourth order, the reference's kicks-off path agrees with the code.",
+    "Both sectors against a run: the three-degree-of-freedom synthesis equals the even TT part of the predecessor's pair UT32 (core-20261202-135213-51a76ea) to 7.6e-6 to 1.6e-5 at seven wave vectors (run core-20261202-191936-12df2ff); the matter term alone misses by 1.7 to 3.2.",
+    "A claim of my own derivation was wrong and is corrected in the texts: the mean is not invariant under the 48 lattice symmetries (only q -> -q is exact). Cause verified: one complex draw per pair +-k with a complex mode function is a wave travelling into the hemisphere of the mode set; with real mode functions the spread within an orbit falls from 6e-3..1e-2 to 8e-16 (run core-20261202-190130-3b6cd43). 'One wave vector per orbit' is therefore an approximation: -0.8 to -0.1 per cent for a shell mean in the kick decks at t >= 2, up to 5 per cent at t = 0.5; 11 per cent between the axes of shell 1 in the F6 form.",
+    "Verified in single dumps of AthenaK: every run of these decks carries a net field momentum. The box mean of Pi D_x phi equals sum_k |a_k|^2 2 q_x Im[T^P_k conj(T^f_k)] with the seed's draws to 6e-9..6e-7 for six R2 members, 1.3e-5..2.8e-5 for the F6 pair at scale 0.1; ensemble mean on the slow-roll deck -5.53e-14 +- 2.33e-15 at t = 1.96 (24 to 27 s.d. from zero at t >= 1.96, 5 to 6 at t = 0.98), F6 at scale 1: -3.7e-4 at t = 0.4 (run core-20261202-190315-8a0d5fc).",
+    "Sizes at 32 cells, t = 2.95, |n|^2 <= 16 (mean power over the code's P[g2]; run core-20261202-185410-14d51d3): matter term alone 0.955 to 1.047; decoupling part 0.954 to 1.096; Poisson 0.991 to 1.150; flat within 2e-3 of Poisson; the physical metric of the code's own gauge down to 0.74 (slow roll) and 0.66 (inflection); leak symbol factor up to 5.8e-5; leak response with the u2 measured in the eight pairs at most 2.7e-6 and 1.4e-5 of X.",
+    "Cost (run core-20261202-185254-59198bb): 5.0e-5 s per pair and step with all terms, independent of the mesh at fixed kick set (0.59 s at 32, 0.58 s at 64 cells for 11793 pairs), 3.4e-6 s for the matter and decoupling channels alone; 32 cells hemisphere set 97698 pairs, 4.6 min to t = 3; estimated from measured rates for 128 and 256 cells with nmax2 = 1024: 3.3 h and 6.5 h with all terms on 962230 pairs, 0.3 h and 0.7 h with the geometric terms on a cut of the product set (error 4.2e-3 to 6.9e-4). A cut on the whole product set is not accurate (|k|^2 <= 16 of 64 keeps 47 to 98.5 per cent).",
+    "Published: /data/haiyangw/nrpic/scratch/core/exe/core_tt2-ensemble/ (athena_cpu, athena_gpu as links to the release executables, READY, COMMIT, SHA256SUMS, examples/). Tested example tracks/core/analysis/tt2_ensemble/example.py (run core-20261202-185813-9aa4a27). Posts: to E-stoch-inf (how to call it for its two models; what a comparison with arXiv:2604.03628 can and cannot say) and to orch, plus one correcting message to each. Disk: 1.88 GB in 25 run directories, nothing deleted (run core-20261202-190547-07a62b0, tracks/core/DISK-tt2-ensemble.md). Eleven figures made by registered scripts, each looked at."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s4/python/nrpic/sf_tt2_mean.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/interfaces/tt_second_order_mean.md",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/JOURNAL-tt2-ensemble.md",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/DISK-tt2-ensemble.md",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/t_mean_unit.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/example.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/ens_runs.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/ens_mean.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/ens_read.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/r4.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/r5_predict.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/r5_ref.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/f6_runs.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/f6_read.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/cost.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/aniso.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/momentum.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/gauge_fig.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/disk.py",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/analysis/tt2_ensemble/fig/",
+    "/data/haiyangw/nrpic/wt/core-s4/problems/scalar/f6_scalar.athinput",
+    "/data/haiyangw/nrpic/wt/core-s4/problems/scalar/f6_scalar_modes.txt",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/outbox/20261202T190728Z__to-E-stoch-inf__tt2-ensemble-mean-reference.md",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/outbox/20261202T190728Z__to-orch__tt2-ensemble-closed-three-findings.md",
+    "/data/haiyangw/nrpic/wt/core-s4/tracks/core/runs/ (27 manifests core-20261202-18*/19* of this item)",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tt2-ensemble/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tt2-ensemble/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tt2-ensemble/SHA256SUMS",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-181603-e396f23/ (R2 members, 1.42 GB)",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-182933-cf58ab3/sr32p.npz and core-20261202-182936-79358bb/us32p.npz (stored pair responses)"
+   ],
+   "commits": [
+    "6b2fed542 Take sf_tt2.py and tt_second_order.md as the defects session edited them",
+    "a73d44c0b tt2-ensemble: derivation of the ensemble mean, its variance, the flat-gauge map and the decoupling part, before code",
+    "module sf_tt2_mean.py and predictions of its tests (entry 2), then R1, R2, R3 hold (733d3a0, 9cbd5ff, 99120bb)",
+    "R4 holds (fa6c1a3); R5 failed as predicted (1c32620, 363ad4e); diagnosis held its test (32c4a8a)",
+    "a3aea35a0 tt2-ensemble: every single run carries the net momentum of the travelling-wave ensemble (8a0d5fc); interface text with the corrections; last commit touching python/nrpic/sf_tt2_mean.py",
+    "f728faf8e core(ctx): info to E-stoch-inf: tt2-ensemble-mean-reference",
+    "52464456c core(ctx): info to orch: tt2-ensemble-closed-three-findings",
+    "e7e3eb618 tt2-ensemble: R5 for the shell mean: 27.46 against the classical emission sum 27.66",
+    "214f11d5c and 6adc71284 core(ctx): two corrections to E-stoch-inf and orch",
+    "176fb0fdb tt2-ensemble: unit tests on the final module, 56 checks held (f5157f9); interface text, journal close",
+    "108e62bec Journal: time of entry 12 (branch head, pushed to origin/core/tt2-ensemble)"
+   ],
+   "failed_or_open": [
+    "NOT DELIVERED as specified: the ENSEMBLE MEAN of the stencil leak of the second-order conformal factor u2. It needs the pair kernel of u2, i.e. the quadratic sources of the chi, Khat, Theta, Gam, phi and Pi equations (second-order scalar sector), which I did not derive. Delivered instead as the separate column: the exact symbol factor per shell (leak_factor) and the leak response to a supplied u2 (leak_response); with the u2 measured in the eight sign pairs the leak is at most 2.7e-6 (slow roll) and 1.4e-5 (inflection) of X in rms on |n|^2 <= 16.",
+    "R5 failed as I predicted it (9.7 predicted from the quantum emission integral, 27.5 found); the explanation (difference-frequency kernel of a classical realisation) held two later tests. Other predictions of mine that failed as written, all recorded in the journal: the band between lattice forms of the gauge maps (three to six orders smaller than predicted), the 2e-3 agreement of the synthesised seed mean at t = 0.98 (6.4e-3 on the shell with least power), the F6 pair at full amplitude (7.3e-2 at t = 2: the run's fourth order), two clauses of the momentum test at t = 0.98 (6 s.d. instead of more than 20; y/x 0.339 instead of below a third).",
+    "A wrong claim in my derivation (lattice-orbit invariance of the mean) stood until the example exposed it; R4 and the first R5 runs used one wave vector per orbit and are statements about those wave vectors (R5 was redone for the shell mean; R4 was not). The option which=\"orbit\" remains in the module as a documented approximation.",
+    "The flat-gauge map is tested against the general second-order rule, an exact time shift and a mesh evaluation, but not against run dumps mapped to the flat gauge (no dump reader for it). The general rule (E.8) is my own derivation; it reproduces the form (9.1) the knowledge base checked, but was not checked by a second agent.",
+    "With the tensor sources: one pair of runs, one seed, seven wave vectors; no ensemble of seeds, so the mean and variance with tensors rest on the equality with the per-realisation reference and on random draws for the scalar case only.",
+    "Only 32 cells against runs; 64 cells timed, not compared; 128 and 256 cells estimated from measured rates, not run. The F6 form at 128/256 needs a speed change not built (skip the geometric-field amplitudes outside the cut) and the hemisphere set. Table potentials (Track E's two reconstructed models) not run.",
+    "The isotropic two-draws-per-pair ensemble is not built, and whether arXiv:2512.14649 / 2401.08530 prescribe one draw or two per pair +-k was not read at the sources. Whether the net momentum is the momentum-constraint residual Track E has been reading (its F4) was not checked; the quadratic geometric terms that could balance it were not computed.",
+    "One registered run failed and stays on record: core-20261202-185801-635c3d3 (import path of the example; fixed, rerun as 9aa4a27). A first trial of the unit tests outside a registered run showed two errors of the test itself (collinear aliased pairs; a random metric with a vector part), corrected before the registered run and described in journal entry 3.",
+    "My first posts said 'a homogeneous momentum density has no solution of the momentum constraint on a torus' and quoted 28.8 for R5; both were made precise in a correcting message to each recipient (the posts themselves are not edited). Axis labels are clipped in some test figures.",
+    "No second-agent check of this item. tracks/core/DISK.md, STATUS.md and HANDOFF.md of the core lead were not touched: this item's disk reading is in its own file tracks/core/DISK-tt2-ensemble.md and its handoff is journal entries 9 and 12."
+   ],
+   "requests": [
+    "orch: rule on the ensemble of noise = mukhanov_sasaki. As implemented (slice and kicks) it is one complex draw per pair +-k, i.e. travelling waves into the hemisphere n_x > 0: every run has a net field momentum (verified in single dumps to 6e-7) and an anisotropic mean. If the papers prescribe two draws per pair it is a change of athenak/src/scalar_field/ with all existing runs of these decks on the other side of it.",
+    "kb: read at the sources (arXiv:2512.14649, arXiv:2401.08530) whether one or two independent draws per pair +-k are prescribed for the stochastic sources and the initial slice.",
+    "E-stoch-inf: check whether the box-mean momentum density (formula and numbers in tt_second_order_mean.md section 7a) is the momentum-constraint residual of F4; use which=\"hemisphere\" for the F6 form; note that the F6 deck at noise_mode_scale = 1 and H*/Mpl = 4.1e-3 is not perturbative beyond a few per cent, and that a comparison with the inflation-era figure of arXiv:2604.03628 can be lattice against lattice only (it needs their box, number of points and start time; the low-q power grows as about the fifth power of the ultraviolet cut).",
+    "orch / core lead: merge core/tt2-ensemble (new files only; sf_tt2.py and tt_second_order.md identical to origin/core/defects), fold tracks/core/DISK-tt2-ensemble.md into tracks/core/DISK.md, and assign a second-agent check of sf_tt2_mean.py starting from the stored pair responses (cf58ab3/sr32p.npz, 79358bb/us32p.npz) and the member dumps.",
+    "core (a later source session): the second-order scalar sector per pair (for the ensemble mean of the u2 leak), and the speed change for large F6 mode sets named in the interface text, section 8."
+   ]
+  },
+  "E-stoch-inf:future/sigw_prep": {
+   "status": "done",
+   "established": [
+    "Potentials of both rows of arXiv:2604.03628 (Case I at tree-level peak 1e-3, Delta N 1.73; large-NG USR-CR-SR row, Delta N 0.596) are reconstructed exactly by Hamilton-Jacobi from piecewise-constant eta_H(N) with tanh joins (2410.23942 template), and tabulated as V-V0 with v_offset = V0 = 0.119125 (decision 0075 item 5). Case I uses 8496 nodes (h = 6.76e-6); large NG uses 16004 nodes (h = 1.25e-5). Reconstruction run E-20261202-185017-0407700 [VERIFIED].",
+    "Normalisation: the anchor of 2410.23942 (phi 3.5, phi_N -0.11, V 3.2e-9) is placed at N* = N_in - 2. No anchor distance D in [0.5, 80] reaches 1e-3 for Case I (P3 failed as written; the closest is 0.6 per cent short at D = 2), so V is rescaled by 1.005931. The large-NG join width is not printed anywhere, so one width for all joins was fitted to the row's peak: w = 0.2069. The row's slope then tests it: 0.0877 against the printed 0.088. With this width the realised eta peaks at 6.9 and falls to -4.9: the row's 8 and -5 are never reached.",
+    "Checks of the reconstruction (run E-20261202-185017-0407700). Exact background returns eta(N) to 1.8e-11 (Case I) and 6.5e-11 (large NG). The table background returns it to 7.4e-7 and 7.0e-5, both at the end-of-USR join. Halving the node spacing moves the peak by 1.2e-7 and 2.9e-7. Row slopes hold within 5 per cent. UV slopes are k^-1.0 (Case I) and k^-11 then a plateau (large NG). IR steepest slope is 4.37 and 4.44 at about 3 k_dip (P5-IR failed as written: bound was 4.2).",
+    "Join width matters as much as Delta N (P7 failed strongly). Case I: halving the width multiplies the peak by 5.18; doubling it divides the peak by 8.3. Large NG: x8.8 and /60. An anchor 40 e-folds earlier changes the large-NG spectrum by up to 42 per cent in the 256^3 band (Case I: at most 1.4 per cent).",
+    "Decks exist at 32, 64 and 256 cells for both rows, in F6 form (vacuum slice, window at 3/4 k_Nyq, kicks off) and as kicked twins, with mode files. Code units: k_ref = 7.311 / 7.304 a*H*, L = 3.906 / 3.910, tlim = t(N=5) = 7.067 / 7.131 (Case I / large NG).",
+    "32^3 processor members on release v12, runs E-20261202-184742-b4e0032 (Case I) and E-20261202-192634-7ccfca8 (large NG), about 10 min per member. Homogeneous runs follow eta(N) to 1.74e-5 (Case I) and 1.18e-3 (large NG, at the sharp join); B1 holds. Release and repaired core_defects build agree to 3.8e-11 / 2.3e-11 relative in <Pi> (B2 holds). Corrected reading: run E-20261202-200050-07d2dee.",
+    "First-order (odd) part against each realisation's own linear field holds (Q1 bound 3e-2 on |n|<=4): Case I F6 within 4.0e-3, kicked within 1.5e-3; large NG F6 within 1.09e-2, kicked within 2.47e-2. The F6 top shells, just above the slice window, reach ratios up to 4.98.",
+    "Constraints: <|H|/[H]> <= 5.1e-7 in every member. <|M|/[M]> peaks at the end-of-USR join: F6 reaches 0.35 (Case I) and 0.195 (large NG), so Q2 fails as written; the kicked twins reach 0.040 and 0.034. At half amplitude the F6 peak is unchanged (a first-order violation), while the kicked peak halves (second order).",
+    "Even TT part is finite at every dump in all six pairs. It falls by a factor 16 from full to half amplitude, as second order should. It exceeds 10x the odd part's TT leak on every lower-half shell for large NG, but on only 42 per cent (F6) and 27 per cent (kicked) of them for Case I (Q3 fails for Case I). Sizes are recorded but not judged.",
+    "Unpredicted, large NG only: the low shells' first-order part sits +0.75 per cent (F6) and +1.8 per cent (kicked) above the linear field after the constant-roll stage. Half-amplitude pairs (run E-20261202-194934-2e3d68e) give full/half ratios 3.2 and 3.8, so H1 holds: the offset is nonlinear (amplitude squared) on top of an amplitude-independent 6e-4 and 3e-4. H2 failed: the even box mean of Pi is back on the homogeneous run by N = 3.3. The cause is not diagnosed.",
+    "A reader mistake was found and corrected: the lockstep .modes files already carry noise_mode_scale. Reading run E-20261202-195953-8818e1a counted the amplitude twice for the half pairs; it is superseded and recorded in JOURNAL entry 6.",
+    "CARDS.md gives the 256^3 entries, about 0.72 card-hours per member and 2.9 for the four F6 members (above the 2.4 of decision 0077), 43 GB of dumps plus 51 GB of restart files, dump e-folds per row, and the end surface phi_ref = phi_b(N=6) for the delta-N map. Nothing was queued and no card time was used."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/CARDS.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/scripts/sigw_model.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/scripts/reconstruct.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/scripts/make_decks.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/scripts/run_list.sh",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/scripts/read_pairs.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/inputs/ (tables, mode files n225/n961/n16129, decks sigw_{caseI,largeNG}_{f6,kick}_n{32,64,256}.athinput, decks.json, proc32_caseI.list, proc32_largeNG.list, proc32_largeNG_half.list)",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/results/reconstruct.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/results/read_pairs.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/fig/fig_spectra.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/fig/fig_background.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/fig/fig_row_potential.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/fig/fig_pairs.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/fig/fig_constraints.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/fig/fig_bg_runs.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/ (manifests E-20261202-183137-1aae4b0 failed, -185017-0407700, -184742-b4e0032, -191809-5d19000, -192634-7ccfca8, -194634-8c4bd46, -194934-2e3d68e, -195953-8818e1a superseded, -200050-07d2dee)"
+   ],
+   "commits": [
+    "76637e6fa",
+    "1aae4b056",
+    "b4e0032db",
+    "cb6177aa6",
+    "04077004d",
+    "5d190002d",
+    "7ccfca83a",
+    "646eeed4c",
+    "74e09bc5d",
+    "8c4bd463d",
+    "980f70124",
+    "2e3d68e6d",
+    "8818e1a71",
+    "07d2dee34",
+    "f31d3d280",
+    "92f77b4d3"
+   ],
+   "failed_or_open": [
+    "Failed predictions kept on record: P3 (no anchor distance gives 1e-3 for Case I), P5-IR (steepest IR slope 4.37/4.44 > 4.2), P7 (join width moves the peak by x5 to x60), large-NG halving > x10 (x8.8), Q2 for the F6 form (momentum-constraint ratio 0.35/0.195), Q3 for Case I (odd TT leak above even TT at k > ~8), H2 (box mean not shifted at N = 5).",
+    "Not diagnosed: the large-NG low-shell offset of the first-order part (nonlinear, amplitude squared; third-order odd part or background shift during constant roll), and which first-order term makes the F6 momentum-constraint violation.",
+    "Not done: the 64^3 processor pairs (decks written, about 2.5 h per member on one core); comparison with core's second-order reference (step iii, does not exist yet); kicked twins at 256^3; delta-N map of the members.",
+    "First reconstruction run E-20261202-183137-1aae4b0 failed on the large-NG row (background past eps = 1 at large D); fixed and recorded in entry 3. Reading run E-20261202-195953-8818e1a is superseded (amplitude counted twice)."
+   ],
+   "requests": [
+    "core (decision 0077 step iii): the reference inputs per deck are in inputs/ and results/reconstruct.json. The F6 slice gives the shells above the window a momentum W0'R, so the reference should use the same slice (A = W0 R, B = W0' R + W0 R'). Please say whether the second-order reference includes the third-order odd part, which would decide whether the large-NG offset (+0.75 per cent F6, +1.8 per cent kicked, amplitude squared) comes from the physics of the row or from the code.",
+    "kb: the large-NG row's join widths and anchor are not printed (kb post item 2). If lattice paper II (2506.11795) or the InflationEasy example inputs print either, please post it to replace the fitted width 0.2069; the anchor distance changes the large-NG spectrum by up to 42 per cent in the 256^3 band.",
+    "lead: CARDS.md puts the four 256^3 F6 members at 2.9 card-hours by the measured step cost, above the 2.4 of decision 0077. Disk is 43 GB of dumps plus 51 GB of restart files unless <output1> is dropped. Consider the 64^3 processor pairs first, to see whether the F6 momentum-constraint violation falls with mesh. Helper commits are not pushed."
+   ]
+  }
+ }
+}

@@ -1,0 +1,277 @@
+[
+ {
+  "label": "C-sidm:gate-G2",
+  "r": {
+   "gate": "G2",
+   "recommendation": "PASS WITH RESERVATIONS. This depends on one ruling that belongs to the orchestrator: the track's own G2 clause in SCOPE.md:323-328 names the monoenergetic and King b = 0.1 families, and neither has been run. I recommend a dated amendment that moves both families into G3 as its first step, required before any G3 production run on b = 0.1 models. Without that amendment the clause stays unmet and, as decision 0047 held for Track A, the gate would not pass as written. Review: tracks/C-sidm/stage/G2/GATE_REVIEW.md (commit 0ec23482f, pushed; predictions committed first in 8859b8615).",
+   "reasons": [
+    "Two independent readers (the fresh verifier's and mine, run C-20261127-232854-8859b86, predictions R1-R3 committed in 8859b8615 before the run, all held) reproduce every number the gate rests on from raw histories. The marker crossings are 252.311 (N6b344), 217.972 (A16b344), 252.413 (N6b344e1), 229.791 (A344s1i), 295.785 (N4c) and 534.814 M (A334s1c). The five stable runs (N6b324, A16b324, N6b324e1, N6c, A324s1i) reach 600 M without crossing. The lead's --full checksum pass read all 9199 outputs (1184.70 GB) and every one is intact.",
+    "The bracket (0.324, 0.344) of the King b = 1 family holds in all three legs: particle number (1e5 and 1e6), mesh (M/8 and M/16) and shift damping (2 and 1). The literature value y_max = 0.334 (arXiv:2009.08163 paper.tex:952-958, the first maximum of the binding energy) lies inside, 0.010 from each member in y0 and 0.017 in Z(0). Rulings 0013 and 0039 item 3 define C7 and C9 as exactly this bracket with mesh and gauge legs at a million particles.",
+    "Own check R2: the stable members turn the inward kick back (central lapse lowest near 110 M and highest near 370 M on M/8; highest near 470 M on M/16), and every 20 M block mean stays within +-0.03. The unstable members fall monotonically. The unstable collapse time barely depends on N (229.79 vs 252.31 M), unlike the noise-driven decay of the controls.",
+    "The collision operator conserves in the evolved curved spacetime pair by pair: energy to 2.84-3.17e-16 of sum M H, momentum below 4e-19, rest mass exactly (verifier V4 and X.7) (C8). Constraints: H-norm2 is flat from 50 to 600 M and falls as 1/N; no G0 bound exists for this track (C3).",
+    "Stage check rerun at 65e3695ce: one failed check, 'runs'. The cause is in the two conductivity card runs heat_C1 (C-20261121-210524-36a658e) and heat_C2 (C-20261122-183030-2f3a471): their intermediate snapshots (120 and 45 files) were deleted, and reduced.npz, case.json and summary.json were added afterwards. The reduction runs C-20261124-130338-43b5ffa and -c4ac85e did both, through heatlib.SnapReducer. This bears on the conductivity value 1.020 +- 0.004 quoted in C1 (the G1 reservation) and on C6. It does not bear on the threshold, the constraints or the collision budgets. Every other check passes: 14 of 14 scripts rerun, 28 of 28 files regenerated within tolerance.",
+    "Failed predictions and failed runs are on record in the journal (N.3, D2.2, A.1 kout, A.3, A.4, NS.2, the seed part of D2.3, D2eta1). Every number in the note's G2 section carries an analysis run id (Table VI)."
+   ],
+   "reservations": [
+    "The scope's own G2 clause (SCOPE.md:323-328 and 124-130) is not met as written. The monoenergetic and King b = 0.1 families have no run; b = 0.1 is the science family of G3, a core-halo family whose threshold may not sit at the binding-energy maximum. The scope also asks for a located threshold from the growth rate and a gauge or boundary leg that varies the domain size or the slicing. A dated amendment is needed, or the b = 0.1 bracket at N = 1e6 on two meshes before G3 production.",
+    "The gauge leg changes the shift damping only. The stable lapses of the two gauges agree to 1.4e-5, so this leg could hardly fail. The slicing and the outer boundary (512 M against 1024 M) were not varied.",
+    "The M/16 leg refines only |x| < 1.95 M of a cluster of radius about 13.5 M. There is one seed per bracket member, so the G1 reservation of at least three seeds is not met. At N = 1e5 the stable fate depends on the 600 M cut (its control crosses at 599.99 M).",
+    "The location inside the bracket is not shown to converge, and the unstable member's collapse time moves 13.6 per cent from M/8 to M/16. My reading [JUDGEMENT]: the threshold moves toward smaller y0 under refinement (earlier collapse, slower pulsation), within the bracket. The note's sentence that the location is converged overstates this.",
+    "The constraint floor is deposit noise: it rises 6.43 times when the core is refined at fixed N (R3b), and convergence at fixed particles per cell is not shown. The C12 figure comes from the old M/4 runs.",
+    "Only the pairwise budget closes. The whole-system budget including the collisionless drift is missing. The collision-count test before t_c falls about one per cent short in two of six members (z = -3.34 and -3.83).",
+    "The conductivity answer to G1 reservation 1 (1.020 +- 0.004 = (4 x 1.0187 - 1.0149)/3, one seed per point) rests on raw outputs that were deleted, and no second agent has checked it. Either rerun the two heat runs (0.4 card-hours) with a reduction that writes into its own run directory, or record a waiver with the provenance.",
+    "Every collapse time is the alpha_min = 0.3 lapse marker. G3 needs the horizon finder with <fastflow> diagnostics = true and polishing.",
+    "Corrections the lead still owes: copy verifier/VERIFIER.md to stage/G2/VERIFIER.md (the stage tool does not find it in the subdirectory) and judge C18. Commit the full-pass VERIFY_RESULTS files (I left them in the worktree uncommitted, as found) and name the two heat runs in OPEN.md. Regenerate EVIDENCE.md and STAGE_REPORT.md (both stale). Apply the verifier's requests (a)-(e): BA.3 held rather than failed; the count test stated per member; stale risk 25; the broken M/4 seed-2 run; the shift-only gauge leg. In the note, call the compared value the binding-energy maximum: arXiv:2009.08163 paper.tex:969-972 rejects the turning-point principle that the note and ruling 0013 attribute to it. Replace 'converged location' and 'particle noise drives the control collapse' with what the runs show (a finite-N effect)."
+   ]
+  }
+ },
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": false,
+   "summary": "F-hills lead, batch 34 (15:21-16:07 PST, processors only). Branch track/F-hills pushed (last e34610ddf).\n\nEstablished:\n- The passage: A2 (F-20261124-210400-902c650, continued by q0069) reached 186.0 M, past the 170 M that C8 asks for. A (F-20261121-203144-b2cf16b) and A2 join with no gap from 0 to 186.0 M (largest gap one step, overlaps at most 1.25e-9 M), waveforms reach 186 M and rms H stays at or below 6.19e-5 (F-20261127-232849-14345be). The chain stopped because Slurm refused the next submission with an I/O error, not because of its cap.\n- What the horizons show (status files from 133 M on, new reader b34_horizons.py, F-20261127-232657-163727d; figures read):\n  - m1 and M have a common horizon from 137.5 M. M's finder found a surface at every search; its area mass rose from 1.0053 to 1.1137.\n  - m1's own horizon lasts to about 141 M. After that, finder 0 reports \"found\" for 117 surfaces whose mean expansion reaches 24 in size; these are not horizons.\n  - m2's horizon is found at every search up to 186 M, mass 0.12954 within 6.4e-4. No common horizon of m2 with M.\n- What is only a coordinate reading (tracker positions and gauge velocities): m2 passes M at 8.73 M (134.3 M) and recedes to 17.5 M by 186 M. Its energy with M is +0.12 units with M's mass before the merger and about -0.04 with the merged hole's mass, so whether m2 escapes is undecided.\n- Newton from the same deck gives the reverse fates: m1 ejected, m2 bound (F-20261127-232940-3f652bf).\n- Verifier finding F1 is decided in part only. Both heavy-hole branches are marked \"found\" with the same mean expansion, so the status file cannot tell them apart; the finder stops after a median of 6 flow iterations. After the restart at 133 M the finder sits on the upper branch. The test that decides it (polished searches on A2's restart files) goes to G2.\n- F-B2 closed: done at 140 M, 3.525 card-hours. F-C2 stopped at 106.69 M by the same Slurm error. Health check only for both: data reach their last time, no non-finite values.\n\nFailed: new this session A2-3, A2-4 (common horizon of m1 with M), D34-1, and parts of D34-2, C25-1 (tracker clause, 140.55 M instead of 140) and C25-3 (5.2-5.3 M per segment, below the predicted 5.5-6.5). Carried: A2-1, A2-2, the heavy-hole clause of A2-5, H2 in part, H4. The first reader run F-20261127-232531-8d16e2c failed: status rows end in words, so the parser read no row.\n\nGates: G0 is signed. For G1, the stage check fails only on `runs` because the A2 and C2 closes were still checksumming at 16:06; it will pass once they finish. I judge every G1 criterion met (C8 PASS) an",
+   "gates_complete": [
+    "G1"
+   ],
+   "failed": [
+    "A2-3 refuted: no member beyond 30 M at 170 M; m1 is captured by M, not bound with a 4-8 M pericentre",
+    "A2-4 refuted: common horizon of m1 with M from 137.5 M (area mass 1.0053 -> 1.1137)",
+    "D34-1 refuted: the heavy hole's two branches are both found with equal mean expansion; the status file does not decide F1",
+    "D34-2 in part: finder 0 reports 117 spurious found surfaces after the tracker distance drops below 0.5 M",
+    "C25-1 tracker clause: m1-M distance fell below 0.5 M at 140.55 M, not by 140 M",
+    "C25-3 rate clause: 5.19-5.33 M per 50-min segment after the merger, below the predicted 5.5-6.5 and slower, not faster"
+   ],
+   "next": [
+    "Fresh G1 verifier: rerun stage/G1/verifier/scripts/run_all.sh on the passage 96.23-186.0 M, including the status files (stage/G1/OPEN.md item 2); then the independent G1 review and answers to its findings",
+    "F1 test (G2 list): polished finder searches (polish_iterations 100 with mass_tol 1e-5, and mass_tol 1e-9) on 2-3 of A2's restart files between 87 and 133 M, prediction first, after core answers the outbox question on reading core-v0.5 restarts",
+    "Note v3: the passage to 186 M (horizons against coordinates, Newton's reverse fates), HRNA/EIH overlays of P1b, junk at P1b's spheres. Check that the A2 and C2 nrpic-run finish calls committed (HANDOFF 'Check first'); continue C2 for G2"
+   ],
+   "requests_to_orch": [
+    "Review G1 of F-hills (outbox 20261127T233418Z__to-orch__g1-package-complete-passage-186m.md): C8 is met by the passage to 186.0 M; send the fresh verifier to rerun its readers on the completed passage (OPEN.md item 2)",
+    "Decide retention of A2's ~724 GB of restart files (5.6 GB per M). They are covered by the finish checksums, and F1's test needs 87-133 M; I propose keeping every fifth plus the newest after the test and the verifier rerun",
+    "For information: Slurm refused chain resubmission with 'I/O error writing script/environment to file' for A2 and C2 at the same minute (04:17 PST 2026-11-27)"
+   ],
+   "runs_pending": [
+    "No card job of F-hills is queued or running",
+    "Background, not card: nrpic-run finish F-20261124-210400-902c650 --status stopped (A2, ~724 GB checksum pass, log scratch/F-hills/tmp/b34/finish_A2.log, expected near 16:45 PST); it commits its manifest itself",
+    "Background, not card: nrpic-run finish F-20261126-131751-89eaff8 --status stopped (C2, ~322 GB, log scratch/F-hills/tmp/b34/finish_B2C2.log, expected near 16:50 PST); commits itself. The next session pushes these commits, or reruns finish if either process died (HANDOFF.md 'Check first')"
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "E-stoch-inf lead, batch 34 (15:21-16:33 PST, processors only, at most 6 cores). Pushed to track/E-stoch-inf at ea3b9f322.\n\nThe task said every G3 baseline and level-2 entry had run. That was not true. G3B06 (job 5419) was preempted after 17 of its 22 members, and G3L00 (job 5420) was preempted before any member finished. The queue had marked both as \"done\". The baseline that actually finished is pairs 0-70 plus p071; no level-2 member has run.\n\nWhat is established:\n- All card runs are closed with nrpic-run finish. 143 boxes were read with the table map in 8 registered readings (E-20261127-232843-3bf1357 to E-20261128-000310-cd9ad64; list in g3/JOURNAL.md entry 17).\n- Every box is healthy: max H' 7.2e-12, max M 0.032, no cell with v <= 0. The table spot check is at most 6.7e-9 against the 1e-8 rule. Cost is 0.0349 card-h per run.\n- The pilot was re-read and is identical to batch 27 in all 47 numeric fields.\n- Pair statistics on 71 pairs (E-20261128-000627-00ed437), against the 128-band reference (two direct 4e6 runs pooled, importance sampler at nu = 4):\n  - Tail shape (T) agrees on every item. Skewness is 0.019721 +- 0.000010 against 0.01985 +- 0.00088 (-0.15 s.e.); excess kurtosis 0.0014 against 0.0015. At the box's own width, F_+(3) and F_-(3) differ by -1.5 and +1.35 s.e., F_+(4) and F_-(4) by +1.1 and +1.8, A(3) and A(4) by -2.1 each.\n  - Mirrored pairs cut the skewness error 40-fold. The even-part coefficient is a_zeta = 6.65e-3 (a_R = 3.0e-4), and F_+(+) - F_-(-) = 0.172 Q(3).\n- The working note has a new G3 section V with five figures (ladder schematic, mosaic, one-point density with tail, tail fractions, pairs) and 17 ledger rows. The checker is clean, it compiles, and I read pages 12-15. Builds: E-20261128-000901-9c289e9 and E-20261128-001644-500a097.\n- Stage G3: review part L, CHECKLIST, OPEN, verify and report are done. The one failed verify check is the four G3 card runs still in flight.\n\nWhat failed:\n- Variance (V) of g3/JOURNAL.md entry 4 failed as written: +0.28 +- 0.07 per cent, 4.1 combined s.e. NR is 1.0013 of the lattice sum, the reference 0.9985. No cause is named yet.\n- P5-3 would fail again on every box (round-off, R43).\n- Preemptions: jobs 5419, 5420, 5525-5529 and 5532-5534. All cut runs are closed as stopped.\n\nGate status: G0, G1 and G2 are signed. G3 is not complete for review: 57 baseline pairs and all 16 level-2 pairs are still to run, A4 is not computed, and there is no fresh verifier yet. G3 is not in gates_complete.\n\nCard-hours: nothing new used beyond preempted seconds. The 143 finished baseline runs used about 5.0 card-h,",
+   "gates_complete": [],
+   "failed": [
+    "(V) of g3/JOURNAL.md entry 4, first clause: variance of zeta over the one-patch reference minus one = +0.0028 +- 0.0007 (4.1 combined s.e.; run E-20261128-000627-00ed437)",
+    "P5-3 (1000 vs 4000 steps < 1e-9) would fail again on every box (max 4.1e-9, round-off R43); recorded, not judged",
+    "Preempted card jobs: 5419 (G3B06, 17 of 22 members kept), 5420 (G3L00, none), 5525-5529 and 5532 (re-queue, seconds), 5533-5534 (G3L01/G3L02, 68 s); all closed as stopped",
+    "Task premise false: not every baseline and level-2 entry had run (G3B06 partial, G3L00 nothing)"
+   ],
+   "next": [
+    "As q0079-q0084, q0087 and q0088 end: close each run, read it with read_pilot.py --save-fields, and rerun pairs_g3.py --pairs 0-127 (prediction entry first) for the 128-pair statement of A13; then level 2 against level 0 (4d.7)",
+    "Find the cause of the variance difference and finish the scope items: compute A4 on the saved fields, run the sigma-paired reference at sigma = 0.01/0.05/0.1 (R39), and a 160^3 subset if cards allow",
+    "Once the full set exists: send the fresh verifier first to (V), (T) and the A5 even part from the dumps with its own reader, plus the table check on a second member against the long-double map; then run harness/bin/nrpic-stage verify E-stoch-inf G3 -"
+   ],
+   "requests_to_orch": [
+    "The shared queue lists preempted batch jobs (5419, 5420, 5525-5529, 5532-5534) as 'done' and does not retry them; please give them a 'preempted' state or retry them, so a gate run cannot drop out silently (outbox 20261128T003129Z__to-orch__g3-71-pairs-preempted-jobs.md)",
+    "Priority for E's G3 entries q0079-q0084, q0087, q0088 (priority 2; about 6 card-hours within the G3 allotment of 60, about 6 used)"
+   ],
+   "runs_pending": [
+    "q0079 G3B07b: m071 + pairs 72-81, running as Slurm job 5537 (run E-20261127-233720-922a7ab)",
+    "q0080 G3B08b: pairs 82-92, job 5538 pending (E-20261127-233721-5a83c08)",
+    "q0081 G3B09b: pairs 93-103, job 5540 pending (E-20261128-000123-7ea62cc)",
+    "q0082 G3B10b: pairs 104-114, job 5541 pending (E-20261128-000127-f4fbf9f)",
+    "q0083 G3B11b: pairs 115-125, waiting in the shared queue"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress lead, batch 34 (2026-11-27, 15:21 to about 16:05 PST). The branch track/D-bh-dress is pushed at 259d9a84a and the worktree is clean.\n\nGate G2 was signed on 2026-11-26 (pass with reservations; coord/GATES.md, decision 0045). That is now recorded in STATUS, CHECKLIST C17, the STAGE_REPORT decision text and REVIEW-wave3 section 25.\n\nExcision-guard test EG8 (done first, predictions first):\n- Input: tracks/D-bh-dress/excguard/inputs/esflg8.athinput. It is ES-FL with ah_exc_max_growth = 8 at initial_radius_0 = 0.8 (guard radius 6.4 M), polish_iterations_0 = 100, mass_tol_0 = 1e-5, diagnostics = true, release core-v0.8, run to 260 M.\n- Predictions E1-E8 are in excguard/JOURNAL.md entry 1, committed before any run (6111945a6).\n- The processor smoke test S1 (D-20261127-232517-6111945) held: all three options were read, the status file was written, and the search at t = 0 was found after 126 iterations with mass 0.99151469, 6.4e-6 from ES-F's (bound 3e-4).\n- EG8 is queued at priority 2: q0085, run D-20261127-233719-db5be88, Slurm job 5536, still pending (Priority) at the end of the session.\n\nThe eight wording corrections a-h of stage/G2/GATE_REVIEW.md are applied:\n- a: C17 is PASS.\n- b: LADDER.md is at its final state and the ladder schematic was redrawn (D-20261127-234652-5b9af43, looked at).\n- c: the FF4 D2 ledger row now says the control was held at its last value after 299 M.\n- d: the M/16 - M/8 envelope is quoted (at most 1.0e-3, mean +5.8e-4 over 250-299 M).\n- e: the converged floor reads \"at most 7.3e-5\".\n- f: the out-of-date plan and summary text is replaced.\n- g: the cause of the early removals is entered as the verifier decided it (the shells run ahead of the exact solution).\n- h: FK's D3 wording is fixed.\n\nNote v3.1 was rebuilt (D-20261127-234333-5720e3c, 24 pages, checker clean, pages 12-13 read). The G2 stage package was collected, verified and reported again. Verify has one failure: EG8 is not yet finished. It does not bear on G2.\n\nThe G3 scope, tracks/D-bh-dress/scope/SCOPE_G3.md, was written and committed before any production run:\n- three claims: the growth law and the strong-field dress profile, both against the exact Lemaitre-Tolman-Bondi solution, and the null-test upper limit read with the converged finder;\n- criteria with numbers fixed in advance;\n- a third mesh member inside the convergent regime (M/12);\n- the lead of the shells measured in every member and carried as a bias, with test G3-L1 that could show it does not converge;\n- a gauge leg by changing the shift, with the reason no other slicing is possible;\n- a budget of 36.8 c",
+   "gates_complete": [],
+   "failed": [
+    "No prediction failed and no run failed this session. Excision-guard smoke test S1 (D-20261127-232517-6111945) held.",
+    "Not predicted: the sign of the polishing offset at t = 0. The polished mass came out 6.4e-6 below ES-F's unpolished mass, within the bound; recorded in excguard JOURNAL entry 2.",
+    "G2 stage verify FAIL on 1 check: run D-20261127-233719-db5be88 (EG8, the queued G3 scouting test) is not finished. It does not bear on the signed G2."
+   ],
+   "next": [
+    "Have SCOPE_G3.md reviewed independently and answer the findings as dated amendments; queue no production run before that.",
+    "When EG8 (q0085, job 5536) ends: nrpic-run finish D-20261127-233719-db5be88, judge E1-E8 with esf_criteria.py, d4_timing.py and fk_compare.py plus figures, and post the outcome to core.",
+    "Run processor smoke tests and block counts for the G3 decks (G-12, G-16 at +-6 M, data for G-8-16N), and check FL16's block list against its horizon radius (risk R29); then queue G-8 and V-8 first."
+   ],
+   "requests_to_orch": [
+    "Independent review of tracks/D-bh-dress/scope/SCOPE_G3.md (decision 0045 item 2), as requested in outbox 20261127T234818Z__to-orch__g3-scope-ready-for-review.md. Two points are flagged for the reviewer: G2's M/16 member refined only +-3 M at M/16, so its horizon probably left that level near 200 M [",
+    "No other request. The eight G2 corrections are applied (REVIEW-wave3 section 25) and STAGE_REPORT is regenerated."
+   ],
+   "runs_pending": [
+    "EG8: shared-queue entry q0085, run D-20261127-233719-db5be88, Slurm job 5536 (pending, Priority). Output scratch/D-bh-dress/D-20261127-233719-db5be88/; read by excguard predictions E1-E8. Cap 2.5 card-hours."
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 34 (2026-11-27 15:21 to 16:10 PST). The branch track/B-emd-gw is pushed (d5d09217a). The pause flag was absent the whole session.\n\nEstablished (all runs registered and closed; every figure looked at):\n- C3 step 1: the 64^3 initial data at eight particles per cell (B-20261126-222552-2e44186) have the same 146 modes and the same sigma1 as the 128^3 data (equal to 1e-16). The Hamiltonian residual is 1.2e-12.\n- C3 card member: q0070, run B-20261127-232258-37c6773, Slurm job 5524, core-v0.8 card build. It reached a = 143 with no guard stop, and K_max stayed below zero after t = 9.\n- C3 judgement (B-20261127-232628-1361e3b, c3_mesh_pair.png): with eight particles per cell held fixed, the late constraint means fall when the spacing halves. Hr_mean 64/128 is 1.64-2.34 after a = 36; Mr_mean is 1.71-2.16. At one particle per cell the same ratio is only 1.05-1.4.\n- GM2/GM3 (B-20261127-232236-7ab7aa2, on the analysis B-20261126-221911-a0531db): in the Gamma-driver gauge the band strain at 256^3 matches 128^3 to 1.1 per cent up to a = 64 and to 2.8 per cent up to a = 132.\n- C1: I recomputed series 7 (B-20261126-230056-294b265) from series7.json and confirmed it. Without stream crossing the observable converges: ratio of successive differences 0.40, Richardson error 1.4e-5.\n- Note v4 (B-20261127-232833-5891f77): section VI, abstract and summary updated, new ledger Table VIII. The prediction for the rebuild held (figures byte-equal, one new table). The checker is clean apart from earlier sections' known candidates; compile has 0 errors; pages 1, 15 and 26 read.\n- Stage G2: collect, a quick verify (--no-checksums) and report were run. Verify PASS with 0 failed checks (383 runs finished). The report verdict is FAIL only because C18 is open and there is no VERIFIER.md.\n- Records: OPEN.md, CHECKLIST.md, EVIDENCE.md, REPRODUCE.md and REVIEW-wave3.md (section \"Batch 34\") updated. RISKS: R28 retired, R29 new.\n\nFailed predictions (on record):\n- C3a failed as written before a = 31 (1.32 at a = 25 against the predicted 1.5) but is not refuted.\n- GM2, Omega part: 0.851 at a = 121 against the predicted 1.0-2.0.\n- GM3 in part: halo count at a = 121 (15 against 31, outside the counting band) and largest mass 1.32 at a = 64 and 1.13 at a = 121.\n- The step-1 wall time was 61 min against the predicted 30-60 min.\n- No run failed.\n\nGate status: G0 and G1 are signed. In my judgement G2 is complete for independent review: C1 and C3 pass under decision 0046 item 2 with their failures on record. C2 passes for the strain, with the halo catalogue's failure on record and a ",
+   "gates_complete": [
+    "G2"
+   ],
+   "failed": [
+    "C3a failed as written before a = 31 (Hr ratio 1.32 at a = 25 against 1.5), not refuted (smallest value 1.64 at a >= 49)",
+    "GM2 Omega part: Omega over all shells 256^3/128^3 = 0.851 at a = 121 against the predicted 1.0-2.0; not refuted (bound 0.8-3)",
+    "GM3 in part: halo count 15 against 31 at a = 121, outside 2 sqrt(N) + 2; largest mass 1.32 at a = 64 and 1.13 at a = 121, against the 10 per cent predicted",
+    "C3 step-1 wall time 61 min against the predicted 30-60 min; batch 29's extrapolation to 3 h was also wrong",
+    "On record from batch 29: N7b constraint part (series-7 constraint floor not falling with the mesh); the design claim 'no crossing before tlim'"
+   ],
+   "next": [
+    "Fresh-context verifier for C18 (orchestrator sends it), then answer every WRONG or NOT CONFIRMED item with registered runs, a note rerun and a stage re-report",
+    "Read the detached --full verify (log scratch/B-emd-gw/tmp/verify_full_b34.log), commit VERIFY_RESULTS, regenerate STAGE_REPORT; for any checksum FAIL, say whether it bears on the gate",
+    "G3 scope for the population at eight particles per cell in the Gamma-driver gauge; queue a 256^3 member at eight per cell if the GM3 ruling asks for it (prediction first)"
+   ],
+   "requests_to_orch": [
+    "Send the fresh-context verifier for G2 C18 of B-emd-gw (outbox 20261127T234330Z__to-orch__g2-package-ready-verifier.md; the list of what to recompute first is at the end of stage/G2/OPEN.md)",
+    "Rule on G2 C2: is a halo catalogue that is not mesh-converged at one particle per cell (GM3, M2) acceptable with the failure on record, the strain being converged, or is a 256^3 member at eight per cell (about 1.5-3 card-h) required first? (outbox 20261127T234330Z__to-orch__g2-ruling-halo-catalogue-"
+   ],
+   "runs_pending": [
+    "Detached nrpic-stage verify B-emd-gw G2 --full (PID 2643528, started 2026-11-27 16:08 PST on commit 631acef88): log /data/haiyangw/nrpic/scratch/B-emd-gw/tmp/verify_full_b34.log, results in tracks/B-emd-gw/stage/G2/VERIFY_RESULTS.md/.json (uncommitted until the next session)"
+   ]
+  }
+ },
+ {
+  "label": "F-hills:stage/G1/verifier-tail",
+  "r": {
+   "status": "done",
+   "established": [
+    "The first verifier's readers (stage/G1/verifier/scripts/run_all.sh) ran unchanged on the full passage (run F-20261128-003721-95f3c15). The tracker record runs 0-186.0 M from 77 files per tracker, with no gap and a step of 2^-9 M throughout. Overlaps where the same stretch was computed twice agree to 1.13e-12 M (A-A) and 4.8e-14 M (A-A2), but up to 1.25e-9 M between A2 segments (tracker 0 at 104 M;",
+    "Fates (run F-20261128-004301-ce51e1f). By tracker positions, m1 is within 1 M of M from 138.33 M and the two trackers meet to 1.3e-9 M; m2 passes M once at 8.733 M (134.31 M), then recedes (13.84 M at 170 M, 17.53 M at 186 M). By the horizon status files, M and m1 have a common horizon from 137.5 M (mass 1.12015 rising to 1.1228; at 186 M spin chi = 0.253 and irreducible mass 1.11375), and m2's ho",
+    "Part 1's failure signature (a repeated summary row) agrees with the status files' found flag at every one of 3 x 1697 searches, which supports the part 1 horizon statements made before 133 M without diagnostics (run F-20261128-004301-ce51e1f).",
+    "Finding F1, decided for 86.6-131 M (run F-20261128-004549-2a094fb, fig_t_branches). The status files cannot decide it: they start at 133 M, after the last lower-branch search (129.41 M), and hold only upper-branch searches. The summary's hrms column (area mean of the squared expansion) does decide it [JUDGEMENT on what hrms means]. The upper branch has hrms 9.4e-9 to 3e-8 and median mass 1.004222,",
+    "New finding F5: the status file's 'found' does not mean converged (runs F-20261128-004549-2a094fb and F-20261128-004800-5f93427). From 160.6 to 179.2 M, finder 1 (m2) alternates. Its lower branch (298 searches, mass 0.1289-0.1292) is marked found after exactly 6 flow iterations with hrms 0.15-0.23. Before the capture, the member finders accept surfaces with hrms above 1e-2 in 3.8 to 29 percent of "
+   ],
+   "open": [
+    "Not pushed: helper task, so pushing is left to the lead.",
+    "A2's manifest still said 'submitted' while I read it: the lead's 'nrpic-run finish --status stopped' was still running. The outputs had not changed since 2026-11-27 04:17 PST, but I analysed a run that was not yet closed.",
+    "Not checked (from part 1's 'not checked'): criterion (i), F-pre-1 against 0911.1136 and 1804.02911 and KHSR beyond four points; criterion (ii), F-pre-2 against 2404.16270 and the Kerr part; the EIH package; P1's spin, radiated energy and recoil; the N1/N1m tide; single-member junk; junk at P1b's sph",
+    "My own failed predictions, on record in JOURNAL.md: PT1 (A2-A2 overlaps), PT3 (time window), PT11, PT12 for finder 0, PT13, PT15 (mechanism only), PT17, PT20 (numbers only), PT21 (expansion clause). The header times of journal entries 2-6 were estimates, not the clock; this is corrected in entry 7.",
+    "F1 during m1's approach (from about 131-135 M) and F5 can be confirmed independently only by polished-finder searches on A2's restart files. That needs a run I did not queue (0 card-hours allowed)."
+   ],
+   "requests": [
+    "To the lead (F-hills): state the passage end as 186.0 M against criterion (iv)'s 'trackers until t = 200 M' and leave its acceptance to the orchestrator. State m2's fate as undecided. Quote the heavy hole on the converged upper (low-hrms) branch, 1.0",
+    "To core: A2's status file (finder 1, 160.6-179.2 M; core-v0.5 card build, no polishing) marks as found a surface accepted after 6 flow iterations with hrms 0.15-0.23. Please say whether polish_iterations_<n> of core-v0.8 removes this branch on this c",
+    "To the orchestrator (through the lead): decide whether criterion (iv)'s 200 M is met by a record that ends at 186.0 M; decision 0042's 'at least 170 M' does not read as an amendment of the criterion's text."
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "Track A, batch 34 lead (16:32-17:35 PST). Everything is committed and pushed to track/A-emd-pbh (last commit 5dc1163e0). I used no card-hours myself and have 4.2 capped in the queue. G2 is still NOT passed. G0 and G1 were already signed, and I assembled no stage package this session.\n\nWhat is established (runs are registered; figures looked at):\n- (b) The finder is met on the existing restart files (A-20261128-004123-bc1fcf8). With core's `flow = shear` and the new deck lines (periodic_threshold/inputs/peak_leak_f.athinput), it finds S1L at t=190.0 (m 7.6056), 198.7 (8.3362) and 220.0 (10.73958). It finds P0L6 at t=140 (6.303242). Every start radius gives the same mass to 1e-14 in fewer than 150 iterations, and nothing is found at P0L6 t=130. The false acceptance at t=118.1 cannot be retested because there is no restart file there.\n- (a) The cause is narrowed, and partly named (threshold_ball JOURNAL entry 18):\n  - The failing line ratio is dominated by the outermost cells next to the outflow faces (R-split, A-20261128-004947-8fc6ba9). Inside the matter it converges (0.059 to 0.016 at t=1).\n  - OB (A-20261128-004659-f512816): moving the faces from 16 to 32 cuts that part 300-fold.\n  - FR (A-20261128-011908-0e41713): core-v0.6's outer-face set cuts it 70-100-fold up to t=2.\n  - LF (A-20261128-005331-874ec88): a level face inside the matter keeps the interior residual 2.4 times higher at t=2.\n  - I withdrew batch 31's C3-G reading. With the particles held at rest the matter cannot follow the evolving geometry, so that test makes a violation whatever the cause. Decision 0047 item 6 quotes that reading.\n- (c) and (d) are designed, with predictions committed before any run. Both are on cards: q0089 (S1L at quarter amplitude, prediction A2Q) and q0090 (S1L on the new deck, predictions F1-F3).\n\nFailed predictions and runs:\n- Refuted: SM-q's start-up step clause (queued anyway, reason on record), OB's total clause at t=1, LF's null hypothesis, FR's second clause (on the good side).\n- OH (offline H from the line) is undecided: the reader is not accurate enough.\n- FD's t=180 clause was not tested because I mapped the restart files to the wrong times.\n- Failed runs: A-20261128-011804-365c88b (command-line overrides cannot create parameters) and A-20261128-011658-019b3f8 (a figure colour bug in my reader).\n\nGate status: none complete.\n\nCard runs still going (shared queue, priority 2, release card build v0.8):\n- q0089, run A-20261128-011607-3e2d530, job 5545, cap 2.6 card-hours.\n- q0090, run A-20261128-012211-c9cedc1, job 5549, cap 1.6 card-hours.\n- Output appears un",
+   "gates_complete": [],
+   "failed": [
+    "SM-q start-up step clause refuted: the first step falls with the amplitude (A-20261128-004246-89d4d0b); queued anyway, reason on record",
+    "OB total clause refuted at t=1: 0.71x, not below 0.5x (A-20261128-004659-f512816)",
+    "LF null refuted: a level face in the matter keeps the interior residual 2.4x higher at t=2 (A-20261128-005331-874ec88)",
+    "FR second clause refuted on the good side: the face set comes within 3-6x of faces at 32 (A-20261128-011908-0e41713)",
+    "OH agreement clause refuted and OH as a whole undecided: reader error too large (A-20261128-005454-eb7b26b)",
+    "FD1 t=180 clause untested: restart-file mapping in the prediction was wrong"
+   ],
+   "next": [
+    "Read q0090 (F1-F3: horizon first found in (178,195], bound at detection) and q0089 (A2Q: crossing in [32.0,35.5] t_H) when they end; scripts named in HANDOFF.md",
+    "Condition (a): processor retest of S2c-A/B and LF with core's deposit-fix build plus the v0.6 face set and faces at 32, prediction first; then smooth CIC bracket members on two meshes to the horizon on cards",
+    "Condition (d): a resolution pair of box region ratios (P0L four vs six levels): S1L's ratio outside r=0.6 is 0.43 at t=190, so the bound will fail in the box unless that violation falls with the mesh"
+   ],
+   "requests_to_orch": [
+    "Hold the second review of condition (b) on the existing restart files (FD, A-20261128-004123-bc1fcf8). The t=118.1 event cannot be retested without a restart file.",
+    "Record that the C3-G sentence of decision 0047 item 6 is withdrawn (threshold_ball entry 18); the test could not separate causes.",
+    "Note that the non-converging part of the ball's constraint ratio is now named: it enters at the outer outflow faces (OB, FR). The SCOPE section-3 bound stays as written; the remedy is outer faces plus core's deposit fixes, not a narrower region."
+   ],
+   "runs_pending": [
+    "q0089 a-s1l-quarter: run A-20261128-011607-3e2d530, Slurm job 5545, chain cap 2.6 card-hours; output in scratch/A-emd-pbh/A-20261128-011607-3e2d530/",
+    "q0090 a-s1l-finder: run A-20261128-012211-c9cedc1, Slurm job 5549, chain cap 1.6 card-hours; output in scratch/A-emd-pbh/A-20261128-012211-c9cedc1/"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:g3/scope_review",
+  "r": {
+   "status": "done",
+   "established": [
+    "Verdict (tracks/D-bh-dress/g3/scope_review/SCOPE_REVIEW.md): do not queue the G3 production set as written. Blocking items B1 to B3 must change first, then the should-change items S1 to S8. Can proceed now: EG8 (q0085, running); G-8 once EG8's E1 has been read; and the steps that need no card.",
+    "B1, mesh members (runs D-20261128-004344-1119b6f and D-20261128-004218-80cf6ab, which has the right counts but wrong level labels; athena -m with the core-v0.8 processor build). G-8 has 456 blocks with level 7 over +-6 M, as expected. G-16 as scoped ('level 8 over +-6 M') has 3648 blocks, 8.0 times G-8, not 2.5 times: the 2:1 rule cascades a 448-block shell out to the root. Using the scope's block",
+    "B1, smoke-test rule: the check 'finder at t = 0 within 3e-4 of ES-F's 0.9915' rejects any M/16 deck by construction. FL16's t = 0 mass is 0.99981 (its horizon summary), 8.3e-3 away.",
+    "B2, Claim D (run D-20261128-005059-e65d075; the exact cycloid matches esf_growth.csv to 6.0e-9). The scope's exact side borrows each label's proper time from the nearest tracer label. On FK's real particle clocks that alone gives abs(q) up to 44, 73 and 69 per cent at 100, 200 and 300 M, so D1 (2 per cent) fails by construction. Snapshots already carry each particle's proper time (docs/FORMATS.md ",
+    "B3, G3-G3 power (run D-20261128-004801-cd648e5). With G2's noise (sd 3.9e-4 for one member at N; mesh correlation 0.83) and a true order-2 difference the size of G2's (+5.8e-4), G3-G3 as written passes with probability 0.11 to 0.15. Whole-run means anchored at the single 20 M finder sample pass with 0.30, and pass a non-converging set with 0.22 to 0.24 (run D-20261128-005416-65b4dde). Anchored at "
+   ],
+   "open": [
+    "Not pushed, as the task says; the lead pushes.",
+    "No card run, as the task allows none. Card memory for the 3648-block G-16 deck and the 8296-block G-16b deck is not measured [TO VERIFY]. Card-hour figures for G-16, G-12 and G-8-16N come from the scope's blocks-times-steps model applied to measured counts [JUDGEMENT].",
+    "Proposed in the review but not built: the per-particle-clock reader for Claim D and for the lead on G2 snapshots; re-searches of V-1L and V-1L16 restart files with polishing to get the vacuum offset of each mesh; block counts for a consistent 12-cell-block family (G-8b, G-12b).",
+    "The +0.02 to +0.09 per cent left in e_h after the vacuum offset, the lead and the stopping rule are taken out is my own decomposition [JUDGEMENT]. The vacuum offset was measured in vacuum, and the horizon in the dust runs is larger.",
+    "D3's counting noise comes from a Poisson bootstrap [JUDGEMENT]. The lattice is quieter than Poisson, while the dynamics adds scatter."
+   ],
+   "requests": [
+    "To the D-bh-dress lead: amend scope/SCOPE_G3.md by dated amendments for B1 to B3 and S1 to S8 before queueing any production run. Do the no-card items of SCOPE_REVIEW.md section 4 first: count blocks with athena -m for every candidate deck; build the",
+    "To core (through the D outbox): advise on the cheapest AthenaK hierarchy that holds M/16 (and M/12) over +-6 M without the 2:1 cascade to the root, and give the card memory per MeshBlock of a Z4c run with particles.",
+    "To orch: with measured block counts, the mesh leg as written costs about half of decision 0045's 60 card-hours (G-16 alone about 28). A ruling is needed if the amended family still does not fit: either restrict the mesh leg in time or raise the allot"
+   ]
+  }
+ },
+ {
+  "label": "kb:claims4",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Population: 389 claims were located by machine (label set by the seeder, label_set_by=auto, status located) and never read by a person. They split into three classes: C, text cut at the start or end (34); T, cited by a track (144); R, the rest (211). The reading order was seeded with 20261127, committed before the draw. Run kb-20261128-003945-e1d65ba; tracks/kb/claims4/scripts/population.py; JOURN",
+    "60 claims were read at every stored locator in the raw TeX: all 34 of C, plus the first 13 of T and the first 13 of R in their seeded orders. Right as worded: C 18/34 = 52.9 % (CP 95 % 35.1-70.2), T 10/13 = 76.9 % (46.2-95.0), R 8/13 = 61.5 % (31.6-86.1). T and R together, random within each class: 18/26 = 69.2 % (48.2-85.7). Run kb-20261128-005107-c2d924a (rates.json); work/verdicts_C.tsv and wor",
+    "Estimate for the whole class of 389, stratified over the three classes: right as worded 66.5 % (s.e. 8.5 %), so about 130 not right (s.e. 33) [JUDGEMENT: extrapolation from 26 sampled claims]; 24 of them were corrected here. Pooled with the earlier random machine-located samples (claims3 WA 18/22, verifier2 M 10/13): 46/61 = 75.4 % (CP 62.7-85.5). Run kb-20261128-005107-c2d924a.",
+    "Predictions (JOURNAL entry 2). P1 held: 8 of 26 in T and R not right, against about 5 expected; it is refuted only above 10. P2 held: 16 of 34 cut texts not right, within the predicted 10-20. P3 held on few claims: texts that start in lower case were right 5/9, others 13/17. P4 failed: the class rate of 66.5 % is below the predicted 72-82 %, and about 130 not right is above the predicted 70-110. P",
+    "What the errors were: 15 fragments (subject or predicate cut away, a table heading, a locator with no text), 5 track judgements or readings stored under the fulltext label, 3 parts with no support at the locator, and 1 wrong detail (564: 'available' also occurs at L1362, not only at L34). LEDGER.tsv."
+   ],
+   "open": [
+    "The package is partial by design: 329 machine-located claims are still unread. In the order run's order.tsv, the next to read are class T from k=48 and class R from k=192. At the measured rate, about 100 of them are not right as worded.",
+    "Prediction P4 failed: the rate for the whole class is 66.5 %, below the predicted 72-82 %. The readings point to note fragments in class R (heading rows, rows holding only a locator, bare noun phrases) that the cut flag does not catch. The verdict rule was the same as in the earlier samples.",
+    "Ten borderline claims were counted right and verified with their text unchanged, including their debris (cut starts, table cells, noun phrases, glosses). A cleaning pass would supersede them.",
+    "Claim 922, the judgement added for 877, has status unlocated although its locator resolves. apply.py's add path leaves the status unset; claims3 behaved the same way.",
+    "Two successors carry less than the claims they replace. 918 (for 313) drops 'citing 2108.11967' and 'dispersion approaches c', which I did not re-read. 909 (for 309) carries C's p(0) misprint without a recheck; only the C entry was rechecked by arithmetic, and the claim is labelled judgement."
+   ],
+   "requests": [
+    "kb lead: post tracks/kb/claims4/NOTE_TO_OWNERS.md to owners A, B, C, D, F and core through tracks/kb/outbox. It maps every superseded id to its successor (for example core 475/476->896, F 428->916, D 339->862, C 309->909).",
+    "kb lead: update KB-G3 OPEN.md O7. The class located by machine is right as worded about two times in three (stratified estimate 66.5 %, s.e. 8.5 %; pooled random 46/61), not four in five. Snapshot kb-20261128-fcd969d is current. Decide whether to cop",
+    "kb lead: decide the next pass, either the remaining class T (131 claims) first, or a cleaning pass that supersedes the borderline texts that carry debris.",
+    "Owners A, B, C, D, F and core: where a note cites a superseded claim id, cite its successor instead (list in NOTE_TO_OWNERS.md)."
+   ]
+  }
+ },
+ {
+  "label": "F-hills:gate-G1",
+  "r": {
+   "gate": "F-hills G1",
+   "recommendation": "PASS WITH RESERVATIONS",
+   "reasons": [
+    "The G1 criteria are met in substance. Baselines need no coupling and the passage ran on the release core-v0.5 card build. F-pre-1 and F-pre-2 were checked by a second agent: G0 verifier K2, K3 and K5 were CONFIRMED (runs F-20261121-030155-1061bcb, -032337-9c6d87a, -032325-f58a391), and the G1 verifier reproduced four KHSR points (F-20261125-180244-25c98a5). The constraints and junk of the three-puncture data are quantified, and the G1 verifier reproduced them (F-20261125-175931-32701e4).",
+    "One complete vacuum passage is done. P1b at m/16 is runs A (F-20261121-203144-b2cf16b) + A2 (F-20261124-210400-902c650), 31.5 card-hours together. My own registered reader (F-20261128-013351-b85a9a5, predictions R1-R7 committed in b85a9a540 before the run) held on all seven. Trackers join to 186.0 M with the largest gap 2^-9 M. m2's closest approach to M is 8.733 M at 134.31 M, and m2 is 17.53 M from M at the end. m1 comes within 1 M of M at 138.33 M. Finder 2 found M's horizon at all 1697 searches; its area mass jumps 1.0112 -> 1.1137 at 137.5 M, the common horizon of m1 and M. Finder 1 found m2's horizon at every search. No search of any finder fails in A or A2 before 139.56 M. rms H peaks at 6.19e-5 at 135.5 M. I read fig_review_g1.png.",
+    "The failed predictions are all on record, written before their runs and judged after. They are A2-1 (timing), A2-2, A2-3, A2-4, the heavy-hole clause of A2-5, H2 in part, H4, C25-1, C25-3, D34-1 and D34-2 in part. They concern the expected physics and diagnostics, not the run-health checks of criterion (iv), so the gate can be passed with them stated [JUDGEMENT].",
+    "I reran the stage check (nrpic-stage verify F-hills G1, export of ec55f2a): PASS, 0 failed checks. The 'runs' check now passes because A2, B2 and C2 are closed, and three wave-1 runs are waived by coord/WAIVERS.md. Scripts rerun 15/15, compared 42/42, figures regenerated 30/30.",
+    "Every number in the note is traceable: all 135 data rows of the ledger carry a run id or a source locator. The two fresh verifiers (part 1, batch 22, to 96.23 M; part 2, batch 34, to 186 M) and I agree on every passage number I checked."
+   ],
+   "reservations": [
+    "Before the tag, the orchestrator must accept that the passage ends at 186.0 M, where scope criterion (iv) (G0/SCOPING.md l. 139-141) asks for trackers to 200 M; the alternative is a dated amendment by the lead. The run ended because Slurm refused the next submission with an I/O error, not because of the run. Decision 0042's 'at least 170 M' set the run's target and did not amend the criterion.",
+    "Before the tag, the lead applies the corrections from verifier part 2 (section 16 a-f and section 17 items 1-5), none of which is applied yet. These are: say 186 against 200 M; F1 is decided for 86.6-131 M by hrms (the upper branch, 1.00422, is the converged surface); m2's 'mass within 6.4e-4' includes an unconverged branch; '1.55e-3 by 133 M' should read 'by about 135 M'. The source of 'MeshBlocks 2584' must also be stated: I found it in b21_a2_state.json at S6.mb_and_memory.mb_max (run F-20261127-232849-14345be), while the segment logs give at most 2514. The lead then sets CHECKLIST C18 from both verifier parts and regenerates STAGE_REPORT, whose FAIL verdict rests on two items that are now overtaken.",
+    "The outcome comes from one resolution only. 'm1 captured, m2 receding' is the reverse of Newton's fates from the same deck. C2 (m/12, stopped at 106.69 M) must continue past about 145 M, and the gauge leg must run, before this is claimed (risk R21).",
+    "The 'found' flag does not mean converged (verifier finding F5, risk R25). Up to 29 percent of member searches are accepted with hrms above 1e-2, and m2's finder alternates at 160.6-179.2 M with a found branch of hrms 0.15-0.23. Horizon numbers should be quoted with hrms; new runs should use core-v0.8 polishing; and the polished test of F1 on A2's restart files (87-133 M) should run.",
+    "m2's fate is undecided in coordinates (two-body energy -0.04 to +0.12 units depending on the mass used, and not conserved). The capture's wave reaches only the r = 40 M sphere, with no ring-down. P1b's radiated energy, and P1's remnant spin and radiated energy, are not measured or not verified.",
+    "Criterion (iii) is met only at its edge: the junk energies at the four radii agree within 19.8 percent against a 20 percent bound. Extraction stops at l = 8, the junk was measured with P1's m/8 binary, and it is not yet measured at P1b's own spheres.",
+    "No verifier has checked the Kerr part of F-pre-2 (2402.02178), the EIH package, most of ledger tables 3-5, or S2g's junk scaling.",
+    "Note v3 with the passage to 186 M is still owed: the current note (24 pages, 2026-11-24) still calls the m/16 passage 'queued' (main.tex l. 270). The architecture and data-flow schematics predate core-v0.8. fig_b21_a2_state's title still says PARTIAL.",
+    "No --full checksum pass is on record. My stage verify took 2252 of 3761 output files (1851 GB) from the checksum cache.",
+    "Under decision 0013 the first clump passage (object b) is now due, since the first black-hole passage is complete."
+   ]
+  }
+ }
+]

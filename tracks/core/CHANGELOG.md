@@ -6,6 +6,83 @@ decision 0019 item 4). Tags that exist: core-v0.1 = 7daed19 (asymptotically flat
 core-v0.2 = 52c44eb (periodic particles and cosmological gauge; source of main a1c2237),
 core-v0.3 = 609a875 (below).
 
+## core-v0.14 (release, 2026-12-04, batch 75): branch core/sf-mpi, the scalar field and its stochastic module on several MPI ranks (merged into core/nrpic at 1dd5d86ce)
+
+Released by the release session of batch 75 (`RELEASE-v0.14.md`; decisions 0086 item 1, 0087 items 3 and 8(a)).
+Source item S1 of `coord/PLAN-cluster-stochastic-inflation.md`. Source tree: athenak/src 69166a4d (that of
+core/sf-mpi 3f320f0e); executables `scratch/core/exe/core_nrpic_v14/` (READY, COMMIT, SHA256SUMS; their texts are
+also tracked under `tracks/core/analysis/release_v14/`, decision 0087 item 1). Interface text
+`interfaces/sf_mpi.md`; journal `JOURNAL-sf-mpi.md`. On ONE rank with every option below absent the release writes
+the bytes of core-v0.13: 75 of 75 regression items (run core-20261204-115541-61a0cc9) and 180 of 180 of the scalar-field
+files (run core-20261204-120457-48946e9).
+
+### Changes WITHOUT an option (read first)
+
+1. **On several MPI ranks a deck with `<scalar_field>` now runs instead of stopping at start-up.** Before this
+   release the whole block stopped on more than one rank. Now the field, its coupling to Z4c, `<problem> id =
+   stochastic`, `noise = power`, `noise = mukhanov_sasaki` at `noise_level` 0 and 1 (both `noise_background_eq`),
+   `noise_tensor`, `noise_draws`, `nfields = 2..4`, every dump layout and restart run on any number of ranks with
+   at least one MeshBlock per rank, and on several ranks every sum over the mesh is formed in the fixed nested
+   order of `box_sums = ordered` (below) without a line in the deck. Output: one file per kind, formats unchanged,
+   written by rank 0; a restart file written on N ranks is continued on M ranks and by the serial build, and a
+   restart file of core-v0.13 is continued on several ranks. The options `noise_tensor` and `noise_draws` lose
+   their own stops on several ranks.
+2. A deck run on ONE rank is unchanged (bytes of core-v0.13), and so is every run without `<scalar_field>`.
+
+### Option (read only if present; on a fresh start the line must be in the deck)
+
+- `<scalar_field> box_sums = legacy | ordered`. `legacy`: the reductions of core-v0.13 (default on one rank;
+  refused on several ranks). `ordered`: every sum over the mesh (the box means alpha_b, and at noise level 1
+  phi_b, Pi_b, K, chi; the means of several fields; every history column) in a fixed nested order: cells of a
+  row, rows of a plane, planes of a MeshBlock as loops inside kernels, then the MeshBlocks in their global order
+  after a gather. It is the default and only value on several ranks; on one rank it makes the run the byte
+  reference of the same deck on several ranks (2, 4, 8 ranks write every file of one rank). `ordered` against
+  `legacy` differ at rounding wherever a box mean enters (the lapse of geodesic slicing is not exactly 1 after
+  the first steps): fields after 50 steps 1.2e-7 to 3.7e-7 of their rms, within the two yardsticks of decision
+  0083 item 5 (D/Y at most 1.04); the box means of a `legacy` run carry a common relative offset of the volume
+  sum, 6.4e-13 at 32^3 (`interfaces/sf_mpi.md` section 6.1).
+
+### Stops (start-up message)
+
+On several ranks: `noise_kick_consistent` (every member), `noise_mode_eq = mesh`, `noise_level = 2`, refined
+meshes with `<scalar_field>`, `box_sums = legacy`. With `box_sums = ordered` on one rank: the first three.
+
+### Formats
+
+None changed. Dumps (`NRSFDMP1`, `NRSFDMP2`, lean) and `<rst>.sf` (`NRSFRST1`) of N ranks have the layout and the
+bytes of one rank (header nmb = MeshBlocks of the whole mesh, blocks in global order). `guard.txt` of the
+`<z4c_guard>` holds the counts of rank 0.
+
+### Card check: held as written
+
+q0176 (run core-20261204-013510-aa2eb3b, job 6177; judged by `analysis/sf_mpi/card_judge.py`, run
+core-20261204-114835-c4949e4), three decks at 32 cells, each on one rank and on two MPI ranks SHARING one card:
+K1 two ranks write every file of one rank byte for byte (3 of 3); K2 card against the processor twin within ten
+times the larger of the two yardsticks prepared before the card ran (step changed by 1e-12; build without
+contraction), every field part and every history column, as written (largest D/Y 1.11 in the fields, 1.75 in the
+history columns; the slice of SR1 and US0 equal to the processor's bit for bit); K3 every run status 0. No
+standing rule was needed.
+
+### What the card check did and did not cover
+
+Covered: the MPI card build, one and two ranks on ONE card (ranks share the device; device buffers of the ghost
+exchange between two ranks of one card), noise levels 0 and 1, the tensor sector and two draws. NOT covered:
+several CARDS (one rank per card; the partition here gives one card per job), more than two ranks on a card,
+more than one node, 64 cells and above on cards, the card build without MPI (`athena_gpu`, run in no test of this
+release on the scalar field on several ranks; it has one rank only).
+
+### Not done
+
+The consistent kicks (`noise_kick_consistent`) on several ranks (a distributed Fourier transform); the mesh mode
+equation and noise level 2 on several ranks; refined meshes with `<scalar_field>` on several ranks; more than 8
+ranks (the 8-rank runs ran on 4 to 6 cores, no timing); several cards; several nodes (the lockstep check for mixed
+processors has never fired); on several ranks run by nobody: `potential = table`, three and four fields,
+`noise_tensor_mode_eq = lattice`, `noise_draws = equal`, the lean dump `dump_vars`, `dump_magnitudes`, layout
+`NRSFDMP1`, the guard's record, a restart on the signal; the memory of a dump on a rank other than 0 at 512^3.
+The Oppenheimer-Snyder run with the mass record (q0173, core-v0.13) is read in batch 75 (`JOURNAL.md`): the record
+agrees with the processor at t = 0 to 2e-14 and m_out = 0, but on coordinate spheres at r <= 100 in this gauge
+neither surface integral reads the mass to 1e-3 for long (prediction OS-M (b), (c) refuted).
+
 ## core-v0.13 (release, 2026-12-02, batch 73): branches core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/noise-draws (through core/union-v13) and core/tt2-ensemble (merged into core/nrpic at 7644b0ed3)
 
 Released by decision 0083 items 2 to 4 (`RELEASE-v0.13.md`). Source tree: core/noise-draws 9dfa9eadd,

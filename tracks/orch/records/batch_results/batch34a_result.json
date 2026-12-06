@@ -1,0 +1,28 @@
+[
+ {
+  "label": "core:faces-finder",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Branch core/faces-finder (worktree /data/haiyangw/nrpic/wt/core-s5, renamed from core/s5, pushed to origin at 335815e4c; source commit ad54460e on main f65fafd2 = release core-v0.8). All four items of the task are implemented and tested on processors; the one card check is queued (q0086) and has NOT run, which is why the status is partial.",
+    "Item 0 [VERIFIED]: the linear cloud with deposit_fine_shape no longer leaves a share in a finer block unless the cloud lies on the lattice of its level cap (one statement in athenak/src/particles/nrpic.cpp, NrpicDepositSources). Rule chosen differs from the lead's proposed flag 'this cloud was capped' (reason in journal entry 1). Run core-20261127-234848-7d666df: table of case cic_fs byte-identica",
+    "Item 0b [VERIFIED]: the compensation pass (deposit_comp_c > 0) is conservative across level faces: flux of the fine side for both sides (new file athenak/src/particles/nrpic_levelface.cpp, NrpicCompensateLevelFaces), ghost cells filled before each of the three directions on refined meshes, the plain pass taken in flux form on refined meshes. Planar test: line sum 31.999999999999996 instead of 32.0",
+    "Item 1 [VERIFIED]: a run continued with -r adds parameters and blocks that the stored input lacks from the command line, with a log line ('Parameter added on restart from the command line: <fastflow> diagnostics = true'); -i next to -r logs what it adds; a fresh start still refuses unknown names; names with other characters than letters, digits, '_' are refused (parameter_input.cpp/.hpp, main.cpp)",
+    "Item 2, what limits the finder [VERIFIED]: the default flow function (flow = standard, rho = H |grad F|, fastflow.cpp 67-72 and 1428-1431) has a step that is not invariant under the unit of length: delta r = -A H r/R per iteration, about A/(4 m^2) of the distance to a horizon of mass m (0.13 for m = 1, 0.0013 for m = 10). Measured on Track A's S1L t=220 file: 1.719e-4 per iteration from 0.6, formu"
+   ],
+   "open": [
+    "PENDING, not run: the one card check, shared-queue entry q0086 (label core-ff-card, priority 2, list tracks/core/analysis/faces_finder/card.list, executable scratch/core/exe/core_faces-finder/athena_gpu). Five jobs of other owners held the Slurm queue for the whole session. The card executable build",
+    "Not retested: Track A's false acceptance at t = 118.12 of P0L6 (no restart file between t = 110 and 120). Its recorded surface fails trapped_tol by the numbers of the status file (smallest radius -3.59; mean expansion x mass 7.4): a reading, not a run. The same class of event is reproduced and refus",
+    "Not done by core: Track A's own set-up. Whether the conservative compensation lowers the constraint floor is the track's retest (decision 0047 item 2(a)). The ripple of the deposit itself at a level face (0.2 to 0.34 of the density in the lead's lattice test) is not removed by item 0b; the coarse ce",
+    "Several ranks: a level face between blocks of different ranks is not corrected (not conservative there); no MPI build made or tested. Positivity of the coarse cell at a level face with the limiter is not proved (none seen negative in the test).",
+    "Cost: two more ghost exchanges per deposit on refined meshes with compensation; on a deposit-only processor test the plain pass (linear cloud) takes 10.7 s instead of 5.3 s, the pass with c2 12.1 s instead of 11.9 s (indicative). Not timed on a card."
+   ],
+   "requests": [
+    "Orchestrator or core lead: when q0086 has run, close it and judge it with tracks/core/analysis/faces_finder/card_check.py (commands in journal entry 6); until then tell tracks that card runs with core_faces-finder/athena_gpu are scouting on an untest",
+    "Track A (outbox written): for gate condition (b) set <fastflow> flow = shear with mass_tol 1e-5, polish_iterations 100, flow_iterations 400 (works with release core-v0.8 on the existing restart files; 4000 iterations and a hand-made start radius are ",
+    "Tracks D and F (outbox written): finder diagnostics and other new parameters can be given on the command line of a continued run with the new executable; keep the default flow for punctures of mass about one; check decks for refinement together with ",
+    "Core lead: merge core/faces-finder into core/nrpic for core-v0.9 (shared lines listed at the end of journal entry 6); diag_restart.py now expects case a to start; copy the three interface proposals to coord/INTERFACES/ at release; consider making the"
+   ]
+  }
+ }
+]

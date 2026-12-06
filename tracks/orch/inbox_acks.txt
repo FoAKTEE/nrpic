@@ -272,3 +272,22 @@ tracks/A-emd-pbh/outbox/20261203T030740Z__to-orch__b72-spread-pair-cut-rulings.m
 tracks/core/outbox/20261203T033423Z__to-orch__v013-held-for-ruling-five-checks.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
 tracks/B-emd-gw/outbox/20261203T034016Z__to-orch__b72-m8-read-pm-leg-running.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
 tracks/core/outbox/20261203T042409Z__to-orch__v013-released-by-0083.md	2026-12-03T04:47:53Z	batch 73 read; release core-v0.13 made; decision 0084
+tracks/A-emd-pbh/outbox/20261203T222532Z__to-orch__b74-fresh-reader-spread-pair-risk81.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086
+tracks/kb/outbox/20261203T224148Z__to-orch__novelty-f1-f2-verdicts.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086
+tracks/core/outbox/20261204T011417Z__to-orch__sf-mpi-done-card-pending.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086
+tracks/F-hills/outbox/20261204T115421Z__to-orch__b75-80m-member-allotment.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/A-emd-pbh/outbox/20261204T120154Z__to-orch__b75-p0s-fresh-reader-and-delta-run-list.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/E-stoch-inf/outbox/20261204T120706Z__to-orch__batch75-pair256-delta-plan-memory.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/core/outbox/20261204T121707Z__to-orch__delta-port-run-scripts.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/core/outbox/20261204T132537Z__to-orch__v014-RELEASED-delta-ref-made.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/F-hills/outbox/20261204T134314Z__to-orch__b76-80m-and-clump-entered.md	2026-12-04T14:20:48Z	read for decision 0089
+tracks/core/outbox/20261204T134536Z__to-orch__delta-port-merged.md	2026-12-04T14:20:48Z	read for decision 0089
+tracks/E-stoch-inf/outbox/20261205T162345Z__to-orch__b77-0089-item3-done.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/C-sidm/outbox/20261205T162454Z__to-orch__b77-q0155-read-g3-ppc-delta-list.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/A-emd-pbh/outbox/20261205T162503Z__to-orch__b77-continuum-reference.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/A-emd-pbh/outbox/20261205T162503Z__to-orch__b77-fresh-reader-answers-p0k.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/D-bh-dress/outbox/20261205T163038Z__to-orch__g3-16n-and-gauge-m12-read.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/A-emd-pbh/outbox/20261205T163137Z__to-orch__b77-p2c-continuation.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/core/outbox/20261205T163326Z__to-orch__rank-tools-through-mpi-run.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/core/outbox/20261205T171858Z__to-orch__vacuum-slice-result-and-rulings.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/B-emd-gw/outbox/20261205T172855Z__to-orch__b77-pm-leg-read-k3-holds-delta-lists.md	2026-12-05T17:33:51Z	read for decision 0090

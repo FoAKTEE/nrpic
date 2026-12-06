@@ -1,0 +1,29 @@
+[
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "E-stoch-inf, lead batch 36 (2026-11-27, 18:20 to 18:45 PST). A short session with one aim: put back into the queue the G3 members lost to preemption. No analysis was done and no stage package was touched.\n\nWhat is established (from batch.list.status, sacct and each member's final dump usr.sf.00001.dump; no dump was read):\n- The audit found 15 PREEMPTED entries that the old queue rule had marked done (q0065, q0066, q0071-q0079, q0082-q0084, q0087). q0080 and q0081 completed, each with 22 of 22 members rc=0 (runs E-20261127-233721-5a83c08 and E-20261128-000123-7ea62cc).\n- Complete baseline pairs: 0-76, 82-104 and 115-116, which is 102 of 128. Pair 71 combines p071 from job 5419 with m071 from job 5537 (same seed, deck and build).\n- Level 2: no pair is complete yet; only lp005 has run.\n- Eight runs closed with nrpic-run finish. Two completed (5a83c08, 7ea62cc). Six were preempted and closed as stopped: E-20261127-233720-922a7ab (12 of 21 members), E-20261128-000127-f4fbf9f (2 of 22), -011609-ea3b9f3 (4 of 22), -012413-7ca1bf1 (0 of 12), -014814-dbef4a2 (1 of 12), -015422-3b47d95 (0 of 14).\n- q0088 (G3L02b: level-2 pairs 11-15 plus baseline pairs 126-127) was preempted at 18:27 PST, under the corrected dispatcher. It went back to waiting by itself (automatic retry 1 of 2), so I did not enter it again.\n- I wrote the predictions first (tracks/E-stoch-inf/g3/JOURNAL.md entry 19, commit 9cb50d8c1), then added six entries at priority 2. They are short jobs of about 25 minutes. Their lines are copied unchanged by label with tracks/E-stoch-inf/g3/inputs/pick_lists.py; check_lists.py found no problem, and seeds and signs match the labels.\n  - q0101 G3B12: m077 and baseline pairs 78-81 and 105 (11 runs).\n  - q0102 G3B13: pairs 106-111 (12).\n  - q0103 G3B14: pairs 112-114 and 117-119 (12).\n  - q0104 G3B15: pairs 120-125 (12).\n  - q0105 G3L03 (l2_00.list): level-2 pairs 0-4 with k000 and k001 (12).\n  - q0106 G3L04 (l2_04.list): lm005 and level-2 pairs 6-10 (11).\n- When q0088 and q0101-q0106 have completed, the gate will have 128 of 128 baseline pairs and 16 of 16 level-2 pairs, plus the two kdriver records.\n\nWhat failed: the preemptions of jobs 5537, 5541, 5546, 5552, 5558 and 5561. No prediction was judged in this session.\n\nGate status: G0, G1 and G2 are signed. G3 is open and not ready for review: 71 pairs have been read, and level 2, A4 and the fresh verifier are still to do.\n\nCard-hours: I submitted none by hand. About 2.3 card-hours ended since batch 34, bringing G3 to 8.01 used of 60. About 3 card-hours are now queued.\n\nRuns pending: q0088 and q0101-q0106, all wa",
+   "gates_complete": [],
+   "failed": [
+    "Preempted card jobs (runs closed as stopped, finished members kept): 5537 (E-20261127-233720-922a7ab), 5541 (E-20261128-000127-f4fbf9f), 5546 (E-20261128-011609-ea3b9f3), 5552 (E-20261128-012413-7ca1b",
+    "No prediction was judged in this session; P19-1 to P19-4 (g3/JOURNAL.md entry 19) are still to be judged"
+   ],
+   "next": [
+    "As q0088 and q0101-q0106 end: run nrpic-run finish on every attempt (in the background, since a full run hashes 34 GB), check batch.list.status per member, and retry or re-list by label (pick_lists.py) any entry left incomplete after its third preemp",
+    "Read every new member with read_pilot.py --save-fields (pairs split over two runs need both readings: 71, 77, 105, 117 and level-2 pair 5), then run pairs_g3.py --pairs 0-127 with a prediction entry first",
+    "Compare level 2 with level 0 on the same pairs, compute A4 from the saved fields, run the sigma-paired reference on the variance difference (R39), then the fresh verifier and nrpic-stage verify E-stoch-inf G3 --full"
+   ],
+   "requests_to_orch": [
+    "None new. The queue correction (decision 0048 item 9) answers the earlier request about preempted entries shown as done. Please keep the dispatcher running so that q0088 and q0101-q0106 get their automatic retries."
+   ],
+   "runs_pending": [
+    "q0088 G3L02b: level-2 pairs 11-15 plus baseline pairs 126-127 (waiting, automatic retry 1 of 2; earlier run E-20261128-015422-3b47d95 closed)",
+    "q0101 G3B12: baseline m077 and pairs 78-81, 105 (waiting)",
+    "q0102 G3B13: baseline pairs 106-111 (waiting)",
+    "q0103 G3B14: baseline pairs 112-114, 117-119 (waiting)",
+    "q0104 G3B15: baseline pairs 120-125 (waiting)"
+   ]
+  }
+ }
+]

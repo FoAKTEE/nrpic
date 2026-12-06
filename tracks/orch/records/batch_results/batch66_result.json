@@ -1,0 +1,30 @@
+{
+ "result": {
+  "E-stoch-inf:lead": {
+   "paused": false,
+   "summary": "Track E lead, batch 66, 2026-12-02, 17:21-18:07 UTC, working alone. Pushed to track/E-stoch-inf at commit f11f4d179; the worktree is clean.\n\nDone, in the order of the batch:\n\n- **Cards.** Four runs closed and read against their predictions, figures checked:\n  - q0150 (round2 entry 5; run E-20261202-173212-4c7b890): the A10 mechanism holds up to t = 5.2.\n  - q0151 (round2 entry 5; run E-20261202-173412-f536a79): compared at equal field width, as the kb answer asks. Our F6A1000 corresponds to FS A = 435-847. Its initial state violates the Hamiltonian constraint at 19-36 per cent, so no physics is claimed from it.\n  - q0152 and q0153 (g3 entry 25; run E-20261202-173732-bd01ef2): P24-1 and P24-2 hold, and p = 5.54 on the two seeds that have all three meshes. For criterion (V), the part q0154 cannot overturn: on all four seeds the 128^3 excess falls by 5.45e-4 \u00b1 0.02e-4 (36 per cent of the 128-pair excess) going from 128^3 to 160^3. (V) stays failed as written.\n- **Queue.** Entered the 256^3 sign pair q0169 and q0170 (priority 2) after writing its prediction (round1 entry 6) and passing a smoke run (E-20261202-172426-d99d4e8).\n- **Review.** Part U of stage/REVIEW-wave3.md: f7, kick2/dn_pairs, tt2/check, future/f1_kernel and kick2/family_check are each confirmed by one number I recomputed myself (run E-20261202-173722-bc6682d). My own quadrature of the flat-spectrum kernel constant gives Q(1) = 0.8222435622. The kb answers of batches 63 and 65 are used.\n  - The record for decision 0065 item 3: (a), (b), (d) and (f) are met. (c) is met by sign pairs on 32 and 64 cells only. (e): q0150 is judged; the rest of T9 is not run.\n  - The bracket sentence (decision 0076 item 2) and the amended non-Gaussianity sentence of f1_kernel (item 3) are written there too.\n- **F4 box-R retest** (f4 entries 14-15; runs E-20261202-173834-d890fdc and E-20261202-180456-7623e31): the lowest-shell deviation is 3.484e-2 on the repaired build against 3.485e-2 on the release. The table rounding is not its cause, as predicted.\n- **Scope text** future/plan/sigw/SPEC.md: arXiv:2604.03628 does not print its box or resolution (they are in 2506.11797, which is not in the corpus). A run sized for it costs 2.4 card-hours. I propose against a box on the peak of paper B's model and for one on the peak of a mild model of 2604.03628. Nothing was entered for it.\n- **Note** R25: 44 pages, 4.89 MB, six new ledger rows, pages 20-21 read. Also written: stage/G4/PLAN.md, DISK.md (137.7 GB new since batch 52, nothing deleted), records, three outbox posts, inbox 1-8 acknowledged.\n\n**Failed predictions:**\n- q0150: A10(a)-(c) fail at t = 7.8 and 10.4, and P6 fails at the end; the changes there are only 2e-14 to 7e-14 absolute. P7 was not read.\n- q0151: Q3a; the \"1e6 times smaller\" part of Q4; Q5 at A = 1000.\n- P24-2's point band was missed by 1 per cent (it holds as written).\n- Failed run: the first q0150 read (a defect in my reader); kept on record.\n\n**Gates:** G0, G1, G2, G2T and G3 are signed; G4 is not started.\n\n**Card-hours used:** 1.77. Processors: eleven registered runs, at most 4 cores.",
+   "gates_complete": [],
+   "failed": [
+    "q0150 A10(a)-(c) at t = 7.8 and 10.4, and P6 at the end (dM only 2e-14 to 7e-14 absolute); P7 not read",
+    "q0151 Q3a (45 per cent box-level departure), Q4 clause '1e6 times smaller' (780), Q5 at A = 1000 (0.571)",
+    "P24-2 point band missed by 1 per cent (held as written)",
+    "run E-20261202-173050-1357b6d: first q0150 read failed on a reader defect (fixed, rerun)"
+   ],
+   "next": [
+    "Close q0154 (run E-20261202-145133-438f4f2) and rerun g3/mesh_read.py --q0154 to judge P24-3 and P24-4 on four seeds; when q0169/q0170 end, read the 256^3 sign pair against round1 entry 6 (pair reader still to write)",
+    "On the orchestrator's ruling on future/plan/sigw/SPEC.md and kb's fetch of 2506.11797: reconstruct the 2604.03628 potentials (Case I, large-NG) and core builds the reference R1-R5",
+    "G4 minimum set (stage/G4/PLAN.md): variance steps 2-3, independent one-patch integrator, slicing statement; the 128-cell on/off set after q0156 is judged"
+   ],
+   "requests_to_orch": [
+    "Rule on future/plan/sigw/SPEC.md (decision 0076 item 4): targets, cost 2.4 card-hours and 43 GB after two preparation sessions, the reference spec for core, against a box on the peak of paper B's model, for one on a mild model of 2604.03628 (Case I at P = 1e-3)",
+    "Note that the 256^3 sign pair q0169/q0170 writes 21.5 GB, 7.5 GB above the approval of decision 0074 item 5(b), because of the six At_ij components item 4(c) requires",
+    "E-fs128-r2 is held until core can add the tensor energy to the initial slice (asked in the outbox); please confirm or overrule"
+   ],
+   "runs_pending": [
+    "q0154 E-g3-mesh192b (Slurm job 6087, run E-20261202-145133-438f4f2): output in scratch/E-stoch-inf/E-20261202-145133-438f4f2, read with g3/mesh_read.py --q0154 (g3 entry 24)",
+    "q0169 E-f1-pair256p and q0170 E-f1-pair256m (waiting, priority 2): 256^3 sign pair, predictions future/round1/JOURNAL.md entry 6",
+    "repro/seeds helper (fifty USR seeds at 64^3, processors) still running in its own session beside the worktree"
+   ]
+  }
+ }
+}

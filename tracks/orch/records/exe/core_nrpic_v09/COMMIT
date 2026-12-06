@@ -1,0 +1,31 @@
+ad54460ed0675330e82f9813419b89284f06ecfa
+release core-v0.9 (source tree of branch core/faces-finder at ad54460e, merged into
+core/nrpic at 8139c9692eefbf24cc18e6d092a3dbb6871ab21f; git diff ad54460e
+2b741deecae87ca2fc2b68f1a08610d950989bc1 -- athenak/src python problems scripts docs is
+empty: the commits after the merge add records under tracks/core/ and the merges of main
+touch none of those paths).
+HEAD of core/nrpic at publication: 2b741deecae87ca2fc2b68f1a08610d950989bc1
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu      serial: JOBS=6 scripts/build_cpu.sh .work/build_cpu_v09rc in wt/core,
+                  2026-11-28 (batch 35; g++ 11.4.0, Kokkos Serial, -O2 -g). The build of
+                  R9 (byte regression 75 of 75 against core-v0.8, run
+                  core-20261128-020122-3a1a3dd), T9 (the branch's tests again, run
+                  core-20261128-021251-d4575ac) and Q9 (restart_test.py ALL OK, run
+                  core-20261128-020910-9292e5d).
+  athena_cpu_mpi  JOBS=6 CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_cpu.sh
+                  .work/build_cpu_mpi_v09rc in wt/core, 2026-11-28 (batch 35; Open MPI of
+                  /home/emost/codes/openmpi, found through the run path). Smoke test M9,
+                  run core-20261128-022409-4720043: one rank without mpirun writes the 17
+                  output files of athena_cpu byte for byte; two ranks give the same
+                  cons.hst, tracker file and mesh history (relative difference 0.0).
+  athena_cpu_omp  copy of scratch/core/exe/core_faces-finder/athena_cpu_omp
+                  (JOBS=6 scripts/build_cpu_omp.sh .work/build_omp_ff in wt/core-s5, source
+                  ad54460e; Kokkos OpenMP, -O3 -DNDEBUG -g; the build of the branch's
+                  threaded tests, runs core-20261128-001900-aefdc7b and
+                  core-20261128-002140-cf20022).
+  athena_gpu      copy of scratch/core/exe/core_faces-finder/athena_gpu
+                  (JOBS=3 scripts/build_gpu.sh .work/build_gpu_ff in wt/core-s5, source
+                  ad54460e; nvcc CUDA 12.6, host g++ 11.4.0, one A100): the executable of
+                  the card check q0094, run core-20261128-052151-e5a2d55 (job 5601),
+                  judged by core-20261128-072820-d5fa2ca: CARD CHECK PASS.
+published 2026-11-28T07:37Z by the lead of core (batch 40); a new directory, nothing replaced.

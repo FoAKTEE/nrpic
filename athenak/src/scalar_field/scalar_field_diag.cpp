@@ -273,6 +273,9 @@ void ScalarField::WriteConstraintHistory(Real time, int ncycle, bool header) {
   const int icH = z4c::Z4c::I_CON_H, icMx = z4c::Z4c::I_CON_MX;
   array_sum::GlobalSum sum;
   Real rhmax = 0.0, rmmax = 0.0;
+  if (sums_ordered) {   // several ranks, box_sums = ordered (scalar_field_mpi.cpp)
+    OrderedConstraintSums(sum.the_array, rhmax, rmmax);
+  } else   // NOLINT(readability/braces): the reduction of one rank, left as it was
   Kokkos::parallel_reduce("sf_con_hist", Kokkos::RangePolicy<>(DevExeSpace(), 0, nmkji),
   KOKKOS_LAMBDA(const int &idx, array_sum::GlobalSum &lsum, Real &lhmax, Real &lmmax) {
     int m = (idx)/nkji;
@@ -312,6 +315,14 @@ void ScalarField::WriteConstraintHistory(Real time, int ncycle, bool header) {
      Kokkos::Max<Real>(rmmax));
   const Real vol = mean[7];
   const Real *s = sum.the_array;
+  // several ranks: rank 0 writes; the sums of the signed means are formed by every rank
+  if (global_variable::my_rank != 0) {
+    if (dopt.con_signed) {
+      Real sg[7];
+      ConstraintSignedMeans(sg);
+    }
+    return;
+  }
 
   const std::string fname = basename + ".sf.con.hst";
   std::FILE *fp = std::fopen(fname.c_str(), header ? "w" : "a");
@@ -357,6 +368,8 @@ void ScalarField::WriteConstraintHistory(Real time, int ncycle, bool header) {
 //! sits in <H> and drops out of H'.  Needs the magnitudes of ConstraintMagnitudes.
 
 void ScalarField::ConstraintSignedMeans(Real out[7]) {
+  // several ranks, box_sums = ordered: the sums in the fixed order (scalar_field_mpi.cpp)
+  if (sums_ordered) { OrderedSignedMeans(out); return; }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   auto &size = pmy_pack->pmb->mb_size;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
@@ -543,11 +556,13 @@ void ScalarField::WriteDumpExtended(Real time) {
 
   char fname[512];
   std::snprintf(fname, sizeof(fname), "%s.sf.%05d.dump", basename.c_str(), dump_number);
-  std::FILE *fp = std::fopen(fname, "wb");
+  // one file with the MeshBlocks of all ranks (MpiFileOpen, MpiFileMark, MpiFileClose in
+  // scalar_field_mpi.cpp; fopen and fclose on one rank)
+  std::FILE *fp = MpiFileOpen(fname);
   if (fp == nullptr) { DiagFatal(std::string("cannot open ") + fname); }
   const char magic[8] = {'N', 'R', 'S', 'F', 'D', 'M', 'P', '2'};
   std::fwrite(magic, 1, 8, fp);
-  const std::int64_t head[7] = {nmb, nx1, nx2, nx3, nvar, cycle, nnoise};
+  const std::int64_t head[7] = {pm->nmb_total, nx1, nx2, nx3, nvar, cycle, nnoise};
   std::fwrite(head, sizeof(std::int64_t), 7, fp);
   const double t = time;
   std::fwrite(&t, sizeof(double), 1, fp);
@@ -557,6 +572,7 @@ void ScalarField::WriteDumpExtended(Real time) {
     std::strncpy(nm, names[v].c_str(), sizeof(nm) - 1);
     std::fwrite(nm, 1, sizeof(nm), fp);
   }
+  MpiFileMark(fp);
   const int ikh = z4c::Z4c::I_Z4C_KHAT, ith = z4c::Z4c::I_Z4C_THETA;
   std::vector<double> buf(static_cast<std::size_t>(nx1)*nx2*nx3);
   for (int m=0; m<nmb; ++m) {
@@ -591,7 +607,7 @@ void ScalarField::WriteDumpExtended(Real time) {
       std::fwrite(buf.data(), sizeof(double), buf.size(), fp);
     }
   }
-  std::fclose(fp);
+  MpiFileClose(fp);
   NoiseWriteState(time, dump_number, false);
   ++dump_number;
 }

@@ -2,43 +2,46 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-12-02 20:25 PST, batch 73, session core-lead-73, the second release session of core-v0.13):
-**release core-v0.13 is RELEASED** (`tracks/core/RELEASE-v0.13.md`, first line). Releases on main before it:
-core-v0.10, v0.11, v0.12. Owner core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`. core/nrpic =
-release core-v0.12 + core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/tt2-ensemble,
-core/noise-draws (merge 7644b0ed3; athenak/src tree 08f070fa). Executables: `scratch/core/exe/core_nrpic_v13/`
-(READY, COMMIT, SHA256SUMS). Gate G2 of core NOT met (`stage/G2/OPEN.md`).
+State (2026-12-05 08:35 PST, batch 77, session core-lead-77): **release core-v0.14 is on main** (tag `core-v0.14` on
+1dd5d86ce; decision 0089 item 1; `tracks/core/RELEASE-v0.14.md`; executables `scratch/core/exe/core_nrpic_v14/`).
+Owner core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`. Gate G2 of core NOT met
+(`stage/G2/OPEN.md`, first section: what v0.14 closed and what the Delta port leaves untested). Production moves to
+NCSA Delta (decisions 0087 to 0089; `HANDOFF-DELTA.md` at the root); nothing is run there from here.
 
-## What happened (JOURNAL.md, batch-73 entries; every number has its run id there)
-1. Decision 0083 item 3, the yardstick: a processor build of the candidate with `-ffp-contract=off` (the only
-   differing flag) ran the processor members of the three card lists with failed parts; the branches' judging
-   scripts ran with it in the card's place. All 15 failed parts hold (D <= 10 Y; D/Y 0.05 to 4.90). Runs
-   core-20261203-035226-e541001 (members), -035235-bc6f28b (Y0: the twins are the candidate's build byte for
-   byte), -041639-d8181bb (judge, table, figure), -041932-fe4cad2 (maxima at cycle 0).
-2. Item 2 (q0163, q0168 restated against two realisations) and item 4: all five branches in. Section 5 of the
-   release file followed exactly: `git merge origin/core/noise-draws`, core/nrpic's RELEASE-v0.13.md,
-   kick_second_order.md, noise_draws.md kept; empty athenak/src diff against 9dfa9eadd; published.
-3. Texts: RELEASE-v0.13.md, CHANGELOG section core-v0.13 final, interface texts in released form, READY final,
-   DISK.md (batch 73), NEXT_SOURCE row 8. Posts to E, A, C, orch (outbox 20261203T042409Z).
-4. Card entry q0173: the Oppenheimer-Snyder collapse with the mass record (decision 0073 item 3), priority 2,
-   released card executable, deck/list `tracks/core/analysis/release_v13/os_mass.{athinput,list}`.
+## What happened in batch 77 (JOURNAL.md, "Batch 77"; every number has its run id there)
+1. The rank tools of v0.14 start their N-rank runs through `scripts/mpi_run.sh` (decision 0089 item 2):
+   `analysis/sf_mpi/t_mpi.py` (Runner: `mpi_run.sh <case> <deck|rst>`, ATHENA_EXE, NP, GPUS_PER_RANK=0,
+   MPIRUN_EXTRA=--oversubscribe; logs `athena.log` -> mpi_run.sh's log, `launch.log`; `outputs()` skips the launcher's
+   files by name) and `analysis/sf_mpi/athena_gpu_ranks.sh` (one rank unchanged; N ranks: parse -i/-r and -d of the
+   batch line, wait until no log of the current second exists, exec mpi_run.sh; mpirun: the release's line, no
+   per-rank binding; srun: GPUS_PER_RANK=1, GPU_REQUEST=none, CPUS=1, SRUN_EXTRA=--overcommit [TO VERIFY ON DELTA]).
+   The mpirun program: `--mpirun`/`$MPIRUN`, else Open MPI of anta (`/home/emost/codes/openmpi/bin/mpirun`), else
+   mpirun on PATH. The published copy in `scratch/core/exe/core_nrpic_v14/` is NOT changed; the tracked READY copy
+   (`analysis/release_v14/READY`, last paragraph) names the new form.
+2. Test `analysis/sf_mpi/mpi_run_bytes.py` (A: the 2- and 4-rank byte-group cases at 32 cells against the release's
+   rank tests core-20261204-121624-19135a5; B: the wrapper with the three card decks on 2 ranks against the card
+   check's processor twins core-20261204-003028-84f2121). MB (core-20261205-161212-0c45891): bytes held everywhere,
+   the launcher prediction refuted (harness PATH gave `/usr/bin/mpirun`, Open MPI 4.1.2); fixed; MB2
+   (core-20261205-162335-31eaf21) held in every point: TEST PASS.
+3. `interfaces/rng.md` is now byte-equal to `coord/INTERFACES/rng.md` (section 6.2 with dof 256 to 261 and the
+   second-draw paragraph); `diff` empty.
+4. `stage/G2/OPEN.md`: a first section with two lines (v0.14 closed; Delta leaves untested).
 
 ## Run next
-1. When q0173 ends: `nrpic-run finish` its run, read `os_mass/os.adm_mass.txt` against prediction OS-M (journal,
-   batch 73: (a) t = 0 equal to the smoke test core-20261203-035647-007c136 to 1e-12; (b) r = 100 unchanged to 1e-6
-   before t = 60, r = 50 unchanged before t = 30, width of the gauge front's passage measured; (c) within 1e-3 of the
-   known mass outside the passage; (d) m_out = 0; (e) 0.1 to 0.3 card-hours), with a registered reader and a figure;
-   post the outcome to C-sidm (scope item S9).
-2. NEXT_SOURCE.md, order after batch 72: the conservative filter at level faces first.
-3. Decision 0083 item 5 for every future card check: prepare two yardsticks before the card run (two step
-   realisations and a processor build without contraction, `CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off"`), with
-   an absolute floor for quantities at the rounding floor.
+1. Nothing waits in the queue for core. Next source session: item S2 of the cluster plan (the vacuum slice of the F6
+   form with the constraints satisfied; NEXT_SOURCE.md row 2; decision 0087 item 8(c)); then S6 (consistent kicks on
+   several ranks, decision 0088 item 3).
+2. Small text debt (core's own files): `interfaces/mpi.md` end of 7.1 and `interfaces/run_scripts.md` end of section
+   8 still say the rank tools call mpirun by path; point them to batch 77. HANDOFF-DELTA.md section 8 item 4 is orch's.
+3. On Delta (whoever ports): D7 with `t_mpi.py` (it now goes through mpi_run.sh; under srun it needs a cpu job of at
+   least N tasks or the `--overcommit` default) and D9(d) with the tracked wrapper (set SFMPI_EXE); D3 with
+   `analysis/delta_ref/README.md`; the [TO VERIFY ON DELTA] marks listed in OPEN.md's first section.
 
 ## Traps
-- `scripts/build_cpu.sh` with `CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off -DCMAKE_VERBOSE_MAKEFILE=ON"` puts every
-  compile line into build.log (that is how the flag was checked).
-- A fresh start refuses a key on the command line that the deck lacks: the OS deck carries the adm_mass keys itself.
-- The OS mesh ends at |x| = 155 M: spheres beyond ~140 M do not fit.
-- `nd_card.py` exits 1 when a clause fails as written; `judge_yardstick.sh` continues past it.
-- The slot worktrees (core-s3, s5, s7) hold the judged branch heads; nothing of this session was written there.
+- Under `nrpic-run` the PATH of anta finds `/usr/bin/mpirun` (Open MPI 4.1.2), not the Open MPI 5.0.1 the builds
+  link; `scripts/mpi_run.sh` alone picks it too unless MPIRUN is set (batch 76's test passed `--mpirun`).
+- `_athena_job.sh` writes `athena.<stamp>.gpumem.csv` also where no card is visible; byte comparisons skip it by name.
+- `nrpic-run submit` refuses a dirty worktree: commit the prediction (and any new script) before each registered run.
+- `t_mpi.py`'s byte group prints two FAIL lines (sf_mpi.md 6.1): the branch's known failed prediction, not a defect.
+- AthenaK outputs embed absolute input paths in their parameter dump: byte comparisons across directories differ there.
 - Journal headings from `date` at the moment of writing.

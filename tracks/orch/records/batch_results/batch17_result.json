@@ -1,0 +1,199 @@
+[
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "E-stoch-inf lead, batch 17 (2026-11-25, 03:46-04:12 PST). G2 is SIGNED, pass with reservations (coord/GATES.md, decision 0038). This is recorded in STATUS and HANDOFF. U-A4'(a) stays FAILED as written.\n\nDone and established:\n- Gate review corrections F1-F4. The note's floor equation now has the factor 1/3 and the max(0, .). STAGE_REPORT has a new verdict line, figures table and decision section. The fig_ladder box now shows the quarter amplitude as added after the halving. The ledger rows name their estimator. The note was rerun as R17 E-20261125-115608-b9c1b59, matching its prediction: only fig_ladder and two ledger labels changed. The checker passes with compile (0 undefined references, 0 overfull boxes). The note is 32 pages, 5.06 MB. Pages 10, 11 and 30 were read.\n- Floor test (R28) at 128^3: FL128h is E-20261125-041742-71d74fb (0.031 card-h). The corrected reading E-20261125-115344-a22128b gives ratios s=1 / s=1/2 of 1.90 (median power) and 2.00 (amplitude), with signs unchanged and the stencil control at 0.97. F1, F2 and F3 hold, so the floor is second order in the amplitude. The figure was looked at (floor/JOURNAL.md entry 3).\n- G3 scope is fixed in SCOPE.md section 4d, committed and pushed (cbe20398) before the first G3 submission.\n  - Statistic: exceedance fractions F_pm(nu) of R^NR and zeta, judged at nu = 3 and 4.\n  - Seeds: S = 256 of 128^3, from the power estimate E-20261125-115822-29795d6.\n  - Reference: one-patch delta N, 128 band pilot E-20261125-115707-b845282 (L1-L4 hold).\n  - Constraint scaling with three amplitudes over cN 2.0-6.6.\n  - Richardson in s^2 (128 vs 160); gauge leg lapse_kdriver = 2; level 2 as a sensitivity.\n  - Budget about 14 of 60 card-h.\n- Reader g3/read_seed.py was tested on existing output (E-20261125-120930-980b18e; RS1-RS3 hold). R^NR is Gaussian to the precision of one box, so the G3 comparison rests on zeta.\n- Provenance of the level-2 executable: core answered and I checked the hash; acknowledged (OPEN item 7).\n\nFailed:\n- The first floor reading E-20261125-115056-983a32a used the recipe of entry 1, which applied the amplitude factor twice. Control F3 caught it (new risk R32).\n- Power-estimate predictions W2 and W3 failed: cells are nearly independent (5.5e5 per box), so 0.46 seeds already suffice at nu = 3.\n- Tension (not a failure): the lattice variant of the 128-band reference sits at 0.980 of linear (R33).\n\nCard-hours: 0 for runs finished in this session. G2 total used 19.63 of 30.\n\nNext:\n1. Read FL256h with floor_read.py.\n2. Add zeta to the reader with its two processor tests, then read the pilot.\n3. Comput",
+   "gates_complete": [],
+   "failed": [
+    "First reading of FL128h (E-20261125-115056-983a32a): the entry-1 recipe applied the amplitude factor twice. Control F3 was refuted as designed; the reading was corrected and redone (floor entry 2).",
+    "Power estimate W2 refuted: about 5.5e5 effectively independent cells per 128^3 box, against the predicted 1e3-1e5 (g3/JOURNAL entry 1).",
+    "Power estimate W3(a) refuted: 0.46 seeds detect the delta-N excess at nu = 3, against the predicted 5-300.",
+    "Not a failure, but on record: L2 holds with a tension. The 128-band delta-N lattice variant gives var/var_lattice = 0.9796 +- 0.0032, six standard errors below 1 (R33)."
+   ],
+   "next": [
+    "Read FL256h (q0038, run E-20261125-115534-8414659) with floor/floor_read.py against CL256S in E-20261124-130952-4be980b. Judge F1 at 256, F2-F5; then replace the note's 'open' floor sentence and rerun run_all.",
+    "Add zeta (delta N to the uniform-field surface) to g3/read_seed.py with its two 32^3 processor tests. Then read the G3P pilot (q0045) against G3P-1..3 and enter the measured cost per seed in SCOPE 4d.8.",
+    "Compute the G3 one-patch reference for the 128 band: 4e6 paths, importance sampling at nu = 4 and 4.5, and the model check of 4d.3. Then queue the 256 baseline seeds and the C/R/G/L2 runs through the shared queue."
+   ],
+   "requests_to_orch": [
+    "A ruling on, or a reviewer's look at, SCOPE.md section 4d (G3 scope, commit cbe20398) before the full set of about 14 card-hours is queued after the pilot (outbox 20261125T120448Z).",
+    "nrpic-stage verify still fails its 'runs' check on the seven ablation manifests, because the level-2 executable was republished in place. The original (sha256 468109496c82) is kept at scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu and is confirmed by core (tracks/core/EXE_PROVENANCE.md). Ple"
+   ],
+   "runs_pending": [
+    "q0038 FL256h: Slurm job 5284 (pending), run E-20261125-115534-8414659, output /data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261125-115534-8414659/. Read by floor/floor_read.py; outcome goes to floor/JOURNAL.md entry 4.",
+    "q0045 G3P pilot (waiting, priority 5): one batch job of 14 runs at 128^3 on .work/build_gpu_v07, ceiling 0.95 card-h. Run id from 'nrpic-queue show q0045'. Read by g3/read_seed.py; predictions in g3/JOURNAL.md entry 2."
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 17 (2026-11-25 03:46-04:35 PST). Branch track/B-emd-gw pushed (c552d07ba).\nESTABLISHED (population/JOURNAL.md 2026-11-25 04:00, 04:10, 04:20; stage/REVIEW-wave3.md \"Batch 17\"):\n- Gauge leg q0004 (B-20261124-210431-6bf48af, Gamma-driver shift, 128^3, reached a = 143): with the shift, the high-k TT Omega above 16 k_f is 950 times smaller than with zero shift at a = 121 (2.1e-7 against 2.0e-4). So the late-time high-k \"excess\" of the zero-shift box came from the coordinates, not from radiation or mesh error (GD3 holds). The strain tracks the particles' near field (correlation >= 0.93) to a = 132. Hr_mean is 4.8 times lower; Mr_mean is unchanged. Analysis B-20261125-115558-2ab4161, comparison -120818-1dfae55, figs/pop_legs.png.\n- Stop of the 0.028 box, q0005 (B-20261124-210432-6c4d005; analysis B-20261125-115619-ad8b3f4, figs/pop_stop028.png): X0 repeats the stop to every digit (t = 9.0865) and X1 with half the step stops 0.008 earlier. X2 with the shift passes the stop to a = 36 with K < 0 everywhere. The zero shift is implicated.\n- Particle leg q0006 (8 per cell, B-20261124-223926-33194d9): reached a = 94.8 (cut, see below). Mr_mean is 2-5 times lower; the strain and the high-k excess are identical to 1 per cell (analysis -115657-91b61ec, comparison -121830-9ecb59c). I3 holds for both initial-data solves.\nFAILED (on record):\n- X2 refuted (predicted to stop; it passes).\n- X3 never ran: setup error of batch 11, a restart refused z4c/dt_lightspeed.\n- GD1 time part: 0.185 card-h, predicted 0.2-0.5.\n- GD2 mass part: largest halos 10-16 per cent heavier in the shifted gauge.\n- Q1 part 2: the high-k excess does not change with 8 per cell.\n- Q2: mass at a = 64 off by a factor 1.41.\n- q0006 chain cut at a = 94.8 by the v0.6 segment cap after two preemptions; closed as failed. Batch X0-X3 closed as failed (exit 3).\nGATES: G0 and G1 are signed. G2 is not met; stage/G2/OPEN.md maps each missing item to the run that serves it. Verify was run with --no-checksums (a full pass takes about an hour): every check passed except 'runs' (seven runs still open). STAGE_REPORT regenerated.\nCARD-HOURS: none submitted by this session. Runs closed this session used 0.85 (0.185 + 0.048 + 0.620). Toward G2 4.27.\nQUEUE: kept q0007 (mesh leg); added q0042 (p8 continuation) and q0044 (shifted 0.028 box), predictions P8C1-2 and S1-S3 written first. q0043 was removed and re-added as q0044 with --after.\nRUNNING:\n- q0007 B-20261125-093500-242d3a3: mesh leg, Slurm 5283 pending, in scratch/B-emd-gw/<id>.\n- Newtonian analysis B-20261125-122434-060d53d, detached processor run",
+   "gates_complete": [],
+   "failed": [
+    "X2 prediction refuted: the Gamma-driver restart of the 0.028 box passes the zero-shift stop to a = 36 (B-20261124-210432-6c4d005)",
+    "X3 not run: restart refused command-line parameter z4c/dt_lightspeed (setup error of batch 11); batch closed as failed exit 3",
+    "GD1 time part: 0.185 card-h against predicted 0.2-0.5 (B-20261124-210431-6bf48af)",
+    "GD2 mass part: largest halos +10 to +16 per cent in the shifted gauge, predicted within 5 (B-20261125-120818-1dfae55)",
+    "Q1 second part: high-k excess unchanged with 8 particles per cell (B-20261125-121830-9ecb59c)",
+    "Q2 mass at a = 64: ratio 1.41 against 5 per cent"
+   ],
+   "next": [
+    "Close and read the Newtonian reference analysis B-20261125-122434-060d53d; run compare_newton.py against both GR gauges (N2-N4; halo masses depend on the gauge, R23)",
+    "Read q0042 (p8 continuation: P8C, then Q1 at a = 141 over both directories), q0044 (shifted 0.028 box: S1-S3) and q0007 (256^3 mesh leg: M1-M4) when they end; decide on a shifted-gauge run at a second mesh for the C2/C11 gauge leg",
+    "G2 writing without cards: note sections (C17), schematics (C16), one script per figure (C15), reproducibility list (C6); then a fresh verifier (C18) and stage verify with checksums"
+   ],
+   "requests_to_orch": [
+    "No ruling is needed this batch. A finding for Tracks A and C: in a periodic zero-shift box a collapsing halo core crunches in coordinates and stops the run, and a Gamma-driver shift passes that point (population/JOURNAL 2026-11-25 04:00).",
+    "Still open from 20261124T134243Z: incremental checksums in nrpic-stage verify. Finishing runs of 45-62 GB took 30-40 min each this batch."
+   ],
+   "runs_pending": [
+    "q0007 pop_s014_gr256: B-20261125-093500-242d3a3, Slurm 5283 pending, segment 2 of 5; output scratch/B-emd-gw/B-20261125-093500-242d3a3",
+    "q0042 pop_s014_gr_p8_cont: waiting in the shared queue (batch restart of rst/pop.00008.rst to a = 143)",
+    "q0044 pop_s028_gd2: waiting after q0042 (0.028 box with Gamma-driver shift from t = 8 to a = 143)",
+    "B-20261125-122434-060d53d: Newtonian reference analysis, detached processor run, output scratch/B-emd-gw/B-20261125-122434-060d53d",
+    "nrpic-run finish of B-20261124-172958-73b0662 (newton_s028) may be cut at session end; rerun if its manifest still says running"
+   ]
+  }
+ },
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 17 (2026-11-25, 11:46-12:30 UTC). Branch track/C-sidm pushed at edf3fbcfb.\n\nEstablished:\n- N6c (q0016, C-20261124-221122-928c9eb): at N = 1e6 on the M/8 mesh, the collisionless control of the threshold model (y0 = 0.334032) did not collapse in 600 M. alpha_c stayed within [-0.0022, +0.0115], and the H-norm2 floor is 9.95 times lower than at N = 1e5. At N = 1e5 the same control collapsed at 534.8 M. NS.1 held and NS.2 failed (analysis C-20261125-122010-fb3cc08, fig_nseries.png read). So the N = 1e5 control collapse comes from particle noise, not from a scheme error. The threshold is now read at N = 1e6.\n- M16 (q0017, C-20261125-044843-2d048b6): collisional t_c on M/16 is 158.42 M, against 163.41 M on M/8 and 206.64 M on M/4. The collision rate ratio is 1.0008 and the collision energy budget closes to 3.0e-16. M16.1 and M16.2 held (C-20261125-122020-031b67e, fig_d2.png read). The 3.1 % shift from M/8 to M/16 can only be judged once the seed scatter is known (q0024).\n- New code: N-series reader longruns/scripts/nseries.py, checked against the batch-11 numbers. Particle files at N = 1e6 for y0 = 0.344 (C-20261125-115759-77a6999) and y0 = 0.324 (C-20261125-120426-f261c3e). Decks from make_decks_b17.py; processor smoke test C-20261125-120516-36dc9b8 passed.\n- Queue: removed q0019-q0021 and q0025-q0027 (kicked runs continued at N = 1e5; no G2 item needs them now). Added q0046 N6b344 and q0047 N6b324 (the bracket at N = 1e6, predictions B17.5/B17.6) and q0048 D2eta1 (gauge leg, B17.4), all at priority 2. Predictions were committed before anything was queued. B17.1-B17.3 were withdrawn before queueing and stay on record.\n\nFailed: NS.2 (one of NS.1/NS.2 had to fail). No card run failed.\n- A324s1c+ (C-20261123-032324-938ecbd) finished at 600 M but cannot be closed: nrpic-run finish rejects a manifest that has a continuations field, so qitem.sh close fails for every chain continued in place.\n\nGate G2 is NOT met: 7 of 20 items pass, C1, C2, C7 and C9 fail, 9 are open. stage/G2/OPEN.md maps each missing item to a queue entry. Stage collect, verify and report were run; verify passed with --no-checksums (a full pass would hash several TB of restart files). The independent reader xcheck_b11.py was not rerun on N6c or M16. G0 and G1 are already signed.\n\nCard-hours: this session submitted no card job. Closing N6c (2.71) and M16 (1.19) brought G2 usage to 29.62 of 60, so 30.38 are left. Six inbox messages acknowledged; outbox posts to orch and core.\n\nNext: (1) read the bracket q0046/q0047 against B17.5/B17.6, which locates C7/C9 at one mesh and one N; (2)",
+   "gates_complete": [],
+   "failed": [
+    "NS.2 (scheme reading of the control drift: N = 1e6 control did not collapse in [455, 615] M; JOURNAL 2026-11-25T12:21Z)",
+    "A324s1c+ C-20261123-032324-938ecbd could not be closed: nrpic-run finish refuses manifests with a continuations field (qitem.sh close fails for runs continued in place)",
+    "Withdrawn unqueued, not failed: B17.1-B17.3 (threshold-model kicks at N = 1e6), on record"
+   ],
+   "next": [
+    "When q0046 N6b344 and q0047 N6b324 end: close them, run nseries.py with N6c as the control, read the figure and judge B17.5/B17.6. If both hold, C7/C9 are located at one mesh and one N.",
+    "Close A324s1c+ (C-20261123-032324-938ecbd) by hand, rerun blockA_delta.py on the 15 block A runs, and read N4c (q0018), D2eta1 (q0048) and D2f2s2+ (q0024) for the convergence legs of C2.",
+    "Write predictions for the mesh and gauge legs of the bracket at N = 1e6 (M/16 and a second gauge) and queue them once card-hours are granted; then figures, note sections and a G2 verifier (scope in OPEN.md)."
+   ],
+   "requests_to_orch": [
+    "Card-hours: about 20 beyond the 60 allotted to G2 for the mesh and gauge legs of the N = 1e6 bracket, or a ruling on whether C7/C9 can pass on the bracket at one mesh, with the steady state and the collisional t_c serving as the other convergence legs (outbox 20261125T122226Z__to-orch__gate-status-b",
+    "Confirm that series members may run on the core-v0.6 card build without dt_gauge (cfl_number 0.25 is below the 0.47 bound), so each kicked run shares executable and step rule with its control.",
+    "Harness: nrpic-run finish refuses runs continued in place (manifests with a continuations field). Please accept the field or define how such runs are closed; A324s1c+ is waiting on this."
+   ],
+   "runs_pending": [
+    "q0046 N6b344 (waiting, prio 2): y0 0.344 kicked in, N = 1e6, M/8, 600 M; output scratch/C-sidm/<run id at dispatch>; read with longruns/scripts/nseries.py (B17.5)",
+    "q0047 N6b324 (waiting, prio 2): y0 0.324 kicked in, N = 1e6, M/8, 600 M; nseries.py (B17.6)",
+    "q0048 D2eta1 (waiting, prio 2): D2 f=2 seed 1 with shift_eta 1.0, 220 M; d2_analysis.py (B17.4)",
+    "q0018 N4c (waiting, prio 2): N = 1e4 control, 600 M; nseries.py (NS.3)",
+    "q0022 A334s2c-cont, q0023 A334s3c-cont (waiting, prio 5): N = 1e5 control seeds, continuations of C-20261124-053105-2fcc8af and C-20261124-082221-7f03a8e; blockA_delta.py"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress lead, batch 17 (2026-11-25, 03:46-04:30 PST). Branch track/D-bh-dress pushed at 25bf1320f.\n\nEstablished. Every reading is a registered run and I looked at each figure. Journal: tracks/D-bh-dress/g2long/JOURNAL.md, entries 18-22.\n- FK (D-20261123-022725-a553496) closed by hand. P7-P10 hold.\n  - FK and ES-FL agree to 1.8e-6 up to 219 M, and all FK dust removals are reason 3.\n  - FK's late (iii) medians are 0.16-0.24% against ES-FL's 0.6%, and its D3 margin after 220 M is 2.88e-3 (bound 3e-3).\n  - Mass at 399.5 M: 3.6e-4 below 1.4920.\n  - So ES-FL's (iii) step comes from horizon excision ending at 4 x initial_radius. This test could have failed.\n  - Readings: fk_compare D-20261125-115637-7ee26c1; criterion G D-20261125-115647-fd2f3f7.\n- FN4 (4N, D-20261124-134157-b17938b), closed by hand: N1-N4 and XN hold.\n  - Criterion G max median 0.239% (D-20261125-122827-c5735f8).\n  - Removed m E_K is within 0.4% of FK; horizon mass within 5e-4.\n  - Exterior constraint norms fall to 0.43-0.49 of FK's, i.e. N^-1/2, so they are particle noise (xc_plane D-20261125-122849-43db157).\n- FNQ (N/4): partial reading only, to 125 M (np_partial D-20261125-115729-011d028). Q2 holds at 100 M.\n- FF4 (M/4 growth): criterion G holds against the vacuum control at the same mesh, V-1L4 (D-20261125-121123-143a007). I chose that control after seeing the first reading.\n- Relaxed lapse: no G2 run uses it (decision 0025 item 3). With lapse_leak_hole no G2 item can be judged at its bound beyond about 100 M. The controls that would show the drift are listed item by item in stage/G2/OPEN.md section 2.\n- Queue: q0010 and q0011 serve C2, C3, C10 and C11. None removed, none added.\n\nFailed:\n- P5 refuted: at M/4 the null test drifts to 4.6e-3 by 300 M, against 2e-4 at M/8 and M/16 (judge_conv D-20261125-122227-3eb563a).\n- P13 failed as written: the M/4 horizon mass at t = 0 is 1.0330.\n- P12 fails with the M/8 control (D2 207/480).\n- Cost predictions missed: P6 (0.83) and P11 (2.70 card-hours).\n- FF4's D3 fails for early removals.\n- Unexplained: FK and FN4 remove 30-34% of their dust before the exact horizon crossing; ES-FL removes 0.23% [TO VERIFY].\n\nGate status: G0 and G1 are signed. G2 is not complete (C1-C3, C5, C6, C10, C11, C13-C17 open). STAGE_REPORT.md is written. `nrpic-stage verify --no-checksums` failed on sync (merged since) and on runs still open (FN4 was closed after the verify; FNQ and FL16 still are), plus the G1 reviewer's run.\n\nCard-hours closed this session: 8.06 (FK 2.70, FF4 1.34, FE4 0.83, FN4 3.19), all run before the session. No new card run.\n\nNext: (1) the region-sph",
+   "gates_complete": [],
+   "failed": [
+    "P5 REFUTED: null test at M/4 (FE4) drifts to 4.6e-3 by 300 M vs 2e-4 at M/8, M/16 (judge_conv D-20261125-122227-3eb563a)",
+    "P13 failed as written: M/4 t = 0 finder mass 1.0330 spoils growth from t = 0 (FF4)",
+    "P12 failed with the M/8 control V-1L (D2 207/480); holds with the M/4 control V-1L4",
+    "P11 failed: FK cost 2.70 card-hours vs 1.8-2.4",
+    "P6 failed narrowly: FE4 0.83 card-hours vs 0.5-0.8",
+    "FF4 D3 violations at early removals (1704, min -1.66e-3)"
+   ],
+   "next": [
+    "Read FN4's region-sphere norms (esflk4n.region.hst) for C3/C11 and test the D4 timing (FK, ES-FL restricted to t_rem <= 219 M), predictions first",
+    "Close by hand (g2long/tools/close_by_hand.py) and judge FNQ (Q1-Q3, XQ; q0010) and FL16 (L1-L5, L3 with Delta M from 20 M; q0011) when they end",
+    "Note v3, G2 rerun script (C6), fresh-context G2 verifier (C17), then full nrpic-stage verify G2"
+   ],
+   "requests_to_orch": [
+    "nrpic-run finish refuses chains continued in place by the shared queue (manifest field 'continuations'): accept the field or name the one wrappers should use (outbox 20261125T122136Z__to-orch__finish-refuses-continued-chains.md); D closes such runs with g2long/tools/close_by_hand.py meanwhile",
+    "Ruling for G2 criterion N (C7): the null test holds at M/8 and M/16 but fails at M/4 by a factor 20 (P5 refuted); may the coarsest member of the three-way mesh sequence lie outside the convergent regime?",
+    "Still open from batch 11b: mark the G1 gate reviewer's run D-20261121-165420-5d1c245 (changed scratch input) superseded or not"
+   ],
+   "runs_pending": [
+    "q0010 D-FNQ: D-20261124-172725-2f426b6 (N/4, ~177 M of 400; Slurm job 5285 pending); output in /data/haiyangw/nrpic/scratch/D-bh-dress/D-20261124-172725-2f426b6/; read by np_partial.py, esf_criteria.py --base esflkq, xc_plane.py (Q1-Q3, XQ)",
+    "q0011 D-FL16: D-20261124-172745-72472ed (growth at M/16, never ran; waiting at effective priority 1); output in /data/haiyangw/nrpic/scratch/D-bh-dress/D-20261124-172745-72472ed/; read by esf_criteria.py --base esfl16 (L1-L5)"
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh lead, batch 17 (2026-11-25, 03:46 to 04:20 PST). Branch track/A-emd-pbh is pushed (57ef516c6).\n\nWhat is established:\n- q0012 C-d0.42 (A-20261122-173202-f98c79f, mesh M/64) ended DONE at tlim 51. It forms a black hole by the rule fixed in entry 1: the horizon is found in all 163 searches from t = 45.906. tau_det is 43.705 (exact 43.656), below 45, so the upper end of the threshold bracket, A_c(45) <= 0.42, also holds on M/64. Analysis A-20261125-115027-17b419e; the figures were looked at.\n- Measured on times both meshes share after t = 46.75 (A-20261125-115550-fe60ff1): the line MOTS mass error is 2.1e-3 on C against 5.2e-3 on B, and the finder masses of C and B agree within 3.3e-3. This measurement was made after seeing the figures, so it is not a prediction that held. The slice measures halve: core trapping error -0.096 on C against -0.209 on B.\n- A-mesh guard stop (A-20261125-120158-b76bfe3, figure looked at): G1 repeats the card stop and G2 moves it by 0.5 M. G3 (alpha_exc 0.3) passes it and reaches t = 48.5. In no variant does the horizon persist on M/16. Run A-20261124-132016-ecf12c3 is closed.\n- Documents updated: threshold_ball/README.md, stage/G2 (CHECKLIST, OPEN with the queue entry for each item, VERIFY_RESULTS, STAGE_REPORT), REVIEW-wave3 section 8, STATUS, JOURNAL, HANDOFF, RISKS row 36. Eight inbox messages acknowledged.\n\nWhat failed:\n- T4 mesh-C half, refuted as written: ddet -0.0135 against the bound 0.0075, and dmmed +2.36e-2 against 1.4e-3. Both bounds were below what the measure can resolve: the search interval, and medians taken over windows that differ between meshes.\n- G3's expectation \"stops like G1\" was wrong.\n- The first t4_common run (A-20261125-115530-a4f7dcd) had a NaN defect; it was fixed and rerun, and the defective run stays on record.\n- C3 stays FAIL.\n\nGate status: G0 and G1 are signed. G2 is not met (9 PASS, 10 OPEN, 1 FAIL) and is not ready for review. Verify (--no-checksums) fails only on 4 runs not yet finished.\n\nQueue changes:\n- Removed q0014 (C-d0.40, 14 card-h): no G2 item needs it. T7 stays on record, untested.\n- Added q0040 and q0041, the Szekeres card series for C1 (iii), about 1.6 card-h, priority 2, v0.7 executable, predictions P17-P21.\n- Kept q0013 (P0L6, C1 ii) and q0015 (S1L, the triaxial phase-1 G2 criterion of SCOPE).\n\nCard-hours used this session: 0 new. C-d0.42's total will be written at finish, which is still running detached.\n\nRequests to orch: one outbox file (20261125T115950Z) holds two requests, against the one-request-per-file rule: whether A must run the oblate/prolate row (A2) for G2, an",
+   "gates_complete": [],
+   "failed": [
+    "T4 mesh-C half (threshold_ball entry 1) refuted as written: ddet(C) -0.0135 vs bound 0.0075; dmmed(C) +2.36e-2 vs bound 1.4e-3 (A-20261125-115027-17b419e); bounds were below the measure's resolution a",
+    "G3 of entry 5 ('stops like G1') refuted: alpha_exc 0.3 reaches tlim 48.5 without a guard stop (A-20261125-120158-b76bfe3)",
+    "t4_common.py first run A-20261125-115530-a4f7dcd: NaN for C and wrong search interval (script defect, fixed, rerun A-20261125-115550-fe60ff1)",
+    "C3 constraints still FAIL: ratio to 16 pi E up to 1.94 on M/64 (C-d0.42), above the 0.1 bound",
+    "T7 (C-d0.40) untested: q0014 withdrawn"
+   ],
+   "next": [
+    "Judge K4 (A-20261125-120525-8fb946e, ends ~06:00/08:00 PST) against K4a-K4c with k4_compare.py (registered, figure) for C3",
+    "Read q0040/q0041 Szekeres series (P17-P21, analyse_code_runs.py) and q0013 P0L6 (D1-D5) when they end; close each with nrpic-run finish",
+    "G2 package items without cards: VERIFY rerun list (C6), ladder schematic (C10), schematics on v0.7 (C16), note G2 sections (C17); push the C-d0.42 finish manifest"
+   ],
+   "requests_to_orch": [
+    "Rule whether Track A must run the oblate/prolate row (SCOPE A2) for G2 or core's prolate test covers it (outbox 20261125T115950Z)",
+    "Schedule a fresh-context C18 verifier for conv_ball and threshold_ball numbers (same outbox file)",
+    "Ruling on the 0.1 constraint bound of SCOPE section 3 (asked 2026-11-24, outbox constraint-bound-ruling); C-d0.42 on M/64 also exceeds it (1.94)"
+   ],
+   "runs_pending": [
+    "q0013 a-p0l6: A-20261125-044641-7d5bd16 (Slurm pending; output scratch/A-emd-pbh/A-20261125-044641-7d5bd16)",
+    "q0015 a-s1l-cont: A-20261123-025907-97bab8d (waiting in shared queue)",
+    "q0040 a-szk-n64-128 (waiting; run id at dispatch)",
+    "q0041 a-szk-n256 (waiting; run id at dispatch)",
+    "K4 processors A-20261125-120525-8fb946e (detached, scratch/A-emd-pbh/A-20261125-120525-8fb946e/run.log)"
+   ]
+  }
+ },
+ {
+  "label": "core:round-1125",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Item 1, queue marker: scripts/gpu_run.sh, gpu_batch.sh, submit_chain.sh and _athena_job.sh now remove every NRPIC_QUEUE_* variable at their top, and submit_chain.sh removes them again in its sbatch call. No sbatch or srun call, job or executable of these scripts carries the marker. A chain still submits its own next segment. continue_chain.sh now checks its dispatch with `nrpic-queue check-dispatc",
+    "M1 held. test_queue_marker.py (fake Slurm of rc_fixture.py; gpu_run.sh BATCH=1 and srun, gpu_batch.sh, a chain with its hand-over inside the job, in-job calls given the marker) passed in run core-20261125-120211-08f4fb9. The control with the scripts of 367021876 shows the leak to sbatch and to the executables, including the chain's second job, so the test can fail. test_submit_chain.py (13 scenari",
+    "Item 2, provenance: all seven E ablation runs used athena_gpu sha256 468109496c825a40..., built from source 6ca93cbabfe6 on 2026-11-22. This was checked on the copy that actually ran in each run directory (batch.list.exe and chain/athena, which shares an inode with chain/nrc-*). The same file is kept unchanged in scratch/core/exe/core_noise-level2_6ca93cba/ and, as hard links, in core_noise-level2",
+    "Item 3: the release processor build .work/build_cpu_v07 against the candidate athena_cpu gives 75 of 75 items identical (R7 held; run core-20261125-115428-3670218, figure run core-20261125-120456-07a671a, looked at). The tag tree 5f75e5b9 and the main merge b399f946 have the same source. The release card build was not checked (a CUDA build does not run on processors). Card checks q0039, q0035 and ",
+    "Item 4: q0028 (core-20261124-130310-597d9ca) is closed as stopped. Its chain hit its segment cap at 405.25 M after two preemptions; it used 0.8953 card-hours. q0029 (core-20261125-080049-dcc9ea1) is closed as completed to 600 M, 0.6294 card-hours. Fates were run (core-20261125-120724-246d2a5; row4_fate.py now accepts a model whose control has not run), and the figure was looked at."
+   ],
+   "open": [
+    "Card checks pending, not run (waiting in the shared queue): q0039 core-v07-card (K7 of the merged card executable), q0035 nl2-review-R5 and q0036 step-limit-card. So no CLAUDE.md sentence for core-v0.7 has been sent to orch; the commands that judge q0039 are in HANDOFF.md.",
+    "The release card build .work/build_gpu_v07 has no check of its own: a CUDA build cannot run on processors, and no card entry was queued for it.",
+    "Row 4 level 3: q0030 to q0033 are still waiting (0.726875 control, 0.73625 member continued, 0.755 pair continued). Until q0030 runs, the 0.726875 model cannot be classified under the rule. The working note (section III D, Fig. 5) was not updated; it waits for the complete level 3.",
+    "The two marker tests were registered by hand because nrpic-run refuses fake-Slurm self-tests; orch was asked whether the tool should allow them. harness/RULES.md still says the marker reaches jobs submitted through the scripts; that wording is orch's to change after the merge.",
+    "Not checked: whether any other directory under scratch/core/exe/ was rebuilt in place before the new rule (TO VERIFY)."
+   ],
+   "requests": [
+    "orch: once core/nrpic is merged, update harness/RULES.md: the marker reaches only jobs that a --cmd wrapper submits with sbatch directly, not jobs submitted through scripts/. Decide whether nrpic-run may register self-tests whose Slurm programs are f",
+    "orch: optionally queue a card check of the release card build .work/build_gpu_v07 with card_v07.list after q0039 has run."
+   ]
+  }
+ },
+ {
+  "label": "kb:lead",
+  "r": {
+   "paused": false,
+   "summary": "kb lead, batch 17 (about 20 minutes, 0 card-hours, all on processors). Branch kb/main is pushed at f6afae471 and the worktree is clean.\n\nKB-G3 was signed 2026-11-24 as a pass with reservations (coord/GATES.md, decision 0037 item 1). That is now recorded in OPEN.md, EVIDENCE.md, CHECKLIST C5 and STATUS.md. In this session I closed its reservations on single claims.\n\nWhat is established:\n- I checked the second verifier's report (VERIFIER2.md) against its files, recorded in tracks/kb/stage/REVIEW-wave3.md, batch 17. I read all seven claims it found wrong at their sources and confirm each: 781, 223, 574, 553, 145, 169, 462.\n- Those seven are replaced by whole-sentence claims 882-888. The successor of 553 has the label judgement, because it is a line of algebra and not a statement of the paper.\n- The twelve abstract-labelled claims without a locator are processed:\n  - 773 -> 889 (2609.14218 L168-177, L1200-1203) and 774 -> 890 (2611.12831 L41-44, L1360-1362, L1384-1391). Both are now located in the full text. The parts of the brief's sentences that the paper does not say were dropped, and the supersede evidence records them.\n  - 712 -> 891 (L1358, L1389).\n  - 709 and 844 agree with their arXiv and INSPIRE records and keep the label abstract.\n  - 710, 711 and 715 are headings with no statement and are withdrawn.\n  - 706, 794, 795 and 796 -> 892-895 with label to_verify. They are statements about a repository or a tool, which no paper can carry.\n- The plan is tracks/kb/lead_b17/plans/P1_verifier2.json. Runs: kb-20261125-124157-537e458 (dry run), kb-20261125-124220-191593e (applied; all other claim rows unchanged), kb-20261125-124251-3855127 (check). The check found exactly the verifier's twelve in the old snapshot and none afterwards. I read its figure, fig_a2_labels.png.\n- The rate for claims located by machine and never read by a person is now written beside the 86.5 % mixed rate in OPEN O7 and EVIDENCE.md: 28 of 35 right as worded, 80.0 % (95 % interval 63.1-91.6 %). I recomputed it from both samples' files.\n- New snapshot kb-20261125-56c4b53, now db/current (run kb-20261125-124304-2790a38): 895 claims; parse 737/762 = 96.7 %; golden questions 28/32 right paper, 23/32 right location; the only download problem is still gr-qc/9412071.\n- `nrpic-stage verify kb KB-G3 --no-rerun` passes after merging main; STAGE_REPORT.md is rewritten.\n- One information note went to all owners whose claims changed: tracks/kb/outbox/20261125T125033Z__to-all__claims-superseded-batch17.md.\n- Inbox: nothing unacknowledged, and every older request to kb has a reply in the outbox.\n\nFai",
+   "gates_complete": [],
+   "failed": [
+    "Prediction A1 as first written (commit 8c405545d): 15 replacement claims and 896 claims in the database; the plan has 14 and the result is 895. I corrected it in the journal before any run, and both v",
+    "Stage verify of KB-G3 failed once (check 'sync': main had a new commit). After merging main it passed."
+   ],
+   "next": [
+    "Second pass over the weak class: about 400 claims located by machine and never read, right as worded about 80 % of the time. Start with texts that begin with a cut. Use a plan file applied with tracks/kb/claims3/scripts/apply.py (dry run first), repl",
+    "Leftovers from VERIFIER2: 741's locator (Spin_PBH.tex L1206), 428's author order, handle instructions 804 and 805 the same way, 313/430 wording debris, 'Jena' in 864, split 877, the O4 claims (fulltext label on abstract readings).",
+    "Parser for the bibliography identifier formats (verifier item 3), then re-resolve the bibliography. Then paper-code links M18-M25 from core's messages, and index the parameters of release core-v0.7."
+   ],
+   "requests_to_orch": [
+    "For information: `nrpic-stage report` proposed a tag stage/kb/KB-G3-pass-20261125. It is redundant, because the gate is already signed and tagged stage/kb/KB-G3-pass-20261124.",
+    "Ruling needed later (OPEN.md O9): the label set of brief 12.4 has no class for a fact about a repository or tool, and no locator form for a metadata record. Claims 892-895 therefore stay to_verify, and 709 and 844 have no locator. If service mode needs it, kb will propose adding a label 'repository'"
+   ],
+   "runs_pending": []
+  }
+ }
+]

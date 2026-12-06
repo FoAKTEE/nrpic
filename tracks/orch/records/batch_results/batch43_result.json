@@ -1,0 +1,27 @@
+[
+ {
+  "label": "B-emd-gw:g3/scope_review",
+  "r": {
+   "status": "done",
+   "established": [
+    "Verdict (tracks/B-emd-gw/g3/scope_review/SCOPE_REVIEW.md): do not queue the production set as written. First fix three blocking items (B1-B3) and four that should change (S1-S4), then queue in the order of section 4. No card time was used.",
+    "B1 (blocking): the h_B estimator the scope names (files' form, sum S_n/n^2 over spec_cor) carries a factor sqrt(a). Files' form over band power grows 5.43 between a = 25 and 132 while a grows 5.29 (run B-20261128-195432-abda58d, P1). R_rel compares a with 2a, so as written it is offset by 2^(-1/2): R_form = -0.317, -0.279, -0.300, -0.172, -0.310 at a = 16, 25, 32, 49, 66. Without the factor a the ",
+    "B2 (blocking): nothing in the run list separates a shift effect in R_rel from a relativistic one. If the shift effect followed coordinate time (H_clock), the measured R_s would put +0.000, +0.019, +0.052, +0.215, +0.460 into R_rel at a = 16-66 (P3). The existing data rule out H_clock at a = 66 (-0.025 measured) but sit inside it at a = 49 (+0.171, largest +0.177 at a = 50.8). That +0.171 exceeds 3",
+    "B3 (blocking): R_rel = 0 in the Newtonian limit is not established. (1) The linear tensor transient from conformally flat data (h = h' = 0 at tau0 = 2) breaks the factor 4 by +0.158 at a = 16 and -0.067 at a = 32 (shell n = 1 alone: +0.18 at a = 16); prediction P5 refuted. (2) The GR band does not show that transient (-0.034 at a = 16); cause not tested. (3) The code's Newtonian-mode near field (6",
+    "S1: the Weyl admission rule was committed (c5f09ad48, 10:34:24 PST) before W5c was judged (10:57, B-20261128-185702-62d5af1), so that part is in order. But it admits the median with a mesh change of 3.5 per cent in power against a 6.7 per cent gauge difference (ratio 0.52). The band n <= 8 carries only 1.4 to 0.8 per cent of the k^4-weighted corrected TT power at a = 100-132 (P8), so the median me"
+   ],
+   "open": [
+    "The first calculation run, B-20261128-195349-a08d583, failed (exit 1, no output) because the 128^3 Newtonian analysis has GW rows for newton_s014 only. P4 was amended before the rerun to the 64^3, L = 4 Newtonian pair. That pair is a different box and an all-k, k^2-weighted measure, so finding B3(3)",
+    "Failed predictions: P5 refuted (the linear transient is larger than I predicted); P6 refuted (the 0.028 constraint falls late); P4' range failed (-0.21 to +0.36 against my -0.13 to +0.18); P2's band at a = 66 failed (-0.025 against 0.0 to +0.25); P1's q range missed by 0.03 at the top.",
+    "Not done: the band reading of R_rel^N on the 128^3 L = 8 Newtonian pair (it needs analyze.py --gw newton_s028 first); the check of the initial TT content that would explain why the GR band lacks the linear transient (N6); the shift_eta = 2 value is a judgement, and no run tests it.",
+    "Not pushed, as instructed. The scope text itself was not changed; that is the lead's.",
+    "L0 (B-20261128-185816-4861ad2, the lead's run) is still running: t = 7.1 of 21.9 at 11:57 PST."
+   ],
+   "requests": [
+    "To the lead of B-emd-gw: change scope/SCOPE_G3.md for B1-B3 and S1-S5 (proposed wordings in SCOPE_REVIEW.md) and the notes N1-N4 before any production entry is queued. Run population/scripts/analyze.py --gw newton_s028 on the 128^3 L = 8 Newtonian me",
+    "To orch: rule whether gauge legs of the band strain (B2's three members) may run at one particle per cell. G8a measured that h_B changes by 1e-5 between 1 and 8 ppc; decision 0051 asks eight per cell for population runs.",
+    "None to core."
+   ]
+  }
+ }
+]

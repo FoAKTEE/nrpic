@@ -6,6 +6,45 @@ run id, a decision of `coord/DECISIONS/`, or a source line read by the knowledge
 are marked [ESTIMATE] and are to be re-measured on the new machine before they are relied on.
 Code state: release `core-v0.13` (tag on 7644b0ed3).
 
+**Update 2026-12-05** (decision 0090). Source item S2 was run and its premise is refuted:
+the first-order violation of the momentum constraint in the vacuum-slice form is NOT in the
+initial slice. It is the truncation error of the evolution for modes above about 3/8 of the
+Nyquist wave number (0.2 of its terms with a band to 3/4 of Nyquist, 8e-3 at 3/8, 2e-4 at
+3/16; it converges away with the mesh at a fixed band). Consequences: (1) every member of P2
+and P3 ends its band at 3/8 of Nyquist, so 512 cells hold 0.22 to about 21 reference wave
+numbers (the peaks at 4.2 and 5.3 are inside) and the published band to 45 would need about
+1100 cells; section 3's limit 2 and the row S2 below are superseded by this. (2) What S2
+did deliver, on branch `core/vacuum-slice` and not released: `<problem> slice_constraints =
+solved`, a non-linear solve of both constraints at the start (Hamiltonian residual 2e-6 to
+1e-13); it matters at large amplitude and resolved bands. (3) Two things no slice can fix
+and that a paper must state: with one draw per pair the net momentum of a realisation
+leaves 41 per cent of the momentum-constraint residual (finding F1 again; with two draws
+about 1 per cent), and the zero-point energy of the populated modes gravitates (a shift
+of the mean expansion that grows as the fourth power of the cut-off; 0.8 per cent
+extrapolated to 512 cells, not run).
+
+**Update 2026-12-04** (decisions 0087, 0088). (1) The cluster is NCSA Delta; the migration
+handoff is `HANDOFF-DELTA.md` at the root of the repository, and it replaces section 6 below.
+Delta's A100 cards hold 40 GB (ours 80 GB). (2) MEASURED card memory of a stochastic box
+(Track E, run E-20261204-120352-9b9e4da): 1057 MiB + 1139 bytes per cell, about 140 doubles a
+cell with ghost zones and Runge-Kutta registers. The estimate of this file (60 variables,
+64 GB at 512^3) was low by a factor 2.3: the table of section 3 is corrected. A 512^3 box
+(143 GiB) fits no single card of Delta and needs several cards with MPI. (3) Source item S1
+is released as `core-v0.14` (several MPI ranks; card check held as written). The consistent
+kicks still need one rank, so P1's 512^3 members with them cannot run yet (new item S6).
+(4) Costs re-made by Track E from measured members (`tracks/E-stoch-inf/future/delta/PLAN.md`):
+P1 at 128^3 and 256^3 together 26 card-hours and 0.26 TB; P4 (10080 boxes) 354 card-hours
+and 1.69 TB. Where the text below gives other numbers for these, these hold.
+
+**Update 2026-12-03 evening** (decision 0086). (1) A literature search outside the corpus
+(`tracks/kb/novelty_f1f2/NOVELTY.md`, 35 queries listed there) changes what is new in F1 and
+F2: the mechanism of F1 and its cure are known from lattice codes of preheating, and the
+general statement behind F2 is close to published; what was not found is their form in the
+numerical-relativity prescription and in the constraints, and the measured sizes. The rows
+below are corrected; an earlier version of this file called both "not found in our corpus",
+which was a search miss (two of the papers were in the corpus). (2) Source item S1 is
+written on a branch: the stochastic module runs on several ranks (section 3, limit 1).
+
 ## 1. The question of the field
 
 One question, four parts. This section is the orchestrator's reading [JUDGEMENT], from general
@@ -51,8 +90,28 @@ agent; [V1] verified by runs, second-agent check still owed; [J] judgement.
 | R1 | Reproduction of paper B: spectra and first-order quantities reproduced; real-space amplitudes after a factor (2 pi)^(3/4) traced to two lines of the cited recipe; figures 1 to 6 remade at its noise level 2; the second-order Hamiltonian plateau lies between our Z4c and BSSN runs. Local non-Gaussianity of our G3 maps 0.011074 +- 0.000009, of which the end-surface map carries all but 4.5 per cent. | `tracks/E-stoch-inf/repro/`, working note `repro/note/manuscript/main.pdf` (45 pages), gates G2, G2T, G3 in `coord/GATES.md` | [V] |
 | L1 | Inconsistencies found in the literature at their source lines (an a^-2 missing in a mode equation of paper A; a factor in a printed function of a radiation-era paper; a review's tail formulae about four times the kernel; two different printed coefficients in one paper). | kb claims 990-1031 | [V1]; nothing is said about any authors' code; contacting authors is the group's decision |
 
+What is and is not new in F1 and F2, after the search of 2026-12-03 (verdict PARTLY for both;
+a second reader of the search is still owed):
+
+- F1, already stated elsewhere: one travelling wave per mode "is equivalent to choosing a
+  preferred direction" and the cure is a left-moving plus a right-moving wave with independent
+  phases (lattice codes of preheating: arXiv:2006.15122, arXiv:2102.01031, arXiv:0809.4904);
+  only the real part of the cross-spectrum of field and momentum noise is classical noise, the
+  imaginary part is the commutator (arXiv:2008.07497, arXiv:1703.00447, arXiv:2303.17375).
+  Not found: that the numerical-relativity prescription of the stochastic sources uses the
+  one-sided form, the net momentum and the homogeneous momentum-constraint residual this gives
+  in general relativity with their sizes, and the link between the two literatures.
+- F2, close to stated in general form: the formalism is justified at linear order only
+  (arXiv:2605.00476, arXiv:2611.15050); the choice of calculus and of the time variable
+  (arXiv:1506.04732, arXiv:1806.10126, arXiv:2411.12465); the slicing of the noise
+  (arXiv:1905.06300, arXiv:2107.12735). Not found: the statement in the constraints of general
+  relativity (one free function, three choices, the transverse-traceless part unaffected) and
+  the measured sizes on the skewness.
+
 Not established: any new prediction of a black-hole abundance or of a gravitational-wave
-spectrum; novelty of F1 and F2 outside our corpus; F2 at production band and mesh.
+spectrum; F2 at production band and mesh. A paper from F1 and F2 is therefore a paper on what
+the published numerical-relativity prescription does in practice and how large the choices
+are, citing the above, not a paper that announces the mechanism.
 
 ## 3. What the code can do now, and its limits that a cluster meets first
 
@@ -71,6 +130,14 @@ Limits, in the order a cluster will hit them:
    member fits one A100; 512^3 does not by Track E's estimate (about 60 double-precision
    variables per cell with Runge-Kutta storage, 64 GB, plus mode tables) [ESTIMATE]. Without
    multi-rank support a cluster only gives MORE members, not LARGER boxes.
+   STATE 2026-12-03: written on branch `core/sf-mpi` (not yet released; its card check q0176
+   has not run): on 2, 4 and 8 ranks every output file equals that of one rank byte for byte
+   with the new `<scalar_field> box_sums = ordered` (slice, kicks at noise levels 0 and 1,
+   tensor sector, two draws, two fields; restart written on N ranks continues on M); speed-up
+   1.96, 3.99, 5.74 on 2, 4, 6 ranks at 64 cells on processors. Still stopping on several
+   ranks: the consistent kicks, the mesh mode equation and noise level 2, refined meshes.
+   Tested by nobody: several cards (the card build with MPI compiles and links; it has not
+   run), and more than 8 ranks.
 2. **No constraint-satisfying vacuum slice.** The lattice-type initial condition (every mode in
    its vacuum state, no kicks; our "F6 form") violates the momentum constraint at first order
    (0.35 and 0.20 of its norm) and the Hamiltonian constraint at large amplitude (decisions
@@ -87,9 +154,9 @@ member scales as N^4 at fixed box and time span (cells times steps) [ESTIMATE]:
 
 | mesh | memory (60 variables) | card-hours per member (A100-class) | lean dump (16 variables) |
 |---|---|---|---|
-| 256^3 | 8 GB | 0.65 (measured) | 2.15 GB (measured) |
-| 512^3 | 64 GB | about 10 | 17 GB |
-| 1024^3 | 515 GB | about 170 | 137 GB |
+| 256^3 | 18.8 GiB (measured; this table said 8 GB) | 0.54 to 0.72 (measured) | 2.15 GB (measured) |
+| 512^3 | 143 GiB (from the measured fit; this table said 64 GB) | about 9 | 18 GB |
+| 1024^3 | 1140 GiB (from the fit; this table said 515 GB) | about 140 | 147 GB |
 
 ## 4. Programs for the cluster, in the order proposed
 
@@ -151,6 +218,7 @@ scratch for P1 to P3 [ESTIMATE].
 | S3 | Two draws at noise level 2 (mesh mode equation) | P1 for paper B's own setting | one session |
 | S4 | The stencil leak inside the per-realisation reference; the second-order scalar sector per pair of modes | closing V1, V2 above \|n\|^2 = 16 | one session |
 | S5 | (other tracks) the source filter conservative at refinement faces; the guard on the scalar field's own variables | Tracks C and A; robustness | one session |
+| S6 | The kicks consistent at second order on several ranks (their Fourier solve over the whole box; today the option stops there) | P1's 512^3 members; any box above about 500^3 with `noise_kick_consistent` (decision 0088 item 3) | one source session |
 
 A reheating stage (a radiation fluid coupled to the field) would be a new capability of the
 code and is NOT proposed here; it is the user's decision whether question 4 is in scope.
@@ -186,8 +254,9 @@ Steps (each with its test):
 
 ## 7. Risks and open points, stated plainly
 
-- F1 and F2 may be known to specialists in a form our corpus lacks: a literature check outside
-  the corpus and a reading by the user come before any claim of novelty.
+- F1 and F2 are PARTLY known (section 2): the search found the mechanism of F1 in the lattice
+  literature and the general statement of F2 in recent work. The search itself still needs a
+  second reader, and the user's reading comes before any claim in a paper.
 - Second-agent checks are owed for the two-draw source, the ensemble-mean reference, the
   induced-wave kernel script and the reading of the published data package.
 - The back-reaction effect of P2 may be at the per-cent level or below at the published

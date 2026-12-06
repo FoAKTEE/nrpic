@@ -1,0 +1,231 @@
+READY of core_nrpic_v05: release candidate core-v0.5, release core-v0.4 with four more
+source branches of core merged on core/nrpic (scalar-3, build-openmp, cosmo-amr, mpi).
+Written 2026-11-21 by the lead of core.
+Record of the release: tracks/core/RELEASE-v0.5.md and tracks/core/CHANGELOG.md (section
+core-v0.5) on branch core/nrpic; predictions and outcomes: tracks/core/JOURNAL.md (entry
+of 2026-11-21T06:32Z). The READY of every merged branch is copied into branches/ here:
+it has the full description of the options, the choice of their values and the tests of
+the work package; this file is the list. Everything of release core-v0.4 is here
+unchanged (its options: scratch/core/exe/core_nrpic_v04/READY).
+
+FILES
+  athena_cpu      processor executable, one core (scripts/build_cpu.sh: Kokkos Serial,
+                  g++ 11.4.0, -O2 -g): the reference for byte comparisons
+  athena_gpu      card executable (scripts/build_gpu.sh: CUDA 12.6, one A100, no MPI)
+  athena_cpu_omp  THREADED processor executable (scripts/build_cpu_omp.sh: Kokkos
+                  OpenMP, -O3 -DNDEBUG -g). Set the thread count yourself (item 2)
+  athena_cpu_mpi  processor executable WITH MPI (CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON"
+                  scripts/build_cpu.sh, Open MPI 5.0.1 of /home/emost/codes/openmpi):
+                  the particle module on several ranks (item 9). Started without
+                  mpirun it is a one-rank run
+  COMMIT          source commit and how the builds were made
+  SHA256SUMS      checksums of the four executables (sha256sum -c SHA256SUMS)
+  branches/       READY.<branch> of the four merged branches, as published by the packages
+
+STATUS
+  athena_cpu      TESTED: byte regression against release core-v0.4 on the twelve
+                  set-ups of wave 1 (PASS, 75 of 75 items identical, run
+                  core-20261121-063859-e410ee3); one example of every merged branch
+                  against the executable the branch published (PASS, 23 of 23 files
+                  identical, run core-20261121-065009-29b855c, judged in
+                  core-20261121-065726-bf06a85).
+  athena_cpu_mpi  TESTED on 1 and 2 ranks: started without mpirun it gives the bytes
+                  of release core-v0.4 on the twelve set-ups (run
+                  core-20261121-065743-1202666); Kerr swarm and self-gravitating
+                  cluster on 1 and 2 ranks give the files of the package's runs with
+                  its branch executable (same two quick runs). The tests of the
+                  package on 1, 2 and 4 ranks: branches/READY.mpi.
+  athena_cpu_omp  TESTED with the deposit at 1 and 4 threads, with and without
+                  deposit_fine_shape (same two quick runs). NOT A BYTE REFERENCE: at
+                  one thread 44 of 75 regression items differ from release core-v0.4
+                  at rounding level (module histories 1.2e-15, constraint statistics
+                  up to 1.4e-10; run core-20261121-070623-077b056). The tests of the
+                  package at 4 and 16 threads and its timings: branches/READY.build-openmp.
+  athena_gpu      TESTED on one A100: card check PASS (Slurm job 4772, run
+                  core-20261121-070946-1907f7b, nine short cases; judged in
+                  core-20261121-074846-e830785): section CARD CHECK below.
+  Release core-v0.5 is tagged (on c3eb42e0) and its executables are built by the
+  clerk: /data/haiyangw/nrpic/.work/build_{gpu,cpu}_v05/src/athena (CLAUDE.md). Prefer
+  those for production; these here are the candidate's, from the same source.
+
+WITHOUT THE NEW OPTIONS the outputs of existing inputs are those of release core-v0.4
+byte for byte on processors (athena_cpu and athena_cpu_mpi started without mpirun: 73
+output files and the result lines of two logs in twelve set-ups, no difference of any
+class). Five things act without an option; none of them changes a byte of those twelve
+set-ups:
+  a  GUARD. A run with Z4c whose evolved fields are not finite STOPS: diagnostic on the
+     terminal and in <basename>.guard.txt, every output written once, EXIT STATUS 3
+     (before: the run went on to its limit with status 0). Checked on the initial data
+     and after every cycle. <z4c_guard> stop_nonfinite = false gives the old behaviour.
+     Status 3 is a designed stop, not a crash (nrpic-run shows such a run as failed).
+  b  PLACE OF TWO FILES. <basename>.horizon_summary_<n>.txt (with the finder's verbose,
+     grid and Ylm files) and <basename>.co_<n>.txt are opened at their first record, in
+     the run directory given with -d; before they were opened in the directory the
+     executable was started in. A script that looked for them there must look in the
+     run directory. Runs started inside their run directory see no change.
+  c  PERIODIC MESHES. Points of a trial surface of the horizon finder and the position
+     of a tracker are mapped into the box; <z4c_amr> method = tracker uses the nearest
+     image. Results change only where a surface or a tracker reaches a face of a
+     periodic box (before: points left out without a message, tracker lost).
+  d  nrpic_cosmo enrols a refinement function (<amr_criterion0> method = user called a
+     null pointer before); restart output of an adaptive nrpic_cosmo run writes
+     rst/<name>.NNNNN.rst.amr beside the mesh restart file.
+  e  More than one MPI rank no longer stops in the particle module at once: it runs, or
+     stops with the name of the option that is not ported (item 9).
+A command line can change only parameters that the input file has: write a new option
+into the input (with its off value) before overriding it.
+
+NEW OPTIONS, one example input each (paths in the repository at the commit of COMMIT;
+more examples, the meaning of every parameter and the tests: branches/READY.<branch>,
+interface texts tracks/core/interfaces/{scalar_field_3,threaded_build,cosmo_amr,mpi}.md)
+
+ 1 Signed constraint means of the scalar-field record              [scalar-3]
+     <scalar_field> con_signed = true: columns 21 to 27 of <basename>.sf.con.hst
+     (<H>, <M_x>, <M_y>, <M_z>, and of H' = H - <H>: <|H'|/[H]>, max, rms); reader
+     python/nrpic/scalar_field.py read_con_history
+     problems/scalar/sr_stochastic_gauge.athinput (mode file sr_stochastic_modes.txt:
+     run in problems/scalar/ or give scalar_field/noise_mode_file=<path>)
+   No option: rng::ModeEntity, rng::StochasticModeStream (utils/rng_mesh.hpp; twins
+     mode_entity, stochastic_mode_stream of python/nrpic/rng.py) name the keys the
+     stochastic sources already used. New example of the inflection (ultra-slow-roll)
+     case: problems/scalar/usr_stochastic.athinput (13 minutes on one core to t = 10.5)
+ 2 Threaded deposit that repeats bit for bit                        [build-openmp]
+     <particles> deposit_threads = atomic | private (athena_cpu_omp; athena_cpu and
+     athena_gpu accept the line, say so and add atomically)
+     problems/tests/deposit_threads.athinput (particle file and command in its header)
+     Running athena_cpu_omp: the OpenMP default is all 144 hardware threads. Set
+       OMP_NUM_THREADS=6 OMP_PROC_BIND=true OMP_PLACES=$(python3 scripts/omp_places.py 6)
+     or use  ATHENA_EXE=<this dir>/athena_cpu_omp THREADS=6 scripts/cpu_run.sh RUNDIR deck
+     (six cores per session: CLAUDE.md). Never OMP_PLACES=cores with spread or close.
+ 3 Adaptive refinement in the cosmology generator                   [cosmo-amr]
+     <mesh_refinement> refinement = adaptive, <amr_criterion0> method = user,
+     <z4c_amr> (method trivial | tracker | chi | dchi | lohner) and
+     <particles_amr> ppc_refine, ppc_derefine, lapse_ratio_1.., chi_ratio_1..,
+     hysteresis, max_level, verbose
+     problems/cosmo_amr/peak_amr.athinput (Track A's curvature peak; data: the track's
+     scripts/make_peak_ic.py; a 32^3 deck of it: tracks/core/analysis/cosmo_amr/t9_peak.py)
+ 4 Coarse clouds sampled on fine leaf cells with their shape        [cosmo-amr]
+     <particles> deposit_fine_shape = true (use with deposit_shape = cic on refined
+     meshes; one rank only)
+     problems/cosmo_amr/peak_amr.athinput
+ 5 Status of every horizon search; finder in a periodic box         [cosmo-amr]
+     <fastflow> diagnostics = true: <basename>.horizon_status_<n>.txt. Set
+     hmean_tol_<n> = 1e30 in a cosmological box (the option acts on the surface
+     integral of the expansion and ends every search at once otherwise)
+     problems/cosmo_amr/peak_amr.athinput; problems/cosmo_amr/punc_box16.athinput
+     (a puncture in a periodic box, finder without the new line)
+ 6 Tracker in a periodic box; tracker that stays in a uniform lapse [cosmo-amr]
+     <z4c> co_<n>_* as before; <z4c> tracker_walk_tol = eps with tracker_mode = walk
+     problems/cosmo_amr/flrw_tracker.athinput (the walk mode in its comments)
+ 7 Guard                                                            [cosmo-amr]
+     <z4c_guard> stop_nonfinite (default TRUE), stop_chi_nonpositive, stop_dt_below,
+     stop_no_particles, check_dcycle; file <basename>.guard.txt, exit status 3
+     problems/cosmo_amr/peak_amr.athinput
+ 8 Step limit from the coordinate speed of light                    [cosmo-amr]
+     <z4c> dt_lightspeed = f (0: off)
+     problems/cosmo_amr/flrw_tracker.athinput; peak_amr.athinput
+ 9 Constraint norms inside and outside spheres, on any mesh         [cosmo-amr]
+     <particles> region_dcycle, region_x1..3, region_radius1..4, region_horizon,
+     region_horizon_factor; file <basename>.region.hst (one rank only)
+     problems/cosmo_amr/peak_amr.athinput; flrw_tracker.athinput
+10 Uniform shift of the homogeneous universe (tests)                [cosmo-amr]
+     <problem> pgen_name = nrpic_cosmo: shift_x1, shift_x2, shift_x3
+     problems/cosmo_amr/flrw_tracker.athinput
+11 The particle module on several MPI ranks                         [mpi]
+     no option:  mpirun --bind-to none -np N athena_cpu_mpi -i <input> -d <dir> [...]
+     (at least as many MeshBlocks as ranks; absolute paths for particle files and
+     tables; restart on any rank count: mpirun -np M athena_cpu_mpi -r <file>.rst);
+     new file <basename>.mpi.hst (hand-overs, deposit packets, particles per rank)
+     problems/tests/mpi_kerr_swarm.athinput (test particles; particle file:
+     tracks/core/analysis/mpi/mpi_tests.py); problems/tests/mpi_cluster.athinput
+     (self-gravitating cluster: problems/ic/make_ic.py st --yc 0.605 --N 4000 --seed 7
+     --out DIR --prefix cluster); mpi_box_periodic, mpi_cluster_smr, mpi_cluster_amr,
+     mpi_deposit_smr, mpi_puncture_exc, mpi_two_card_triple (Track F's mesh)
+     STOPS with a message on more than one rank: pusher = newton, collisions,
+     test_kick, curv_dt, removal_record, acc_nsphere, peri_count, perturb_gamma,
+     id_solve, region_dcycle, deposit_fine_shape.
+     Results agree with one rank to rounding, not byte for byte, once the particles
+     act on the spacetime; with a fixed metric the particle files are identical.
+
+WHAT IS TESTED WITH THESE EXECUTABLES (tracks/core/RELEASE-v0.5.md has the tables)
+  A  Byte regression against release core-v0.4, twelve set-ups, new options absent:
+     athena_cpu and athena_cpu_mpi identical in all 75 items; athena_cpu_omp at one
+     thread identical in 31, the rest at rounding level.
+  B  One example per branch, athena_cpu against the branch's executable, byte for byte:
+     sr_stochastic_gauge and usr_stochastic (12 steps), flrw_tracker (12 steps), the
+     32^3 ladder deck of peak_amr (10 steps, 64 to 120 MeshBlocks, fine-shape deposit,
+     region norms), deposit_threads: 23 files, all identical.
+  C  athena_cpu_omp, refined deposit test: private at 4 threads repeats bit for bit;
+     4 threads against 1 within 2.1e-16 of the largest number of the source dump;
+     the same with deposit_fine_shape (cic and tsc), a combination no branch had;
+     deposit identity 5.5e-14 at worst.
+  D  athena_cpu_mpi: Kerr swarm on 1 and 2 ranks, 9 particle files identical; cluster
+     with Z4c on 1 and 2 ranks: positions 3.1e-15, history of the module 4.6e-13,
+     identity 7.8e-15; every file of these runs equal to the package's runs (mesh
+     restart files: data identical outside 36 header bytes). deposit_fine_shape on 2
+     ranks stops with its message.
+  E  The capability tests of the four packages ran on the executables of their
+     branches (branches/READY.<branch>); they were not repeated here.
+
+NOT TESTED
+  - athena_gpu beyond the nine short cases of the card check (none longer than 40
+    cycles; no restart, no adaptive run of its own resolution, no scalar field beyond
+    12 steps on the card).
+  - MPI together with threads; an MPI card build (none is published: the package's
+    build ran two ranks on one card, its two-card job is not judged).
+  - On several ranks: tracers (zero_mass), clumps with momentum, the gauge options of
+    core-v0.4, the scalar field, <particles_amr>, the guard.
+  - Under threads: adaptive refinement, restarts of refined meshes or of collisional
+    runs, the kernels release core-v0.4 added (accretion diagnostics, initial-data
+    solver, perturbing force, collisions with the metric at each particle).
+  - Example inputs no run of the merged executables has started: punc_box16,
+    mpi_box_periodic, mpi_cluster_smr, mpi_cluster_amr, mpi_puncture_exc,
+    mpi_two_card_triple, and peak_amr.athinput at its own resolution.
+  - Two new capabilities together, beyond the two combinations of C and D.
+
+KNOWN DEFECTS AND LIMITS (tracks/core/stage/G2/OPEN.md, section of core-v0.5, a to m)
+  - Exit status 3 is the guard's designed stop (item a of the list above).
+  - athena_cpu_omp does not give the bytes of athena_cpu, at one thread either; built
+    with the flags of the serial build it does for runs without Z4c only.
+  - Several ranks: eleven options stop the run (item 11); with deposit and a horizon
+    finder at four cells per horizon radius the finder returns rank-dependent surfaces,
+    so the particles excised inside a horizon can differ between rank counts (a change
+    of 1e-13 in the finder's flow constant does the same on one rank); the constraint
+    statistics (cstat.hst) differ by 1e-9 between rank counts.
+  - deposit_fine_shape has no limiter: single leaf cells can get negative energy in
+    sparse regions. The executables that core/cosmo-amr published on 2026-11-19
+    (source 3c44b74) had a discontinuous form for the linear cloud; this candidate has
+    the corrected one.
+  - On refined meshes quadratic and cubic clouds placed on the level of their
+    particle's MeshBlock are not uniform across a level boundary (35 and 15 per cent):
+    use deposit_shape = cic there.
+  - Adaptive refinement: one global step for all levels; restarts on refined meshes
+    agree to round-off, not bit for bit.
+  - <fastflow> hmean_tol_<n> acts on the surface integral of the expansion: 1e30 in a
+    cosmological box. The particle restart file stores the previous sources for all
+    max_nmb_per_rank MeshBlocks (2.2 GB per file at a limit of 2000).
+  - Everything listed for core-v0.4 that this release does not change
+    (scratch/core/exe/core_nrpic_v04/READY, tracks/core/stage/G2/OPEN.md).
+
+CARD CHECK
+  PASS. Job 4772 ran on 2026-11-21 07:42:27Z to 07:42:40Z (13 s). athena_gpu ran the
+  nine cases of tracks/core/analysis/release/card_v05.list (s3g, usr, trk, peak, dep,
+  depp, fine, finet, cluster) and was compared with the processor runs of
+  core-20261121-065009-29b855c by card_v05.py (run core-20261121-074846-e830785),
+  against the predictions K1 to K6 written before the job (tracks/core/JOURNAL.md, entry
+  of 2026-11-21T06:32Z):
+    K1 every case status 0                                              held
+    K2 particle sums and mesh integrals against processors: 2.3e-13 of sum m W at
+       worst (bound 1e-10)                                              held
+    K3 deposit identity on the card: 9.9e-16 at worst (bound 1e-13)     held
+    K4 MeshBlock counts of trk and peak equal at every record; tracker path
+       identical                                                        held
+    K5 source dumps of dep, depp, fine, finet: 3.1e-14 of the largest number at
+       worst (bound 1e-12)                                              held
+    K6 deposit_threads = private on the card prints that it adds atomically   held
+  Histories of the particle module and of the scalar field: 6.4e-13 of each column.
+  Constraint statistics differ more where a column is a ratio of rounding-level
+  residuals (relative momentum constraint of the homogeneous trk: 0.14 of a value
+  whose numerator is 1.7e-13; pointwise max |M|/[M] of s3g, usr: 1.4e-3, 4.0e-3);
+  peak and cluster 4e-9 and 5e-9 of the column. Figure:
+  scratch/core/core-20261121-074846-e830785/fig_card_v05.png.

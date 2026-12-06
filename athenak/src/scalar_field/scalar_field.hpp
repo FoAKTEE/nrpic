@@ -571,6 +571,28 @@ class ScalarField {
   bool DumpIsExtended() const;
   void WriteDumpExtended(Real time);
 
+  // ---- several MPI ranks, and sums over the mesh in a fixed order (scalar_field_mpi.cpp,
+  // scalar_field_sums.hpp; <scalar_field> box_sums = legacy | ordered, read only when
+  // present; one rank without it: nothing of this is used)
+  bool sums_ordered = false;         // always on several ranks
+  char *mpi_mem = nullptr;           // bytes of a shared file on a rank other than 0
+  std::size_t mpi_mem_len = 0;
+  long mpi_mem_mark = 0;
+  void MpiInit(ParameterInput *pin);
+  void OrderedMeshMeans(Real mean[8]);
+  void OrderedMultiMeans(Real mphi[], Real mpi[], Real rphi[], Real rpi[]);
+  void OrderedHistorySums(const Real mphi, const Real mpi, Real s[], Real &hmax,
+                          Real &mmax);
+  void OrderedConstraintSums(Real s[], Real &rhmax, Real &rmmax);
+  void OrderedSignedMeans(Real out[7]);
+  void OrderedTensorSums(Real &sg, Real &sa, Real &ncell);
+  std::FILE *MpiFileOpen(const char *fname);
+  void MpiFileMark(std::FILE *fp);
+  void MpiFileClose(std::FILE *fp);
+  void MpiWriteRestart(const std::string &fname);
+  void MpiReadRestart(const std::string &fname);
+  void MpiLockstepSame();
+
  private:
   MeshBlockPack* pmy_pack;  // ptr to MeshBlockPack containing this ScalarField
 };

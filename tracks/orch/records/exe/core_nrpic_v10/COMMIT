@@ -1,0 +1,28 @@
+87da91ef1d04067f91cc8319a9dd19bafe532f31
+release core-v0.10 (source tree of branch core/deposit-restart at 87da91ef, merged into
+core/nrpic at 37eeb0295; git diff 87da91ef 9ac499b3dbaaac30cb74dd0d1cca4a8055bfe3fd -- athenak/src python problems scripts docs
+is empty: the commits after the merge add records under tracks/core/ only).
+HEAD of core/nrpic at publication: 9ac499b3dbaaac30cb74dd0d1cca4a8055bfe3fd
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu      serial: JOBS=3 scripts/build_cpu.sh .work/build_cpu_v10rc in wt/core,
+                  2026-11-29 (batch 45; g++ 11.4.0, Kokkos Serial, -O2 -g, 333 s). The
+                  build of R10 (byte regression 75 of 75 against core-v0.9, run
+                  core-20261129-085622-8097c58), T10 (the branch's small-deck tests again,
+                  run core-20261129-090851-ee88c9c) and Q10 (restart_test.py ALL OK, run
+                  core-20261129-090508-c44601d).
+  athena_cpu_mpi  JOBS=3 CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_cpu.sh
+                  .work/build_cpu_mpi_v10rc in wt/core, 2026-11-29 (batch 45; Open MPI of
+                  /home/emost/codes/openmpi). Smoke test M10, run core-20261129-085809-e7b9aa6:
+                  one rank without mpirun writes the 17 output files of athena_cpu byte for
+                  byte; two ranks give the same cons.hst, tracker file and mesh history
+                  (relative difference 0.0).
+  athena_cpu_omp  copy of scratch/core/exe/core_deposit-restart/athena_cpu_omp
+                  (JOBS=4 scripts/build_cpu_omp.sh .work/build_omp_dr in wt/core-s6, source
+                  87da91ef; Kokkos OpenMP, -O3 -DNDEBUG -g; the build of the branch's threaded
+                  test O1, run core-20261128-202420-76a97bc).
+  athena_gpu      copy of scratch/core/exe/core_deposit-restart/athena_gpu
+                  (JOBS=2 scripts/build_gpu.sh .work/build_gpu_dr in wt/core-s6, source
+                  87da91ef; nvcc CUDA 12.6, host g++ 11.4.0, one A100): the executable of
+                  the card check q0115, run core-20261129-060923-04b34f2 (job 5818), judged
+                  by core-20261129-084920-c430b8c: CARD CHECK PASS.
+published 2026-11-29 by the lead of core (batch 45, session core-lead-45)
