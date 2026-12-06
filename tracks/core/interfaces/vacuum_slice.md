@@ -400,8 +400,8 @@ consistent kicks alike.
 
 **What is inconsistent.** The background integrated on the host in lockstep with the mesh
 (phi_b, Pi_b, ln a, its Friedmann H from `phi0`, `pi0`) does not contain the energy of
-the perturbations. The mode functions, the linear reference and the window read it, and
-the kicks at noise levels above 0 take their coefficients from it. The solved slice puts
+the perturbations. The mode functions and the linear reference read it, and the kicks at
+noise levels above 0 take their coefficients from it. The solved slice puts
 that energy into the mean expansion of the mesh (K_0 shifted); the lockstep background is
 not changed (section 7). Today's slice carries the same energy as a violation of H, and
 its lockstep background ignores it too.
