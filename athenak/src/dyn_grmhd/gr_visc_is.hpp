@@ -156,6 +156,122 @@ void PackAuxTensor(const bool is_2d, const Real T_dd[3][3], Real T_scal[6]) {
   }
 }
 
+//! Bound the 4D-covariant decomposition of the evolved auxiliary tensor
+//!   T_{ij} = tau^{0,TF}_{ij} + (delta_tr - zeta) * Delta_{ij}
+//! far outside the active f_cap stress saturation shell, leaving smooth and
+//! moderate-shear flows bit-for-bit untouched while preventing unbounded
+//! Lie-derivative or AMR-prolongation runaway in low-density shock/gap cells.
+//! Returns true if T_scal was clipped or sanitized.
+KOKKOS_INLINE_FUNCTION
+bool LimitAuxTensorCovariant(const GRViscISParams &vp,
+                             const Real uu[3], const Real g3d[6], const Real g3u[6],
+                             const Real nu_l, const Real zeta_l,
+                             Real T_scal[6]) {
+  const Real g_dd[3][3] = {
+    {g3d[S11], g3d[S12], g3d[S13]},
+    {g3d[S12], g3d[S22], g3d[S23]},
+    {g3d[S13], g3d[S23], g3d[S33]}
+  };
+  const Real g_uu[3][3] = {
+    {g3u[S11], g3u[S12], g3u[S13]},
+    {g3u[S12], g3u[S22], g3u[S23]},
+    {g3u[S13], g3u[S23], g3u[S33]}
+  };
+
+  Real u_d[3];
+  Real usq = 0.0;
+  for (int a = 0; a < 3; ++a) {
+    u_d[a] = g_dd[a][0] * uu[0] + g_dd[a][1] * uu[1] + g_dd[a][2] * uu[2];
+    usq += uu[a] * u_d[a];
+  }
+  const Real W = sqrt(1.0 + fmax(usq, 0.0));
+  const Real iW = 1.0 / W;
+  const Real vt[3] = {uu[0] * iW, uu[1] * iW, uu[2] * iW};
+
+  Real Delta_dd[3][3], Delta_uu[3][3];
+  for (int a = 0; a < 3; ++a) {
+    for (int b = 0; b < 3; ++b) {
+      Delta_dd[a][b] = g_dd[a][b] + u_d[a] * u_d[b];
+      Delta_uu[a][b] = g_uu[a][b] - vt[a] * vt[b];
+    }
+  }
+
+  const int nvisc = vp.is_2d ? 4 : 6;
+  bool bad = false;
+  for (int s = 0; s < nvisc; ++s) {
+    if (!isfinite(T_scal[s])) bad = true;
+  }
+  if (bad) {
+    Real T_rst[3][3];
+    for (int a = 0; a < 3; ++a) {
+      for (int b = 0; b < 3; ++b) {
+        T_rst[a][b] = -zeta_l * Delta_dd[a][b];
+      }
+    }
+    PackAuxTensor(vp.is_2d, T_rst, T_scal);
+    return true;
+  }
+
+  Real T_dd[3][3];
+  UnpackAuxTensor(vp.is_2d, T_scal, T_dd);
+
+  Real tr4 = 0.0;
+  for (int a = 0; a < 3; ++a) {
+    for (int b = 0; b < 3; ++b) {
+      tr4 += Delta_uu[a][b] * T_dd[a][b];
+    }
+  }
+  const Real third_tr4 = (1.0 / 3.0) * tr4;
+  Real tau_tf_dd[3][3];
+  for (int a = 0; a < 3; ++a) {
+    for (int b = 0; b < 3; ++b) {
+      tau_tf_dd[a][b] = T_dd[a][b] - third_tr4 * Delta_dd[a][b];
+    }
+  }
+
+  Real M_ud[3][3];
+  for (int a = 0; a < 3; ++a) {
+    for (int b = 0; b < 3; ++b) {
+      M_ud[a][b] = Delta_uu[a][0] * tau_tf_dd[0][b] +
+                   Delta_uu[a][1] * tau_tf_dd[1][b] +
+                   Delta_uu[a][2] * tau_tf_dd[2][b];
+    }
+  }
+  Real norm2 = 0.0;
+  for (int a = 0; a < 3; ++a) {
+    for (int b = 0; b < 3; ++b) {
+      norm2 += M_ud[a][b] * M_ud[b][a];
+    }
+  }
+  const Real norm_tau = sqrt(fmax(norm2, 0.0));
+
+  const Real tau_cap = (vp.stress_cap > 0.0 && nu_l > 0.0) ? (vp.stress_cap / nu_l) : 1.0e4;
+  const Real tau_max = fmin(fmax(5.0 * tau_cap, 20.0 * zeta_l), 5.0e3);
+  const Real tr_max  = fmin(tau_max, fmax(5.0 * zeta_l, 10.0));
+
+  const Real delta_tr = third_tr4 + zeta_l;
+  const bool clip_tf = (!isfinite(norm_tau)) || (norm_tau > tau_max);
+  const bool clip_tr = (!isfinite(delta_tr)) || (fabs(delta_tr) > tr_max);
+  if (!clip_tf && !clip_tr) {
+    return false;
+  }
+
+  const Real scale_tf = (!isfinite(norm_tau)) ? 0.0
+                      : ((norm_tau > tau_max) ? (tau_max / norm_tau) : 1.0);
+  const Real delta_tr_cl = (!isfinite(delta_tr)) ? 0.0
+                         : ((delta_tr > tr_max) ? tr_max : ((delta_tr < -tr_max) ? -tr_max : delta_tr));
+  const Real new_third_tr4 = delta_tr_cl - zeta_l;
+
+  Real T_new[3][3];
+  for (int a = 0; a < 3; ++a) {
+    for (int b = 0; b < 3; ++b) {
+      T_new[a][b] = scale_tf * tau_tf_dd[a][b] + new_third_tr4 * Delta_dd[a][b];
+    }
+  }
+  PackAuxTensor(vp.is_2d, T_new, T_scal);
+  return true;
+}
+
 //! Compute exact 4D trace-free shear tensor tau^{0,TF}_{ij} and 3+1 ADM projections of
 //! Pi_{mu nu} = -eta_eff * tau^{0,TF}_{mu nu}.
 //! Inputs:

@@ -793,6 +793,8 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::AddCoordTermsEOS(const DvceArray5D<Real
       const Real v_dot_dzeta = vc[0] * dzeta_d[0] + vc[1] * dzeta_d[1] + vc[2] * dzeta_d[2];
 
       const Real D_prim = vol * prim(m, IDN, k, j, i) * W;
+      const Real D_new = fmax(rhs(m, IDN, k, j, i), vol * visc_is.dfloor);
+      const Real D_src = (D_new <= 2.0 * vol * visc_is.dfloor) ? 0.0 : fmin(D_prim, D_new);
       Real S_expl_dd[3][3];
       for (int a = 0; a < 3; ++a) {
         for (int b = a; b < 3; ++b) {
@@ -800,7 +802,7 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::AddCoordTermsEOS(const DvceArray5D<Real
           for (int c = 0; c < 3; ++c) {
             lie_v += T_dd[c][b] * dv_du[a][c] + T_dd[a][c] * dv_du[b][c];
           }
-          const Real sval = -D_prim * (lie_v + Delta_dd[a][b] * v_dot_dzeta);
+          const Real sval = -D_src * (lie_v + Delta_dd[a][b] * v_dot_dzeta);
           S_expl_dd[a][b] = sval;
           S_expl_dd[b][a] = sval;
         }
@@ -810,15 +812,24 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::AddCoordTermsEOS(const DvceArray5D<Real
       PackAuxTensor(visc_is.is_2d, S_expl_dd, S_expl_sc);
       PackAuxTensor(visc_is.is_2d, Delta_dd, Delta_sc);
 
-      const Real D_new = fmax(rhs(m, IDN, k, j, i), vol * visc_is.dfloor);
       const Real lam_rel = alpha * zeta_l / W;
       const Real dt_lam = dt * lam_rel;
       const Real inv_denom = 1.0 / (1.0 + dt_lam);
       const int nvisc = visc_is.is_2d ? 4 : 6;
+      Real T_post[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+      const Real inv_D_new = 1.0 / D_new;
       for (int s = 0; s < nvisc; ++s) {
         const int idx_s = nhyd + visc_is.scal_offset + s;
         const Real u_star = rhs(m, idx_s, k, j, i) + dt * S_expl_sc[s];
-        rhs(m, idx_s, k, j, i) = (u_star - dt_lam * zeta_l * D_new * Delta_sc[s]) * inv_denom;
+        const Real u_new = (u_star - dt_lam * zeta_l * D_new * Delta_sc[s]) * inv_denom;
+        rhs(m, idx_s, k, j, i) = u_new;
+        T_post[s] = u_new * inv_D_new;
+      }
+      const Real uu_post[3] = {prim_pt[PVX], prim_pt[PVY], prim_pt[PVZ]};
+      if (LimitAuxTensorCovariant(visc_is, uu_post, g3d, g3u, nu_l, zeta_l, T_post)) {
+        for (int s = 0; s < nvisc; ++s) {
+          rhs(m, nhyd + visc_is.scal_offset + s, k, j, i) = D_new * T_post[s];
+        }
       }
     }
 

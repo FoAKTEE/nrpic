@@ -123,3 +123,18 @@ With domain $[-128\,M, 128\,M]^2$, root grid `base_nx = 128` ($\Delta x_0 = 2\,M
   - `JOB1 = 2579827` (`sbatch emri_disk2d/agndisk_sks_lr200.sbatch`, 8 × B200 GPUs on `gb211`, 24h wall limit, `-t 23:30:00` graceful checkpoint).
   - `JOB2 = 2579828` (`--dependency=afterany:2579827`, automatic `.rst` continuation for any remaining `r_orb = 20 M` orbits).
 
+---
+
+## 7. Auxiliary-Tensor Hardening Fix (`S05` `orb = 40.88` Blowup Root Cause & Recovery)
+
+During `agndisk_sks_lr200` Segment 1, `S05_Q200_a010_r20_M16` ($Q=200, \alpha_{\mathrm{v}}=0.10, r_{\mathrm{orb}}=20\,M$) diverged at $t = 22{,}974\,M$ (`orb = 40.88`) with `PICARD_UNCONVERGED` and `Dye = D * T_xx` reaching `-2.85e16 -> -1.90e17` in a low-density gap/shock cell (`D = 7.2e-5`), while `S02` showed an elevated `disk max|T_ij| = 1.10e2` at `rho = 1.6e-4`. Three compounding mechanisms were identified and fixed:
+1. **Rarefaction density-ratio amplification** (`dyn_grmhd.cpp`): `S_expl_dd` previously scaled the explicit Lie-derivative stretching by pre-flux `D_prim`, so cells undergoing sharp rarefactions (`D_new << D_prim`) amplified $\mathcal{T}_{ij}$ by $D_{\mathrm{prim}}/D_{\mathrm{new}}$. Fixed by scaling `S_expl_dd` with `D_src = fmin(D_prim, D_new)` (and zeroing `S_expl_dd` for `D_new <= 2 * vol * dfloor`).
+2. **Unbounded auxiliary tensor $\mathcal{T}_{ij}$ in saturated shocks / AMR boundaries** (`gr_visc_is.hpp`, `dyn_grmhd.cpp`, `primitive_solver_hyd.hpp`): `f_cap = 0.1` capped only the output stress $\Pi_{\mu\nu}$ in `ComputeViscStress3p1`, leaving the evolved $\mathcal{T}_{ij}$ uncapped when $|\partial_a v^c| \gg \lambda_{\mathrm{rel}} = (\alpha/W)\zeta$ or across conserved AMR prolongation jumps. Added `LimitAuxTensorCovariant`, which decomposes $\mathcal{T}_{ij} = \tau^{0,\mathrm{TF}}_{ij} + (\delta_{\mathrm{tr}} - \zeta)\Delta_{ij}$ covariantly and bounds $\|\tau^{0,\mathrm{TF}}\| \le \tau_{\max} = \min(\max(5 f_{\mathrm{cap}}/\nu, 20\zeta), 5\times 10^3)$ and $|\delta_{\mathrm{tr}}| \le \min(\tau_{\max}, \max(5\zeta, 10))$ (a bit-for-bit no-op on all smooth and moderate-shear flows, applied post-IMEX in `dyn_grmhd.cpp` and pre-Picard in `SolveViscPointC2P`).
+3. **Zero-stress reset on `!picard_conv`** (`primitive_solver_hyd.hpp`): `SolveViscPointC2P` now also triggers on `!picard_conv`, falling back cleanly to ideal C2P with the exact zero-stress auxiliary state $\mathcal{T}_{ab} = -\zeta \Delta_{ab} = -\zeta(\gamma_{ab} + u_a u_b)$.
+
+- **Post-Hardening Float64 CPU-vs-GPU Parity (GPU 4, `plm`, 0 C2P/Picard/NaN errors)**:
+  - `shock_strong_cap` (1D, `f_cap=0.1`, FOFC): `max|GPU - CPU| = 4.661e-12`
+  - `taylor_green_2d` (2D periodic): `max|GPU - CPU| = 2.487e-14`
+  - `ks_disk_curved` (2D Kerr–Schild excision + cooling): `max|GPU - CPU| = 3.164e-14`
+- **`S05` Recovery**: Cleanly rolled `S05_Q200_a010_r20_M16` back to its uncontaminated `orb = 40.00` checkpoint (`emri_disk.00004.rst`, contaminated post-40.0 outputs archived to `pre_fix_blowup_backup/`) and resumed on GPU 4 with the hardened binary.
+

@@ -415,6 +415,16 @@ class PrimitiveSolverHydro {
       return res;
     }
 
+    // Pre-Picard covariant sanitization of T_scal (guards against AMR prolongation / flux spikes)
+    bool t_clipped = false;
+    {
+      Real nu_init = 0.0, zeta_init = 0.0, dz_init[3] = {0.0, 0.0, 0.0}, wh_init = 0.0;
+      dyngr::EvalNuZetaAndGrad(visc_is_, x1v, x2v, x3v, nu_init, zeta_init, dz_init, wh_init);
+      const Real uu_init[3] = {prim_pt[PVX], prim_pt[PVY], prim_pt[PVZ]};
+      t_clipped = dyngr::LimitAuxTensorCovariant(visc_is_, uu_init, g3d, g3u,
+                                                 nu_init, zeta_init, T_scal);
+    }
+
     picard_conv = false;
     Real E_visc = 0.0, S_visc_d[3] = {0.0, 0.0, 0.0};
     Real Ev_use = 0.0, Sv0_use = 0.0, Sv1_use = 0.0, Sv2_use = 0.0;
@@ -483,15 +493,23 @@ class PrimitiveSolverHydro {
       }
     }
 
-    // If C2P failed or density floored, reset auxiliary tensor to zero-stress state T_ab = -zeta * gamma_ab
-    if (res.error != Primitive::Error::SUCCESS ||
+    // If C2P failed, Picard failed to converge, or density floored, reset auxiliary tensor
+    // to exact zero-stress state T_ab = -zeta * Delta_ab = -zeta * (g_ab + u_a u_b).
+    if (res.error != Primitive::Error::SUCCESS || !picard_conv ||
         ((res.prim_floor || res.cons_floor) && (prim_pt[PRH] * mb <= 2.0 * visc_is_.dfloor))) {
+      if (!picard_conv && res.error == Primitive::Error::SUCCESS) {
+        for (int n = 0; n < NCONS; ++n) cons_work[n] = cons_pt_old[n];
+        res = ps_.ConToPrim(prim_pt, cons_work, b3u, g3d, g3u);
+      }
       Real nu_l = 0.0, zeta_l = 0.0, dz_l[3] = {0.0, 0.0, 0.0}, wh_l = 0.0;
       dyngr::EvalNuZetaAndGrad(visc_is_, x1v, x2v, x3v, nu_l, zeta_l, dz_l, wh_l);
+      const Real u_d0 = g3d[S11] * prim_pt[PVX] + g3d[S12] * prim_pt[PVY] + g3d[S13] * prim_pt[PVZ];
+      const Real u_d1 = g3d[S12] * prim_pt[PVX] + g3d[S22] * prim_pt[PVY] + g3d[S23] * prim_pt[PVZ];
+      const Real u_d2 = g3d[S13] * prim_pt[PVX] + g3d[S23] * prim_pt[PVY] + g3d[S33] * prim_pt[PVZ];
       const Real g_mat[3][3] = {
-        {-zeta_l * g3d[S11], -zeta_l * g3d[S12], -zeta_l * g3d[S13]},
-        {-zeta_l * g3d[S12], -zeta_l * g3d[S22], -zeta_l * g3d[S23]},
-        {-zeta_l * g3d[S13], -zeta_l * g3d[S23], -zeta_l * g3d[S33]}
+        {-zeta_l * (g3d[S11] + u_d0 * u_d0), -zeta_l * (g3d[S12] + u_d0 * u_d1), -zeta_l * (g3d[S13] + u_d0 * u_d2)},
+        {-zeta_l * (g3d[S12] + u_d1 * u_d0), -zeta_l * (g3d[S22] + u_d1 * u_d1), -zeta_l * (g3d[S23] + u_d1 * u_d2)},
+        {-zeta_l * (g3d[S13] + u_d2 * u_d0), -zeta_l * (g3d[S23] + u_d2 * u_d1), -zeta_l * (g3d[S33] + u_d2 * u_d2)}
       };
       dyngr::PackAuxTensor(visc_is_.is_2d, g_mat, T_scal);
       for (int s = 0; s < nvisc; ++s) {
@@ -501,21 +519,30 @@ class PrimitiveSolverHydro {
       res.cons_adjusted = true;
       E_visc = 0.0;
       S_visc_d[0] = S_visc_d[1] = S_visc_d[2] = 0.0;
-    } else if (res.cons_floor || res.cons_adjusted) {
-      // Recompute final viscous stress on adjusted primitives to keep cons total & consistent
-      const Real rho_cur = prim_pt[PRH] * mb;
-      const Real h_cur = eos_.GetEnthalpy(prim_pt[PRH], prim_pt[PTM], &prim_pt[PYF]);
-      const Real uu_cur[3] = {prim_pt[PVX], prim_pt[PVY], prim_pt[PVZ]};
-      for (int s = 0; s < nvisc; ++s) {
-        T_scal[s] = prim_pt[PYF + visc_is_.scal_offset + s];
+    } else {
+      if (t_clipped) {
+        for (int s = 0; s < nvisc; ++s) {
+          prim_pt[PYF + visc_is_.scal_offset + s] = T_scal[s];
+          cons_work[CYD + visc_is_.scal_offset + s] = cons_work[CDN] * T_scal[s];
+        }
+        res.cons_adjusted = true;
       }
-      dyngr::ComputeViscStress3p1(visc_is_, rho_cur, h_cur, uu_cur, g3d, g3u, T_scal,
-                                  x1v, x2v, x3v, eta_eff, tau_tf_dd, E_visc, S_visc_d,
-                                  Pi_uu, Pi_ud);
-      cons_work[CSX] += S_visc_d[0];
-      cons_work[CSY] += S_visc_d[1];
-      cons_work[CSZ] += S_visc_d[2];
-      cons_work[CTA] += E_visc;
+      if (res.cons_floor || res.cons_adjusted) {
+        // Recompute final viscous stress on adjusted primitives to keep cons total & consistent
+        const Real rho_cur = prim_pt[PRH] * mb;
+        const Real h_cur = eos_.GetEnthalpy(prim_pt[PRH], prim_pt[PTM], &prim_pt[PYF]);
+        const Real uu_cur[3] = {prim_pt[PVX], prim_pt[PVY], prim_pt[PVZ]};
+        for (int s = 0; s < nvisc; ++s) {
+          T_scal[s] = prim_pt[PYF + visc_is_.scal_offset + s];
+        }
+        dyngr::ComputeViscStress3p1(visc_is_, rho_cur, h_cur, uu_cur, g3d, g3u, T_scal,
+                                    x1v, x2v, x3v, eta_eff, tau_tf_dd, E_visc, S_visc_d,
+                                    Pi_uu, Pi_ud);
+        cons_work[CSX] += S_visc_d[0];
+        cons_work[CSY] += S_visc_d[1];
+        cons_work[CSZ] += S_visc_d[2];
+        cons_work[CTA] += E_visc;
+      }
     }
     if (res.cons_floor || res.cons_adjusted) {
       for (int n = 0; n < NCONS; ++n) cons_pt[n] = cons_work[n];

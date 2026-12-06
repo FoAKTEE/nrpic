@@ -87,7 +87,7 @@ def run_b200(rdir: Path, inp_text: str, ngpu: int = 1, gpu_ids: str | None = Non
     if gpu_ids is not None:
         env["GPU_IDS"] = gpu_ids
     elif ngpu == 1:
-        env["SINGLE_GPU_ID"] = "0"
+        env["SINGLE_GPU_ID"] = os.environ.get("SINGLE_GPU_ID", "0")
     else:
         env["GPU_IDS"] = ",".join(str(i) for i in range(ngpu))
     cmd = [str(MPIRUN_B200), str(ngpu), str(rdir), str(B200_EXE), "-i", str(inp)]
