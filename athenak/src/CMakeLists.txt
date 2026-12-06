@@ -235,6 +235,7 @@ add_executable(
         scalar_field/scalar_field_io.cpp
         scalar_field/scalar_field_slice.cpp
         scalar_field/scalar_field_diag.cpp
+        scalar_field/scalar_field_mpi.cpp
         z4c/z4c.cpp
         z4c/z4c_adm.cpp
         z4c/z4c_adm_mass.cpp

@@ -1,9 +1,11 @@
 # Build and Slurm helpers
 
 Machine: `anta` (2x A100 80 GB, reachable only through Slurm partition `preempt`:
-1 h limit, 4 CPUs in total, preemption cancels jobs). No MPI. Processor runs: serial
+1 h limit, 4 CPUs in total, preemption cancels jobs). Processor runs: serial
 (`build_cpu.sh`) or threaded with OpenMP (`build_cpu_omp.sh`, section "Threaded processor
-runs").
+runs"); several MPI ranks with Open MPI 5.0.1 (`mpi_run.sh`). Every default of the scripts
+is `anta`'s; what another machine needs is set in the environment: sections "Options of
+the batch system" and "Other machines" (NCSA Delta).
 
 | Script | Purpose |
 |---|---|
@@ -13,7 +15,9 @@ runs").
 | `cpu_run.sh <rundir> <athinput or .rst> [args]` | one threaded processor run with placement and a log |
 | `omp_places.py N` | `OMP_PLACES` of the N least busy cores of one NUMA node |
 | `gpu_run.sh <rundir> <athinput or .rst> [args]` | one GPU run through `srun` (blocking) or `sbatch` |
-| `submit_chain.sh <rundir> <athinput> [args]` | self-resubmitting run across the 1 h limit |
+| `gpu_batch.sh <listfile>` | several short GPU runs one after another in one job |
+| `submit_chain.sh <rundir> <athinput> [args]` | self-resubmitting run across the time limit of a partition |
+| `mpi_run.sh <rundir> <athinput or .rst> [args]` | one run on several MPI ranks, with `mpirun` or with `srun`; one card per rank for a card build |
 | `_build.sh`, `_athena_job.sh` | internals of the scripts above |
 
 ## Building
@@ -40,6 +44,16 @@ scripts/build_cpu.sh                                  # -> build_cpu/src/athena 
   configuration with `DEBUG`.
 - Other knobs: `JOBS` (capped at 16), `HOST_ARCH`, `CMAKE_EXTRA`, `RECONFIGURE=1`, and
   `ATHENAK_SRC` (build another source tree, e.g. a `git archive` snapshot).
+- For another machine (all unset on `anta`; with none of them set the cmake argument list
+  is what it was, so no existing build directory is configured again: run
+  core-20261204-120957-5f99f1b, 44 stamps): `GPU_ARCH` (Kokkos card architecture, default
+  `AMPERE80`; `HOPPER90` for an H200), `MPI=1` (`-DAthena_ENABLE_MPI=ON`; a GPU build in a
+  Cray programming environment, where `PE_MPICH_GTL_DIR_nvidia80` and
+  `PE_MPICH_GTL_LIBS_nvidia80` exist, also gets the linker flags of the card-aware MPI
+  library; `GTL_ACCEL` names another accelerator target than `nvidia80`), and `CUDA_HOME`
+  taken from the `nvcc` on `PATH` where `/usr/local/cuda-12.6` does not exist.
+  `ARGS_ONLY=1 scripts/build_gpu.sh <dir>` prints the cmake argument list and creates,
+  configures and builds nothing.
 - The last line printed is the executable path. The full log is `<dir>/build.log`.
 - A full GPU build takes about 190 s at `-j16`; a CPU build takes about 60 s.
 
@@ -71,6 +85,72 @@ BATCH=1 TIME=00:50:00 scripts/gpu_run.sh runs/test2 foo.athinput    # sbatch, re
 - Inside an existing allocation that already sees a GPU, the script runs athena
   directly without a new `srun`.
 - One job takes 1 GPU and 1 CPU; up to 4 such jobs fit the partition's CPU limit.
+
+## Options of the batch system (one way, every script)
+
+Every script that submits reads the same variables, and nothing else decides what the
+batch system is asked for:
+
+| Variable | Meaning | Default (`anta`) | Read by |
+|---|---|---|---|
+| `PARTITION` | partition of a card job | `preempt` | `gpu_run.sh`, `gpu_batch.sh`, `submit_chain.sh`, `mpi_run.sh` (card run) |
+| `CPUS` | cores of the job (`-c`; per rank in `mpi_run.sh`) | 1 | the same four |
+| `TIME` (`SLURM_TIME` in a chain) | time limit of the job | 00:30:00 (`gpu_batch.sh` 00:45:00, chain 00:59:00) | the same four, `cpu_run.sh` |
+| `JOB_NAME` | job name | per script | all |
+| `GPU_REQUEST` | the card request, words split at blanks; `none`: no card option | `--gres=gpu:1` (`mpi_run.sh`: `--gpus-per-task=1` under `srun`, `--gres=gpu:NP` under `mpirun`) | the same four |
+| `SLURM_EXTRA` | every further option of a card job, split at blanks: `--account=`, `--mem=`, `--qos=`, `-N 1`, ... | empty | the same four |
+| `CPU_PARTITION`, `CPU_SLURM_EXTRA` | the same two for a processor job (its own partition and, on Delta, its own account) | `cpu`, empty | `cpu_run.sh` with `CPU_LAUNCH`, `mpi_run.sh` (processor run) |
+
+- Account and memory go into `SLURM_EXTRA` (`CPU_SLURM_EXTRA`), not into `SBATCH_ACCOUNT`,
+  `SBATCH_MEM_PER_NODE` and the like: `submit_chain.sh` removes every `SLURM_*` and
+  `SBATCH_*` variable before each `sbatch` (a job's own would otherwise shape its
+  successor), so what travels in `SBATCH_*` never reaches a chain. `gpu_run.sh` and
+  `gpu_batch.sh` leave `SBATCH_*` to `sbatch` as before; do not rely on it.
+- A chain records `PARTITION`, `CPUS`, `SLURM_TIME`, `JOB_NAME`, `SLURM_EXTRA` and (when
+  given) `GPU_REQUEST` in `chain/config.sh` at start, and every hand-over from inside a job
+  asks with the recorded values, whatever the job's environment holds. A resume (the start
+  command again) writes `config.sh` anew from the environment of that call.
+- Changes against the scripts of release core-v0.13 (branch `core/delta-port`, batch 75;
+  `tracks/core/interfaces/run_scripts.md`): `GPU_REQUEST` is new
+  everywhere; `gpu_batch.sh` now passes `CPUS` (it asked a fixed `-c 1`) and `SLURM_EXTRA`
+  (it passed none). With `GPU_REQUEST` unset, and for `gpu_batch.sh` also `CPUS` and
+  `SLURM_EXTRA` unset, every `sbatch` and `srun` argument list is string for string the old
+  one (run core-20261204-120813-b220f2a: eleven cases, the scripts of 5189a5176 against the
+  changed ones in one directory, and a mutant as control).
+- Test without Slurm or AthenaK: `python3 scripts/tests/test_batch_options.py --base REV
+  --out DIR` (argument lists before and after, the new variables),
+  `scripts/tests/test_mpi_run.py --out DIR` (launcher lines of `mpi_run.sh`),
+  `scripts/tests/test_build_args.py --base REV --out DIR --stamps '<glob of build
+  directories>'` (cmake argument lists).
+
+## Several MPI ranks: `mpi_run.sh`
+
+```
+ATHENA_EXE=<MPI build> NP=4 scripts/mpi_run.sh runs/x problems/tests/mpi_cluster.athinput \
+    particles/particle_file=/abs/path/cluster.nrp problem/comp0_file=/abs/path/cluster.tab
+```
+
+- Builds: `MPI=1 scripts/build_cpu.sh <dir>` (processors), `MPI=1 scripts/build_gpu.sh
+  <dir>` (cards). What runs on several ranks and what stops there:
+  `tracks/core/interfaces/mpi.md`.
+- The ranks start with `mpirun --bind-to none -np NP [MPIRUN_EXTRA] <exe> ...` (Open MPI,
+  `anta`) or, where the program `MPIRUN` (default `mpirun`) does not exist or with
+  `MPI_LAUNCH=srun`, with `srun -n NP -c CPUS [SRUN_EXTRA] <exe> ...` (Cray MPICH has no
+  `mpirun`). With `mpirun`, `NP=2` and nothing else set the line is that of the releases'
+  MPI smoke test and the run writes the same bytes (run core-20261204-121018-1e81eb4: 18 of
+  18 output files, with the smoke line run twice as control).
+- Card build: `GPUS_PER_RANK=1` gives each rank one card. Under `mpirun` every rank starts
+  through `tracks/core/analysis/mpi/gpu_bind.sh` (rank r sees the r-th card of the job);
+  under `srun` the step asks `GPU_REQUEST` (default `--gpus-per-task=1`) and
+  `MPICH_GPU_SUPPORT_ENABLED=1` is exported. A processor run under `srun` exports
+  `MPICH_GPU_SUPPORT_ENABLED=0`.
+- Blocking by default: inside a job that holds NP tasks, or (`mpirun`) on `anta`'s
+  unscheduled processors (the caller keeps the limit of six cores); `srun` outside a job
+  opens its own allocation with the options of the section above. `BATCH=1` submits a job
+  of NP tasks (and the cards) that runs the same script, with the executable copied into
+  the run directory first. The log has the header and footer of the other scripts.
+- Not there: chains of MPI runs (`submit_chain.sh` starts one process), threads inside
+  ranks (`_athena_job.sh` sets `OMP_NUM_THREADS=1`).
 
 ## Long runs: `submit_chain.sh`
 
@@ -123,7 +203,8 @@ Requirements and behaviour:
   `segNNN.job<id>.aN.log` (`latest.log`), `slurm-<id>.out`, `config.sh`.
 - Environment at start: `ATHENA_WALL` (default 00:50:00), `SLURM_TIME` (00:59:00),
   `CPUS` (1), `MAX_SEGMENTS` (100), `JOB_NAME`, `PROC_NAME`, `MAX_OUTSIDE_KILLS` (2),
-  `MAX_TERM_IN_A_ROW` (20), `SLURM_EXTRA`, and `CHECK_CMD`
+  `MAX_TERM_IN_A_ROW` (20), `KEEP_RST`, `KEEP_RST_LIST`, `GPU_REQUEST`, `SLURM_EXTRA`
+  (account and memory travel here: section "Options of the batch system"), and `CHECK_CMD`
   (a shell command run after each normally ended segment, with `$1` = rundir; a
   nonzero exit marks the chain FAILED).
 - Test without Slurm or AthenaK: `python3 scripts/tests/test_submit_chain.py --out DIR`
@@ -183,6 +264,12 @@ THREADS=6 scripts/cpu_run.sh runs/x problems/foo/foo.athinput time/nlim=100
 - Set the thread count explicitly (`OMP_NUM_THREADS`; the OpenMP default is all 144
   hardware threads) and keep within six cores per session (decision 0019, CLAUDE.md);
   `cpu_run.sh` defaults to `THREADS=6`.
+- Through the batch system, where login nodes are not for runs: `CPU_LAUNCH=srun`
+  (blocking) or `CPU_LAUNCH=sbatch` (returns) runs `cpu_run.sh` in a job of `THREADS`
+  cores on `CPU_PARTITION` (default `cpu`) with `TIME`, `JOB_NAME` and `CPU_SLURM_EXTRA`;
+  in the job the threads are bound to the cores Slurm gave it (`PLACES=cores`,
+  `OMP_PROC_BIND=close`) unless `PLACES` is set. The default, `CPU_LAUNCH=local`, is the
+  script of the earlier releases.
 - Placement: `cpu_run.sh` (default `PLACES=auto`) binds the threads to the least busy
   physical cores of one NUMA node, chosen by `omp_places.py` when the run starts
   (`OMP_PROC_BIND=true`). Do not use `OMP_PLACES=cores` with `OMP_PROC_BIND=spread|close`:
@@ -203,3 +290,68 @@ THREADS=6 scripts/cpu_run.sh runs/x problems/foo/foo.athinput time/nlim=100
   to 5.8 times one thread; one A100 is 72 to 90 times six threads for runs with Z4c and
   11.9 times for the periodic Newtonian mode; the Newtonian mode with isolated
   boundaries is 1.6 times faster on six threads than on a card.
+
+## Other machines: NCSA Delta
+
+Nothing below has been run on Delta by anyone of this program (decision 0087;
+`HANDOFF-DELTA.md` sections 3 and 5 hold the facts of Delta's documentation and the
+commands of the first day). Each line is what the scripts were given for it and is marked
+[TO VERIFY ON DELTA]; the tests of `scripts/tests/` cover the argument lists the scripts
+emit, with a fake Slurm, not what Delta's Slurm, modules and MPI do with them.
+
+Builds (on a compute node; `module reset` gives PrgEnv-gnu, gcc-native/13.2,
+cudatoolkit/25.3_12.8, cray-mpich, craype-accel-nvidia80):
+
+```
+export HOST_ARCH=ZEN3 JOBS=16                         # EPYC 7763 of the A100 and A40 nodes
+scripts/build_cpu.sh .work/build_cpu_v13               # serial
+scripts/build_cpu_omp.sh .work/build_omp_v13           # threaded
+scripts/build_gpu.sh .work/build_gpu_v13               # A100 or A40; CUDA_HOME from the nvcc on PATH
+MPI=1 scripts/build_cpu.sh .work/build_cpu_mpi_v13     # several ranks, processors
+MPI=1 scripts/build_gpu.sh .work/build_gpu_mpi_v13     # several cards
+ldd .work/build_gpu_mpi_v13/src/athena | grep gtl      # expect libmpi_gtl_cuda.so
+HOST_ARCH=SPR GPU_ARCH=HOPPER90 scripts/build_gpu.sh .work/build_gpu_h200_v13   # on an H200 node
+ARGS_ONLY=1 MPI=1 scripts/build_gpu.sh .work/build_gpu_mpi_v13   # what cmake would be given
+```
+
+| Setting | Why | Status |
+|---|---|---|
+| `CUDA_HOME` unset | `/usr/local/cuda-12.6` does not exist there, so `_build.sh` takes the directory two levels above `command -v nvcc` (the cudatoolkit module); if the module's layout has no `bin/nvcc` under it, the script stops with "no nvcc in CUDA_HOME": set `CUDA_HOME` by hand | [TO VERIFY ON DELTA] |
+| `HOST_ARCH=ZEN3`; `SPR` on the H200 nodes | the default `ICX` is `anta`'s Ice Lake; code for it may not run on an EPYC | [TO VERIFY ON DELTA] |
+| `GPU_ARCH=HOPPER90` for an H200 | the default `AMPERE80` (sm_80) serves A100 and A40 | [TO VERIFY ON DELTA] |
+| `MPI=1` | `-DAthena_ENABLE_MPI=ON`; for a GPU build `-DCMAKE_EXE_LINKER_FLAGS="$PE_MPICH_GTL_DIR_nvidia80 $PE_MPICH_GTL_LIBS_nvidia80"` when the two variables exist (craype-accel-nvidia80 loaded). If CMake does not find MPI under the `nvcc_wrapper`: `CMAKE_EXTRA="-DMPI_CXX_COMPILER=$(command -v mpicxx)"` (handoff, likely failure (a)); on an H200 node the accelerator target may have another name: `GTL_ACCEL=<name>` | [TO VERIFY ON DELTA] |
+| gcc 13.2 against 11.4 | a refusal of the source goes to core as a patch of `athenak/src/` (handoff, likely failure (b)) | [TO VERIFY ON DELTA] |
+
+Runs:
+
+```
+export PARTITION=gpuA100x4 CPUS=16 SLURM_EXTRA="--account=<alloc>-delta-gpu --mem=60g"
+export CPU_PARTITION=cpu CPU_SLURM_EXTRA="--account=<alloc>-delta-cpu --mem=32g"
+BATCH=1 TIME=00:20:00 ATHENA_EXE=.work/build_gpu_v13/src/athena \
+  scripts/gpu_run.sh scratch/orch/first_card problems/tests/z4c_bench.athinput time/nlim=20
+TIME=47:45:00 ATHENA_EXE=.work/build_gpu_v13/src/athena scripts/gpu_batch.sh <listfile>
+SLURM_TIME=47:45:00 ATHENA_WALL=47:15:00 KEEP_RST=3 ATHENA_EXE=.work/build_gpu_v13/src/athena \
+  scripts/submit_chain.sh <rundir> <deck with a restart output block>
+CPU_LAUNCH=srun THREADS=16 TIME=01:00:00 ATHENA_EXE=.work/build_omp_v13/src/athena \
+  scripts/cpu_run.sh <rundir> <deck>
+# four cards of one node (no mpirun on Delta: the script takes srun)
+BATCH=1 GPUS_PER_RANK=1 NP=4 TIME=00:30:00 SLURM_EXTRA="--account=<alloc>-delta-gpu --mem=240g -N 1" \
+  SRUN_EXTRA="--gpu-bind=verbose,per_task:1" ATHENA_EXE=.work/build_gpu_mpi_v13/src/athena \
+  scripts/mpi_run.sh scratch/orch/mpi4 problems/tests/z4c_bench.athinput time/nlim=20
+# processor ranks: NP=8 CPU_SLURM_EXTRA="--account=<alloc>-delta-cpu --mem=32g" ATHENA_EXE=<MPI cpu build> scripts/mpi_run.sh ...
+```
+
+| Setting | Why | Status |
+|---|---|---|
+| `SLURM_EXTRA="--account=<alloc>-delta-gpu --mem=60g"` | every job on Delta names an account; the default memory is 1000 MB per core, too little for the restart output of a 256^3 run. One quarter of an A100 node is 16 cores and 60 GB | [TO VERIFY ON DELTA] |
+| `PARTITION=gpuA100x4` (`gpuA40x4`, `gpuH200x8`; `gpuA100x4-preempt`, `gpuA40x4-preempt` at half the charge for chains) | 48 hours per job, so most chains of `anta` are one job; a chain still serves longer runs and the preempt partitions (SIGTERM, then five minutes: an executable from core-v0.7 on writes its restart file and the chain resubmits itself; no `--requeue`) | [TO VERIFY ON DELTA] |
+| `GPU_REQUEST=--gpus-per-node=1` if `--gres=gpu:1` is refused | Delta's examples use `--gpus-per-node`; the scripts' default is `anta`'s `--gres=gpu:1` (handoff, likely failure (c)) | [TO VERIFY ON DELTA] |
+| `SLURM_TIME=47:45:00 ATHENA_WALL=47:15:00` | a chain segment below the 48 hours, the executable's own stop half an hour before | [TO VERIFY ON DELTA] |
+| `CPU_PARTITION=cpu`, `CPU_SLURM_EXTRA="--account=<alloc>-delta-cpu ..."` | processor work heavier than a minute runs in a job of the `cpu` partition, never on a login node; processor jobs are charged to the `-delta-cpu` account, so the card job's `SLURM_EXTRA` must not be reused for them | [TO VERIFY ON DELTA] |
+| `mpi_run.sh` takes `srun` | no `mpirun` on Delta; `srun --gpus-per-task=1` gives each rank its card (no `gpu_bind.sh`) | [TO VERIFY ON DELTA] |
+| `MPICH_GPU_SUPPORT_ENABLED=1` (set by `mpi_run.sh` for `GPUS_PER_RANK=1`) | Cray MPICH passes device buffers only with it; without it a segmentation fault. `mpi_run.sh` sets 0 for a processor run: an executable without the card-aware library is expected to stop at start-up when the variable is 1, as the machine file `harness/env/machines/delta.sh` sets it for every run | [TO VERIFY ON DELTA] |
+| `PLACES=cores` inside a job of `cpu_run.sh` | `omp_places.py` looks at the whole node, a job owns only its cores | [TO VERIFY ON DELTA] |
+| inside `gpu_batch.sh`'s job each run starts directly | `gpu_run.sh` opens no step when `nvidia-smi -L` sees a card in the job | [TO VERIFY ON DELTA] |
+
+No output of `anta` is expected byte for byte on Delta (another compiler, host architecture
+and MPI): the tests of the port are D1 to D10 of `HANDOFF-DELTA.md` section 6.

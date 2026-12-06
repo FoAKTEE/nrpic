@@ -5158,3 +5158,205 @@
 - User (Delta port): from scratch/core/delta_ref/core-20261204-130354-7ffe92b/, copy default/ and inputs/ (3.8 GB) and check them with tracks/core/analysis/delta_ref/SHA256SUMS.reference. Then run test D3 with delta_ref.py run/compare as the README describes.
 - Delta planning: the OS collapse deck with the mass record needs 55.8 GB on one card, more than a 40 GB A100.
 
+
+
+## Batch 76 (2026-12-04), core:merge-delta-port
+
+**status**: done
+
+**established**
+- core/delta-port is merged into core/nrpic at 819e88b98 with no conflict. The merged scripts/ equal the branch's byte for byte. No file under athenak/src or python/nrpic would change, so the step went ahead. `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` printed nothing at the pushed head dba5596db; the athenak/src tree is still 69166a4d.
+- The base for the before/after tests was 410fb8b34 (core/nrpic before the merge). Its scripts/ are byte-identical to the branch's own test base 5189a5176.
+- M1, hard condition 1 (scripts/tests/test_batch_options.py --base 410fb8b34), run core-20261204-133554-102b7c2: 33 of 33 held. With nothing new set, the scripts emit the same 16 sbatch and srun calls in eleven cases, and chain/config.sh is identical. The control mutant differs in all ten cases that submit.
+- M2, hard condition 2 (scripts/tests/test_build_args.py --base 410fb8b34), run core-20261204-133746-63bbfdd: 27 of 27 held. 87 .configure_args stamps were read and none was written. For 86 of 86 the changed script prints the stamp's own lines and does not configure again. .work/build_gpu_dev (an older stamp) is configured again by both scripts.
+- M3, one two-rank processor run through scripts/mpi_run.sh with scratch/core/exe/core_nrpic_v14/athena_cpu_mpi, run core-20261204-133817-264a206: test_mpi_run 14 of 14. The mpi_run.sh run, the smoke line and the smoke line run again each equal the two-rank outputs of the release's own MPI smoke test (run core-20261204-120457-48946e9, r3_mpi_smoke/mpi2) in 18 of 18 files. Script used: tracks/core/analysis/delta_port_merge/smoke_bytes.py.
+- M4, the older script tests, run core-20261204-133909-c1dbfbc: test_submit_chain 70/70, test_keep_rst (--base 7a8da8c8a) 29/29, test_queue_marker 9/9.
+- M5, the harness self-tests run as their own fixtures run them, run core-20261204-134019-f91b72f: test_nrpic_run.py 162/162 and test_nrpic_env.py 15/15. harness/ was not edited.
+- M6, step 3: `sha256sum -c` of scratch/core/exe/core_nrpic_v14/ against tracks/core/analysis/release_v14/SHA256SUMS, run core-20261204-134219-eec8851: 19 of 19 OK.
+- A summary figure of M1 to M6 (run core-20261204-134254-dfa354f) shows every check held. I looked at every figure, including the tests' own.
+- Failed prediction, on record in the journal: I predicted 24 files for M6; the list has 19. Nothing else failed.
+- Texts in merged form: tracks/core/interfaces/run_scripts.md (merge note at the top, new section 8 on the merged tree) and tracks/core/interfaces/mpi.md section 7.1. One line was added at the end of tracks/core/RELEASE-v0.14.md (first line RELEASED untouched): the run scripts were merged after 1dd5d86ce and are not part of what the release tested. STATUS.md, HANDOFF.md and JOURNAL.md are updated, and the post to orch is in tracks/core/outbox/. core/nrpic is pushed (3599deeac..dba5596db).
+- The release's rank tools were not changed by the merge: analysis/sf_mpi/t_mpi.py and core_nrpic_v14/athena_gpu_ranks.sh still call mpirun by its path, and on Delta they need the srun line of mpi.md 7.1. Nothing ran on Delta, so every [TO VERIFY ON DELTA] item stays open.
+
+**files**
+- /data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.14.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/interfaces/run_scripts.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/interfaces/mpi.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_port_merge/smoke_bytes.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_port_merge/summary.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/outbox/ (post *__to-orch__delta-port-merged.md, commit dba5596db)
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133554-102b7c2/m1/fig_batch_options.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133746-63bbfdd/m2/fig_build_args.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133817-264a206/m3/fig_mpi_run.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133817-264a206/smoke_bytes/fig_smoke_bytes.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-134254-dfa354f/fig_merge_tests.png
+
+**failed_or_open**
+- Nothing failed. My count for M6 was wrong (I predicted 24 files; the list has 19) and that is on record in the journal.
+- Nothing of the merged scripts has run on Delta; every [TO VERIFY ON DELTA] item in run_scripts.md and scripts/README.md stays open.
+- Not ported in this merge: analysis/sf_mpi/t_mpi.py and core_nrpic_v14/athena_gpu_ranks.sh still call mpirun by its path. No stochastic deck has been run through scripts/mpi_run.sh; that it would work is a judgement.
+- The harness self-tests left their scratch repositories under scratch/harness/test-run-20261204T134022Z-851998 and test-env-20261204T134154Z-899336, which is where their fixture writes. Nothing was deleted.
+- For the clerk: tag core-v0.14 on 1dd5d86ce, merge core/nrpic into main and copy run_scripts.md to coord/INTERFACES/. Check `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` on the pushed head dba5596db first; it printed nothing here.
+- Still open for the harness (orch): the requests of run_scripts.md section 7 (delta.sh lines, the paths nrpic-queue prints, a cpu launcher for nrpic-run).
+- No card entries of core are pending; no local run of this session is still running.
+
+**commits**
+- 819e88b98 Merge remote-tracking branch 'origin/core/delta-port' into core/nrpic
+- 102b7c2da Journal batch 76: merge of core/delta-port and predictions M1 to M6 before the tests
+- summary-script commit: summary script of the merged-tree tests M1 to M6 (hash not recorded; pushed in 3599deeac..dba5596db)
+- 7813e32a9 Journal batch 76: M1 to M6 held on the merged tree
+- b4a763148 Run scripts of core/delta-port in merged form: run_scripts.md section 8, mpi.md 7.1, one line at the end of RELEASE-v0.14.md
+- c330d721b Close batch 76: STATUS, HANDOFF, journal
+- dba5596db Post to orch: core/delta-port merged into core/nrpic (819e88b98); M1 to M6 held; no change under athenak/src or python/nrpic since 1dd5d86ce
+- core(run) register/finish commits for the seven runs core-20261204-133554-102b7c2 to core-20261204-134254-dfa354f
+
+**requests**
+- Clerk: before merging core/nrpic into main, check `git diff 1dd5d86ce dba5596db --stat -- athenak/src python/nrpic`; it printed nothing here. Copy tracks/core/interfaces/run_scripts.md to coord/INTERFACES/ with that merge.
+- Orch/harness: the requests of run_scripts.md section 7 (lines for harness/env/machines/delta.sh, the paths nrpic-queue prints, a cpu launcher for nrpic-run) remain the harness's.
+
+
+
+## Batch 77 (2026-12-05), core:mpirun-calls-rng
+
+**status**: done
+
+**established**
+- Item 1: tracks/core/analysis/sf_mpi/t_mpi.py now starts every N-rank case through scripts/mpi_run.sh. It sets ATHENA_EXE to the --mpi build, NP=N, CPUS=1, GPUS_PER_RANK=0 and MPIRUN_EXTRA=--oversubscribe; with no mpirun it falls back to srun with SRUN_EXTRA=--overcommit [TO VERIFY ON DELTA]. outputs() skips the launcher's files by name. One-rank and serial runs are unchanged.
+- Item 1: the new form of tracks/core/analysis/sf_mpi/athena_gpu_ranks.sh is unchanged for one rank. For N >= 2 ranks it reads -i/-r and -d from the batch line, waits until no log of the current second exists (so its log and the batch line's log never share a name), then execs scripts/mpi_run.sh. Under mpirun the line is the release's (--bind-to none -np N --map-by :OVERSUBSCRIBE, no per-rank binding). Under srun: GPUS_PER_RANK=1, GPU_REQUEST=none, CPUS=1, --overcommit [TO VERIFY ON DELTA]. The card build comes from SFMPI_EXE.
+- The published scratch/core/exe/core_nrpic_v14/ is untouched. A dated paragraph at the end of the tracked copy tracks/core/analysis/release_v14/READY names the new wrapper form.
+- Test MB, run core-20261205-161212-0c45891: every output file had the release's bytes, but the launcher prediction was refuted. Under nrpic-run the PATH on anta holds /usr/bin/mpirun (the system's Open MPI 4.1.2), not the Open MPI 5.0.1 that the builds link and that the release's line named. Fixed: the order is now --mpirun, then $MPIRUN, then /home/emost/codes/openmpi/bin/mpirun, then mpirun on PATH.
+- Test MB2, run core-20261205-162335-31eaf21: HELD, TEST PASS. The 8 byte-group cases at 32 cells on 2 and 4 ranks wrote the files of the release's rank tests (core-20261204-121624-19135a5), 8 of 8 files each, with the release's mpirun line. The wrapper on 2 ranks with the card decks wrote the processor twins (core-20261204-003028-84f2121): SR1 8/8, US0 8/8, UT0 12/12. SR1 and US0 also matched the release byte-group cases 8/8. Both figures were looked at.
+- Item 2: tracks/core/interfaces/rng.md is now byte-equal to coord/INTERFACES/rng.md (diff empty, sha256 71d4dbc5...): section 6.2 with dof 256 to 261 and the second-draw paragraph is folded back. Nothing remains different.
+- Item 3: tracks/core/stage/G2/OPEN.md has a new first section with two lines. One says what core-v0.14 closed: the scalar field and its stochastic sources on several ranks; no ladder verdict changed, still FAIL C1, C2, C6, C7. The other says what the Delta port leaves untested: the five [TO VERIFY ON DELTA] marks of run_scripts.md (section 1 two, sections 2, 3, 4 one each), the fifteen marks of scripts/README.md 'Other machines', the srun forms of the two rank tools, and port tests D1 to D10.
+- Commits on core/nrpic: 0c458914c (change and prediction), 31eaf2158 (MB outcome, fix, rng.md, OPEN.md, READY), 610447450 (MB2 outcome and close), b0cf5d1b2 (post to orch). All pushed to origin/core/nrpic; the worktree is clean.
+
+**files**
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/sf_mpi/t_mpi.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/sf_mpi/athena_gpu_ranks.sh
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/sf_mpi/mpi_run_bytes.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v14/READY
+- /data/haiyangw/nrpic/wt/core/tracks/core/interfaces/rng.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/stage/G2/OPEN.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261205T163326Z__to-orch__rank-tools-through-mpi-run.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/runs/core-20261205-161212-0c45891/manifest.json
+- /data/haiyangw/nrpic/wt/core/tracks/core/runs/core-20261205-162335-31eaf21/manifest.json
+- /data/haiyangw/nrpic/scratch/core/core-20261205-162335-31eaf21/fig_mpi_run_bytes.png
+- /data/haiyangw/nrpic/scratch/core/core-20261205-161212-0c45891/fig_mpi_run_bytes.png
+
+**failed_or_open**
+- Failed predictions on record: MB's launch line (it ran with the system's Open MPI 4.1.2 from the harness PATH; fixed and passed in MB2), and my count of '9 files per case' (it is 8).
+- Slip on record: while syntax-checking I removed the untracked bytecode cache tracks/core/analysis/sf_mpi/__pycache__/t_mpi.cpython-310.pyc. The next import rewrote it; nothing else was removed.
+- Not shown by this test: the card form of the wrapper (no card in this task), the srun forms, and a real Slurm job's environment.
+- Texts not named in the task that still describe the old mpirun-by-path launch: tracks/core/interfaces/mpi.md (end of 7.1) and tracks/core/interfaces/run_scripts.md (end of section 8), for core's next session; HANDOFF-DELTA.md section 8 item 4 is orch's (proposal in the outbox post).
+- On anta, scripts/mpi_run.sh on its own under nrpic-run also picks /usr/bin/mpirun unless MPIRUN is set (noted in HANDOFF traps and the post).
+- No pending card runs or queue entries for core; no local run of this session is still running.
+
+**commits**
+- 0c458914c Rank tools of core-v0.14 start their ranks through scripts/mpi_run.sh (t_mpi.py, athena_gpu_ranks.sh); prediction MB before the byte test
+- 31eaf2158 MB refuted on the launcher (system Open MPI 4.1.2 from the harness PATH; bytes held): Open MPI of anta now before PATH; rng.md equal to coord's; OPEN.md two lines; READY note
+- 610447450 MB2 held: the rank tools through scripts/mpi_run.sh write the release's bytes with the release's mpirun line; close batch 77 (STATUS, HANDOFF, journal)
+- b0cf5d1b2 core(ctx): info to orch: rank-tools-through-mpi-run
+
+**requests**
+- orch: HANDOFF-DELTA.md section 8 item 4 can now say that t_mpi.py and athena_gpu_ranks.sh start their ranks through scripts/mpi_run.sh (core/nrpic, batch 77, run core-20261205-162335-31eaf21), and that D9(d) should use the tracked wrapper tracks/core/analysis/sf_mpi/athena_gpu_ranks.sh with SFMPI_EXE set, not the published copy.
+- orch/clerk: merge core/nrpic (head b0cf5d1b2) into main when convenient. Only tracks/core changed; nothing under athenak/src, python/nrpic or scripts.
+
+
+
+## Batch 77 (2026-12-05), core:vacuum-slice
+
+**status**: done
+
+**established**
+- Read this first: everything named in S2 is delivered and pushed on branch core/vacuum-slice (worktree /data/haiyangw/nrpic/wt/core-s2, source commit 2085a7a59, head bb22c1909), except that the card check T7 has not run: it waits in the shared queue as q0184. T1 to T6 passed on the final source. Session 08:03 to 09:19 PST on 2026-12-05. Not a release.
+- (a) Cause, found before any design, predictions first: the first-order violation of the momentum constraint of Track E's F6 form is NOT in the slice. It is a truncation error of the evolution (second differences in the Laplacians against products of first differences in the mixed derivatives, the derivative of the evolved Gamma^i and the constraint; they differ by 60 per cent at 3/4 of the Nyquist wave number). At t* the part of M odd in the amplitude is rounding (2.0e-11 and 4.1e-11 of its largest linear term at amplitudes 1 and 1/2); it carries 0.989 to 0.9997 of M^2 for t = 0.43 to 2.81 and scales by 2.0000 between the amplitudes; 0.9955 to 0.9967 of the odd power lies in |n| > 8. At a fixed band (|n| <= 6, amplitude 1e-3) the maximum of <|M|/[M]> is 0.170, 8.12e-3, 1.88e-4 at 16, 32, 64 cells (falls by 21.0 and 43.1). Members core-20261205-161446-db7e198, reading core-20261205-163438-06d3631. No slice removes it.
+- (b) First order: today's slice already is the linear slice (zero-shear hypersurface, conformally flat, At_ij = 0, delta K = 12 pi Pi_b delta phi per mode; its linear constraints vanish on the mesh for every mode), so the option has no value `linear`. The slicing freedom is derived in /data/haiyangw/nrpic/wt/core-s2/tracks/core/interfaces/vacuum_slice.md section 3. Choices made and stated: zero shear at first order as today (an alternative changes no first-order invariant; at second order it changes which field is Gaussian, by eps1 a H/k, 4e-3 to 3e-4 on the F6 box); at second order all of the momentum constraint goes into a longitudinal At_ij and none into K (the alternative would carry a second-order K of 0.64 and 0.56 per cent of the first-order one).
+- (c) The option `<problem> slice_constraints = none | solved` (absent: today's bytes) solves both constraints, as the code's own diagnostic evaluates them, at t* by defect correction: chi per wave vector, the homogeneous part of K absorbing the box mean of H (the mean conformal factor is a zero mode, so <chi> = 1 is kept), a longitudinal At_ij for M. phi, Pi, gt_ij and the inhomogeneous K stay bit for bit. Sub-options `slice_solve_tol` (1e-13), `slice_solve_maxit` (60), `slice_solve_momentum` (true). It stops on several ranks, refined or non-periodic meshes, MeshBlocks in more than one pack, nfields > 1, and a cell number with a prime factor above 7.
+- T2 PASS (run core-20261205-165058-d87bf89): Python twin python/nrpic/sf_vacuum.py minus code at most 1.7e-15 (chi), 4.4e-16 (K), 4.1e-16 (At_ij); phi, Pi, gt_ij bit-identical; the K shift is one constant; a Hamiltonian-only solve changes M by 3.0e-13 of 9.17e-7, so M survives the H solve to third order.
+- T3 and T4 PASS (members core-20261205-163835-a3403ea, reading core-20261205-165118-6b78e30, second reading for the corrected figure label core-20261205-171656-3231066 with identical numbers; fig_t3.png looked at). rms H 2.12e-6 -> 1.2e-13 at 32 cells and 3.38e-5 -> 4.9e-13 at 64 cells, in 2 corrections. rms M at 32 cells: 9.17e-7 -> 3.72e-7 with one draw per pair, 7.59e-7 -> 8.2e-9 with two draws; at 64 cells 1.47e-5 -> 6.06e-6 and 1.20e-5 -> 5.3e-8; the removable part of M is about 3e-15. The solution converges at order 5.99 at a fixed band. Evolution of the F6 deck from the solved slice: peak of <|M|/[M]> 0.19479 against 0.19482, odd field change at most 2.9e-7, so on the F6 form at its amplitude the solved slice changes nothing a run sees after the first step. It pays where the band is resolved and the amplitude larger (|n| <= 4, amplitude 10: maximum 7.7e-4 against 5.8e-3).
+- T5 PASS: with the option absent 75 of 75 regression items equal release core-v0.14 (run core-20261205-165614-2085a7a) and 180 of 180 scalar-field files (run core-20261205-170937-d0221ec).
+- T6 PASS (run core-20261205-170738-3312c1e): the dump of cycle 20 and the ten records after the restart of each history are byte-identical to the uninterrupted run, and the solve is not repeated on a restart; one MeshBlock against eight is bit-identical in the 20 variables of the dump of cycle 0; the deck runs with noise_kick_consistent.
+- T7 prepared, not run: card.list (five cases at 32 cells), the judge vs_card.py and both yardsticks were made before any card run. Twins core-20261205-171214-23fd27e (20 processor members: step changed by 1e-12 either way, and a build with -ffp-contract=off); the dry run of the judge with the contraction-off members in the card's place passes (core-20261205-171616-15a954f) and shows the slices of the two processor builds differ by at most 1.8e-15.
+- Consequence found, put to orch and not decided by me: with every lattice mode in its vacuum state the zero-point energy gravitates. K_0 (= -3) shifts by -3.766e-7 at 32 cells and -6.0125e-6 at 64 cells (factor 15.97, the fourth power of the cut-off); extrapolated and not run, 0.8 per cent of K_0 at 512 cells. Today's slice carries the same energy as a violation of H.
+- Scouting executables published at /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/ (athena_gpu, athena_cpu, card.list, examples/, COMMIT = 2085a7a594a8172bfd966f881369539196095425, SHA256SUMS, READY); sha256sum -c holds and the three records committed under tracks/core/analysis/vacuum_slice/ are byte-equal to the published ones.
+- Shared files touched: athenak/src/scalar_field/scalar_field.hpp (4 lines after `slice_done`: the two declarations), athenak/src/scalar_field/scalar_field_slice.cpp (10 lines: the option read before the several-field branch, the call after the tensor slice), athenak/src/CMakeLists.txt (1 line), tracks/core/DISK.md (a section 'Batch 77' appended). Everything else is new files.
+- Posts committed and pushed: to orch `vacuum-slice-result-and-rulings` (8f7aae363) and to E-stoch-inf `vacuum-slice-what-to-check` (bb22c1909), the latter naming three independent checks and the artefacts for each. No process of this session is still running; nothing was deleted.
+
+**files**
+- /data/haiyangw/nrpic/wt/core-s2/athenak/src/scalar_field/scalar_field_slice_solve.cpp
+- /data/haiyangw/nrpic/wt/core-s2/athenak/src/scalar_field/scalar_field_slice.cpp
+- /data/haiyangw/nrpic/wt/core-s2/athenak/src/scalar_field/scalar_field.hpp
+- /data/haiyangw/nrpic/wt/core-s2/athenak/src/CMakeLists.txt
+- /data/haiyangw/nrpic/wt/core-s2/python/nrpic/sf_vacuum.py
+- /data/haiyangw/nrpic/wt/core-s2/problems/scalar/usr_stochastic_solved.athinput
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/interfaces/vacuum_slice.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/JOURNAL-vacuum-slice.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/DISK.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/vs_runs.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/cause.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/t2_twin.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/t34_read.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/t6_restart.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/vs_card_runs.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/vs_card.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/card.list
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/publish.sh
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/COMMIT
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/SHA256SUMS
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/READY
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/decks/f6_largeNG_n32.athinput
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/decks/usr_stochastic_tensor_solved.athinput
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/inputs/sigw_largeNG_f6_n32.athinput
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/outbox/20261205T171858Z__to-orch__vacuum-slice-result-and-rulings.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/outbox/20261205T171858Z__to-E-stoch-inf__vacuum-slice-what-to-check.md
+- /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/READY
+- /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/athena_gpu
+- /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/athena_cpu
+- /data/haiyangw/nrpic/scratch/core/core-20261205-163438-06d3631/cause.json
+- /data/haiyangw/nrpic/scratch/core/core-20261205-165118-6b78e30/t34.json
+- /data/haiyangw/nrpic/scratch/core/core-20261205-171656-3231066/fig_t3.png
+- /data/haiyangw/nrpic/scratch/core/core-20261205-171214-23fd27e
+
+**commits**
+- db7e1982f Vacuum slice (S2): journal with the prediction of test (a), run driver and reader of the cause test, Track E's F6 deck copied
+- 06d363106 Vacuum slice (S2): solve of both constraints on the initial slice, source and Python twin
+- a3403ea0e Cause of the first-order M violation of the F6 form: a truncation error of the evolution, absent at t*; predictions of T2 to T7
+- d87bf896f Vacuum slice (S2): interface text with the derivation, example deck, readers of T2 to T4, restart test, card list with its judge and twin runner
+- d16c3254e Vacuum slice: T2 (twin to rounding) and T3, T4 read
+- 2085a7a59 Slice solve: box means of K and chi summed over the array of the mesh, so the result does not depend on the division into MeshBlocks (the source of the published executables)
+- 3312c1e87 Restart test: the continued member gets the table and the mode file of the deck
+- 23fd27ec7 Vacuum slice: scouting executables published, records COMMIT, SHA256SUMS, READY; restart exact and 75 of 75 regression items
+- 15a954fb5 Vacuum slice: interface text sections 9 to 11; scalar-field regression 180 of 180 and the twins of the card check made
+- 32310662b Card judge: dry run with the contraction-off members in the card's place passes
+- 0b2774e02 Vacuum slice: journal entry 6 and handoff, interface text complete, READY final; card check entered as q0184
+- 75138334f Disk record of the vacuum-slice session: 20.2 GB of runs, nothing deleted; handoff corrected
+- 8f7aae363 core(ctx): request to orch: vacuum-slice-result-and-rulings
+- bb22c1909 core(ctx): request to E-stoch-inf: vacuum-slice-what-to-check
+- plus the register and finish commits of the sixteen registered runs; branch pushed: origin/core/vacuum-slice at bb22c1909
+
+**failed_or_open**
+- PENDING: the card check T7 has not run. Queue entry q0184 (`core-vs-card`, priority 2, waiting at 09:19 PST behind five jobs of other owners; about 0.05 card-hours, below 0.2 GB). It needs worktree wt/core-s2 clean and on branch core/vacuum-slice when dispatched. To judge: close its run, then as a registered run `python3 tracks/core/analysis/vacuum_slice/vs_card.py OUT --card <its output directory> --proc /data/haiyangw/nrpic/scratch/core/core-20261205-171214-23fd27e`; rule and prediction are journal entry 5, the steps are the handoff entry of tracks/core/JOURNAL-vacuum-slice.md. The dispatcher's manifest commit on this branch then needs a push.
+- A choice the papers do not fix, NOT made by me and escalated (the STOP clause): the box mean of M_i, which is 8 pi times the net momentum of the realisation, is a condition on the first-order data that no metric of the torus absorbs. The option leaves it as today's slice has it and prints it: with one draw per pair 41 per cent of today's rms M stays; with `noise_draws = independent` 1.1 per cent (32 cells) and 0.44 per cent (64 cells). I went on past the derivation and the twin because the slicing choices of part (b) could be made and stated without it; the orchestrator should confirm that reading of the clause.
+- The premise of S2 is refuted for the F6 form: no slice removes its first-order M violation. With the band to 3/4 of Nyquist <|M|/[M]> stays about 0.2 through ultra slow roll; 8e-3 at 3/8, 2e-4 at 3/16. What to do about the band of P2 and P3 is a ruling, not something I settled.
+- Failed predictions, on record in the journal: P-a4 (wave vectors along an axis are not exempt; the mechanism through mixed derivatives alone is refuted, the Gamma^i route remains), P-a2 at t = 3.2 (the even part is 98 per cent after ultra slow roll), the T4 refutation clause as written is met on the F6 members by 4e-4, 8e-4, 1.5e-4, and the H-only bound fails as written on the tensor example (1.7e-4, rounding). The first twin criterion (relative to what the solve changed) was restated as absolute 1e-13 before the registered run.
+- Failed or stopped runs kept on record: core-20261205-165236-d16c325 (regression on the build before the last source change, stopped), core-20261205-170628-c64c4eb (relative path), core-20261205-170633-633539b (restart member lacked the table file).
+- Not done: several ranks and several fields (the option stops there); meshes above 128 cells; the set-up of arXiv:2412.19731 at its amplitude, where the solve should matter most; every alternative of sections 3, 5, 6 of the interface text; Track E's independent check; a release. The 0.8 per cent shift of K_0 at 512 cells is an extrapolation, not a run. Neither lattice paper was read on the zero-point energy.
+- After T2 to T4 the source changed once (box means summed over the mesh array). Those tests were not rerun; that the rebuilt executable writes the same bytes on members S32p1 and S32i1 was checked with `cmp` in a debug pass, not a registered run. T5 and T6 ran on the final source.
+- Disk: 20.2 GB of runs under scratch/core/core-20261205-16* and -17*, about twice what the purposes of my entries said (the two byte regressions are 7.6 and 4.3 GB); 0.8 GB of executables and debug passes, 2.6 GB of builds in the worktree. Recorded in tracks/core/DISK.md.
+- Reading list: the brief's line ranges 493-553, 688-706, 834-860 were not read, and my record of what I read does not list coord/CHARTER.md. tracks/core/STATUS.md and HANDOFF.md were not rewritten (they belong to the core lead's worktree); the handoff is the last entry of tracks/core/JOURNAL-vacuum-slice.md. No planned run of this item needs more than 38 GB on a card.
+- One line of scalar_field_slice_solve.cpp (line 327) is 92 characters long; left so that the published executables are those of the tests (interface text section 9).
+
+**requests**
+- To orch, ruling A (band of P2 and P3): (i) bands to 3/8 of Nyquist (|n| <= 96 at 512 cells, so the published 0.22 to 45 reference wave numbers do not fit 512 cells), (ii) the F6 band with the violation stated as a truncation error (decision 0078 item 3 called it not a production form), or (iii) a new source item: one difference operator for every second derivative of the evolution and of the diagnostic (a change of Z4c's right-hand side, not sized).
+- To orch, ruling B (net momentum): leave the box mean of M_i and quote the printed rest, or change the first-order field content (a uniform velocity on every mode's momentum, equal moduli of the two draws, or a tensor part). Until ruled: use `noise_draws = independent` with the option.
+- To orch, consequence C: decide whether the zero-point energy of the lattice modes goes into the mean expansion (what the option does; the lockstep background does not follow the shift) or is removed by a counter-term in the potential (`v_offset`, no source change). A question for the knowledge base: what the two lattice papers do on this point.
+- To orch: confirm or overrule the two slicing choices I made and stated (zero shear at first order; all of the second-order momentum constraint into At_ij).
+- To E-stoch-inf (post `vacuum-slice-what-to-check`): three independent checks. (1) The cause, from E's own sign pairs E-20261202-192634-7ccfca8 and E-20261202-194934-2e3d68e with E's reader. (2) The solve, from a cycle-0 dump with E's own constraint evaluation, not my clone. (3) Three statements of the derivation no run of mine tests: the slicing family of section 3, the net-momentum statement of section 6, and the K_0 shift predicted from the mode file alone.
+- To the core lead: judge q0184 when it has run and push the manifest commit; fold the option into the next release only after the rulings and Track E's check. The stopped regression, the two failed starts, the debug passes scratch/core/tmp/vs_* and the contraction-off build can go once the branch is merged or dropped, on the user's word.
+

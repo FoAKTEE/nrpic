@@ -1,0 +1,255 @@
+[
+ {
+  "r": {
+   "paused": false,
+   "summary": "F-hills, batch-76 lead session (2026-12-04, 13:32-13:50 UTC). No helper packages had finished. Branch track/F-hills pushed at 5868ebb4e.\n\nDone:\n- Two card runs entered. Each prediction was committed before its entry.\n- q0177 `F-m24r12-to80`: the 80-M member (decision 0088 item 4). Run F-20261204-133539-46cbefe, job 6202, pending.\n  - bin_m24r12 continues from hills.00012.rst (t = 30 M) of F-20261202-152136-83588e1 to tlim 80, on the same build bc-ak05-gpu.\n  - Chain of 12 segments, cap 12 card-hours, keep-rst 3, priority 5. No restart file is named in --keep-rst-list: the reading uses only the trackers, and the start file stays in the parent run's directory.\n  - Prediction P76-1 is P60-1 as written. It has four clauses: 5 deg and 0.15 M at every sample to 80 M, and the first separation minimum within 2 M and 0.15 M of bin_m16's 73.9 M and 3.120 M. Committed as 46cbefe1e. P76-2 covers cost and disk.\n- Clump alone (PLAN 4.4; checklist C4, C8):\n  - Deck `tracks/F-hills/clump_alone/inputs/clump_alone_m2.athinput`: y_c 0.819 cluster of mass 1, 1e4 particles, cells M/2, 0-1600 M, release core-v0.13.\n  - Processor smoke test F-20261204-133725-31ae175: P76-3a met (400 MeshBlocks, dt 0.125, central lapse 0.8094, all 10000 particles kept).\n  - New reader `clump_alone/scripts/read_clump.py`, registered run F-20261204-134113-c816cb0. I read fig_clump.png: at t = 0, r10 = 3.135 M, r50 = 5.886 M, r90 = 8.027 M.\n  - Entered as q0178 `F-clump-alone-m2`: cap 2 card-hours, keep-rst 3, priority 5; waiting.\n  - The C8 rule was fixed before the run (P76-3d): met only if the 2-sigma lower bound of the relaxation time is at least 16000 cluster masses. My expectation is that one member at 1e4 particles leaves C8 undecided.\n- Written: stage/G2/EVIDENCE.md and OPEN.md. OPEN says what is met, what waits for the 80-M member, and what a fresh verifier must be given. Also PLAN section 11, CHECKLIST C2/C4/C5/C7/C8, REVIEW-wave3 for batch 76, DISK, RISKS (new R37), STATUS, HANDOFF and JOURNAL.\n- Inbox acknowledged. Outbox b76-80m-and-clump-entered is information only.\n\nFailed: no prediction was judged this session and no run failed. `nrpic-stage verify G2 --no-rerun` FAILs one check, `runs`: the open chain q0177 has no sha256sums.txt until it is closed.\n\nGates: G0 and G1 are signed. G2 is not complete. C7 stays FAIL until q0177 is read, and C8 waits for q0178.\n\nCard-hours: none used by this session. 13.8 are reserved (11.8 + 2.0). The G2 allotment of 70 has 53.02 used and 3.18 free.\n\nStill running: q0177 (output in scratch/F-hills/F-20261204-133539-46cbefe/) and q0178 (run id given at dispatch). That is two chains, the most this owner may have.",
+   "gates_complete": [],
+   "failed": [
+    "No prediction was judged and no run failed this session.",
+    "nrpic-stage verify G2 --no-rerun FAILs one check (runs): the open chain q0177 has no sha256sums.txt until it is closed."
+   ],
+   "next": [
+    "When q0177 ends: close it with nrpic-run finish, write stage/review_wave3/b76_pair80.py from b75_pair12.py, and judge P76-1 and P76-2 with figures. A pass means C7 is judged on the m/16 passage (A + A2); a fail ends the passage as a gate item (decision 0072 item 5).",
+    "When q0178 ends: close it, run read_clump.py, and judge P76-3b..e (C8 rule fixed). If C8 is undecided, run the 1e5-particle member (1-2 card-hours, if q0177 ends below its cap).",
+    "Package items that need no card: C10-C13 figures, note v3, STAGE_REPORT, the full checksum pass, then a fresh verifier with the artefacts listed in OPEN.md section 3."
+   ],
+   "requests_to_orch": [
+    "None. Outbox b76-80m-and-clump-entered is information only: q0177 and q0178 are entered under decision 0088 item 4, and 3.18 card-hours of the 70 are free."
+   ],
+   "runs_pending": [
+    "q0177 F-m24r12-to80: run F-20261204-133539-46cbefe, Slurm job 6202 pending; output /data/haiyangw/nrpic/scratch/F-hills/F-20261204-133539-46cbefe/; read by b76_pair80.py (to be written) against P76-1 and P76-2",
+    "q0178 F-clump-alone-m2: waiting in the shared queue (run id given at dispatch, see nrpic-queue show q0178); read by tracks/F-hills/clump_alone/scripts/read_clump.py against P76-3"
+   ]
+  },
+  "label": "F-hills:lead",
+  "owner": "F-hills"
+ },
+ {
+  "r": {
+   "status": "done",
+   "established": [
+    "core/delta-port is merged into core/nrpic at 819e88b98 with no conflict. The merged scripts/ equal the branch's byte for byte. No file under athenak/src or python/nrpic would change, so the step went ahead. `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` printed nothing at the pushed head dba5596db; the athenak/src tree is still 69166a4d.",
+    "The base for the before/after tests was 410fb8b34 (core/nrpic before the merge). Its scripts/ are byte-identical to the branch's own test base 5189a5176.",
+    "M1, hard condition 1 (scripts/tests/test_batch_options.py --base 410fb8b34), run core-20261204-133554-102b7c2: 33 of 33 held. With nothing new set, the scripts emit the same 16 sbatch and srun calls in eleven cases, and chain/config.sh is identical. The control mutant differs in all ten cases that submit.",
+    "M2, hard condition 2 (scripts/tests/test_build_args.py --base 410fb8b34), run core-20261204-133746-63bbfdd: 27 of 27 held. 87 .configure_args stamps were read and none was written. For 86 of 86 the changed script prints the stamp's own lines and does not configure again. .work/build_gpu_dev (an older stamp) is configured again by both scripts.",
+    "M3, one two-rank processor run through scripts/mpi_run.sh with scratch/core/exe/core_nrpic_v14/athena_cpu_mpi, run core-20261204-133817-264a206: test_mpi_run 14 of 14. The mpi_run.sh run, the smoke line and the smoke line run again each equal the two-rank outputs of the release's own MPI smoke test (run core-20261204-120457-48946e9, r3_mpi_smoke/mpi2) in 18 of 18 files. Script used: tracks/core/analysis/delta_port_merge/smoke_bytes.py.",
+    "M4, the older script tests, run core-20261204-133909-c1dbfbc: test_submit_chain 70/70, test_keep_rst (--base 7a8da8c8a) 29/29, test_queue_marker 9/9.",
+    "M5, the harness self-tests run as their own fixtures run them, run core-20261204-134019-f91b72f: test_nrpic_run.py 162/162 and test_nrpic_env.py 15/15. harness/ was not edited.",
+    "M6, step 3: `sha256sum -c` of scratch/core/exe/core_nrpic_v14/ against tracks/core/analysis/release_v14/SHA256SUMS, run core-20261204-134219-eec8851: 19 of 19 OK.",
+    "A summary figure of M1 to M6 (run core-20261204-134254-dfa354f) shows every check held. I looked at every figure, including the tests' own.",
+    "Failed prediction, on record in the journal: I predicted 24 files for M6; the list has 19. Nothing else failed.",
+    "Texts in merged form: tracks/core/interfaces/run_scripts.md (merge note at the top, new section 8 on the merged tree) and tracks/core/interfaces/mpi.md section 7.1. One line was added at the end of tracks/core/RELEASE-v0.14.md (first line RELEASED untouched): the run scripts were merged after 1dd5d86ce and are not part of what the release tested. STATUS.md, HANDOFF.md and JOURNAL.md are updated, and the post to orch is in tracks/core/outbox/. core/nrpic is pushed (3599deeac..dba5596db).",
+    "The release's rank tools were not changed by the merge: analysis/sf_mpi/t_mpi.py and core_nrpic_v14/athena_gpu_ranks.sh still call mpirun by its path, and on Delta they need the srun line of mpi.md 7.1. Nothing ran on Delta, so every [TO VERIFY ON DELTA] item stays open."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.14.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/run_scripts.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/mpi.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_port_merge/smoke_bytes.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_port_merge/summary.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/ (post *__to-orch__delta-port-merged.md, commit dba5596db)",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-133554-102b7c2/m1/fig_batch_options.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-133746-63bbfdd/m2/fig_build_args.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-133817-264a206/m3/fig_mpi_run.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-133817-264a206/smoke_bytes/fig_smoke_bytes.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-134254-dfa354f/fig_merge_tests.png"
+   ],
+   "failed_or_open": [
+    "Nothing failed. My count for M6 was wrong (I predicted 24 files; the list has 19) and that is on record in the journal.",
+    "Nothing of the merged scripts has run on Delta; every [TO VERIFY ON DELTA] item in run_scripts.md and scripts/README.md stays open.",
+    "Not ported in this merge: analysis/sf_mpi/t_mpi.py and core_nrpic_v14/athena_gpu_ranks.sh still call mpirun by its path. No stochastic deck has been run through scripts/mpi_run.sh; that it would work is a judgement.",
+    "The harness self-tests left their scratch repositories under scratch/harness/test-run-20261204T134022Z-851998 and test-env-20261204T134154Z-899336, which is where their fixture writes. Nothing was deleted.",
+    "For the clerk: tag core-v0.14 on 1dd5d86ce, merge core/nrpic into main and copy run_scripts.md to coord/INTERFACES/. Check `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` on the pushed head dba5596db first; it printed nothing here.",
+    "Still open for the harness (orch): the requests of run_scripts.md section 7 (delta.sh lines, the paths nrpic-queue prints, a cpu launcher for nrpic-run).",
+    "No card entries of core are pending; no local run of this session is still running."
+   ],
+   "commits": [
+    "819e88b98 Merge remote-tracking branch 'origin/core/delta-port' into core/nrpic",
+    "102b7c2da Journal batch 76: merge of core/delta-port and predictions M1 to M6 before the tests",
+    "summary-script commit: summary script of the merged-tree tests M1 to M6 (hash not recorded; pushed in 3599deeac..dba5596db)",
+    "7813e32a9 Journal batch 76: M1 to M6 held on the merged tree",
+    "b4a763148 Run scripts of core/delta-port in merged form: run_scripts.md section 8, mpi.md 7.1, one line at the end of RELEASE-v0.14.md",
+    "c330d721b Close batch 76: STATUS, HANDOFF, journal",
+    "dba5596db Post to orch: core/delta-port merged into core/nrpic (819e88b98); M1 to M6 held; no change under athenak/src or python/nrpic since 1dd5d86ce",
+    "core(run) register/finish commits for the seven runs core-20261204-133554-102b7c2 to core-20261204-134254-dfa354f"
+   ],
+   "requests": [
+    "Clerk: before merging core/nrpic into main, check `git diff 1dd5d86ce dba5596db --stat -- athenak/src python/nrpic`; it printed nothing here. Copy tracks/core/interfaces/run_scripts.md to coord/INTERFACES/ with that merge.",
+    "Orch/harness: the requests of run_scripts.md section 7 (lines for harness/env/machines/delta.sh, the paths nrpic-queue prints, a cpu launcher for nrpic-run) remain the harness's."
+   ]
+  },
+  "label": "core:merge-delta-port",
+  "owner": "core"
+ },
+ {
+  "r": {
+   "status": "partial",
+   "established": [
+    "REPORT.md, first line (for the lead to place; the helper's Write tool refused report files): What does not follow from the artefacts: (1) the split of the spherical lateness into 'initial data' and 'evolution' points (R3's 16-17 points; batch 75's 'the uniform spread's sawtooth carries about 13 of the 31-33 points of evolution lateness'), because the 'own slice' reference moves by 4 to 7 units depending on which element and which deposit is used; (2) the continuum reference 48.3-49.1, which I do not reproduce from the data (my estimates are 50.6-50.9). The brackets, the Newtonian controls, the cap timing and the direction 'less late at 8 ppc' do follow.",
+    "T0 (run A-20261204-133929-71c4886, fig panel a, looked at): own reader scripts/jreader.py tested on a planted Zel'dovich field. It returns the bracket (0.97, 1.04], which contains the exact crossing D = kh/sin(kh) = 1.00645. Its J equals the closed form to 1.3e-15. 20 cells come out undefined after 5 particles were removed, as planted. First attempt A-20261204-133921-42f276b FAILED on a bug in my own centre-site lookup; it is kept on record.",
+    "R1 HOLDS (run A-20261204-134023-d789d1d). The first global J <= 0 is identical to the lead's for all four GR members, in probe tau: P0L (71.95, 76.00] (code 80-90, core-v0.6), P2p (51.39, 54.10] (code 55-60, core-v0.10), P0C joined (74.49, 75.50] (code 85-87.5), P0S joined (67.18, 68.33] (code 75-77.5; P0C and P0S on core/tracks-acf). The central cell crosses exactly one snapshot later in P0L (76.00, 78.61] and P2p (54.10, 56.25], and at the same snapshot in P0C and P0S. Caveat (fig_levels a, A-20261204-134535-312f2e9): in the 1-ppc members the central J ends in a slow tail. The first negative J is a sign flip at |J| < 1e-5. At J_c = 1e-3 the tau values are P0L 66.98, P0C 64.33, P0S 59.19, P2p 50.22, the same order.",
+    "R2: brackets HOLD, continuum element NOT CONFIRMED (A-20261204-134255-bb11aec, A-20261204-134450-fc48d9c). Against 48.3-49.1 my brackets give exactly P0L 46.5-57.3, P2p 4.7-12.0, P0C 51.7-56.3 and P0S 36.8-41.5 per cent late. My central element is a closed Friedmann model with H = (-K + chi d_i u_i)/3 = 1.12625 at the centre (K = -3.53433 and chi = 0.71859 from the code's t=0 tab; the 4th-order particle divergence matches the analytic one). It gives 48.37 only with the lead's continuum density 1.4763 rho_m. From the data I get 1.4695 rho_m (id.json maxima, 1 + delta_N - 2 psi_N, no box-mean removal), which gives 50.63, and 1.4688 rho_m (Richardson extrapolation of the P0 and ID2 deposits), which gives 50.87. Both lie outside 48.3-49.1 by more than 1, so the continuum clause fails as written. The crunch moves by -3.5 per 0.01 rho_m. With 50.6-50.9 the latenesses become P0L 41.4-50.1 and P2p 1.0-6.9. The Richardson value is uncertain: P2p's deposit (1.4803) lies above ID2's (1.4644), so the deposits do not converge monotonically.",
+    "R3 HOLDS within its stated tolerance of 1, but its decomposition does not follow (A-20261204-134255-bb11aec). My central element of the P0 slice with the ID-solve deposit gives 57.77 (lead: 56.83 from the shell at r0 = 0.30). P2p gives 47.08 (ID deposit) and 47.33 (code deposit) against the lead's 44.8-47.3; both are below the continuum. With each member's own t=0 deposit (code tab) the central crunch is 60.99 for P0L (1.4442 rho_m), 61.31 for P0C (1.4436) and 53.88 for P0S (1.4606). Measured against these as-started central elements the latenesses are P0L 18.0-24.6, P0C 21.5-23.1, P0S 24.7-26.8 and P2p 8.6-14.3 per cent [JUDGEMENT: model]. The 'about 16-17 points of initial data' is one choice among several that give 13 to 26 points.",
+    "R4 HOLDS (from the tabs with the rule in nrpic.cpp; A-20261204-134255-bb11aec; fig panel d looked at). The central particle's cap leaves the root level in P2p between code t 12 and 14 (threshold 4.5 rho_m, m_c = 0.00103), in P0L and P0C between 48 and 50, and in P0S between 40 and 42 (threshold 34.3 rho_m, m_c = 0.00781). P2p reaches level 4 by t = 52, before its crossing at 55-60. At equal density P2p's cap is one level finer.",
+    "R5 HOLDS (A-20261204-134023-d789d1d). All seven Newtonian brackets equal the lead's to the snapshot: N-P0, NB and NP (4.689, 4.863]; N2 (4.036, 4.193]; NM (2.445, 2.558]; N64 (5.996, 6.200]; NP64 (5.223, 5.410] t/t_H. My exact top-hat collapse of the Zel'dovich data at the peak gives 3.7188 t_H from N-P0's lattice and 3.7162 from N2's (h/2). This reproduces 3.716 (the linear criterion would give 3.586). No single-half refinement brings the lateness below 15 per cent without overshooting (NM is 31-34 per cent early). At a fixed mesh of 0.156, halving the particle spacing (N-P0 to NP) leaves the bracket unchanged. In Newton the source (mesh) scale controls the lateness, not the particle count.",
+    "R6 and the resolution statement (A-20261204-134535-312f2e9, fig_levels b looked at). 'A resolution effect that decreases with particles per root cell' is supported in direction by ONE pair of members (P0L at 1 ppc, P2p at 8 ppc) on TWO executables (core-v0.6, core-v0.10). The pair differs at once in initial data (P2p's slice has its own psi, chi 0.6925 against 0.7186 at the centre), particle spacing and source scale. At fixed levels of the central J, P0L is later than P2p by 19 per cent at J_c = 0.1, 29 at 0.01 and 33 at 0.001, so the evolution adds lateness. Question (vi): P0C leads P0L by 3.9-5.1 code units at every level (build or cloud), against 5.6-18.7 for P2p, so the P2p-P0L statement survives that error. Cloud and build are not separated because P0K (q0175, job 6192) has not run. Particle count is not separated from source scale, since deposit_adaptive ties the two together. Carry-over to the triaxial members cannot be judged from what exists.",
+    "P0S against P0C (same executable). The shape spread raises the t=0 central deposit from 1.4436 to 1.4606 rho_m, which alone moves the as-started central crunch by -7.4. The measured crossing moves by -7.2 (bracket midpoints 74.99 to 67.75). The cap leaves the root earlier (40-42 against 48-50). Against each member's as-started element P0S is not less late than P0C. The P0S-P0C difference is therefore consistent with a t=0 source difference, and the batch-75 attribution to evolution does not follow [JUDGEMENT; one member each; card scatter not measured].",
+    "The single run that would test the statement best: P2p's 8-ppc data (A-20261201-172832-0d02a5e/P2p_mu0.3) on the SAME executable and deck as P0C (peak_leak_pcs.athinput, pcs, uniform spread, deposit_ppc 2). It gives a within-build ppc pair, removes RISKS 81 and has P0S beside it. As a follow-up, the same data with deposit_ppc = 16 (the cap P0C has at equal density) would separate particle count from source scale.",
+    "Figures made by registered runs and looked at: scratch/A-emd-pbh/A-20261204-134450-fc48d9c/fig_fresh_reader.png (also figures/ in the package) and scratch/A-emd-pbh/A-20261204-134535-312f2e9/fig_levels.png; all panels read. No card time used. Processors only, at most 4 cores."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/README.md",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/fresh_reader.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/levels.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/figures/fig_fresh_reader.png",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/figures/fig_levels.png",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/figures/T0_check.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/scripts/jreader.py",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/scripts/read_all.sh",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/scripts/central.py",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/scripts/analyse.py",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/scripts/levels.py",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/stage/G2/fresh_reader/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261204-133921-42f276b/manifest.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261204-133929-71c4886/manifest.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261204-134023-d789d1d/manifest.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261204-134255-bb11aec/manifest.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261204-134450-fc48d9c/manifest.json",
+    "/data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/runs/A-20261204-134535-312f2e9/manifest.json"
+   ],
+   "commits": [
+    "c843377d6 Fresh reader of the spherical lateness: predictions for R1-R6 and the analytic test, before any number",
+    "42f276b14 Fresh reader: own J reader (jreader.py) with a planted Zel'dovich test",
+    "71c488651 Fresh reader: fix the centre-site lookup of jreader.py (first test run failed on it)",
+    "d789d1dd5 Fresh reader: tmin option, monotone history join, driver read_all.sh for the eleven members",
+    "bb11aecf7 Fresh reader: central.py (central elements; level cap of the peak in time)",
+    "fc48d9c4c Fresh reader: analyse.py (brackets, latenesses, references, figure) and vendored figstyle",
+    "312f2e95f Fresh reader: levels.py (lateness at fixed levels of the central J; P0C-P0L lead)",
+    "e9e03dea6 Fresh reader of the spherical lateness: R1, R4, R5 hold; R3 holds within 1 but its decomposition does not follow; R2's continuum not reproduced from the data; R6 supported by one ppc pair on two executables",
+    "plus the nrpic-run register/finish commits of the six runs (not pushed, as instructed)"
+   ],
+   "failed_or_open": [
+    "REPORT.md was NOT written: the Write tool refused a report file from a helper session ('Subagents should return findings as text'). The report content is in 'established' (its first line first). The lead should place it at tracks/A-emd-pbh/stage/G2/fresh_reader/REPORT.md. The journal and README say so.",
+    "Run A-20261204-133921-42f276b FAILED (a bug in my reader's centre-site lookup, fixed). It stays on record.",
+    "Prediction failures, recorded in JOURNAL entry 2: (1) 'central J = global J' failed for P0L and P2p (one snapshot later); (2) 'continuum element within 1 of 48.3-49.1' failed (my estimates 50.6-50.9); (3) 'P0L leaves the root within about a snapshot of its crossing' failed (it leaves about 30-40 code units before).",
+    "Not done: an independent rebuild of the analytic continuum profile (the box-mean convention of psi_N is not settled); LTB shell crunches (central elements only); c_sph restated in the global J (question 5 of the request; CHECK.md 2.5 not recomputed); card scatter of a single member. P0K (q0175, job 6192) is still in Slurm (state 'submitted'), so cloud and build are not separated.",
+    "Condition (c) itself was not judged (the gate reviewer's). Not pushed (the orchestrator pushes)."
+   ],
+   "requests": [
+    "To the A-emd-pbh lead: place the REPORT.md text from this summary into tracks/A-emd-pbh/stage/G2/fresh_reader/REPORT.md. The helper's tool refused to write it.",
+    "To the A-emd-pbh lead: state, with a locator in the initial-data script, whether the continuum central density 1.4763 rho_m removes the box mean of psi_N, and why that is the right continuum. Without the removal it is 1.4695 rho_m and the continuum element is 50.6 instead of 48.4, which moves every lateness against the continuum by 4-7 points.",
+    "To the A-emd-pbh lead: if an 'own slice' reference is kept, name which one (the shell at r0 = 0.30, the centre with the ID-solve deposit, or the centre with the member's own t=0 deposit) and carry the others as a bracket. For the P0 data across P0L, P0C and P0S they span 53.9-61.3.",
+    "To orch (ruling, card time): the single run that best tests the resolution statement is P2p's 8-ppc data on P0C's executable and deck (pcs, uniform spread, deposit_ppc 2). Then the same data with deposit_ppc = 16 separates particle count from source scale. Neither was entered: this package had no card time."
+   ]
+  },
+  "label": "A-emd-pbh:stage/G2/fresh_reader",
+  "owner": "A-emd-pbh"
+ },
+ {
+  "r": {
+   "status": "done",
+   "established": [
+    "My own reader passes its test on a synthetic sign pair and amplitude pair with a known answer (run E-20261204-134422-0b9af65; fig_selftest looked at). It matches nrpic.scalar_field.read_dump bit for bit on synthetic files and on the real USR128S dump. Powers agree to 1.4e-11; I had predicted 1e-12, so that clause failed as written. The signed cross-mesh cosine is 1 - 2e-16, against 0.707 without the half-cell phase. Three earlier tries failed and are on record: E-20261204-134235-a84c822, -134256-ab208dc and -134344-90d37df (JOURNAL entry 2).",
+    "The independent read of the 256^3 sign pair (runs E-20261204-134445-f6f5a18 and E-20261204-134902-94ecb55, identical numbers, continuum TT projector) finds that (a) to (d) of round1 entry 6 hold as written. (a): both members have 5 NRSFDMP2 dumps with the 16 names, and the last dump is at t = 10.437508874065651, the same time as the 128^3 member's. (b): TT128/O256 on the 648 face/generic class-shells with 16 < |n| <= 32 has min 61.6 (n2 = 940), median 1536, max 2435; none is below 30. (c): E256/TT128 - 1 on n2 = 1 to 4 is +2.34e-4, +3.96e-4, -4.17e-5 and -4.03e-4. (d): the first face/generic class-shell with O > E is n2 = 553, |n| = 23.52.",
+    "Side by side with the lead's read E-20261204-115347-ede0262 (run E-20261204-135530-3566e60): (c) agrees to 1.2e-7 and (d) is identical. O > E holds on 275 face/generic class-shells by my count and 278 by the lead's, out of 860. The axis/body E256/TT128 ranges agree to 1.3e-4. Per vector, E256 and O256 agree between the two projectors to 1e-4 and 4 per cent. The whole (b) difference comes from the 128^3 leak under the two projectors: the stencil projector gives min 465 and median 2301, the continuum projector min 61.6 and median 1536. The lead's file stores (2 pi)^3 times the mean per vector, while mine stores the shell sum.",
+    "U1 (found before I opened the lead's reading): on the low shells (|n|^2 <= 40, all classes) and on the axis and body classes up to |n| = 32, the odd part is not the stencil leak. A128/O256 is only 1.6 to 5 in power there (mostly about 2), with signed cosine about +1. The odd part is not parallel to E (|cos| 0.73, run E-20261204-134902-94ecb55). O/E is 1.5e-7 to 2.7e-3 up to |n|^2 = 40, and up to 0.09 on axis/body. Its order in the noise amplitude is not determined by these runs.",
+    "The lead's open question, whether the bump of E on face/generic 20-32 is a leak or induced power, is answered: E256/B128 there has median 0.986 (p10-p90 0.949-1.018, 524 class-shells), so it is mesh-converged induced power. There is no bump per vector: no class-shell lies above 1.5 times its bin median, and the bin medians fall monotonically, about as |n|^-3 (run E-20261204-135530-3566e60). The like-for-like 128^3 crossover (first face/generic class-shell with A128 > B128) is at |n| = 11.40, so the crossover moves by a factor 2.06.",
+    "The lead's recomputation E-20261204-120607-ee229ba re-derives only (c) and (d), from the lead's own pair256.json. This check is the first recomputation of all four predictions from the dumps.",
+    "CHECK.md, top line: nothing blocks the note from citing the pair. Two wordings must change first: the (b) numbers must name the TT projector, and 'the first-order part is the stencil leak' holds only on face/generic shells above |n| of about 15."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/CHECK.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/scripts/check256.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/scripts/compare_lead.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/fig_selftest_E-20261204-134422-0b9af65.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/fig_check256_E-20261204-134902-94ecb55.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/fig_check256_odd_E-20261204-134902-94ecb55.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/fig_compare_lead_E-20261204-135530-3566e60.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/check256_summary_E-20261204-134902-94ecb55.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/compare_lead_E-20261204-135530-3566e60.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/selftest_E-20261204-134422-0b9af65.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/ (manifests of the 11 runs E-20261204-134235-a84c822 to E-20261204-135530-3566e60)"
+   ],
+   "commits": [
+    "8ff093f94 check256: predictions for (a)-(d) before any read",
+    "a84c82245 own dump reader and selftest; selftest prediction",
+    "f6f5a18c9 reader selftest passes (E-20261204-134422-0b9af65)",
+    "6700d5e12 the 256^3 sign pair read independently (E-20261204-134445-f6f5a18): (a)-(d) hold as written; U1",
+    "7cde50b0b numbers and figures committed (E-20261204-134902-94ecb55); U1 not parallel to E",
+    "d8727d736 lead's reading opened after own numbers; comparison prediction",
+    "eaa0541bc CHECK.md"
+   ],
+   "failed_or_open": [
+    "My own predictions that failed are on record in JOURNAL.md. (c): I expected +3 to +15 per cent and measured 4e-4. (f): I set a 1e-2 line for O/E on axis/body; the measured value reaches 0.09. (h): I expected chi odd/even of about 1e3 and measured 1.2e7 to 6e10. The selftest powers agree to 1.4e-11, not the 1e-12 I predicted. The selftest's |cosine| phase control could not fail as designed. The first comparison assumed a constant normalisation, but one file stores a mean and the other a sum.",
+    "Open: the order of the low-shell / axis-body odd component U1 in the noise amplitude is not determined. Closing it needs a second amplitude at 256^3 or a 512^3 sign pair; that was not asked of this package and no card time was used.",
+    "Not checked: the lead's cross term X (cross_over_PE_PO_max 0.912). I did not read pair256.py either, so that it implements the stencil projector is inferred from how its outputs compare with mine, not confirmed from the code.",
+    "Not pushed, as instructed (the orchestrator pushes the branch)."
+   ],
+   "requests": [
+    "To the lead of E, for the note: wherever the (b) numbers are quoted, name the TT projector (stencil: min 465, median 2301; continuum: min 61.6, median 1536).",
+    "To the lead of E: restrict 'the first-order part of a scalar-only run is the stencil leak' to face/generic shells above |n| of about 15 (U1, CHECK.md section 4.1).",
+    "To the lead of E: replace 'E itself has a bump ... not decided by this pair' with the E256/B128 result: median 0.986, p10-p90 0.949-1.018 on face/generic class-shells with 20 < |n| <= 32. That is mesh-converged induced power, and there is no bump per vector.",
+    "To the lead of E: replace 'separates E from it out to |n| = 23.5'. The separation is exact at every shell; 23.5 is where O overtakes E.",
+    "To the orchestrator: decision 0088 item 6's 'recomputed by E-20261204-120607-ee229ba' covers only (c) and (d), taken from the lead's own outputs. This check (runs E-20261204-134902-94ecb55 and E-20261204-135530-3566e60) is the independent recomputation from the dumps.",
+    "For whoever plans E's next card time: a second amplitude at 256^3 (s = 1/2, both signs) would settle the order of U1."
+   ]
+  },
+  "label": "E-stoch-inf:future/round1/check256",
+  "owner": "E-stoch-inf"
+ },
+ {
+  "r": {
+   "status": "done",
+   "established": [
+    "Precondition held. The first line of tracks/core/RELEASE-v0.14.md on core/nrpic is the single word RELEASED, and the release commit it names is 1dd5d86ce (the merge of core/sf-mpi into core/nrpic; athenak/src tree 69166a4d). The tag core-v0.14 did not exist before this session.",
+    "The branch head differs from the release commit only in records and run scripts. `git diff 1dd5d86ce origin/core/nrpic -- athenak/src python/nrpic` is empty: the head dba5596db holds core's batch-76 records and core/delta-port, which core's lead merged at 819e88b98. So main merged the head of core/nrpic, as the task allows.",
+    "The merge into main had no conflict. Main's head 03a5ef034 was the merge base, so `git merge --no-ff --no-edit core/nrpic` gave merge commit 351732231. After it, HEAD:athenak/src is 69166a4d, the same tree as the release commit.",
+    "Tag core-v0.14 is pushed: an annotated tag (e2a8d889) on 1dd5d86ce, the release commit and not the branch head, with the message 'core-v0.14: the scalar field and its stochastic module on several MPI ranks (slice, kicks at noise levels 0 and 1, tensor sector, two draws, two to four fields; <scalar_field> box_sums = legacy | ordered)'. `git ls-remote` shows the tag peeled to 1dd5d86ce and main at 66a440d3b.",
+    "Both release builds were made from the merged main with JOBS=3 each and finished with EXIT 0. The card build .work/build_gpu_v14 took 1087 s (log .work/build_gpu_v14.log) and the processor build .work/build_cpu_v14 took 329 s (log .work/build_cpu_v14.log). Both executables exist in src/athena. The background wrapper reported exit 1 only because of a misused `tail` at its end, not because of either build.",
+    "Three interface texts were copied to coord/INTERFACES/ (commit a4df1537c): sf_mpi.md (new), run_scripts.md (new) and mpi.md (section 7.1 added). rng.md was deliberately not copied: coord's copy is newer, since it holds the v0.13 dof 256-261 rows that core's copy lacks. Drafts, journals and REQUESTS triage files were left out.",
+    "CLAUDE.md has one new row for core-v0.14 after the core-v0.13 row; the row is 1487 characters (with the newline, 1488 bytes; at most 1500 allowed). It covers which parts run on several MPI ranks, box_sums = legacy | ordered with ordered giving one rank's bytes on 2, 4 and 8 ranks, what still stops, that on one rank nothing acts without an option while on several ranks a <scalar_field> deck that stopped now runs, the tests by run id, card check q0176 job 6177, the published executables including athena_gpu_mpi, and what is not done.",
+    "The Machine section of CLAUDE.md now names .work/build_{gpu,cpu}_v14 and core_nrpic_v14 (with athena_gpu_mpi) as newest, keeping v13 and older in the list. The HANDOFF-DELTA pointer and the QUEUE CAP bullet are untouched, and CLAUDE.md is 226 lines (limit 227). harness/env/machines/anta.sh now sets NRPIC_GPU_EXE and NRPIC_CPU_EXE to the v14 builds, with v13 kept in the comment (commit fbf547b63).",
+    "The anta.sh and CLAUDE.md changes were committed only after both builds returned EXIT 0. The machine file was held back while the builds ran, because main-checkout sessions read it.",
+    "The release was announced to all with harness/bin/nrpic-ctx post (type info): tracks/orch/outbox/20261204T141748Z__to-all__release-core-v0.14.md, commit 66a440d3b. It gives the release and tag, the changes without an option, the box_sums option with the READY path, the stops, tests and not-done items, a note that the delta-port run scripts are not part of what the release tested, the executables, and what tracks must do (nrpic-ctx sync).",
+    "All commits were path-limited and pushed; main and origin/main agree, and the working tree is clean. The pause flag was absent at every check, and no card or simulation was used."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/CLAUDE.md",
+    "/data/haiyangw/nrpic/harness/env/machines/anta.sh",
+    "/data/haiyangw/nrpic/coord/INTERFACES/sf_mpi.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/run_scripts.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/mpi.md",
+    "/data/haiyangw/nrpic/tracks/orch/outbox/20261204T141748Z__to-all__release-core-v0.14.md",
+    "/data/haiyangw/nrpic/.work/build_gpu_v14/src/athena",
+    "/data/haiyangw/nrpic/.work/build_cpu_v14/src/athena",
+    "/data/haiyangw/nrpic/.work/build_gpu_v14.log",
+    "/data/haiyangw/nrpic/.work/build_cpu_v14.log"
+   ],
+   "commits": [
+    "351732231 Merge branch 'core/nrpic' (head dba5596db; release commit 1dd5d86ce inside it)",
+    "tag core-v0.14 (annotated e2a8d889) on 1dd5d86ce",
+    "a4df1537c Interfaces of release core-v0.14 copied to coord/INTERFACES/ (sf_mpi, run_scripts new; mpi section 7.1)",
+    "fbf547b63 CLAUDE.md and the machine file name release core-v0.14 (row, v14 builds, core_nrpic_v14)",
+    "66a440d3b orch(ctx): info to all: release-core-v0.14"
+   ],
+   "failed_or_open": [
+    "No smoke run of the new release executables. As in earlier clerk rounds, they were only built and checked for EXIT 0 and existence; their byte identity with core's v14rc builds was not compared.",
+    "The run scripts of core/delta-port reached main with this merge but are not part of what the release tested. The announcement and the CLAUDE.md row both say so.",
+    "coord/INTERFACES/rng.md is newer than tracks/core/interfaces/rng.md, which lacks the v0.13 section 6.2 text on dof 256-261. Core should fold that text back into its own copy; this is the same open item as decision 0084 item 4.",
+    "Temporary files remain under scratch/harness/ (tmp_changelog.md, tmp_main_side.txt, tmp_core_side.txt, and tmp/ with row_v14.txt, anta.sh.v14, announce_v14.md). They are untracked and harmless."
+   ],
+   "requests": [
+    "Orchestrator: write the ruling or decision that records that release core-v0.14 is on main (tag on 1dd5d86ce, merge 351732231), as decision 0084 did for v0.13, if wanted.",
+    "Core: fold the v0.13 rng.md section 6.2 rows (dof 256-261 and the second-draw paragraph) from coord/INTERFACES/rng.md back into tracks/core/interfaces/rng.md, so the next clerk can copy it without losing text."
+   ]
+  },
+  "label": "core:clerk-v0.14",
+  "owner": "main"
+ }
+]

@@ -18,13 +18,12 @@ experience elsewhere and NOT run on Delta by anyone of this program; [ESTIMATE].
 |---|---|
 | Repository | `https://github.com/FoAKTEE/nrpic.git`; 52 branches and 35 tags on the remote; no commit exists only on `anta` (`git rev-list --branches --not --remotes` is empty; every worktree clean) [VERIFIED 2026-12-04 03:30 PST] |
 | Size | 513 MiB packed, 6200 tracked files, one submodule (`athenak/kokkos`, 4.7.02, commit 6739bc62) |
-| Code | AthenaK with Z4c and the NRPIC particle module, scalar fields and stochastic sources: release `core-v0.13` (tag on 7644b0ed; table "What exists" of `CLAUDE.md`; `tracks/core/CHANGELOG.md`; known defects `tracks/core/stage/G2/OPEN.md`) |
-| Release `core-v0.14` | made by core on 2026-12-04 (commit 1dd5d86ce of branch `core/nrpic`; `tracks/core/RELEASE-v0.14.md`): the scalar field and its stochastic module on several MPI ranks, byte-identical to one rank on processors with `<scalar_field> box_sums = ordered`; its card check held as written; with its options absent every output keeps the bytes of `core-v0.13`. Still stopping on several ranks: the consistent kicks, the mesh mode equation and noise level 2, refined meshes. Its tag and merge into `main` are in progress (decision 0088): if the tag `core-v0.14` exists, build that |
-| Run scripts for another machine | branch `core/delta-port` (decision 0088 item 7; tested here against a fake Slurm and a fake cmake, merge into `main` in progress): `GPU_REQUEST`, `CPUS`, `SLURM_EXTRA` in every card script, `MPI=1` and `GPU_ARCH` in the build, `scripts/mpi_run.sh` for mpirun or srun, `CPU_LAUNCH` for processor jobs. Where `scripts/README.md` has a section "Other machines", prefer its lines to the hand-written ones of section 5 |
+| Code | AthenaK with Z4c and the NRPIC particle module, scalar fields and stochastic sources: release `core-v0.14` on `main` (tag `core-v0.14` on 1dd5d86c, merged 2026-12-04; table "What exists" of `CLAUDE.md`; `tracks/core/CHANGELOG.md`, `tracks/core/RELEASE-v0.14.md`; known defects `tracks/core/stage/G2/OPEN.md`). New in it: the scalar field and its stochastic module on several MPI ranks, byte-identical to one rank on processors with `<scalar_field> box_sums = ordered`; card check held as written; with its option absent every output keeps the bytes of `core-v0.13`. Still stopping on several ranks: the consistent kicks, the mesh mode equation and noise level 2, refined meshes |
+| Run scripts for another machine | on `main` since the same merge (decision 0088 item 7), NOT part of what the release tested: `GPU_REQUEST`, `CPUS`, `SLURM_EXTRA` in every card script, `MPI=1` and `GPU_ARCH` in the build, `scripts/mpi_run.sh` for mpirun or srun, `CPU_LAUNCH` for processor jobs (`scripts/README.md`, section "Other machines"; `coord/INTERFACES/run_scripts.md`). Tested here against a fake Slurm and a fake cmake: with nothing new set they emit what they emitted before. Nothing of them has run on a second machine |
 | Gates | A: G0, G1 passed, G2 not passed. B, C, D: G0 to G2 passed, G3 open. E: G0, G1, G2, G2T, G3 signed, G4 (paper) not started. F: G0, G1 passed, G2 open. core: G2 open. kb: KB-G0 to KB-G3 signed (`coord/GATES.md`) |
 | Per owner | `tracks/<ID>/STATUS.md` and `HANDOFF.md` on the owner's branch (`git show <branch>:tracks/<ID>/HANDOFF.md`; branches in `CLAUDE.md`) |
 | Plan for a larger machine | `coord/PLAN-cluster-stochastic-inflation.md` (findings, programs P1 to P4, source items S1 to S5). Its section 6 is superseded by this file |
-| On `anta` now | four card jobs of ours pending (q0155 C, q0159 and q0161 D, q0175 A); the seven entries that had finished unread were read the same day (decision 0088). They finish and are read on `anta`. Weekly usage 21 per cent; next reset Thursday 2026-12-10 14:00 PST |
+| On `anta` now | card jobs of ours pending or waiting (q0155 C, q0159 and q0161 D, q0175 A, q0177 and q0178 F); everything finished has been read (decisions 0088, 0089). They finish and are read on `anta`. Weekly usage 23 per cent; next reset Thursday 2026-12-10 14:00 PST |
 
 ## 2. What travels by git and what does not
 
@@ -33,12 +32,13 @@ decks (`problems/`), initial-data and mode-file generators (`problems/ic/`, `cos
 `python/nrpic/`), analysis scripts, the harness, every run's manifest
 (`tracks/<ID>/runs/<run_id>/manifest.json`: command, commit, inputs with checksums), notes,
 decisions, and (new) the orchestrator's session records under `tracks/orch/records/`.
-[VERIFIED on `anta`, `tracks/orch/delta/JOURNAL.md` entries 1 and 2: a fresh clone of the tag
-builds the serial processor executable with nothing from outside the clone, and that
-executable writes the bytes of release `core-v0.13` on a stochastic scalar-field deck (4 of 4
-files) and on a puncture deck with restart output (6 of 6); runs
-orch-20261204-114236-61003c2, orch-20261204-120646-70cba0d. The first form of the check
-failed as written: its vacuum deck writes no file.]
+[VERIFIED on `anta`, `tracks/orch/delta/JOURNAL.md` entries 1 to 3: a fresh clone of the tag
+`delta-handoff-v0.14` builds the serial processor executable with nothing from outside the
+clone, and that executable writes the bytes of the release build of `core-v0.14` on a
+puncture deck with restart output (6 of 6 files) and on a stochastic scalar-field deck (4 of
+4); run orch-20261204-142103-2fcbb90. The same held for the first handoff tag against
+`core-v0.13`; the first form of the check failed as written (its vacuum deck writes no file).
+Not tested this way: the card, threaded and MPI builds, and decks that need generated data.]
 
 Not in git, staying on `anta` unless copied by hand:
 
@@ -120,46 +120,54 @@ git clone --recurse-submodules https://github.com/FoAKTEE/nrpic.git && cd nrpic
 git checkout -b delta/port main                         # the first handoff state is the tag delta-handoff-20261204
 git submodule status         # athenak/kokkos at 6739bc62 (4.7.02)
 
-# --- the five placeholders of harness/env/machines/delta.sh (marked SET-ON-DELTA)
+# --- the placeholders of harness/env/machines/delta.sh (marked SET-ON-DELTA)
 dirname "$(dirname "$(command -v nvcc)")"                        # CUDA_HOME
 echo "$PATH"; echo "$LD_LIBRARY_PATH"                             # PATH, LD_LIBRARY_PATH
 curl -LsSf https://astral.sh/uv/install.sh | sh; uv python install 3.10; uv python find 3.10   # NRPIC_PYTHON
-# the account in SBATCH_ACCOUNT, SLURM_ACCOUNT, SLURM_EXTRA; then commit the file
+# the account in SLURM_EXTRA and CPU_SLURM_EXTRA; then commit the file
 
 # --- builds, on a compute node (a full build takes minutes on 16 cores)
 srun -A <alloc>-delta-cpu -p cpu-interactive -c 16 --mem=32g -t 01:00:00 --pty bash
-export CUDA_HOME=$(dirname "$(dirname "$(command -v nvcc)")") HOST_ARCH=ZEN3 JOBS=16
-scripts/build_cpu.sh .work/build_cpu_v13                           # serial: tests, byte comparisons
-CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off" scripts/build_cpu.sh .work/build_cpu_nofma_v13   # yardstick build
-scripts/build_cpu_omp.sh .work/build_omp_v13                       # threaded
-scripts/build_gpu.sh .work/build_gpu_v13                           # one A100 or A40 (sm_80 code)
-CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_cpu.sh .work/build_cpu_mpi_v13
-CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_gpu.sh .work/build_gpu_mpi_v13
-ldd .work/build_gpu_mpi_v13/src/athena | grep gtl                  # expect libmpi_gtl_cuda.so
-# H200 (on an H200 node): HOST_ARCH=SPR CMAKE_EXTRA="-DKokkos_ARCH_AMPERE80=OFF -DKokkos_ARCH_HOPPER90=ON" scripts/build_gpu.sh .work/build_gpu_h200_v13
+export HOST_ARCH=ZEN3 JOBS=16                                      # EPYC 7763 of the A100 and A40 nodes
+scripts/build_cpu.sh .work/build_cpu_v14                           # serial: tests, byte comparisons
+CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off" scripts/build_cpu.sh .work/build_cpu_nofma_v14   # yardstick build
+scripts/build_cpu_omp.sh .work/build_omp_v14                       # threaded
+scripts/build_gpu.sh .work/build_gpu_v14                           # A100 or A40; CUDA_HOME from the nvcc on PATH
+MPI=1 scripts/build_cpu.sh .work/build_cpu_mpi_v14                 # several ranks, processors
+MPI=1 scripts/build_gpu.sh .work/build_gpu_mpi_v14                 # several cards
+ldd .work/build_gpu_mpi_v14/src/athena | grep gtl                  # expect libmpi_gtl_cuda.so
+ARGS_ONLY=1 MPI=1 scripts/build_gpu.sh .work/build_gpu_mpi_v14     # prints what cmake would be given, builds nothing
+# H200 (on an H200 node): HOST_ARCH=SPR GPU_ARCH=HOPPER90 scripts/build_gpu.sh .work/build_gpu_h200_v14
 
-# --- first card job (20 cycles of a vacuum puncture), then a chain
+# --- first card job (20 cycles of a vacuum puncture), a run list, a chain, a processor job
 export PARTITION=gpuA100x4 CPUS=16 SLURM_EXTRA="--account=<alloc>-delta-gpu --mem=60g"
-BATCH=1 TIME=00:20:00 ATHENA_EXE=.work/build_gpu_v13/src/athena \
+export CPU_PARTITION=cpu CPU_SLURM_EXTRA="--account=<alloc>-delta-cpu --mem=32g"
+BATCH=1 TIME=00:20:00 ATHENA_EXE=.work/build_gpu_v14/src/athena \
   scripts/gpu_run.sh scratch/orch/first_card problems/tests/z4c_bench.athinput time/nlim=20
-SLURM_TIME=47:45:00 ATHENA_WALL=47:15:00 KEEP_RST=3 ATHENA_EXE=.work/build_gpu_v13/src/athena \
+TIME=47:45:00 ATHENA_EXE=.work/build_gpu_v14/src/athena scripts/gpu_batch.sh <listfile>
+SLURM_TIME=47:45:00 ATHENA_WALL=47:15:00 KEEP_RST=3 ATHENA_EXE=.work/build_gpu_v14/src/athena \
   scripts/submit_chain.sh <rundir> <deck with a restart output block>
 scripts/submit_chain.sh --status <rundir>
+CPU_LAUNCH=srun THREADS=16 TIME=01:00:00 ATHENA_EXE=.work/build_omp_v14/src/athena \
+  scripts/cpu_run.sh <rundir> <deck>
 
-# --- several cards of one node (no mpirun on Delta)
-sbatch -A <alloc>-delta-gpu -p gpuA100x4 -N 1 --ntasks=4 --gpus-per-task=1 --cpus-per-task=16 \
-  --mem=240g -t 00:30:00 --wrap 'export MPICH_GPU_SUPPORT_ENABLED=1; \
-  srun --gpu-bind=verbose,per_task:1 .work/build_gpu_mpi_v13/src/athena -i problems/tests/z4c_bench.athinput -d scratch/orch/mpi4 time/nlim=20'
+# --- four cards of one node (no mpirun on Delta: the script takes srun)
+BATCH=1 GPUS_PER_RANK=1 NP=4 TIME=00:30:00 SLURM_EXTRA="--account=<alloc>-delta-gpu --mem=240g -N 1" \
+  SRUN_EXTRA="--gpu-bind=verbose,per_task:1" ATHENA_EXE=.work/build_gpu_mpi_v14/src/athena \
+  scripts/mpi_run.sh scratch/orch/mpi4 problems/tests/z4c_bench.athinput time/nlim=20
 ```
 
-Likely first failures and where to look: (a) CMake does not find MPI under `nvcc_wrapper`:
-add `-DMPI_CXX_COMPILER=$(command -v mpicxx)`, and if the card-aware library is not linked,
-`-DCMAKE_EXE_LINKER_FLAGS="$PE_MPICH_GTL_DIR_nvidia80 $PE_MPICH_GTL_LIBS_nvidia80"`; (b)
-gcc 13 refuses something gcc 11 accepted: the change goes to core as a patch of
-`athenak/src/` (only core changes it), with the byte regression on `anta` after it; (c)
-`--gres=gpu:1`, which our scripts pass, is refused: Delta's examples use
-`--gpus-per-node=1`; (d) `scripts/_build.sh` says "no nvcc in CUDA_HOME": the module's
-layout differs, set `CUDA_HOME` by hand.
+The same lines, each with its reason and marked [TO VERIFY ON DELTA], are in
+`scripts/README.md`, section "Other machines". Likely first failures and where to look: (a)
+CMake does not find MPI under `nvcc_wrapper`: add `CMAKE_EXTRA="-DMPI_CXX_COMPILER=$(command
+-v mpicxx)"`; `MPI=1` already adds the card-aware library's linker flags when the variables
+`PE_MPICH_GTL_DIR_nvidia80` and `PE_MPICH_GTL_LIBS_nvidia80` exist; (b) gcc 13 refuses
+something gcc 11 accepted: the change goes to core as a patch of `athenak/src/` (only core
+changes it), with the byte regression on `anta` after it; (c) `--gres=gpu:1`, the scripts'
+default, is refused: `export GPU_REQUEST=--gpus-per-node=1`; (d) `scripts/_build.sh` says "no
+nvcc": the module's layout differs, set `CUDA_HOME` by hand; (e) a processor run with MPI
+stops at start-up: `MPICH_GPU_SUPPORT_ENABLED` must be 0 for an executable without the
+card-aware library (`scripts/mpi_run.sh` sets it per run; do not export it globally).
 
 ## 6. Tests of the port (decision 0087; fixed before any run on Delta)
 
@@ -175,10 +183,10 @@ A byte-identical output across the two machines is NOT required anywhere.
 | D2 | Determinism | `python3 tracks/core/analysis/release/regress_v04.py --base E --new E --out DIR --cores N` with the same serial executable E twice | 75 of 75 items identical |
 | D3 | Against `anta` (not blocking) | the same script's set-ups against reference outputs brought from `anta`; yardstick Y = Delta's default build against Delta's `-ffp-contract=off` build | recorded per item; holds where D <= 10 Y or below 1e-13 relative (decisions 0083 item 5, 0086 item 2). The reference set of `anta` exists (run core-20261204-130354-7ffe92b): copy `scratch/core/delta_ref/core-20261204-130354-7ffe92b/default/` and `inputs/` (3.8 GB) from `anta`, check them against `tracks/core/analysis/delta_ref/SHA256SUMS.reference`, then `delta_ref.py run` and `compare` as `tracks/core/analysis/delta_ref/README.md` says (on `main` after the merge of `core-v0.14`) |
 | D4 | Exact solutions | `python/tests/`, `tracks/core/analysis/release/quick_v07.py`, `docs/TESTLOG.md` (Kerr geodesics to the published digits, linear waves, Oppenheimer-Snyder) | each test's own criterion, unchanged |
-| D5 | Python twins | the twin part of `tracks/core/analysis/release_v13/cand_tests.sh` (C++ against `python/nrpic/` references: second-order kick, table potential, second draw, random numbers) | as on `anta`: they are independent of the machine |
+| D5 | Python twins | the twin part of `tracks/core/analysis/release_v14/cand_tests.sh` (C++ against `python/nrpic/` references: second-order kick, table potential, second draw, random numbers) | as on `anta`: they are independent of the machine |
 | D6 | Restart | (a) a periodic deck cut and continued with `-r` against the uninterrupted run, on Delta; (b) one restart file of `anta` continued on Delta against its continuation on `anta` | (a) identical bytes; (b) recorded, judged as D3 |
-| D7 | MPI on processors | `tracks/core/analysis/release/mpi_smoke_v08.py`; after `core-v0.14` the rank tests of `sf_mpi.md` | one rank equals the serial build; two ranks equal one rank (0.0); 2, 4, 8 ranks byte-identical with `box_sums = ordered` |
-| D8 | Card against processor | the five card lists of `core-v0.13` (`tracks/core/analysis/{kick_order2,kick_family,tracks_acf,defects,noise_draws}/card.list`) judged by their scripts against processor twins made on Delta, with both yardsticks made on Delta first (`release_v13/judge_yardstick.sh`, `yardsticks.py`) | every clause as written, or D <= 10 Y by the standing rule; a failed clause is reported as failed |
+| D7 | MPI on processors | `tracks/core/analysis/release/mpi_smoke_v08.py`; the rank tests of `tracks/core/analysis/release_v14/rank_tests.sh` (`coord/INTERFACES/sf_mpi.md`; they call mpirun: section 8 item 4) | one rank equals the serial build; two ranks equal one rank (0.0); 2, 4, 8 ranks byte-identical with `box_sums = ordered` |
+| D8 | Card against processor | the card list of `core-v0.14` (under `tracks/core/analysis/sf_mpi/`) and the five card lists of `core-v0.13` (`tracks/core/analysis/{kick_order2,kick_family,tracks_acf,defects,noise_draws}/card.list`) judged by their scripts against processor twins made on Delta, with both yardsticks made on Delta first (`release_v13/judge_yardstick.sh`, `yardsticks.py`) | every clause as written, or D <= 10 Y by the standing rule; a failed clause is reported as failed |
 | D9 | Several cards (first time in this program beyond two cards) | (a) `z4c_bench` on 1, 2, 4 cards of one node; (b) `ldd \| grep gtl`; (c) `problems/tests/mpi_two_card_triple.athinput` and `mpi_cluster.athinput` on two cards; (d) after `core-v0.14`: a 64^3 stochastic deck on 1, 2, 4 cards | (a), (c), (d): fields agree within the yardstick of D8; no run on more than one node before one node holds |
 | D10 | Measurements (no criterion) | seconds per cycle and peak card memory of Track E's G3 deck at 128^3 and 256^3 on A100, A40, H200; the largest box per card; Z4c weak scaling on 1, 2, 4, 8 cards | compared with `anta`: 0.08 and 0.6 to 0.72 card-hours per member |
 
@@ -197,29 +205,39 @@ Delta's numbers. "Fits" means one A100 of 40 GB.
 | 1 | Port tests D1 to D10 | about 20 card-hours | A100, one H200 job | this file |
 | 2 | P1, the size of the second-order ambiguity: 128^3, 192 members; 256^3, 32 members. Run lists, decks, predictions: `tracks/E-stoch-inf/future/delta/PLAN.md` (branch `track/E-stoch-inf`) | 26 card-hours, 0.26 TB; at most 22 GiB on the card | A100 (fits) | D8 for the lists `kick_order2`, `kick_family`, `noise_draws`; the owed second-agent checks before a note quotes it |
 | 3 | P4, tails: 10080 boxes at 128^3 as run lists (same file) | 354 card-hours, 1.69 TB; 3.3 GiB on the card | A100 or A40, preempt partitions (fits) | as step 2 |
-| 4 | Track A: the spherical member at 8, 27 and 64 particles per root cell, one 48-hour job (`tracks/A-emd-pbh/periodic_threshold/lists/delta_spherical_ppc.list`, branch `track/A-emd-pbh`; approved, decision 0088 item 5). Tracks C (collapse time against particles per cell) and D (mesh and particle legs) by their `stage/G3/OPEN.md` | A: 12 to 40 card-hours, 10 to 14 GB on the card | A100 (fits) | D8 for the list `tracks_acf`; each lead's prediction and entry |
-| 5 | Runs for ONE card that exceed 40 GB: Track B's 256^3 member at 8 particles per cell (39.6 GiB), core's Oppenheimer-Snyder series (55.8 GB), Track F's pair and passage decks (57 to 119 GiB), scalar-field boxes from 320^3 to about 500^3 | - | H200 (factor 3.0); an A40 for B's 256^3 | D8 on an H200 build |
+| 4 | Track A: the spherical member at 8, 27 and 64 particles per root cell, one 48-hour job (`tracks/A-emd-pbh/periodic_threshold/lists/delta_spherical_ppc.list`, branch `track/A-emd-pbh`; approved, decision 0088 item 5). Track C: the collapse time against particles per cell, one 48-hour job (`tracks/C-sidm/longruns/lists/delta_ppc.list`, branch `track/C-sidm`; decision 0090 item 9). Track D: by its `stage/G3/OPEN.md` | A: 12 to 40 card-hours, 10 to 14 GB on the card; C: 13 to 17 GiB on the card | A100 (fits) | D8 for the list `tracks_acf`; each lead's prediction and entry |
+| 5 | Runs for ONE card that exceed 40 GB: Track B's 256^3 members at 8 particles per cell (39.6 GiB; `tracks/B-emd-gw/DELTA_RUNS.md`), core's Oppenheimer-Snyder series (55.8 GB), Track D's M/12 members (72 to 74 GB), Track F's pair and passage decks (57 to 119 GiB), scalar-field boxes from 320^3 to about 500^3. Track D's M/16 member (about 142 GB, estimated) fits no single card | - | H200 (factor 3.0); an A40 for B's 256^3 | D8 on an H200 build |
 | 6 | Runs on several cards: 512^3 stochastic boxes (143 GiB: four A100 by the fit, 36.9 of 39.6 GiB a card, untested and tight; or two H200); Track F's finest pair mesh on four A100 at about 30 GiB each (its decks use none of the eleven options that stop on several ranks) | - | A100x4 node or H200 | D9; `core-v0.14` for the stochastic module |
-| 7 | P2 (back-reaction, 512^3, 32 members) and P3 (induced waves like for like, 512^3, 16 members); a 1024^3 set (1140 GiB by the fit: more than one H200 node holds, two H200 nodes or about 32 A100) | about 500 card-hours and more [ESTIMATE, to be re-made from D10] | several cards | source item S2 (vacuum slice with the constraints), `core-v0.14`, D9 |
+| 7 | P2 (back-reaction) and P3 (induced waves) at 512^3; a 1024^3 set (1140 GiB by the fit: more than one H200 node holds) | about 500 card-hours and more [ESTIMATE, to be re-made from D10] | several cards | decision 0090: the band of every member ends at 3/8 of the Nyquist wave number (|n| <= 96 at 512 cells); two draws per pair; the constraint-solved slice (`<problem> slice_constraints = solved`, branch `core/vacuum-slice`: card check, Track E's independent check and a release pending); the slice solve on several ranks (source item S6, not written); what the lattice papers do with the zero-point energy read first; D9 |
 
 Not possible on any machine today: reheating and the radiation era (plan section 3,
 limit 3); the consistent kicks, noise level 2 and refined meshes on several ranks. So the
 512^3 members of P1 that use `noise_kick_consistent` cannot run anywhere yet: that option
 needs one rank, and 512^3 needs several cards (source item S6, decision 0088 item 3).
 
+A limit of resolution found on 2026-12-05 (decision 0090 items 1 and 2), which holds on
+every machine: modes above about 3/8 of the Nyquist wave number are not resolved by the
+evolution. With a band to 3/4 of Nyquist the momentum constraint is violated by about 0.2
+of its terms at first order, whatever the initial slice; at 3/8 by 8e-3, at 3/16 by 2e-4
+(runs core-20261205-161446-db7e198, core-20261205-163438-06d3631). A box that must hold
+the published band of 0.22 to 45 reference wave numbers therefore needs about 1100 cells
+per side, not 512; at 512 cells our band is 0.22 to about 21, which contains the peaks.
+
 ## 8. What must change in the repository for Delta (known, by file)
 
-1. `harness/env/machines/delta.sh`: five placeholders (section 5). `harness/env/machines/ALIASES`
+1. `harness/env/machines/delta.sh`: its placeholders (section 5). `harness/env/machines/ALIASES`
    maps Delta's node names to it [TO VERIFY the names]. Both are new and tested only on
    `anta` (the alias with ten names; harness tests 15 of 15 and 162 of 162).
-2. `scripts/gpu_batch.sh` passes no `SLURM_EXTRA` and a fixed `-c 1`: account and memory
-   reach it only through `SBATCH_ACCOUNT` and `SBATCH_MEM_PER_NODE`. `scripts/submit_chain.sh`
-   removes every `SBATCH_*` before it submits: it takes them from `SLURM_EXTRA`. Core
-   unifies this with its fake-Slurm tests (`scripts/tests/`).
-3. `scripts/_build.sh` defaults: `CUDA_HOME=/usr/local/cuda-12.6`, `HOST_ARCH=ICX`,
-   `-DKokkos_ARCH_AMPERE80=ON`; all overridable from the environment, as section 5 does.
-4. MPI on cards: `tracks/core/interfaces/mpi.md` section 7 and `tracks/core/analysis/mpi/`
-   use `mpirun` and `gpu_bind.sh`; Delta has `srun` only.
+2. DONE on `main` (decision 0088 item 7; tested with a fake Slurm): every card script takes
+   `SLURM_EXTRA`, `CPUS` and `GPU_REQUEST`; a chain keeps them in `chain/config.sh`.
+3. DONE on `main` (tested with a fake cmake): `scripts/_build.sh` finds `CUDA_HOME` from the
+   `nvcc` on the path, takes `GPU_ARCH` and `MPI=1`; the defaults are still those of `anta`
+   (`HOST_ARCH=ICX`, `AMPERE80`), so `HOST_ARCH=ZEN3` must be set on Delta.
+4. DONE on `main` for the launcher (`scripts/mpi_run.sh`, tested here with mpirun on two
+   processor ranks; never run under srun). The rank tests' drivers start their ranks through
+   it since 2026-12-05 (`tracks/core/analysis/sf_mpi/t_mpi.py`, `athena_gpu_ranks.sh` there;
+   run core-20261205-162335-31eaf21): for D9(d) use that tracked wrapper with `SFMPI_EXE`
+   set, not the copy beside the published executables.
 5. `harness/bin/nrpic-queue` prints start and stop lines with the path `/data/haiyangw/nrpic`
    (lines 39 to 42, 136, 188 to 191): on Delta use the clone's path; the queue itself finds
    the repository through git.
