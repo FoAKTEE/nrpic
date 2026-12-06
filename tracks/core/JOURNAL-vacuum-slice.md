@@ -320,7 +320,7 @@ yardsticks made before the card, step realisations and the contraction-off build
 item 2 only where the design shows a changed order of a sum is the only difference, which
 is not the case between card and processor). Anything else that fails stays failed.
 
-## Entry 8 (06:02): the lockstep background against the shift of K_0, prediction before the reading
+## Entry 8 (05:57): the lockstep background against the shift of K_0, prediction before the reading
 
 Item (ii) of the task: the size of the inconsistency that the lockstep background does
 not follow the shift of K_0. Measured so far (batch 77): the shift itself, -3.766e-7 at
