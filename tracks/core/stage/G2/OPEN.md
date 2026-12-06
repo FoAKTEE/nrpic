@@ -8,6 +8,11 @@ release core-v0.5, the release core-v0.4, and the list written after the wave-1
 integration (2026-11-15, below, with its numbering kept; items that a release changes
 are named in the section of that release).
 
+## Release core-v0.14 and the port to Delta (2026-12-05, batch 77, session core-lead-77): two lines
+
+- **Closed by core-v0.14** (`RELEASE-v0.14.md`): the "several MPI ranks" left open by core-v0.11 to v0.13 for the scalar field and its stochastic sources (slice, kicks at noise levels 0 and 1, tensors, two draws, two fields, dumps, restarts N to M), byte-identical over 1, 2, 4, 8 ranks with `box_sums = ordered` (core-20261204-121624-19135a5; card check q0176 held as written); one rank keeps the bytes of v0.13 (75 of 75, core-20261204-115541-61a0cc9), so no ladder verdict and no CHECKLIST line changes (still FAIL: C1, C2, C6, C7); its rank tools start their ranks through `scripts/mpi_run.sh` from batch 77, with the release's bytes (run core-20261205-162335-31eaf21).
+- **Left untested by the port to Delta** (nothing has run there): the five [TO VERIFY ON DELTA] marks of `interfaces/run_scripts.md` (section 1: two; sections 2, 3 and 4: one each; section 8 repeats that they stand), the fifteen marks of `scripts/README.md`, "Other machines" (fourteen table rows and one sentence), the srun forms of `analysis/sf_mpi/t_mpi.py` and `athena_gpu_ranks.sh` (batch 77), and the port tests D1 to D10 of `HANDOFF-DELTA.md` section 6, D7 and D9(d) among them.
+
 ## State after release core-v0.12 (2026-12-02, batch 60, session core-lead-60): C2 explained and re-entered; what rows 3 and 4 and C6 still cost
 
 **Is G2 met? No.** `CHECKLIST.md` unchanged: 14 PASS, 4 FAIL (C1, C2, C6, C7). No release since

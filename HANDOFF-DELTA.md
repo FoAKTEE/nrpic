@@ -205,15 +205,23 @@ Delta's numbers. "Fits" means one A100 of 40 GB.
 | 1 | Port tests D1 to D10 | about 20 card-hours | A100, one H200 job | this file |
 | 2 | P1, the size of the second-order ambiguity: 128^3, 192 members; 256^3, 32 members. Run lists, decks, predictions: `tracks/E-stoch-inf/future/delta/PLAN.md` (branch `track/E-stoch-inf`) | 26 card-hours, 0.26 TB; at most 22 GiB on the card | A100 (fits) | D8 for the lists `kick_order2`, `kick_family`, `noise_draws`; the owed second-agent checks before a note quotes it |
 | 3 | P4, tails: 10080 boxes at 128^3 as run lists (same file) | 354 card-hours, 1.69 TB; 3.3 GiB on the card | A100 or A40, preempt partitions (fits) | as step 2 |
-| 4 | Track A: the spherical member at 8, 27 and 64 particles per root cell, one 48-hour job (`tracks/A-emd-pbh/periodic_threshold/lists/delta_spherical_ppc.list`, branch `track/A-emd-pbh`; approved, decision 0088 item 5). Tracks C (collapse time against particles per cell) and D (mesh and particle legs) by their `stage/G3/OPEN.md` | A: 12 to 40 card-hours, 10 to 14 GB on the card | A100 (fits) | D8 for the list `tracks_acf`; each lead's prediction and entry |
-| 5 | Runs for ONE card that exceed 40 GB: Track B's 256^3 member at 8 particles per cell (39.6 GiB), core's Oppenheimer-Snyder series (55.8 GB), Track F's pair and passage decks (57 to 119 GiB), scalar-field boxes from 320^3 to about 500^3 | - | H200 (factor 3.0); an A40 for B's 256^3 | D8 on an H200 build |
+| 4 | Track A: the spherical member at 8, 27 and 64 particles per root cell, one 48-hour job (`tracks/A-emd-pbh/periodic_threshold/lists/delta_spherical_ppc.list`, branch `track/A-emd-pbh`; approved, decision 0088 item 5). Track C: the collapse time against particles per cell, one 48-hour job (`tracks/C-sidm/longruns/lists/delta_ppc.list`, branch `track/C-sidm`; decision 0090 item 9). Track D: by its `stage/G3/OPEN.md` | A: 12 to 40 card-hours, 10 to 14 GB on the card; C: 13 to 17 GiB on the card | A100 (fits) | D8 for the list `tracks_acf`; each lead's prediction and entry |
+| 5 | Runs for ONE card that exceed 40 GB: Track B's 256^3 members at 8 particles per cell (39.6 GiB; `tracks/B-emd-gw/DELTA_RUNS.md`), core's Oppenheimer-Snyder series (55.8 GB), Track D's M/12 members (72 to 74 GB), Track F's pair and passage decks (57 to 119 GiB), scalar-field boxes from 320^3 to about 500^3. Track D's M/16 member (about 142 GB, estimated) fits no single card | - | H200 (factor 3.0); an A40 for B's 256^3 | D8 on an H200 build |
 | 6 | Runs on several cards: 512^3 stochastic boxes (143 GiB: four A100 by the fit, 36.9 of 39.6 GiB a card, untested and tight; or two H200); Track F's finest pair mesh on four A100 at about 30 GiB each (its decks use none of the eleven options that stop on several ranks) | - | A100x4 node or H200 | D9; `core-v0.14` for the stochastic module |
-| 7 | P2 (back-reaction, 512^3, 32 members) and P3 (induced waves like for like, 512^3, 16 members); a 1024^3 set (1140 GiB by the fit: more than one H200 node holds, two H200 nodes or about 32 A100) | about 500 card-hours and more [ESTIMATE, to be re-made from D10] | several cards | source item S2 (vacuum slice with the constraints), `core-v0.14`, D9 |
+| 7 | P2 (back-reaction) and P3 (induced waves) at 512^3; a 1024^3 set (1140 GiB by the fit: more than one H200 node holds) | about 500 card-hours and more [ESTIMATE, to be re-made from D10] | several cards | decision 0090: the band of every member ends at 3/8 of the Nyquist wave number (|n| <= 96 at 512 cells); two draws per pair; the constraint-solved slice (`<problem> slice_constraints = solved`, branch `core/vacuum-slice`: card check, Track E's independent check and a release pending); the slice solve on several ranks (source item S6, not written); what the lattice papers do with the zero-point energy read first; D9 |
 
 Not possible on any machine today: reheating and the radiation era (plan section 3,
 limit 3); the consistent kicks, noise level 2 and refined meshes on several ranks. So the
 512^3 members of P1 that use `noise_kick_consistent` cannot run anywhere yet: that option
 needs one rank, and 512^3 needs several cards (source item S6, decision 0088 item 3).
+
+A limit of resolution found on 2026-12-05 (decision 0090 items 1 and 2), which holds on
+every machine: modes above about 3/8 of the Nyquist wave number are not resolved by the
+evolution. With a band to 3/4 of Nyquist the momentum constraint is violated by about 0.2
+of its terms at first order, whatever the initial slice; at 3/8 by 8e-3, at 3/16 by 2e-4
+(runs core-20261205-161446-db7e198, core-20261205-163438-06d3631). A box that must hold
+the published band of 0.22 to 45 reference wave numbers therefore needs about 1100 cells
+per side, not 512; at 512 cells our band is 0.22 to about 21, which contains the peaks.
 
 ## 8. What must change in the repository for Delta (known, by file)
 
@@ -226,9 +234,10 @@ needs one rank, and 512^3 needs several cards (source item S6, decision 0088 ite
    `nvcc` on the path, takes `GPU_ARCH` and `MPI=1`; the defaults are still those of `anta`
    (`HOST_ARCH=ICX`, `AMPERE80`), so `HOST_ARCH=ZEN3` must be set on Delta.
 4. DONE on `main` for the launcher (`scripts/mpi_run.sh`, tested here with mpirun on two
-   processor ranks; never run under srun). Still calling mpirun by its path:
-   `tracks/core/analysis/sf_mpi/t_mpi.py` and `athena_gpu_ranks.sh` of the published
-   executables (the rank tests of D7 and D9(d) need them changed or run through `mpi_run.sh`).
+   processor ranks; never run under srun). The rank tests' drivers start their ranks through
+   it since 2026-12-05 (`tracks/core/analysis/sf_mpi/t_mpi.py`, `athena_gpu_ranks.sh` there;
+   run core-20261205-162335-31eaf21): for D9(d) use that tracked wrapper with `SFMPI_EXE`
+   set, not the copy beside the published executables.
 5. `harness/bin/nrpic-queue` prints start and stop lines with the path `/data/haiyangw/nrpic`
    (lines 39 to 42, 136, 188 to 191): on Delta use the clone's path; the queue itself finds
    the repository through git.

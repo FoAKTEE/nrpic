@@ -4076,3 +4076,61 @@ Runs still going: none. Nothing is in the queue for this owner.
 - To the orchestrator: decision 0088 item 6's 'recomputed by E-20261204-120607-ee229ba' covers only (c) and (d), taken from the lead's own outputs. This check (runs E-20261204-134902-94ecb55 and E-20261204-135530-3566e60) is the independent recomputation from the dumps.
 - For whoever plans E's next card time: a second amplitude at 256^3 (s = 1/2, both signs) would settle the order of U1.
 
+
+
+## Batch 77 (2026-12-05), E-stoch-inf:lead
+
+**paused**: False
+
+**summary**: Lead of E-stoch-inf, batch 77 (2026-12-05, 16:03 to about 16:25 UTC). Did decision 0089 item 3. Pushed to track/E-stoch-inf at ae3b5edd0.
+
+Established:
+- The four wordings from future/round1/check256/CHECK.md are now in the records.
+  - Journal: round1/JOURNAL.md entry 10 replaces entry 8's sentences; entry 8 is left as written.
+  - STATUS.md and the round1 README carry them too. stage/DRAWS.md does not quote the pair, so it is unchanged.
+  - The note: seven ledger rows were added first, quoting CHECK.md lines 42, 43, 44, 47, 62, 73 (R28, E-20261205-161212-cd3ea0a, 252 rows as predicted). Then the "queued" sentence on page 21 was replaced and reading (i) changed to "moves out from |n| = 11.4 to 23.5". Compiled with E-20261205-161535-926b947: 45 pages, 0 undefined references. I read page 21 and the text is in place.
+- U1 prediction, written and committed before the entries (round1 entry 9, commit ef2ab3d47):
+  - Expected: first order, so the odd power at half amplitude over the odd power at full amplitude, R_O, has its median in [0.20, 0.30]. Third order would give 1/64.
+  - Decision 0089's "second order as the fourth power" cannot appear in the odd part of an exact sign pair; if a ratio of 1/16 shows up, it means the sign symmetry is broken. It is carried as candidate (iii).
+  - Controls K1 to K3 are written with their bands. The basis is run E-20261205-160933-194e5ab: signed cosine median 0.99999; the fourth-order share of the 128^3 first-order part is at most 0.65.
+- check256 reviewed from its artefacts (stage/REVIEW-wave3.md part X):
+  - Its reader, rerun (E-20261205-161620-ef3e059), gives every number bit for bit: 910 rows with 0 difference (comparison E-20261205-162019-1649c24).
+  - On one member (USR256P, the s = +1 run) its reader equals read_dump to 0.0 (E-20261205-162036-d5da15b). I looked at all the figures.
+  - Not confirmed as written: CHECK.md line 62's cosine range "+0.96 to +1.00" fails for six body class-shells at |n|^2 >= 432 (0.56 to 0.93). Nothing in the predictions or the note depends on that range.
+- Records: RISKS R69 (U1) is new; DISK.md updated; inbox 1 to 4 acknowledged; one info post to orch.
+
+Failed:
+- Two of my registered comparison runs failed on script errors: E-20261205-161959-a333c93 and E-20261205-162008-930ba55. No prediction failed.
+- I wrote four clock times from estimates and have corrected them to the commit times.
+
+Gates: G0, G1, G2, G2T and G3 are signed. G4 has not started, so no gate package is complete for review.
+
+Cards: 0 card-hours used. Two entries made, about 1.07 card-hours expected.
+
+Next:
+1. When q0179 and q0180 end, close them, write a four-member reader, test it on planted fields, then read U1 against entry 9.
+2. Core's four-rank check with box_sums = ordered.
+3. On Delta, run P1 and P4 after the port tests.
+
+Pending runs: q0179 (job 6252) and q0180 (job 6253) were waiting in Slurm at 16:21 UTC; outputs will land in scratch/E-stoch-inf/E-20261205-161035-ef2ab3d and E-20261205-161037-c720b39.
+
+**gates_complete**
+
+**failed**
+- Registered run E-20261205-161959-a333c93 (comparison script: a keyword that is not an identifier) failed; fixed
+- Registered run E-20261205-162008-930ba55 (comparison script: nrpic not on the path) failed; fixed and rerun as E-20261205-162019-1649c24
+- CHECK.md line 62's cosine range '+0.96 to +1.00' is not confirmed for six body class-shells at |n|^2 >= 432 (0.56-0.93): a statement of the helper's check, not a prediction of this session
+- Four clock times were first written from estimates (repro/note entries 47-48, round1 entry 10, REVIEW part X header); corrected to their commit times
+
+**next**
+- When q0179/q0180 end: close them, write the four-member reader with a planted-field test first, read U1 against round1 entry 9 as written; if first order, post to core (linear TT on axis/body vectors outside the static stencil symbol; a 32^3 axis-vector sign pair on processors would locate it)
+- Core's requested independent four-rank vs one-rank byte check of a G3 deck with box_sums = ordered on v0.14 (processors, prediction first)
+- On Delta after the port tests: future/delta/PLAN.md section 6 (P1-128, P1-256, P4); meanwhile the 24 extra draws seeds and the slice question
+
+**requests_to_orch**
+- None blocking. Info posted (tracks/E-stoch-inf/outbox/20261205T162345Z__to-orch__b77-0089-item3-done.md): decision 0089 item 3 done. The 'second order as the fourth power' wording is read as a broken-sign-symmetry candidate, because the odd part of an exact sign pair holds only odd orders.
+
+**runs_pending**
+- q0179 E-f1-half256p, job 6252, run E-20261205-161035-ef2ab3d (s=+0.5, v0.12 card build): pending (Priority) at 16:21 UTC; output scratch/E-stoch-inf/E-20261205-161035-ef2ab3d/USR256HP; read by round1 entry 9
+- q0180 E-f1-half256m, job 6253, run E-20261205-161037-c720b39 (s=-0.5): pending (Priority) at 16:21 UTC; output scratch/E-stoch-inf/E-20261205-161037-c720b39/USR256HM; read by round1 entry 9
+
