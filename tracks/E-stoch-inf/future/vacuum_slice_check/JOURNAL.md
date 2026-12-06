@@ -185,3 +185,84 @@ at 32 cells, ~21 at 64). Predictions for my own off/solved runs: <K_s> - <K_o> e
 pair-realisation value within 1e-3 relative for pair draws, and lies within 3 per cent of the
 expectation for independent draws (a different realisation). I had seen core's two numbers
 before writing this (entry 1); the formula and the code that produced these are mine.
+
+## Entry 3, 2026-12-06 15:00 UTC: outcomes of check 2, 3a, 3b, 3c (still before reading core's tests)
+
+**Correction to entry 2.** `predict_k0.py` had the second-difference symbol twice too large
+(q^2 h^2 = 49/18 - 3 cos + 0.3 cos 2 - cos 3/45, I had multiplied by 2). It enters Psi and
+<R_2> only. Rerun E-20261206-144941-06deacb (supersedes E-20261206-144520-d919d9c):
+32 cells expectation -3.80792e-7, pair realisation -3.765922e-7; 64 cells -6.00689e-6 and
+-6.012510e-6; ratios 15.775 and 15.966. <R_2> = -1.49e-10 against (2/3)<dK^2> = +8.3e-11
+and -16 pi <E_2> = -1.506e-6 (32 cells). The prediction table of entry 2 changes in the
+fifth digit only.
+
+**Check 2 (runs E-20261206-144314-d1e7135 = core_vacuum-slice athena_cpu, 8 one-cycle
+runs; E-20261206-144642-909676b = my reading; figure `fig/fig_check2_solve.png`, looked at).**
+
+| quantity | 32 pair | 32 indep. | 64 pair | 64 indep. |
+|---|---|---|---|---|
+| phi, Pi, gt_ij off vs solved | bit-identical | bit-identical | bit-identical | bit-identical |
+| K_s - K_o | -3.765922e-7, spread 0 | -3.805102e-7, 0 | -6.012504e-6, 0 | -6.016113e-6, 0 |
+| <chi> off; solved | 1; 1 | 1; 1 | 1; 1 | 1; 1 |
+| rms (chi_s - chi_o); rms At_s | 1.76e-8; 9.2e-8 | 1.23e-8; 7.8e-8 | 1.07e-7; 7.5e-7 | 8.0e-8; 6.4e-7 |
+| my rms H off -> solved (terms 12) | 2.116e-6 -> 1.36e-13 | 1.997e-6 -> 1.34e-13 | 3.376e-5 -> 5.43e-13 | 3.160e-5 -> 5.43e-13 |
+| max |my H - code's H|, |my M - code's M| | 3.3e-13, 1.1e-14 | 3.4e-13, 1.1e-14 | 1.4e-12, 2.3e-14 | 1.3e-12, 2.3e-14 |
+| M solved: rest after mean and 7 corners (per comp.) | 3e-15 | 2e-15 | <= 5e-15 | 5e-15 |
+| M box mean x (off; solved) | -3.708471e-7; -3.708471e-7 | 4.96e-10; same | -6.05193e-6; same | -2.31e-8; same |
+| M corners max (off = solved) | 4.9e-9 | 4.7e-9 | 3.6e-8 | 2.8e-8 |
+| |M_solved| / rms M_off | 0.406 | 0.0109 | 0.411 | 0.0044 |
+| of which box mean | 0.406 | 0.0051 | 0.411 | 0.0020 |
+
+- C2a/C2b HELD: my evaluation agrees with the code's dumped H to 3e-13 (32) and 1.4e-12 (64)
+  absolute against terms of 12, and with M to 2e-14: my operator choice is the code's, and
+  the code's diagnostic is the textbook constraint with these stencils.
+- C2c HELD: solved rms H 1.3e-13 (32) and 5.4e-13 (64) against 2e-6 and 3.4e-5 before.
+- C2d HELD: after the solve M is the box mean plus the seven Nyquist corners plus rounding
+  (<= 5e-15). The box mean equals the unweighted 8 pi <Pi D_a phi> to 6.5e-8 relative (pair,
+  32: -3.708471134e-7 against -3.708470895e-7) and does not change under the solve beyond
+  that. NEW: with two draws per pair the remainder is mostly the Nyquist corners, not the
+  net momentum: the box mean is 0.51 per cent (32) and 0.20 per cent (64) of today's rms M,
+  the corners the rest of 1.09 and 0.44 per cent.
+- C2e HELD: phi, Pi, gt_ij bit-identical; K_s - K_o exactly one constant (spread 0.0); <chi>
+  kept at 1; chi changes at second order; At_ij appears at second order.
+- Not predicted, noted: evaluated with SPECTRAL derivatives the solved slice is not at
+  rounding (rms H 7.4e-6 at 32, 2.8e-5 at 64), because the first-order slice is built with
+  the stencil symbol q^2 (slice_k2 = stencil): "H at rounding" is a statement about the
+  code's discrete constraint, which is the one the evolution keeps; the continuum constraint
+  carries the truncation error of the first-order slice, the same before and after the solve.
+
+**C3b HELD.** <sqrt(g) M_a> equals -8 pi <sqrt(g) S_a> - (1/2) <sqrt(g) pi^bc D_a g_bc>
+to 2.5e-11 of the geometric part in every member (e.g. 32 pair x: -3.7084710928435e-7 both)
+and the geometric part is 1.1e-4 (32) and 2.7e-5 (64) of the matter part. The identity holds
+far below third order (relative 1e-5 here), so on the mesh it is exact, not only at second
+order [VERIFIED numerically; the discrete reason not derived]. The box mean is unchanged by
+the solve (6.5e-8 relative): no second-order datum moves it, as D3 says.
+
+**C3c HELD.** Measured shift against the mode-file prediction: pair 32 -3.765922e-7 vs
+-3.765922e-7 (2.7e-9 relative); pair 64 -6.012504e-6 vs -6.012510e-6 (9.7e-7, the size of
+the (2/3) dK_0^2 term I dropped, dK_0/(2K_0) = 1.0e-6); independent draws 32 -3.8051e-7 and
+64 -6.0161e-6 vs the expectation -3.8079e-7 and -6.0069e-6 (0.07 and 0.15 per cent). The
+measured shift equals -(3/(4<K>))<H_off> of my own H to 2e-10 (32). Ratio 64/32 15.966
+(pair). The shift is the zero-point energy of the populated modes: 54 per cent kinetic, 46
+per cent gradient energy, curvature and K^2 terms 1e-4 of it.
+
+**C3a: my D2 HELD, core's printed sign refuted (run E-20261206-145001-17d475d, figure
+`fig/fig_check3a_slicing.png`, looked at).** A linear zero-shear slice of the F6 background
+displaced by T: with my rule (delta K + (3 eps1 H^2 + k^2/a^2) T_m, shear -(d_i d_j -
+delta nabla^2/3) T_m) max|H| / (4 H k^2 tau) = 7.1e-5 (32, n = (1,1,0)), 7.2e-5 (64), 1.4e-4
+(64, n = (2,1,1)), the same as the undisplaced slice (second-order remainder); with core's
+sign it is 1.99, 2.00, 2.00 (= 8 H k^2 tau, as predicted). M is kept by both (4.9e-11 and
+2.9e-10, the undisplaced level). R_c = Psi + H delta phi/Pi_b changes by 7e-21 (rounding)
+under either. Consequences: (i) core's delta K rule in section 3 has the wrong sign of the
+k^2/a^2 term (with its own signs of delta phi and Psi); (ii) the uniform-K slicing has the
+denominator 3 eps1 H^2 + k^2/a^2 > 0 and NO pole (core: a pole at k = sqrt(3 eps1) a H =
+0.135, below the lowest box mode 1.61 anyway); (iii) the sign of the shear term is fixed
+(K_ij = -nabla_i n_j ties it to the trace). Nothing in the code uses this rule (core: "not
+implemented"); it is a text defect. Core's size estimate eps1 a H/k of the zero-shear vs
+flat-slicing field difference: measured |Psi|/|A - Psi| per shell 3.2e-3 at the lowest
+shell (estimate 3.8e-3) and 3.6e-4 at the window (estimate 3.1e-4): the estimate holds to
+a factor 1.2.
+
+**Check 1 strict count (rerun E-20261206-145019-e5f47db):** the odd power with n^2 > 64 is
+0.99592 at t = 1.80 (both amplitudes); 0.974 at t = 0 (rounding), 0.988, 0.999, 0.984 at the
+later dumps.
