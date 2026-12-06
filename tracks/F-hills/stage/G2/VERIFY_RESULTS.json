@@ -1,9 +1,9 @@
 {
   "track": "F-hills",
   "gate": "G2",
-  "commit": "de03de42f01b291ddc2271a0461429d6ca4acbfc",
-  "verified_utc": "2026-12-06T14:07:10Z",
-  "export": "/data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-de03de4-20261206T140611Z",
+  "commit": "bc820d35895e168f2128318e0b405daa308a4830",
+  "verified_utc": "2026-12-06T14:09:19Z",
+  "export": "/data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-bc820d3-20261206T140904Z",
   "result": "PASS",
   "checks": [
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of de03de42f01b (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-de03de4-20261206T140611Z/tree",
+      "message": "clean export of bc820d35895e (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-bc820d3-20261206T140904Z/tree",
       "detail": null
     },
     {
@@ -381,12 +381,12 @@
     {
       "check": "checksums",
       "status": "WARN",
-      "message": "5261 output files: 13 hashed again (bytes read, 1.3 MB), 5248 taken from the cache (2819.75 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
+      "message": "5261 output files: 0 hashed again (bytes read, 0.0 MB), 5261 taken from the cache (2819.75 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
       "detail": {
-        "rehashed_files": 13,
-        "rehashed_bytes": 1295810,
-        "cached_files": 5248,
-        "cached_bytes": 2819752466573,
+        "rehashed_files": 0,
+        "rehashed_bytes": 0,
+        "cached_files": 5261,
+        "cached_bytes": 2819753762383,
         "full": false,
         "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
         "notes": []
@@ -395,7 +395,7 @@
     {
       "check": "status",
       "status": "PASS",
-      "message": "STATUS.md has 47 lines",
+      "message": "STATUS.md has 42 lines",
       "detail": null
     },
     {
