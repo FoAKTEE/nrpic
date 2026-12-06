@@ -2,7 +2,7 @@
 
 kb lead batch 78, 2026-12-06 (decision 0090 item 5). Package `tracks/kb/zero_point/`. Every locator below is
 `<arXiv id>v<N>:<file>:L<lines>` in `kb-data/raw/arxiv/<id>/v<N>/src/`, read at those lines in this session;
-the claims of section 4 carry them in the knowledge base (snapshot named in section 8).
+the claims of section 4 carry them in the knowledge base (snapshot kb-20261206-3a8816e).
 
 ## Paragraph for a deck header
 
@@ -152,6 +152,12 @@ six): 2204.11867, 2404.17654, 2209.13616, 2512.15627, 2406.17468, 2112.08388. Th
 
 ## 8. Runs
 
-- Run A (table, figure, ingest of the six): see README.md.
-- Run B (claims): see README.md.
-- Run C (verify-downloads, QA, snapshot, disk): see README.md.
+- Run A, kb-20261206-140425-180e0f3: query table and figure (`results/`, `figures/`); ingest of the six sources
+  (five "ok", the thesis 2209.13616 "review" with score 0.697); vectors clean.
+- Run B, kb-20261206-140836-f42fa61: claims 1047-1069 added and verified, every locator row resolved, other
+  rows unchanged (equal to the dry run).
+- Run C, kb-20261206-140846-4be8630: verify-downloads (exit 1 for the two known problems, gr-qc/9412071 and
+  0809.4904), QA (parse 765 of 794, 96.3 per cent; golden hybrid 28/32 papers, rerank 28/32; claims 1069, locator
+  rows 1500 of 1500 resolved), snapshot **kb-20261206-3a8816e** (db/current), disk reading.
+
+Cite this reading as `tracks/kb/zero_point/ZERO_POINT.md` (kb/main) with snapshot kb-20261206-3a8816e.

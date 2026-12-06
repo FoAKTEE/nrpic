@@ -605,3 +605,23 @@ kb-20261203-223547-3f82ab3 (QA, snapshot kb-20261203-84422b5, disk reading). Ver
 A second reader for NOVELTY.md is owed (decision 0009: a result that matters is checked by a second agent):
 given the query answers, the sources and claims 1032-1046, not the verdicts. Gates: KB-G0 to KB-G3 signed
 (coord/GATES.md); the stage packages are unchanged this session.
+
+## Batch 78 (2026-12-06, kb lead; decision 0090 item 5)
+
+No kb helper package ran since batch 74. None was left unfinished (worktree clean at 13:53Z, last commit
+19b157812 of batch 74), so there was nothing to review from artefacts. The session's own work is the
+literature reading on the zero-point energy (`tracks/kb/zero_point/ZERO_POINT.md`):
+- predictions JOURNAL b78-1, committed d76e5d839 before any query or source line;
+- ten INSPIRE queries and six e-prints fetched, one per call;
+- 22 sources read at source lines;
+- runs kb-20261206-140425-180e0f3 (table, figure, ingest), kb-20261206-140836-f42fa61 (claims 1047-1069) and
+  kb-20261206-140846-4be8630 (QA, snapshot kb-20261206-3a8816e, disk).
+
+Verdict: the published practice is to leave the vacuum energy in the box average. The Friedmann codes put it
+into H on purpose. The NR codes leave it as a second-order constraint violation, and act if at all by a
+restricted band. No counter-term and no printed size were found.
+
+A second reader of ZERO_POINT.md is owed (decision 0009). It should be given the sources, the locators and
+claims 1047-1069, not the verdicts. The second reader of NOVELTY.md (batch 74) is still owed too.
+
+Gates: KB-G0 to KB-G3 are signed (coord/GATES.md); the stage packages are unchanged this session.

@@ -1959,3 +1959,19 @@ Entry b78-3 (2026-12-06T14:12Z): outcomes of run A; ZERO_POINT.md written; run B
   stop at linear order.
 - Claims plan: 23 add+verify pairs. Dry run in scratch/kb/tmp/b78/dry: new ids 1047-1069, every locator row
   resolved, others unchanged. Run B prediction as in b78-2.
+
+Entry b78-4 (2026-12-06T14:20Z): outcomes of runs B and C; close of the reading.
+- B HELD: run kb-20261206-140836-f42fa61 added and verified claims 1047-1069, each with 1/1 locator rows
+  resolved (2/2 for the LATTICEEASY one). after.tsv equals the dry run. others_unchanged true.
+- C HELD: run kb-20261206-140846-4be8630. Parse 765 of 794, 96.3 per cent (bar 95 met). Golden hybrid 28/32
+  papers, 23/32 locations; rerank 28/25. C8 equation sample 38/41 exact. Claims 1069 on 175 papers, locator
+  rows 1500 of 1500 resolved. verify-downloads exit 1 for gr-qc/9412071 and 0809.4904, as predicted. Snapshot
+  kb-20261206-3a8816e, db/current -> it. Disk: kb-data 30525 -> 31666 MB (+1141; db +1043, raw +73, meta +22,
+  build +5); scratch/kb 5011 MB; /data 3.0 T free. Figure fig_qa_claims.png looked at: the E-stoch-inf bar
+  grew by the 23 checked claims; the legend overlap is old and cosmetic.
+- A finding of my own procedure: a wait loop that used `pgrep -f` with the run's purpose string matched its
+  own shell and never ended. I stopped it by its task id. Nothing else was touched.
+- Failed predictions this session: P-ZPQ (z1 hit count; 2102.06378 already in the store), P-ZP2 (band near aH,
+  for the Friedmann codes), P-ZP3 in part (constraints with the fluctuation energy in K), P-ZP1 in part
+  (initial H from the homogeneous field not confirmed; size stated only qualitatively), run A clause I (thesis
+  parse score). No failed run. 0 card-hours. No queue entry, no card job, no local run left going.

@@ -1,46 +1,52 @@
-# STATUS of kb (2026-12-03 22:50 UTC, lead batch 74)
+# STATUS of kb (2026-12-06 ~14:25 UTC, lead batch 78)
 
 ## Gates
 gate: KB-G0, KB-G1, KB-G2, KB-G3 signed (KB-G3 2026-11-24, pass with reservations); service mode.
-No kb gate is open; nothing of this session changes them.
+No kb gate is open. This session changes none of them.
 
 ## Store
-- db/current -> kb-20261203-84422b5 (new this session): 787 papers (788 manifest rows; 0809.4904 has no TeX
-  e-print, its PDF is in raw, not ingested), 1046 claims on 168 papers, 1476 of 1476 locator rows resolved.
-- QA (run kb-20261203-223547-3f82ab3, kb/QA_REPORT.md): parse 760/788 = 96.4 %; golden hybrid 28/32 papers,
-  23/32 locations; rerank 28/25; C8 equation sample 37/41 exact.
+- db/current -> kb-20261206-3a8816e (new this session): 793 papers (794 manifest rows; 0809.4904 has no TeX
+  e-print), 1069 claims on 175 papers, locator rows 1500 of 1500 resolved.
+- QA (run kb-20261206-140846-4be8630): parse 765/794 = 96.3 %; golden hybrid 28/32 papers, 23/32 locations;
+  rerank 28/25; C8 equation sample 38/41 exact.
 
-## This session (tracks/kb/novelty_f1f2/; JOURNAL b74-1..4; decision 0085 item 3(c))
-- Novelty search for findings F1 and F2 outside the corpus, prediction first (b74-1, commit 759d059be).
-- 35 INSPIRE queries (queries.tsv; counts in NOVELTY.md section 3 and results/query_table.tsv; figure
-  figures/fig_queries.png looked at). The citation form refersto:arxiv:<id> was not honoured (25376 hits each).
-- Nine sources fetched one id per call (cap ten): 2008.07497, 1703.00447, 1807.09057, 2605.00476, 1806.10126,
-  2303.17375, 2609.19478, 2006.14597 (e-prints, ingested "ok"), 0809.4904 (e-print failed the gzip check, PDF
-  fetched and read, not ingested). Run kb-20261203-222737-1a856f2.
-- Verdicts (NOVELTY.md):
-  - F1 PARTLY. ALREADY STATED: one-sided travelling waves pick a preferred direction, cured by left+right waves
-    with independent phases (2006.15122v3 main.tex L2753-2758; 2102.01031v2 L1166-1174; 0809.4904 Eqs. 34-35);
-    only the real part of the field-momentum cross spectrum is classical noise, the imaginary part (factor
-    1 - i sigma) is the commutator (2008.07497v3 L814-815, L1903-1905; 1703.00447v4 L414-422; 2303.17375v2
-    L878-879). NOT FOUND: the NR prescription's use of the one-sided form, its box-mean momentum and homogeneous
-    momentum-constraint residual in GR, and the link between the two literatures.
-  - F2 PARTLY (close to ALREADY STATED in general form): Cruces-Kuroda 2605.00476 L534, 2611.15050 L231;
-    Vennin-Starobinsky 1506.04732 L81, L116; Pinol et al. 1806.10126 L100-101; Tomberg 2411.12465 L241; slicing
-    1905.06300 L324-326, 2107.12735 L576-581, thesis 2610.32592 chap_SIGR L185. NOT FOUND: the GR constraint
-    statement (one free function, three choices, TT independent) and the measured skewness sizes.
-- Claims 1032-1046 (run kb-20261203-223537-fdab0df), snapshot + QA + disk reading (run kb-20261203-223547-3f82ab3).
-- Posted to orch and E-stoch-inf (22:41Z, 22:42Z); inbox (decisions 0080-0085, release core-v0.13) acknowledged.
-- DISK.md: kb-data 30.5 GB (+1.1 GB: one snapshot), scratch/kb 5.0 GB, /data 3.7 T free (97 %); nothing deleted.
+## This session (tracks/kb/zero_point/; JOURNAL b78-1..4; decision 0090 item 5)
+- Question: what do lattice simulations of inflation and preheating do with the zero-point energy of the vacuum
+  modes in the expansion rate? Our solved slice shifts K_0 by -3.766e-7 at 32 cells and -6.0125e-6 at 64
+  (core-20261205-165118-6b78e30).
+- Predictions first (b78-1, commit d76e5d839). Ten INSPIRE queries. Six e-prints fetched one per call:
+  2204.11867, 2404.17654, 2209.13616, 2512.15627, 2406.17468, 2112.08388. 22 sources read at source lines.
+- Verdict (ZERO_POINT.md, top paragraph for deck headers):
+  - Every expanding-box lattice code lets the fluctuations into the expansion through box averages.
+  - The inflation codes put the vacuum gradient energy into the initial H on purpose (2506.11797 L222;
+    2102.06378 L640). They do not subtract the UV-divergent energy, since that "would lead to an unphysical
+    spatial curvature" (2209.13616 chapter04 L465).
+  - The NR codes solve the constraints at linear order and leave the second-order energy as a violation.
+  - 2502.06783 says the vacuum energy "might need to be removed" and restricts the band to k <= 4-4.5 aH
+    (L380-381).
+  - Counter-term in the potential: none found. Printed size of the shift: none found.
+  - Our "state the printed shift" ruling is in line with the practice and stricter than it. Where papers act,
+    they use a restricted band, not a counter-term.
+- Claims 1047-1069 (run kb-20261206-140836-f42fa61). Snapshot, QA and disk (run kb-20261206-140846-4be8630).
+- Figure fig_zero_point.png (query counts; continuum estimate R = sigma^4 (H/M_p)^2/(48 pi^2) [JUDGEMENT])
+  looked at.
+- Posts to orch, core, E-stoch-inf. Inbox (decisions 0086-0090, Delta, release core-v0.14) acknowledged.
+- DISK.md: kb-data 31.7 GB (+1.1 GB: one snapshot), scratch/kb 5.0 GB, /data 3.0 T free; nothing deleted.
 
 ## Failed predictions this session
-P-F1b in part (the review gives the preferred direction as its reason; the LATTICEEASY "bug" is a random-number
-defect), P-Q in part (query c2 found the statement), the claim-count baseline of S. No failed run.
+- P-ZPQ: z1 gave 130 hits; 2102.06378 was already in the store.
+- P-ZP2: the Friedmann codes populate every mode to Nyquist, not a band near aH.
+- P-ZP3 in part: no NR code puts the fluctuation energy into K.
+- P-ZP1 in part.
+- Run A clause I: the thesis was parsed with status "review", score 0.697.
+- No failed run.
 
 ## Runs and cards
 0 card-hours. No queue entry, no card job, no local run of kb going.
 
 ## Open for the next kb session
-- A second reader of NOVELTY.md from the artefacts (queries, sources, claims 1032-1046), not the verdicts.
-- Citers of papers A and B with another query form (`refersto arxiv:<id>` or `refersto:recid:<n>`).
-- Unread candidates: 1408.5002, 2007.03693, 1911.00022, 1708.01734, the LATTICEEASY documentation.
-- Older list (HANDOFF): Track E's answer to PACKAGE.md; second reader for PACKAGE.md; curvaton originals.
+- A second reader for ZERO_POINT.md, given the sources, the locators and claims 1047-1069, not the verdicts.
+- A second reader for NOVELTY.md (batch 74). Decision 0088 item 6 says it is owed before a paper claims F1/F2.
+- Unread on the zero-point question: CTTK (elliptic initial data, GRChombo), Khlebnikov-Tkachev,
+  Prokopec-Roos, the adiabatic-regularisation papers cited by 2502.06783. Fetch only if a task names them.
+- Citers of papers A and B with another INSPIRE form; candidates 1408.5002, 2007.03693, 1911.00022, 1708.01734.
