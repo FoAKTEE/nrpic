@@ -2803,11 +2803,11 @@ Seen before writing: chain/events.log of both runs only (no history, status or p
   (2026-12-05T16:13Z) and is judged on the whole run once it has ended; what is read before is labelled PARTIAL.
 - q0181 (G3A-56-N4, N/4): ended (queue: done). Its close comes next, then the readers and PPC.1, PPC.L1, PPC.H.
 
-## 2026-12-06T14:03Z  batch 78: q0181 ended; seen before writing; predictions OF56N4, CD4, FL4 (PPC stands as written 2026-12-05T16:13Z)
+## 2026-12-06T13:56Z  batch 78: q0181 ended; seen before writing; predictions OF56N4, CD4, FL4 (PPC stands as written 2026-12-05T16:13Z)
 
 q0181 (G3A-56-N4, run C-20261205-162439-c71aa28, N/4 = 250000) ended: chain DONE (tlim) at 800 M, cycle 25600, in
 three jobs (6254, 6261, 6266; events.log 2026-12-05 14:03:24 PST). Being closed now (nrpic-run finish started
-13:57Z). Seen before writing: the finder status file, columns 2 and 3 only (awk): 400 searches 0 to 798 M, 245
+13:55:11Z; this header was first written as 14:03Z from an estimate and corrected from `date -u`, 13:56Z). Seen before writing: the finder status file, columns 2 and 3 only (awk): 400 searches 0 to 798 M, 245
 found, the first found at t = 310.0 M (245 = all searches from 310 to 798 M); restart file times (rst_times.py):
 cc.00042.rst is 410.000 M = t_H + 100 if t_H = 310. Nothing else seen (no lapse, probe, filter or mass column).
 So the N/4 member collapses; PPC.2 (N/2 stable) is not touched by this. PPC.1, PPC.L1 and PPC.H are judged by
