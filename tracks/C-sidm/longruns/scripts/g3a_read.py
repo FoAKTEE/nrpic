@@ -257,8 +257,9 @@ def main():
         mk = "s" if m["t_H"] is not None else "o"
         ax[3].plot(m["Z0"], eb, mk, ms=8, mfc=cols[m["label"]] if m["t_H"] is not None
                    else "none", mec=cols[m["label"]], mew=1.5,
-                   label=f"{m['label']}: " + ("found horizon" if m["t_H"] is not None
-                                             else "no horizon to 600 M"))
+                   label=f"{m['label']}: " + (f"found horizon at {m['t_H']:.0f} M"
+                                             if m["t_H"] is not None
+                                             else f"no horizon to {m['t_end']:.0f} M"))
     ax[3].set_xlabel("Z(0)")
     ax[3].set_ylabel("E_b / M0")
     ax[3].set_title("(d) b = 0.1 grid: binding energy and fates")
