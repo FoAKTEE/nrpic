@@ -71,3 +71,41 @@ exceed 10 per cent or b lies outside 600-2000 bytes a cell.
   predicted 320^3 35.8 GiB, 384^3 61.1 GiB, 512^3 143.4 GiB, 1024^3 1140 GiB; largest mesh with a 5 per cent margin:
   325^3 (A100 40 GB), 346^3 (A40), 500^3 (H200), 421^3 (anta's A100 80 GB). The cluster plan's 64 GB at 512^3 is low
   by a factor of about 2.3.
+
+## entry-4 (2026-12-06 14:04 UTC (date), lead of E, batch 78): the band rule applied to P1 and P4 (decision 0090 item 2)
+
+The rule: a run whose constraints or second-order quantities are quoted ends its band at 3/8 of Nyquist or below
+(|n| <= 3N/16). Bands of the lists of batch 75 (mode set |n|^2 <= 1024, |n| <= 32 in every list):
+- P1-128: 32/64 = 0.50 of Nyquist. P1 quotes constraints ((a): box-mean momentum constraint) and second-order
+  quantities ((b) a_zeta differences of kick members, (d) the even TT part): TOUCHED. Changed: the set moves to 192^3
+  (32/96 = 0.333; 192 = 2^6 x 3 passes the consistent kick's prime-factor rule), same seeds, kicks, draws and band, so
+  it stays comparable with P1-256 (same band) and with G3's 192^3 members (q0153/q0154, same deck and band). Rejected
+  alternatives: 128^3 with |n| <= 24 (cost unchanged, but no same-band pair with P1-256 or G3); 180^3 (0.356; no member
+  of that mesh has run anywhere, cost and memory unmeasured).
+- P1-256: 32/128 = 0.25: within the rule, unchanged.
+- P4: 32/64 = 0.50, but P4 quotes only one-point statistics of zeta from the local delta-N map of (phi, Pi) and writes
+  no constraint field (dump_constraints=false); its decks hold no second-order reader. The rule as written does not
+  touch it. Qualifier carried to PLAN.md section 4: the band top 24 < |n| <= 32 carries a first-order discretisation
+  error that already shows in (V) (box variance/lattice sum - 1: 2.713e-3 at 128^3 against 2.162e-3 at 160^3,
+  stage/G3/EVIDENCE.md line 19); a (T) detection by P4 at 35 times G3's boxes is to be checked on a 192^3 subset before
+  it is called physics.
+- Predictions (a)-(d) of entry 2 now apply to P1-192 as written there for P1-128, with "128^3" read as "192^3" and one
+  change: (b)'s factor-3 window refers to the 32^3 value as before [JUDGEMENT: the band is the same |n| <= 32 in units
+  of the box; the mesh is finer, so the 128^3 window holds a fortiori]. (e) compares 256^3 with 192^3 (factor 2;
+  refuted outside a factor 4).
+- Cost of the changed set (anta's speed; Delta's from D10): 0.175 card-hours a 192^3 member (q0153: 0.70 for four,
+  E-20261202-133728-43736bf) + 8 per cent for the consistent kick = 0.189; 192 members 36.3 card-hours (was 7.3);
+  peak card memory 8851 MiB measured (192^3 G3 member, mem fit 8.6 GiB) + the kick's arrays: fits an A100 40 GB;
+  lean dumps 2 x 17 x 8 B x 192^3 = 1.93 GB a member, 370 GB the set (was 110 GB). Lists of 48 members (about 9.1 h,
+  under the 12 h without resume of PLAN.md section 5): p1_192_one_a/b, p1_192_two_a/b. Runnable P1 in total: 224
+  members, 54.9 card-hours at anta's speed (was 25.8), 0.52 TB (was 0.26 TB).
+
+Prediction of the smoke test `smoke_p192.sh` (member tKp000 of p1_192_two_a.list: 192^3, two draws, kick k, s = +1,
+seed 20262000; release processor build core-v0.13, one core, `time/nlim=2`), written before it runs:
+- rc 0; the log names noise_draws = independent and the consistent kick k (one report line per cycle with
+  noise_kick_consistent_report=1); the run ends on the cycle limit after cycle 2.
+- The t = 0 lean dump holds the 17 names phi Pi chi K alpha gxx..gzz Axx..Azz in order, nx = 192 each way, and is
+  8 + 56 + 8 + 17 x 16 + 80 + 17 x 8 x 192^3 = 962593192 bytes.
+- Processor memory (maximum resident set) between 6 and 14 GB (the card fit gives 8.6 GiB; processors hold no extra
+  card copies) [JUDGEMENT]; wall below 30 min on one core.
+- Refuted by rc other than 0, a start-up stop (the kick's mesh rule, an unknown key), other names or another size.
