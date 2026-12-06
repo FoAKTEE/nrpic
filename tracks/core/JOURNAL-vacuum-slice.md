@@ -299,3 +299,22 @@ executables published in `/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slic
    cells; the set-up of arXiv:2412.19731; any of the alternatives of sections 3, 5, 6 of
    the interface text; a release.
 Run next: harness/bin/nrpic-queue show q0184
+
+## Entry 7 (2026-12-06 05:54, batch 78): judging the card check T7, before the judge runs
+
+Task: decision 0090 item 3 (judge q0184). No source change, processors only, no merge of
+main (the judge needs nothing of it). q0184 ran as job 6260 (Slurm COMPLETED, exit 0, 8 s
+of a card, 2026-12-05 12:05:39 to 12:05:47 PST; five cases rc 0); run
+core-20261205-174518-bb22c19 closed with `nrpic-run finish` at 05:54 (65 files hashed).
+The prediction and the rule are those of entry 5, written before the card ran, and the
+yardsticks P, Pu, Pd, Poff are those of run core-20261205-171214-23fd27e, made before it;
+nothing in them is changed now. The judge is `vs_card.py` as committed in 32310662b
+(unchanged since the dry run core-20261205-171616-15a954f). Read from the card's log
+before the judge (not a result): the solved cases print 2, 2, 1, 1 corrections (F6s,
+F6p, US, UT), as the processor members did in entry 4.
+How a failure would be judged, fixed now: a clause that fails as written is reported as
+failed as written; if it is a quantity that rounding moves, it is judged a second time by
+the standing rules only (decisions 0063 item 2, 0068 item 3, 0083 item 5: the two
+yardsticks made before the card, step realisations and the contraction-off build; 0086
+item 2 only where the design shows a changed order of a sum is the only difference, which
+is not the case between card and processor). Anything else that fails stays failed.
