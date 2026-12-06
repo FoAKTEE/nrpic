@@ -2762,3 +2762,17 @@ P0L 40.1-57.1 (A alone 46.7-57.1), P0K 44.6-55.4 (A 51.4-55.4), P0C 45.0-56.1 (A
   as written at 08:21.
 - Disk: 18 GB (eight 8- and 1-ppc members each wrote a particle snapshot and restart files), not the "under 2 GB" of
   the registration's purpose and DISK.md's first batch-77 line; corrected there.
+
+## 2026-12-06 06:02 PST (date printed 06:02) (lead of batch 78): q0183 (P2C-a) closed; what its reading can judge, written before the reader runs
+Facts. q0183 = run A-20261205-171255-c7546e2, job 6258, COMPLETED after 00:56:03 in Slurm, "Terminating on wall clock
+limit" at t = 46.993 (cycle 5067), exit 0, peak card memory 10781 MiB; closed today 05:54 PST with nrpic-run finish (231
+files, 16.08 GB, checksummed). Snapshots peak.part.00000-00018 (t = 0-45, every 2.5); restart files peak.00000-00010
+(every 5 code units, the last at the wall cut, t = 46.99). Card cost 0.63 s per cycle from t ~ 20 on (0.72 at the start;
+athena.log), inside the smoke test's band 0.46-1.8 [VERIFIED from the log]. Rulings: decision 0090 item 8 (continuum
+reference A = 1.4763 rho_m at the peak, accepted; continuation approved up to 3.2 card-hours at priority 2).
+What this reading judges, unchanged from 2026-12-05 08:21 (PC2) and 08:59 (PC1 only if the crossing is reached):
+- PC2 at t = 10, 20, 30, 40, AS WRITTEN: P2C-a's min J (a2_invariant.py --n 128) BELOW P2p's (A-20261202-200859-69ca8b4,
+  same lattice) by 0-35 per cent; refuted if above by more than 5 per cent at any of them or below by more than 50.
+- PC1 cannot be judged: the job stopped at t = 46.99, before its window (52.5, 62.5]. One clause CAN fail now: if
+  P2C-a's first J <= 0 lies at or before t = 45 (an earlier crossing than PC1's window, which PC1 did not foresee), PC1 is
+  refuted on the early side and recorded so.
