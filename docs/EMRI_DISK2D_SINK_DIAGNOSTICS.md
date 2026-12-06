@@ -8,9 +8,9 @@ This document records the exact mathematical definitions of the secondary accret
 - **Configuration & Slurm generator**: `emri_disk2d/gen_emri_disk2d.py` (`--sink-hr1000`)
 - **Live plotting & audit script**: `emri_disk2d/plot_sink_study.py`
 - **Output streams per run**:
-  - `emri_disk.user.hst` — 22 columns (backwards-compatible global history, every `hst_dt = 5.0 M`)
-  - `emri_disk.sink_diag.hst` — 21 columns (extended GR + Newtonian gravitational & accretion torque diagnostics, every `hst_dt = 5.0 M`)
-  - `emri_disk.radprof.dat` — 160 log-spaced radial bins × 16 columns (radial mass and angular momentum flux decomposition, every `radprof_stride` history calls)
+  - `emri_disk.user.hst` — 22 columns (backwards-compatible global history, every `hst_dt`)
+  - `emri_disk.sink_diag.hst` — 22 columns (extended GR + Newtonian gravitational & accretion torque diagnostics, including col 22 `Mdot_sink2_grav` and zero-offset $\hat{U}_2^\mu$ `T_acc_exc_gr`)
+  - `emri_disk.radprof.dat` — 160 log-spaced radial bins × 17 columns (exact radial Killing mass and angular momentum flux decomposition, including col 7 SKS-2017 viscous Killing flux and col 17 cumulative cooling torque `Jdot_cool_cum`)
 
 ---
 
@@ -258,6 +258,27 @@ $$
 $$
 
 Across the secondary orbit $r = r_{\rm orb}$, $\dot{M}_{\rm in}(r)$ steps downward by $\dot{M}_2$ and $\dot{J}_{\rm adv}(r)$ steps downward by $\dot{J}_{\rm sink}(<r) + \dot{J}_{\rm grav}(<r)$, leaving $\dot{J}_{\rm net}(r)$ continuous across $r_{\rm orb}$.
+
+---
+
+### 2.6 Scheme A Relativistic Upgrades (Active in `agndisk_sks_lr200`)
+
+The Scheme A relativistic viscous upgrade (see [EMRI_DISK2D_SKS_VISCOSITY.md](EMRI_DISK2D_SKS_VISCOSITY.md)) replaces the legacy flat-2D viscosity and upgrades the secondary sink, gravitational torques, excess accretion torque, and radial Killing budget to full 4D covariance:
+
+1. **4D-Covariant Isentropic Secondary Sink (`sink_2_mode = 0`)**:
+   - Evaluates the quartic kernel $w_s(r_{\perp,2}) = (1 - r_{\perp,2}^2/r_s^2)^2$ on the covariant orthogonal proper distance $r_{\perp,2}$ from the secondary worldline, draining the ideal fluid 4-momentum at constant $(u^\mu, s)$ while leaving the evolved viscous auxiliary tensor $\mathcal{T}_{ij}$ unperturbed (via $\dot{D}_s \mathcal{T}_{ij}$).
+   - Tracks both baryon accretion rate $\dot{M}_{2,\mathrm{bar}} = \int \dot{D}_s\,dA$ (`col 3: Mdot_sink2`) and gravitational mass-energy accretion rate $\dot{M}_2 = \int \dot{m}_{2,s}\,dA = \int \Gamma_{\mathrm{rel}} h \dot{D}_s\,dA$ (`col 22: Mdot_sink2_grav`) with $\Gamma_{\mathrm{rel}} = -\hat{U}_2^\mu u_\mu$.
+2. **Zero-Offset Relativistic Excess Accretion Torque (`col 12: T_acc_exc_gr`)**:
+   - Replaces the legacy coordinate-velocity subtraction $\dot{\mathbf{S}}_2^{\rm GR} - \dot{M}_2 \mathbf{v}_2$ (which left an $O(2M/r)\,\dot{M}_2 \ell_2$ comoving offset) with the locally normalized secondary reference 4-velocity $\hat{U}_2^\mu$ ($\hat{U}_2^\mu \hat{U}_{2\mu} = -1$ in the local metric $g_{\mu\nu}(\mathbf{x})$):
+     $$\delta T_{\mathrm{acc}}^{\mathrm{GR}} = \int \dot{D}_s\,h\left[(x_2 u_y - y_2 u_x) - \Gamma_{\mathrm{rel}}\,(x_2 \hat{U}_{2y} - y_2 \hat{U}_{2x})\right] dA,$$
+     which vanishes identically for comoving fluid ($u^\mu = \hat{U}_2^\mu \Rightarrow \Gamma_{\mathrm{rel}} = 1$) while preserving full relativistic enthalpy and metric factors.
+3. **Total Viscous-Fluid Gravitational Torque & Primary Reflex Term**:
+   - Evaluates gravitational force densities with the total stress-energy tensor $T^{\mu\nu}_{\mathrm{tot}} = T^{\mu\nu}_{\mathrm{ideal}} + \Pi^{\mu\nu}$ (including the SKS-2017 trace-free viscous stress tensor $\Pi^{\mu\nu}$).
+   - Includes the exact primary reflex Killing term $\frac{1}{2}\alpha\sqrt{\gamma}\,T^{\mu\nu}_{\mathrm{tot}}\,\mathcal{L}_\xi h^{(1)}_{\mu\nu}$ (since BH1 orbits the binary barycenter at radius $r_1 = q r_{\mathrm{orb}}/(1+q)$) inside the radial Killing balance.
+4. **Exact 17-Column Radial Killing Angular Momentum Balance (`emri_disk.radprof.dat`)**:
+   - Col 7 (`Jdot_visc`) uses the exact covariant SKS-2017 viscous Killing flux $\alpha\sqrt{\gamma}\,\Pi^{r}{}_\phi$.
+   - Col 17 (`Jdot_cool_cum`) accumulates the radiative cooling angular momentum loss $\dot{J}^{\mathrm{cum}}_{\mathrm{cool}}(<r)$ carried away by rest-frame isotropic emission ($-\Lambda u_\phi$), closing the exact steady-state radial Killing balance:
+     $$\dot{J}_{\mathrm{net}}(r) \equiv \dot{J}_{\mathrm{adv}}(r) + \dot{J}_{\mathrm{visc}}(r) - \dot{J}^{\mathrm{cum}}_{\mathrm{grav}}(<r) - \dot{J}^{\mathrm{cum}}_{\mathrm{sink}}(<r) - \dot{J}^{\mathrm{cum}}_{\mathrm{cool}}(<r) = \dot{J}_1 = \text{const}.$$
 
 ---
 

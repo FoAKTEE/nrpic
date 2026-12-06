@@ -528,15 +528,15 @@ SolverResult PrimitiveSolver<EOSPolicy, ErrorPolicy>::ConToPrim(Real prim[NPRIM]
   solver_result.cons_adjusted = solver_result.cons_adjusted || floored ||
                                 solver_result.cons_floor || Y_adjusted;
 
+  for (int s = 0; s < n_species; s++) {
+    prim[PYF + s] = Y[s];
+  }
   prim[PRH] = n;
   prim[PPR] = P;
   prim[PTM] = T;
   prim[PVX] = Wv_u[0];
   prim[PVY] = Wv_u[1];
   prim[PVZ] = Wv_u[2];
-  for (int s = 0; s < n_species; s++) {
-    prim[PYF + s] = Y[s];
-  }
 
   // If we floored the primitive variables, we should check
   // if the EOS wants us to adjust the conserved variables back

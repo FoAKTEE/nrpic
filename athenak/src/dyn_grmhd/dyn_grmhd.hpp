@@ -12,6 +12,7 @@
 #include "parameter_input.hpp"
 #include "tasklist/task_list.hpp"
 #include "driver/driver.hpp"
+#include "dyn_grmhd/gr_visc_is.hpp"
 #include "eos/primitive_solver_hyd.hpp"
 
 enum class DynGRMHD_RSolver {llf_dyngr, hlle_dyngr};   // Riemann solvers for dynamical GR
@@ -94,6 +95,10 @@ class DynGRMHD {
   virtual void AddCoordTerms(const DvceArray5D<Real> &w0, const DvceArray5D<Real> &bcc0,
                              const Real dt, DvceArray5D<Real> &u0, int nghost) = 0;
 
+  virtual bool HasViscIS() const { return false; }
+  virtual GRViscISParams GetViscISParams() const { return GRViscISParams{}; }
+  virtual void SetViscBH1(Real x1, Real y1, Real m1) {}
+
   // DynGRMHD policies
   DynGRMHD_RSolver rsolver_method;
   DynGRMHD_RSolver fofc_method;
@@ -140,6 +145,14 @@ class DynGRMHDPS : public DynGRMHD {
 
   virtual void AddCoordTerms(const DvceArray5D<Real> &w0, const DvceArray5D<Real> &bcc0,
                              const Real dt, DvceArray5D<Real> &u0, int nghost);
+
+  virtual bool HasViscIS() const { return eos.visc_is.enable; }
+  virtual GRViscISParams GetViscISParams() const { return eos.visc_is; }
+  virtual void SetViscBH1(Real x1, Real y1, Real m1) {
+    eos.visc_is.bh1_x = x1;
+    eos.visc_is.bh1_y = y1;
+    eos.visc_is.bh1_m = m1;
+  }
 
   template<int NGHOST>
   void AddCoordTermsEOS(const DvceArray5D<Real> &w0, const DvceArray5D<Real> &bcc0,

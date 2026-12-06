@@ -59,6 +59,10 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
 
   int &nmhd_ = pmy_pack->pmhd->nmhd;
   int &nscal_ = pmy_pack->pmhd->nscalars;
+  const bool visc_en_ = eos.visc_is.enable;
+  const int visc_off_ = eos.visc_is.scal_offset;
+  const int visc_cnt_ = eos.visc_is.is_2d ? 4 : 6;
+  const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
 
   // Extract EOS species fraction limits onto device before the GPU kernel.
   DvceArray1D<Real> eos_min_Y("eos_min_Y", nscal_);
@@ -136,9 +140,10 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
             fofc_(m,k,j,i) = true;
           }
         }
-        // Enforce maximum principle for scalar
+        // Enforce maximum principle for non-viscous chemical species scalars only
         if (nscal_ > 0) {
           for (int n = 0; n < nscal_; ++n) {
+            if (visc_en_ && n >= visc_off_ && n < visc_off_ + visc_cnt_) continue;
             Real varmax = eos_min_Y(n);
             Real varmin = eos_max_Y(n);
             for (int kt = k - kadd; kt <= k + kadd; kt++) {
@@ -159,6 +164,7 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
 
       if ( nscal_ > 0 ) {
         for (int n=0; n<nscal_; ++n) {
+          if (visc_en_ && n >= visc_off_ && n < visc_off_ + visc_cnt_) continue;
           if ( utest_(m,IDN,k,j,i) > 0 ) {
             Real min_Y_ = eos_min_Y(n);
             Real max_Y_ = eos_max_Y(n);
@@ -251,14 +257,17 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
 
         // Compute the metric terms at i-1/2
         adm::Face1Metric(m, k, j, i, adm.g_dd, adm.beta_u, adm.alpha, g3d, beta_u, alpha);
+        const Real xf1 = visc_en_ ? LeftEdgeX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max) : 0.0;
+        const Real yf1 = (visc_en_ && nx2 > 1) ? CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+        const Real zf1 = (visc_en_ && nx3 > 1) ? CellCenterX(k - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
 
         // compute new 1st-order LLF flux at i-face
         if constexpr (rsolver_method_ == DynGRMHD_RSolver::llf_dyngr) {
           SingleStateLLF_DYNGR<IVX>(eos_, wli, wri, bli, bri, nmhd_, nscal_,
-                                    g3d, beta_u, alpha, flux, bflux);
+                                    g3d, beta_u, alpha, flux, bflux, xf1, yf1, zf1);
         } else if (rsolver_method_ == DynGRMHD_RSolver::hlle_dyngr) {
           SingleStateHLLE_DYNGR<IVX>(eos_, wli, wri, bli, bri, nmhd_, nscal_,
-                                    g3d, beta_u, alpha, flux, bflux);
+                                    g3d, beta_u, alpha, flux, bflux, xf1, yf1, zf1);
         }
 
         // Store 1st-order fluxes at i-1/2
@@ -292,14 +301,17 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
           // Compute the metric terms at j-1/2
           adm::Face2Metric(m, k, j, i, adm.g_dd, adm.beta_u, adm.alpha,
                             g3d, beta_u, alpha);
+          const Real xf2 = visc_en_ ? CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max) : 0.0;
+          const Real yf2 = (visc_en_ && nx2 > 1) ? LeftEdgeX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+          const Real zf2 = (visc_en_ && nx3 > 1) ? CellCenterX(k - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
 
           // Compute new 1st-order LLF flux at j-face
           if constexpr (rsolver_method_ == DynGRMHD_RSolver::llf_dyngr) {
             SingleStateLLF_DYNGR<IVY>(eos_, wlj, wrj, blj, brj, nmhd_, nscal_,
-                                      g3d, beta_u, alpha, flux, bflux);
+                                      g3d, beta_u, alpha, flux, bflux, xf2, yf2, zf2);
           } else if (rsolver_method_ == DynGRMHD_RSolver::hlle_dyngr) {
             SingleStateHLLE_DYNGR<IVY>(eos_, wlj, wrj, blj, brj, nmhd_, nscal_,
-                                      g3d, beta_u, alpha, flux, bflux);
+                                      g3d, beta_u, alpha, flux, bflux, xf2, yf2, zf2);
           }
 
           // Store 1st-order fluxes at j-1/2
@@ -334,14 +346,17 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
           // Compute the metric terms at k-1/2
           adm::Face3Metric(m, k, j, i, adm.g_dd, adm.beta_u, adm.alpha,
                             g3d, beta_u, alpha);
+          const Real xf3 = visc_en_ ? CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max) : 0.0;
+          const Real yf3 = (visc_en_ && nx2 > 1) ? CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+          const Real zf3 = (visc_en_ && nx3 > 1) ? LeftEdgeX(k - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
 
           // Compute new 1st-order LLF flux at k-face
           if constexpr (rsolver_method_ == DynGRMHD_RSolver::llf_dyngr) {
             SingleStateLLF_DYNGR<IVZ>(eos_, wmk, wpk, bmk, bpk, nmhd_, nscal_,
-                                      g3d, beta_u, alpha, flux, bflux);
+                                      g3d, beta_u, alpha, flux, bflux, xf3, yf3, zf3);
           } else if (rsolver_method_ == DynGRMHD_RSolver::hlle_dyngr) {
             SingleStateHLLE_DYNGR<IVZ>(eos_, wmk, wpk, bmk, bpk, nmhd_, nscal_,
-                                      g3d, beta_u, alpha, flux, bflux);
+                                      g3d, beta_u, alpha, flux, bflux, xf3, yf3, zf3);
           }
 
           // Store 1st-order fluxes at k-1/2
@@ -402,14 +417,17 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
         // Compute the metric terms at i+1/2
         adm::Face1Metric(m, k, j, i+1, adm.g_dd, adm.beta_u, adm.alpha,
                           g3d, beta_u, alpha);
+        const Real xf1 = visc_en_ ? LeftEdgeX(i + 1 - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max) : 0.0;
+        const Real yf1 = (visc_en_ && nx2 > 1) ? CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+        const Real zf1 = (visc_en_ && nx3 > 1) ? CellCenterX(k - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
 
         // compute new 1st-order LLF flux at (i+1)-face
         if constexpr (rsolver_method_ == DynGRMHD_RSolver::llf_dyngr) {
           SingleStateLLF_DYNGR<IVX>(eos_, wli, wri, bli, bri, nmhd_, nscal_,
-                               g3d, beta_u, alpha, flux, bflux);
+                               g3d, beta_u, alpha, flux, bflux, xf1, yf1, zf1);
         } else if (rsolver_method_ == DynGRMHD_RSolver::hlle_dyngr) {
           SingleStateHLLE_DYNGR<IVX>(eos_, wli, wri, bli, bri, nmhd_, nscal_,
-                               g3d, beta_u, alpha, flux, bflux);
+                               g3d, beta_u, alpha, flux, bflux, xf1, yf1, zf1);
         }
 
         // Store 1st-order fluxes at i+1/2
@@ -443,14 +461,17 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
           // Compute the metric terms at j+1/2
           adm::Face2Metric(m, k, j+1, i, adm.g_dd, adm.beta_u, adm.alpha,
                            g3d, beta_u, alpha);
+          const Real xf2 = visc_en_ ? CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max) : 0.0;
+          const Real yf2 = (visc_en_ && nx2 > 1) ? LeftEdgeX(j + 1 - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+          const Real zf2 = (visc_en_ && nx3 > 1) ? CellCenterX(k - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
 
           // Compute new 1st-order LLF flux at j-face
           if constexpr (rsolver_method_ == DynGRMHD_RSolver::llf_dyngr) {
             SingleStateLLF_DYNGR<IVY>(eos_, wlj, wrj, blj, brj, nmhd_, nscal_,
-                                      g3d, beta_u, alpha, flux, bflux);
+                                      g3d, beta_u, alpha, flux, bflux, xf2, yf2, zf2);
           } else if (rsolver_method_ == DynGRMHD_RSolver::hlle_dyngr) {
             SingleStateHLLE_DYNGR<IVY>(eos_, wlj, wrj, blj, brj, nmhd_, nscal_,
-                                      g3d, beta_u, alpha, flux, bflux);
+                                      g3d, beta_u, alpha, flux, bflux, xf2, yf2, zf2);
           }
 
           // Store 1st-order fluxes at j+1/2
@@ -485,14 +506,17 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
           // Compute the metric terms at k+1/2
           adm::Face3Metric(m, k+1, j, i, adm.g_dd, adm.beta_u, adm.alpha,
                            g3d, beta_u, alpha);
+          const Real xf3 = visc_en_ ? CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max) : 0.0;
+          const Real yf3 = (visc_en_ && nx2 > 1) ? CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+          const Real zf3 = (visc_en_ && nx3 > 1) ? LeftEdgeX(k + 1 - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
 
           // Compute new 1st-order LLF flux at k-face
           if constexpr (rsolver_method_ == DynGRMHD_RSolver::llf_dyngr) {
             SingleStateLLF_DYNGR<IVZ>(eos_, wmk, wpk, bmk, bpk, nmhd_, nscal_,
-                                      g3d, beta_u, alpha, flux, bflux);
+                                      g3d, beta_u, alpha, flux, bflux, xf3, yf3, zf3);
           } else if (rsolver_method_ == DynGRMHD_RSolver::hlle_dyngr) {
             SingleStateHLLE_DYNGR<IVZ>(eos_, wmk, wpk, bmk, bpk, nmhd_, nscal_,
-                                      g3d, beta_u, alpha, flux, bflux);
+                                      g3d, beta_u, alpha, flux, bflux, xf3, yf3, zf3);
           }
 
           // Store 1st-order fluxes at k+1/2
@@ -515,7 +539,8 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
     }
   });
 
-  if (use_fofc_ && scalar_pplimiter && nscal_ > 0) {
+  // Skip positivity-preserving chemical species limiter when all scalars are signed viscous slots
+  if (use_fofc_ && scalar_pplimiter && nscal_ > 0 && !(visc_en_ && nscal_ <= visc_off_ + visc_cnt_)) {
     Real &gam0 = pdriver->gam0[stage-1];
     Real &gam1 = pdriver->gam1[stage-1];
     Real beta_dt = (pdriver->beta[stage-1])*(pmy_pack->pmesh->dt);
@@ -606,6 +631,7 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
         for (int n=0; n < nscal_; ++n) {wthe_p[n] = 0.0;}
       }
       for (int n=0; n < nscal_; ++n) {
+        if (visc_en_ && n >= visc_off_ && n < visc_off_ + visc_cnt_) continue;
         wthe[n] = fmax(0.0, fmin(1.0, fmin(wthe_m[n], wthe_p[n])));
         flx1(m,nmhd_+n,k,j,i) = flx_llf[n]
           + wthe[n] * (flx1(m,nmhd_+n,k,j,i) - flx_llf[n]);
@@ -665,6 +691,7 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
           for (int n=0; n < nscal_; ++n) {wthe_p[n] = 0.0;}
         }
         for (int n=0; n < nscal_; ++n) {
+          if (visc_en_ && n >= visc_off_ && n < visc_off_ + visc_cnt_) continue;
           wthe[n] = fmax(0.0, fmin(1.0, fmin(wthe_m[n], wthe_p[n])));
           flx2(m,nmhd_+n,k,j,i) = flx_llf[n]
             + wthe[n] * (flx2(m,nmhd_+n,k,j,i) - flx_llf[n]);
@@ -725,6 +752,7 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::FOFC(Driver *pdriver, int stage) {
           for (int n=0; n < nscal_; ++n) {wthe_p[n] = 0.0;}
         }
         for (int n=0; n < nscal_; ++n) {
+          if (visc_en_ && n >= visc_off_ && n < visc_off_ + visc_cnt_) continue;
           wthe[n] = fmax(0.0, fmin(1.0, fmin(wthe_m[n], wthe_p[n])));
           flx3(m,nmhd_+n,k,j,i) = flx_llf[n]
             + wthe[n] * (flx3(m,nmhd_+n,k,j,i) - flx_llf[n]);

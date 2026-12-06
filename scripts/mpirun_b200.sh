@@ -50,9 +50,11 @@ GPUMEM="${RUNDIR}/gpumem.csv"
   echo "# host=$(hostname -s) slurm_job=${SLURM_JOB_ID:-none} nranks=${NRANKS} CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-all} start=$(date -Is)"
   echo "# exe=${EXE} args=$*"
   nvidia-smi --query-gpu=index,name,memory.total,memory.used --format=csv 2>/dev/null | sed 's/^/# /' || true
-} > "${LOG}"
+} >> "${LOG}"
 
-echo "# timestamp, gpu_index, memory_used_MiB, utilization_gpu_pct" > "${GPUMEM}"
+if [[ ! -f "${GPUMEM}" ]]; then
+  echo "# timestamp, gpu_index, memory_used_MiB, utilization_gpu_pct" > "${GPUMEM}"
+fi
 if [[ -n "${GPU_IDS:-}" ]]; then
   nvidia-smi -i "${GPU_IDS}" --query-gpu=timestamp,index,memory.used,utilization.gpu \
     --format=csv,noheader,nounits -lms 1000 >> "${GPUMEM}" 2>/dev/null &

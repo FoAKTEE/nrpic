@@ -1000,6 +1000,8 @@ void ProblemGenerator::CallProblemGenerator(ParameterInput *pin, bool is_restart
     VarBenchmarks(pin, is_restart);
   } else if (pgen_fun_name.compare("emri_disk_2d") == 0) {
     EmriDisk2D(pin, is_restart);
+  } else if (pgen_fun_name.compare("gr_visc_bench") == 0) {
+    GRViscBench(pin, is_restart);
 
   // pre-defined unit tests
   } else if (pgen_fun_name.compare("eos_compose") == 0) {

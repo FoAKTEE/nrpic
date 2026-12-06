@@ -24,9 +24,11 @@
 #include "mhd/mhd.hpp"
 #include "z4c/z4c.hpp"
 #include "coordinates/adm.hpp"
+#include "coordinates/cell_locations.hpp"
 #include "coordinates/coordinates.hpp"
 #include "z4c/tmunu.hpp"
 #include "dyn_grmhd.hpp"
+#include "gr_visc_is.hpp"
 #include "tasklist/numerical_relativity.hpp"
 
 #include "eos/primitive_solver_hyd.hpp"
@@ -505,6 +507,29 @@ TaskStatus DynGRMHD::UpdateExcisionMasks(Driver *pdrive, int stage) {
   return TaskStatus::complete;
 }
 
+KOKKOS_INLINE_FUNCTION
+void EvalViscCoordVel(const adm::ADM::ADM_vars &adm,
+                      const DvceArray5D<Real> &prim,
+                      const int m, const int kk, const int jj, const int ii,
+                      Real v_out[3]) {
+  const Real g00_l = adm.g_dd(m, 0, 0, kk, jj, ii);
+  const Real g01_l = adm.g_dd(m, 0, 1, kk, jj, ii);
+  const Real g02_l = adm.g_dd(m, 0, 2, kk, jj, ii);
+  const Real g11_l = adm.g_dd(m, 1, 1, kk, jj, ii);
+  const Real g12_l = adm.g_dd(m, 1, 2, kk, jj, ii);
+  const Real g22_l = adm.g_dd(m, 2, 2, kk, jj, ii);
+  const Real ux_l = prim(m, IVX, kk, jj, ii);
+  const Real uy_l = prim(m, IVY, kk, jj, ii);
+  const Real uz_l = prim(m, IVZ, kk, jj, ii);
+  const Real usq_l = g00_l*ux_l*ux_l + 2.0*g01_l*ux_l*uy_l + 2.0*g02_l*ux_l*uz_l +
+                     g11_l*uy_l*uy_l + 2.0*g12_l*uy_l*uz_l + g22_l*uz_l*uz_l;
+  const Real iW_l = 1.0 / sqrt(1.0 + fmax(usq_l, 0.0));
+  const Real alp_l = adm.alpha(m, kk, jj, ii);
+  v_out[0] = alp_l * ux_l * iW_l - adm.beta_u(m, 0, kk, jj, ii);
+  v_out[1] = alp_l * uy_l * iW_l - adm.beta_u(m, 1, kk, jj, ii);
+  v_out[2] = alp_l * uz_l * iW_l - adm.beta_u(m, 2, kk, jj, ii);
+}
+
 template<class EOSPolicy, class ErrorPolicy> template<int NGHOST>
 void DynGRMHDPS<EOSPolicy, ErrorPolicy>::AddCoordTermsEOS(const DvceArray5D<Real> &prim,
     const DvceArray5D<Real> &bcc,
@@ -526,6 +551,7 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::AddCoordTermsEOS(const DvceArray5D<Real
 
   // fetch flag for smooth excision and
   // excision mask, and target values
+  bool check_exc = pmy_pack->pcoord->coord_data.bh_excise;
   bool smoothing = pmy_pack->pcoord->coord_data.smooth_excision;
   auto &floor = pmy_pack->pcoord->excision_floor;
   Real &dexcise = pmy_pack->pcoord->coord_data.dexcise;
@@ -535,6 +561,8 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::AddCoordTermsEOS(const DvceArray5D<Real
 
   int &nhyd  = pmy_pack->pmhd->nmhd;
   int &nscal = pmy_pack->pmhd->nscalars;
+  const auto visc_is = eos.visc_is;
+  const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
 
   const Real mb = eos.ps.GetEOS().GetBaryonMass();
   const int imap[3][3] = {
@@ -639,13 +667,35 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::AddCoordTermsEOS(const DvceArray5D<Real
                       - B_u[a]*B_u[b]/Wsq
                       - Bv*(B_u[a]*prim_pt[PVX + b] + B_u[b]*prim_pt[PVX + a])/W
                       + (prim_pt[PPR] + 0.5*bsq)*g3u[imap[a][b]];
-        /*S_uu[a][b] = 0.0;
-        for (int c = 0; c < 3; c++) {
-          for (int d = 0; d < 3; d++) {
-            S_uu[a][b] += tmunu.S_dd(m,c,d,k,j,i)*g3u[imap[a][c]]*g3u[imap[b][d]];
-          }
-        }*/
         S_uu[b][a] = S_uu[a][b];
+      }
+    }
+
+    // Add SKS-2017 trace-free simplified Israel-Stewart viscous stress to ADM projections
+    Real x1v = 0.0, x2v = 0.0, x3v = 0.0;
+    Real T_scal[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    if (visc_is.enable) {
+      x1v = CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+      x2v = (nx2 > 1) ? CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+      x3v = (nx3 > 1) ? CellCenterX(k - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
+      const int nvisc = visc_is.is_2d ? 4 : 6;
+      for (int s = 0; s < nvisc; ++s) {
+        T_scal[s] = prim_pt[PYF + visc_is.scal_offset + s];
+      }
+      const Real rho_loc = prim(m, IDN, k, j, i);
+      const Real h_loc = eos_.GetEnthalpy(prim_pt[PRH], prim_pt[PTM], &prim_pt[PYF]);
+      const Real uu_loc[3] = {prim_pt[PVX], prim_pt[PVY], prim_pt[PVZ]};
+      Real eta_eff = 0.0, E_visc = 0.0, S_visc_d[3];
+      Real tau_tf_dd[3][3], Pi_uu[3][3], Pi_ud[3][3];
+      ComputeViscStress3p1(visc_is, rho_loc, h_loc, uu_loc, g3d, g3u, T_scal,
+                           x1v, x2v, x3v, eta_eff, tau_tf_dd, E_visc, S_visc_d,
+                           Pi_uu, Pi_ud);
+      E += E_visc;
+      for (int a = 0; a < 3; ++a) {
+        S_d[a] += S_visc_d[a];
+        for (int b = 0; b < 3; ++b) {
+          S_uu[a][b] += Pi_uu[a][b];
+        }
       }
     }
 
@@ -666,6 +716,110 @@ void DynGRMHDPS<EOSPolicy, ErrorPolicy>::AddCoordTermsEOS(const DvceArray5D<Real
         rhs(m, IM1+a, k, j, i) += dt*vol*S_d[b]*dbeta_du[a][b];
       }
       rhs(m, IM1+a, k, j, i) -= dt*vol*E*dalpha_d[a];
+    }
+
+    // SKS-2017 auxiliary tensor Lie-derivative + steady-state-preserving IMEX relaxation
+    if (visc_is.enable && !(check_exc && !smoothing && floor(m, k, j, i))) {
+      Real vc[3];
+      EvalViscCoordVel(adm, prim, m, k, j, i, vc);
+
+      // dv_du[a][c] = d_a v^c with MC limiter (one-sided next to excised horizon)
+      Real dv_du[3][3] = {{0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}};
+      Real vp[3] = {0.0, 0.0, 0.0}, vm[3] = {0.0, 0.0, 0.0};
+      {
+        const bool exc_p = check_exc && !smoothing && floor(m, k, j, i + 1);
+        const bool exc_m = check_exc && !smoothing && floor(m, k, j, i - 1);
+        if (!exc_p) EvalViscCoordVel(adm, prim, m, k, j, i + 1, vp);
+        if (!exc_m) EvalViscCoordVel(adm, prim, m, k, j, i - 1, vm);
+        for (int c = 0; c < 3; ++c) {
+          if (!exc_p && !exc_m) {
+            dv_du[0][c] = MCGrad((vp[c] - vc[c]) * idx[0], (vc[c] - vm[c]) * idx[0]);
+          } else if (!exc_p) {
+            dv_du[0][c] = (vp[c] - vc[c]) * idx[0];
+          } else if (!exc_m) {
+            dv_du[0][c] = (vc[c] - vm[c]) * idx[0];
+          }
+        }
+      }
+      if (ndim >= 2) {
+        const bool exc_p = check_exc && !smoothing && floor(m, k, j + 1, i);
+        const bool exc_m = check_exc && !smoothing && floor(m, k, j - 1, i);
+        if (!exc_p) EvalViscCoordVel(adm, prim, m, k, j + 1, i, vp);
+        if (!exc_m) EvalViscCoordVel(adm, prim, m, k, j - 1, i, vm);
+        for (int c = 0; c < 3; ++c) {
+          if (!exc_p && !exc_m) {
+            dv_du[1][c] = MCGrad((vp[c] - vc[c]) * idx[1], (vc[c] - vm[c]) * idx[1]);
+          } else if (!exc_p) {
+            dv_du[1][c] = (vp[c] - vc[c]) * idx[1];
+          } else if (!exc_m) {
+            dv_du[1][c] = (vc[c] - vm[c]) * idx[1];
+          }
+        }
+      }
+      if (ndim >= 3) {
+        const bool exc_p = check_exc && !smoothing && floor(m, k + 1, j, i);
+        const bool exc_m = check_exc && !smoothing && floor(m, k - 1, j, i);
+        if (!exc_p) EvalViscCoordVel(adm, prim, m, k + 1, j, i, vp);
+        if (!exc_m) EvalViscCoordVel(adm, prim, m, k - 1, j, i, vm);
+        for (int c = 0; c < 3; ++c) {
+          if (!exc_p && !exc_m) {
+            dv_du[2][c] = MCGrad((vp[c] - vc[c]) * idx[2], (vc[c] - vm[c]) * idx[2]);
+          } else if (!exc_p) {
+            dv_du[2][c] = (vp[c] - vc[c]) * idx[2];
+          } else if (!exc_m) {
+            dv_du[2][c] = (vc[c] - vm[c]) * idx[2];
+          }
+        }
+      }
+
+      Real T_dd[3][3];
+      UnpackAuxTensor(visc_is.is_2d, T_scal, T_dd);
+
+      Real u_d[3];
+      for (int a = 0; a < 3; ++a) {
+        u_d[a] = g3d[imap[a][0]] * prim_pt[PVX] +
+                 g3d[imap[a][1]] * prim_pt[PVY] +
+                 g3d[imap[a][2]] * prim_pt[PVZ];
+      }
+      Real Delta_dd[3][3];
+      for (int a = 0; a < 3; ++a) {
+        for (int b = 0; b < 3; ++b) {
+          Delta_dd[a][b] = g3d[imap[a][b]] + u_d[a] * u_d[b];
+        }
+      }
+
+      Real nu_l = 0.0, zeta_l = 0.0, dzeta_d[3] = {0.0, 0.0, 0.0}, wh_l = 0.0;
+      EvalNuZetaAndGrad(visc_is, x1v, x2v, x3v, nu_l, zeta_l, dzeta_d, wh_l);
+      const Real v_dot_dzeta = vc[0] * dzeta_d[0] + vc[1] * dzeta_d[1] + vc[2] * dzeta_d[2];
+
+      const Real D_prim = vol * prim(m, IDN, k, j, i) * W;
+      Real S_expl_dd[3][3];
+      for (int a = 0; a < 3; ++a) {
+        for (int b = a; b < 3; ++b) {
+          Real lie_v = 0.0;
+          for (int c = 0; c < 3; ++c) {
+            lie_v += T_dd[c][b] * dv_du[a][c] + T_dd[a][c] * dv_du[b][c];
+          }
+          const Real sval = -D_prim * (lie_v + Delta_dd[a][b] * v_dot_dzeta);
+          S_expl_dd[a][b] = sval;
+          S_expl_dd[b][a] = sval;
+        }
+      }
+
+      Real S_expl_sc[6], Delta_sc[6];
+      PackAuxTensor(visc_is.is_2d, S_expl_dd, S_expl_sc);
+      PackAuxTensor(visc_is.is_2d, Delta_dd, Delta_sc);
+
+      const Real D_new = fmax(rhs(m, IDN, k, j, i), vol * visc_is.dfloor);
+      const Real lam_rel = alpha * zeta_l / W;
+      const Real dt_lam = dt * lam_rel;
+      const Real inv_denom = 1.0 / (1.0 + dt_lam);
+      const int nvisc = visc_is.is_2d ? 4 : 6;
+      for (int s = 0; s < nvisc; ++s) {
+        const int idx_s = nhyd + visc_is.scal_offset + s;
+        const Real u_star = rhs(m, idx_s, k, j, i) + dt * S_expl_sc[s];
+        rhs(m, idx_s, k, j, i) = (u_star - dt_lam * zeta_l * D_new * Delta_sc[s]) * inv_denom;
+      }
     }
 
     // Assemble damping source terms

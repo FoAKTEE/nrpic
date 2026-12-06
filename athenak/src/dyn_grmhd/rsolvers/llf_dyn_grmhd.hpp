@@ -31,7 +31,8 @@ void SingleStateLLF_DYNGR(const PrimitiveSolverHydro<EOSPolicy, ErrorPolicy>& eo
     Real prim_l[NPRIM], Real prim_r[NPRIM], Real Bu_l[NPRIM], Real Bu_r[NPRIM],
     const int nmhd, const int nscal,
     Real g3d[NSPMETRIC], Real beta_u[3], Real alpha,
-    Real flux[NCONS], Real bflux[NMAG]) {
+    Real flux[NCONS], Real bflux[NMAG],
+    const Real xf = 0.0, const Real yf = 0.0, const Real zf = 0.0) {
   constexpr int iby = ((ivx - IVX) + 1)%3;
   constexpr int ibz = ((ivx - IVX) + 2)%3;
 
@@ -58,16 +59,22 @@ void SingleStateLLF_DYNGR(const PrimitiveSolverHydro<EOSPolicy, ErrorPolicy>& eo
   Real fl[NCONS], fr[NCONS], bfl[NMAG], bfr[NMAG];
   Real bsql, bsqr;
   SingleStateFlux<ivx>(eos, prim_l, prim_r, Bu_lund, Bu_rund, nmhd, nscal, g3d, beta_u,
-                       alpha, cons_l, cons_r, fl, fr, bfl, bfr, bsql, bsqr);
+                       alpha, cons_l, cons_r, fl, fr, bfl, bfr, bsql, bsqr, xf, yf, zf);
 
+  Real c_visc_sq = 0.0;
+  if (eos.visc_is.enable) {
+    Real nu_f = 0.0, zeta_f = 0.0, dz_f[3], wh_f = 0.0;
+    EvalNuZetaAndGrad(eos.visc_is, xf, yf, zf, nu_f, zeta_f, dz_f, wh_f);
+    c_visc_sq = (4.0 / 3.0) * nu_f * zeta_f * wh_f;
+  }
 
   // Calculate the magnetosonic speeds for both states
   Real lambda_pl, lambda_pr, lambda_ml, lambda_mr;
   Real gii = (g3d[idxy]*g3d[idxz] - g3d[offidx]*g3d[offidx])*(isdetg*isdetg);
   eos.GetGRFastMagnetosonicSpeeds(lambda_pl, lambda_ml, prim_l, bsql,
-                                  g3d, beta_u, alpha, gii, pvx);
+                                  g3d, beta_u, alpha, gii, pvx, c_visc_sq);
   eos.GetGRFastMagnetosonicSpeeds(lambda_pr, lambda_mr, prim_r, bsqr,
-                                  g3d, beta_u, alpha, gii, pvx);
+                                  g3d, beta_u, alpha, gii, pvx, c_visc_sq);
 
   // Get the extremal wavespeeds
   Real lambda_l = fmin(lambda_ml, lambda_mr);
@@ -123,12 +130,28 @@ void LLF_DYNGR(const PrimitiveSolverHydro<EOSPolicy, ErrorPolicy>& eos,
     Real g3d[NSPMETRIC];
     Real beta_u[3];
     Real alpha;
+    Real xf = 0.0, yf = 0.0, zf = 0.0;
     if constexpr (ivx == IVX) {
       adm::Face1Metric(m, k, j, i, adm.g_dd, adm.beta_u, adm.alpha, g3d, beta_u, alpha);
+      if (eos.visc_is.enable) {
+        xf = LeftEdgeX(i - indcs.is, indcs.nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+        yf = (indcs.nx2 > 1) ? CellCenterX(j - indcs.js, indcs.nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+        zf = (indcs.nx3 > 1) ? CellCenterX(k - indcs.ks, indcs.nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
+      }
     } else if (ivx == IVY) {
       adm::Face2Metric(m, k, j, i, adm.g_dd, adm.beta_u, adm.alpha, g3d, beta_u, alpha);
+      if (eos.visc_is.enable) {
+        xf = CellCenterX(i - indcs.is, indcs.nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+        yf = (indcs.nx2 > 1) ? LeftEdgeX(j - indcs.js, indcs.nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+        zf = (indcs.nx3 > 1) ? CellCenterX(k - indcs.ks, indcs.nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
+      }
     } else if (ivx == IVZ) {
       adm::Face3Metric(m, k, j, i, adm.g_dd, adm.beta_u, adm.alpha, g3d, beta_u, alpha);
+      if (eos.visc_is.enable) {
+        xf = CellCenterX(i - indcs.is, indcs.nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+        yf = (indcs.nx2 > 1) ? CellCenterX(j - indcs.js, indcs.nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+        zf = (indcs.nx3 > 1) ? LeftEdgeX(k - indcs.ks, indcs.nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
+      }
     }
 
     Real sdetg = sqrt(Primitive::GetDeterminant(g3d));
@@ -182,15 +205,22 @@ void LLF_DYNGR(const PrimitiveSolverHydro<EOSPolicy, ErrorPolicy>& eos,
     Real fl[NCONS], fr[NCONS], bfl[NMAG], bfr[NMAG];
     Real bsql, bsqr;
     SingleStateFlux<ivx>(eos, prim_l, prim_r, Bu_l, Bu_r, nhyd, nscal, g3d, beta_u, alpha,
-                         cons_l, cons_r, fl, fr, bfl, bfr, bsql, bsqr);
+                         cons_l, cons_r, fl, fr, bfl, bfr, bsql, bsqr, xf, yf, zf);
+
+    Real c_visc_sq = 0.0;
+    if (eos.visc_is.enable) {
+      Real nu_f = 0.0, zeta_f = 0.0, dz_f[3], wh_f = 0.0;
+      EvalNuZetaAndGrad(eos.visc_is, xf, yf, zf, nu_f, zeta_f, dz_f, wh_f);
+      c_visc_sq = (4.0 / 3.0) * nu_f * zeta_f * wh_f;
+    }
 
     // Calculate the magnetosonic speeds for both states
     Real lambda_pl, lambda_pr, lambda_ml, lambda_mr;
     Real gii = (g3d[idxy]*g3d[idxz] - g3d[offidx]*g3d[offidx])*(isdetg*isdetg);
     eos.GetGRFastMagnetosonicSpeeds(lambda_pl, lambda_ml, prim_l, bsql,
-                                    g3d, beta_u, alpha, gii, pvx);
+                                    g3d, beta_u, alpha, gii, pvx, c_visc_sq);
     eos.GetGRFastMagnetosonicSpeeds(lambda_pr, lambda_mr, prim_r, bsqr,
-                                    g3d, beta_u, alpha, gii, pvx);
+                                    g3d, beta_u, alpha, gii, pvx, c_visc_sq);
 
     // Get the extremal wavespeeds
     Real lambda_l = fmin(lambda_ml, lambda_mr);

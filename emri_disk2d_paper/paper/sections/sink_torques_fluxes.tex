@@ -1,0 +1,151 @@
+\section{Relativistic Secondary Sink, Covariant Torques, and Angular Momentum Balance}\label{sec:sink_torques}
+
+For extreme mass ratios, the event horizon of the secondary black hole lies orders of magnitude below the disk scale height, making direct horizon resolution impractical over hundreds of orbits. Modeling local gas capture onto the secondary while accurately measuring migration requires a covariant subgrid accretion sink, consistent gravitational and accretion torque definitions, and a closed radial angular momentum balance.
+
+\subsection{Four-Dimensionally Covariant Isentropic Sink}\label{sec:rel_sink}
+
+The secondary black hole moves with background four-velocity $U_2^\mu$ and covector $U_{2\mu}$ normalized in the primary metric $g^{(1)}_{\mu\nu}(\mathbf{x}_2)$:
+\begin{align}
+  U_2^\mu &= U_2^t \left(1, v_2^x, v_2^y, 0\right), \\
+  U_{2\mu} &= g^{(1)}_{\mu\nu}(\mathbf{x}_2) U_2^\nu, \\
+  g^{(1)}_{\mu\nu}(\mathbf{x}_2) U_2^\mu U_2^\nu &= -1.
+\end{align}
+At a fluid element displaced by coordinate offset $\Delta x_2^i = x^i - x_2^i$ on the constant-time hypersurface, the covariant proper distance orthogonal to the secondary worldline is
+\begin{equation}
+  r_{\perp,2} = \sqrt{\left(\gamma_{ij} + U_{2i} U_{2j}\right)\Delta x_2^i \Delta x_2^j}.
+\end{equation}
+Inside a sink radius $r_s$, gas above a protective density floor $\rho_{\mathrm{floor,s}}$ drains through a continuously differentiable quartic spatial kernel $w_s$ at a local proper-time rate $\lambda_s$ controlled by the dimensionless sink rate $\gamma_s$:
+\begin{align}
+  w_s &= \left(1 - \frac{r_{\perp,2}^2}{r_s^2}\right)^2, \\
+  \lambda_s &= \gamma_s \Omega_{\mathrm{orb}} w_s.
+\end{align}
+
+To remove mass without injecting artificial acceleration or entropy into the circumsecondary disk, we impose the covariant isentropic sink law on the baryon current and total stress-energy tensor:
+\begin{align}
+  \nabla_\mu\!\left(\rho u^\mu\right) &= -\lambda_s \rho, \\
+  \nabla_\mu T^{\mu\nu} &= Q^\nu_{\mathrm{sink}} \equiv -\lambda_s \rho h u^\nu.
+\end{align}
+Because the sink source four-vector $Q^\nu_{\mathrm{sink}}$ aligns strictly with $u^\nu$, its spatial projection orthogonal to the fluid four-velocity vanishes identically ($\Delta^\alpha_\nu Q^\nu_{\mathrm{sink}} = 0$), proving that mass removal exerts zero spurious acceleration on the remaining gas in every Lorentz frame. Contracting along $u_\nu$ and applying the first law $\rho u^\mu \nabla_\mu h - u^\mu \nabla_\mu P = \rho T u^\mu \nabla_\mu s$ yields
+\begin{equation}
+  \rho T u^\mu \nabla_\mu s = \lambda_s \rho h + u_\nu\left(\lambda_s \rho h u^\nu\right) = 0,
+\end{equation}
+confirming exact isentropic removal. Keeping the auxiliary viscous tensor $\mathcal{T}_{ij}$ invariant during drainage scales its conserved density proportionally to $\tilde{D}$.
+
+In coordinate time, the proper-time drainage factor acquires the relativistic redshift and time-dilation factor $\alpha / W$. Over a finite Runge--Kutta substep $\Delta t_{\mathrm{sub}}$, the drainage fraction above the protective floor $\rho_{\mathrm{floor,s}}$ is evaluated exponentially and capped at half the excess above the floor to preserve positivity:
+\begin{equation}
+  f_{\mathrm{drain}} = \min\!\left\{\frac{1}{2}, 1 - \exp\!\left(-\frac{\alpha}{W}\lambda_s \Delta t_{\mathrm{sub}}\right)\right\}\left(1 - \frac{\rho_{\mathrm{floor,s}}}{\rho}\right).
+\end{equation}
+Applying the covariant isentropic source directly to the Valencia conserved variables and auxiliary viscous density gives
+\begin{align}
+  \Delta\tilde{D}_s &= f_{\mathrm{drain}} \tilde{D}, \\
+  \Delta\tilde{S}_{i,s} &= \Delta\tilde{D}_s h u_i, \\
+  \Delta\tilde{\tau}_s &= \Delta\tilde{D}_s \left(h W - 1\right), \\
+  \Delta\!\left(\tilde{D}\mathcal{T}_{ij}\right)_s &= \Delta\tilde{D}_s \mathcal{T}_{ij}.
+\end{align}
+Because $f_{\mathrm{drain}}$ remains small compared to unity on the Courant time step, density and pressure stay strictly positive, the auxiliary tensor $\mathcal{T}_{ij}$ remains invariant through stage order, and the finite-substep removal matches the instantaneous diagnostic extraction rates to first order in the small substep drainage fraction. Instantaneous local extraction rates per unit coordinate area follow from $\dot{f}_s = (1 - \rho_{\mathrm{floor,s}}/\rho)(\alpha/W)\lambda_s$:
+\begin{align}
+  \dot{D}_s &= \dot{f}_s \tilde{D}, \\
+  \dot{S}_{i,s} &= \dot{D}_s h u_i, \\
+  \dot{\tau}_s &= \dot{D}_s \left(h W - 1\right).
+\end{align}
+
+\subsection{Covariant Gravitational Torques and Zero-Offset Excess Accretion Torque}\label{sec:torques}
+
+The secondary metric perturbation $h^{(2)}_{\mu\nu}$ couples to the full viscous fluid stress-energy tensor $T^{\mu\nu} = T^{\mu\nu}_{\mathrm{ideal}} + \Pi^{\mu\nu}$. The relativistic gravitational force density exerted by the secondary perturbation on the gas is
+\begin{equation}
+  f^{\mathrm{GR}}_{\mathrm{gas},i} = \frac{1}{2}\alpha\sqrt{\gamma}\, T^{\mu\nu} \partial_i h^{(2)}_{\mu\nu},
+\end{equation}
+giving the direct lever-arm orbital gravitational torque acting on the secondary black hole (positive for outward migration),
+\begin{equation}
+  T_{\mathrm{grav,tot}} = -\int \left(x_2 f^{\mathrm{GR}}_{\mathrm{gas},y} - y_2 f^{\mathrm{GR}}_{\mathrm{gas},x}\right)\dd A.
+\end{equation}
+To isolate torques generated outside the unresolved circumsecondary core, we also evaluate a Hill-cut gravitational torque $T_{\mathrm{grav,cut}}$ weighted by a smooth Gaussian taper $w_{\mathrm{cut}}(r_2) = 1 - \exp(-r_2^2 / r_{\mathrm{cut,H}}^2)$, where $r_2 = |\mathbf{x} - \mathbf{x}_2|$ is the coordinate distance from the secondary and $r_{\mathrm{cut,H}}$ is the core cutoff radius, alongside the softened Newtonian benchmark torque $T_{\mathrm{newt}}$ evaluated on the same fluid density.
+
+For the exact angular momentum budget of the disk, let $\xi^\mu = (0, -y, x, 0)$ be the azimuthal Killing vector about the binary center of mass. Because $\Lie_\xi \eta_{\mu\nu}$ vanishes identically, the exact Killing gravitational torque density extracted from the gas by the binary metric perturbations is
+\begin{equation}
+  \frac{\dd T^{\mathrm{GR}}_{\mathrm{grav,gas}}}{\dd A} = -\frac{1}{2}\alpha\sqrt{\gamma}\, T^{\mu\nu} \Lie_\xi\!\left(h^{(1)}_{\mu\nu} + h^{(2)}_{\mu\nu}\right),
+\end{equation}
+where the Lie derivative of each metric perturbation $h_{\mu\nu}$ includes both spatial transport and Cartesian tensor rotation:
+\begin{align}
+  \Lie_\xi h_{\mu\nu} &= \left(x\partial_y - y\partial_x\right)h_{\mu\nu} \nonumber\\
+  &\quad + h_{\lambda\nu}\partial_\mu\xi^\lambda + h_{\mu\lambda}\partial_\nu\xi^\lambda.
+\end{align}
+For a centered primary black hole $\Lie_\xi h^{(1)}_{\mu\nu}$ vanishes identically, whereas for a barycentric binary orbit it provides the exact relativistic indirect reflex torque alongside the gravitomagnetic spin-orbit coupling encoded by the tensor-rotation terms. Integrating this density over the disk defines the conservation-consistent Killing gravitational torque $T^{\mathrm{GR}}_{\mathrm{grav}} = \int (\dd T^{\mathrm{GR}}_{\mathrm{grav,gas}}/\dd A)\,\dd A$, which agrees with the direct lever-arm torque $T_{\mathrm{grav,tot}}$ up to relativistic velocity-squared corrections.
+
+Accretion onto the secondary transfers both mass-energy and four-momentum. To eliminate local metric-perturbation mismatch inside the sink core, we normalize the secondary reference four-velocity in the full local metric $g_{\mu\nu}(\mathbf{x})$ at each sink cell:
+\begin{align}
+  \hat{U}_2^\mu &= \frac{U_2^\mu}{\sqrt{-g_{\alpha\beta}(\mathbf{x}) U_2^\alpha U_2^\beta}}, \\
+  \hat{U}_{2\mu} &= g_{\mu\nu}(\mathbf{x}) \hat{U}_2^\nu.
+\end{align}
+When a fluid element deposits covariant four-momentum $\delta p_\mu$ onto the secondary, conservation of four-momentum fixes the local gravitational mass-energy increment $\delta M_2$:
+\begin{align}
+  \delta p_\mu &= \dot{D}_s h u_\mu\,\dd A\,\dd t, \\
+  \delta M_2 &= -\hat{U}_2^\mu \delta p_\mu = \Gamma_{\mathrm{rel}} \dot{D}_s h\,\dd A\,\dd t,
+\end{align}
+where $\Gamma_{\mathrm{rel}} = -\hat{U}_2^\mu u_\mu$ is the exact local relative Lorentz factor (bounded below by unity without artificial clamping). Integrating over the sink volume gives the baryon accretion rate, the gravitational mass-energy accretion rate, and the covariant linear momentum accretion rate:
+\begin{align}
+  \dot{M}_{2,\mathrm{bar}} &= \int \dot{D}_s\,\dd A, \\
+  \dot{M}_2 &= \int \dot{m}_{2,s}\,\dd A, \\
+  \dot{S}^{\mathrm{GR}}_{i,2} &= \int \dot{S}_{i,s}\,\dd A,
+\end{align}
+with local gravitational mass-energy accretion density $\dot{m}_{2,s} = \Gamma_{\mathrm{rel}} \dot{D}_s h$. The total relativistic orbital accretion torque about the origin is $T^{\mathrm{GR}}_{\mathrm{acc,orb}} = x_2 \dot{S}^{\mathrm{GR}}_{y,2} - y_2 \dot{S}^{\mathrm{GR}}_{x,2}$.
+
+Orbital migration depends on the change in the secondary's specific orbital angular momentum. Subtracting the comoving momentum carried by newly accreted mass-energy defines the zero-offset excess accretion torque
+\begin{align}
+  \delta T^{\mathrm{GR}}_{\mathrm{acc}} &= \int \Big[x_2\left(\dot{S}_{y,s} - \dot{m}_{2,s} \hat{U}_{2y}\right) \nonumber\\
+  &\quad\quad - y_2\left(\dot{S}_{x,s} - \dot{m}_{2,s} \hat{U}_{2x}\right)\Big]\dd A,
+\end{align}
+while the remaining lever arm $\Delta x_2^i$ gives the relativistic spin accretion torque transferred to the secondary's own rotation:
+\begin{align}
+  T^{\mathrm{GR}}_{\mathrm{acc,spin}} &= \int \Big[\Delta x_2\left(\dot{S}_{y,s} - \dot{m}_{2,s} \hat{U}_{2y}\right) \nonumber\\
+  &\quad\quad - \Delta y_2\left(\dot{S}_{x,s} - \dot{m}_{2,s} \hat{U}_{2x}\right)\Big]\dd A.
+\end{align}
+The total angular momentum extracted by the sink decomposes identically as
+\begin{align}
+  \int \left(x \dot{S}_{y,s} - y \dot{S}_{x,s}\right)\dd A
+  &= \delta T^{\mathrm{GR}}_{\mathrm{acc}} + T^{\mathrm{GR}}_{\mathrm{acc,spin}} \nonumber\\
+  &\quad + \int \dot{m}_{2,s}\left(x \hat{U}_{2y} - y \hat{U}_{2x}\right)\dd A,
+\end{align}
+where the final integral splits into the comoving orbital term evaluated at $\mathbf{x}_2$ plus a finite-sink lever-arm residual proportional to $\Delta x_2^i$. For gas strictly comoving with the local secondary frame ($u^\mu = \hat{U}_2^\mu$), the relative Lorentz factor equals unity and $\dot{S}_{i,s}$ equals $\dot{m}_{2,s} \hat{U}_{2i}$ identically at every cell, so $\delta T^{\mathrm{GR}}_{\mathrm{acc}}$ and $T^{\mathrm{GR}}_{\mathrm{acc,spin}}$ vanish to machine precision in strong gravity. This eliminates the strong-field metric bias that arises when Newtonian coordinate velocity or an unnormalized background four-velocity is subtracted from covariant relativistic momentum.
+
+\subsection{Relativistic Inspiral Law and Radial Killing Flux Balance}\label{sec:inspiral_balance}
+
+For a circular equatorial extreme-mass-ratio binary in the primary Kerr spacetime, the secondary evolves along quasi-circular geodesics whose specific orbital angular momentum $\ell_2(r_{\mathrm{orb}}; a_1)$ follows the exact Kerr circular relation~\cite{Bardeen_1972,Novikov_1973}:
+\begin{equation}
+  \ell_2 = \frac{M_1^{1/2}\left(r_{\mathrm{orb}}^2 - 2 a_1 M_1^{3/2} r_{\mathrm{orb}}^{1/2} + a_1^2 M_1^2\right)}{r_{\mathrm{orb}}^{3/4}\left(r_{\mathrm{orb}}^{3/2} - 3 M_1 r_{\mathrm{orb}}^{1/2} + 2 a_1 M_1^{3/2}\right)^{1/2}}.
+\end{equation}
+Combining the conservation-consistent Killing gravitational torque and zero-offset excess accretion torque gives the relativistic circular inspiral law,
+\begin{equation}
+  \dot{r}_{\mathrm{orb}} = \frac{T^{\mathrm{GR}}_{\mathrm{grav}} + \delta T^{\mathrm{GR}}_{\mathrm{acc}}}{M_2 \left(\dd \ell_2 / \dd r_{\mathrm{orb}}\right)}.
+\end{equation}
+In the weak-field Newtonian limit $\dd\ell_2/\dd r_{\mathrm{orb}}$ reduces to $\frac{1}{2} r_{\mathrm{orb}} \Omega_{\mathrm{orb}}$, recovering the standard migration rate of thin-disk perturbation theory. As the secondary approaches the innermost stable circular orbit, $\dd\ell_2/\dd r_{\mathrm{orb}}$ vanishes, amplifying the radial inspiral speed for a fixed hydrodynamic torque and accelerating the environmental phase shift accumulated in the millihertz gravitational-wave band.
+
+To verify steady-state angular momentum transport across the entire disk, we contract the total stress-energy conservation equation with the azimuthal Killing vector $\xi^\mu$, yielding the exact divergence law
+\begin{align}
+  \partial_t\!\left(\alpha\sqrt{\gamma}\,T^t{}_\phi\right)
+  + \partial_j\!\left(\alpha\sqrt{\gamma}\,T^j{}_\phi\right)
+  &= \frac{1}{2}\alpha\sqrt{\gamma}\,T^{\mu\nu}\Lie_\xi g_{\mu\nu} \nonumber\\
+  &\quad - \alpha\sqrt{\gamma}\left(S_{\mathrm{sink},\phi} + S_{\mathrm{cool},\phi}\right),
+\end{align}
+with azimuthal sink and cooling extraction densities $S_{\mathrm{sink},\phi} = \lambda_s \rho h u_\phi$ and $S_{\mathrm{cool},\phi} = \mathcal{L}_{\mathrm{cool}} u_\phi$. Using the exact three-plus-one flux identity $\alpha\sqrt{\gamma}\,T^j{}_i = \sqrt{\gamma}(\alpha S^j{}_i - \beta^j S_i)$ and noting that isotropic pressure drops out identically along the azimuthal direction ($\hat{r}_j \xi^j = 0$), the inward radial mass flux, ideal advective angular momentum flux, and covariant viscous angular momentum flux across a cylinder of radius $r$ are
+\begin{align}
+  \dot{M}_{\mathrm{in}}(r) &= -\oint_r \tilde{D} v^r\, r\,\dd\phi, \\
+  \dot{J}_{\mathrm{adv}}(r) &= -\oint_r \left(x \tilde{S}_{\mathrm{ideal},y} - y \tilde{S}_{\mathrm{ideal},x}\right) v^r\, r\,\dd\phi, \\
+  \dot{J}_{\mathrm{visc}}(r) &= -\oint_r \alpha\sqrt{\gamma}\,\hat{r}_j\left(x \Pi^j{}_y - y \Pi^j{}_x\right) r\,\dd\phi,
+\end{align}
+where $\hat{r}_j = x_j / r$ is the outward unit radial vector and $\Pi^j{}_i = g^{j\mu}\Pi_{\mu i} = \Pi^{\mathrm{(3+1)}\,j}{}_i - (\beta^j/\alpha) S_{\mathrm{visc},i}$ is the four-dimensional mixed viscous tensor whose densitized form $\alpha\sqrt{\gamma}\,\Pi^j{}_i$ coincides identically with $F^j_{S_i,\mathrm{visc}}$. Evaluating $\dot{J}_{\mathrm{visc}}$ directly from the evolved hyperbolic tensor $\tau^{0\,\TF}_{ij}$ avoids noisy post-processing velocity derivatives.
+
+Integrating the azimuthal Killing law radially from the primary horizon to radius $r$ in steady state yields the exact radial Killing angular momentum balance:
+\begin{align}
+  \dot{J}_{\mathrm{adv}}(r) + \dot{J}_{\mathrm{visc}}(r)
+  &- \dot{J}^{\mathrm{cum}}_{\mathrm{grav}}(r)
+  - \dot{J}^{\mathrm{cum}}_{\mathrm{sink}}(r) \nonumber\\
+  &- \dot{J}^{\mathrm{cum}}_{\mathrm{cool}}(r) = \dot{J}_{\mathrm{bh1}},
+\end{align}
+where $\dot{J}_{\mathrm{bh1}}$ is the constant angular momentum flux crossing the primary event horizon, and the cumulative interior gravitational, sink, and radiative cooling extractions inside radius $r$ are
+\begin{align}
+  \dot{J}^{\mathrm{cum}}_{\mathrm{grav}}(r) &= \int_{r'<r} \frac{\dd T^{\mathrm{GR}}_{\mathrm{grav,gas}}}{\dd A}\,\dd A, \\
+  \dot{J}^{\mathrm{cum}}_{\mathrm{sink}}(r) &= \int_{r'<r} \left(x \dot{S}_{y,s} - y \dot{S}_{x,s}\right)\dd A, \\
+  \dot{J}^{\mathrm{cum}}_{\mathrm{cool}}(r) &= \int_{r'<r} \alpha\sqrt{\gamma}\,\mathcal{L}_{\mathrm{cool}} u_\phi\,\dd A.
+\end{align}
+Including the cumulative radiative cooling loss $\dot{J}^{\mathrm{cum}}_{\mathrm{cool}}(r)$ captures the relativistic angular momentum carried away by isotropic rest-frame emission, closing the global angular momentum budget across the entire active disk.

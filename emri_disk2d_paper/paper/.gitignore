@@ -1,0 +1,24 @@
+# Whitelist: track only manuscript sources, bibliography, figures, data, and scripts
+*
+!/.gitignore
+!*.tex
+!*.bib
+!sections/
+!sections/*.tex
+!figures/
+!figures/*
+!scripts/
+!scripts/*
+!data/
+!data/*
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.pdf
+!figures/*.pdf

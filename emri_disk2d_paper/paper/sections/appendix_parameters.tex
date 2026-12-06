@@ -1,0 +1,35 @@
+\section{Simulation Parameters}\label{app:params}
+
+Table~\ref{tab:params} summarizes the physical and geometric parameters of the baseline extreme-mass-ratio active galactic nucleus disk models described in the main text. All production runs employ a square root grid partitioned into uniform MeshBlocks with five nested refinement levels. Because MeshBlock-level refinement quantizes static nested boxes to integer multiples of the parent block width, the static refinement half-widths around the primary black hole double cleanly at each coarser level (Table~\ref{tab:params}): the finest grid spacing covers the inner square enclosing the primary horizon together with the moving dynamic tracking box centered on the secondary black hole, the fourth level covers the inner disk around the compact orbit, and the third level spans the wider spiral wake.
+
+\begin{table}[t]
+\caption{Physical and geometric parameters of the baseline relativistic viscous active galactic nucleus disk models, given in geometric units with total binary mass $M = 1$.}
+\label{tab:params}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Parameter & Symbol & Value \\
+\hline
+Primary--secondary mass ratio & $Q = M_1 / M_2$ & $200,\, 1000$ \\
+Primary spin & $a_1$ & $0$ \\
+Orbital separation & $r_{\mathrm{orb}}$ & $10\,M,\, 20\,M$ \\
+Disk aspect ratio & $h / r$ & $0.07$ \\
+Surface-density slope & $\sigma_\Sigma$ & $0$ \\
+Adiabatic index & $\Gamma$ & $5/3$ \\
+Effective viscosity parameter & $\alpha_{\mathrm{v}}$ & $0.10,\, 0.03$ \\
+Relaxation ratio & $\zeta_0 = \zeta / \Omega_{\mathrm{eff}}$ & $5.0$ \\
+Stress-ratio cap & $f_{\mathrm{cap}}$ & $0.1$ \\
+Cooling parameter & $\beta_{\mathrm{cool}}$ & $0.1$ \\
+Secondary softening & $\epsilon_2$ & $0.5(h/r)r_{\mathrm{orb}}$ \\
+Secondary sink radius & $r_s$ & $0.25\,r_{\mathrm{H}}$ \\
+Sink rate & $\gamma_s$ & $1.0$ \\
+Outer damping / feed radii & $r_{\mathrm{damp}},\, r_{\mathrm{feed}}$ & $96\,M,\, 116\,M$ \\
+Collar damping rate & $\gamma_{\mathrm{damp}}$ & $1.0\,\Omega_{\mathrm{orb}}$ \\
+Domain half-width & $L / 2$ & $128\,M$ \\
+Root grid / MeshBlock & $N_{\mathrm{root}},\, N_{\mathrm{MB}}$ & $128^2,\, 64^2$ \\
+Static AMR boxes ($\ell=1$--$5$) & $L_\ell / 2$ & $128$--$8\,M$ \\
+Courant number & $\mathrm{CFL}$ & $0.40$ \\
+Finest grid spacing ($\ell = 5$) & $\Delta x_{\min}$ & $M / 16$ \\
+Integration duration & $t_{\mathrm{lim}}$ & $200\,T_{\mathrm{orb}}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

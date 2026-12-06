@@ -1,0 +1,58 @@
+\section{Binary Spacetime, Disk Equilibrium, and Thermal Closure}\label{sec:spacetime}
+
+We work in geometric units with gravitational constant and speed of light set to unity, metric signature $(-,+,+,+)$, Greek indices spanning spacetime coordinates, and Latin indices spanning spatial Cartesian coordinates. We restrict the fluid to the equatorial plane under reflection symmetry about the midplane, where vertical velocity components and odd-parity vertical metric components vanish.
+
+\subsection{Superposed Binary Metric and Kinematics}\label{sec:metric}
+
+The binary consists of a primary supermassive black hole of mass $M_1$ and dimensionless spin $a_1$ aligned with the orbital angular momentum, paired with a secondary black hole of mass $M_2$ at mass ratio $q = M_2 / M_1$ and total mass $M = M_1 + M_2$. Both objects move on an equatorial circular orbit of coordinate separation $r_{\mathrm{orb}}$ around the center of mass, with Kerr equatorial angular frequency
+\begin{equation}
+  \Omega_{\mathrm{orb}} = \frac{M^{1/2}}{r_{\mathrm{orb}}^{3/2} + a_1 M^{3/2}},
+\end{equation}
+and orbital period $T_{\mathrm{orb}} = 2\pi / \Omega_{\mathrm{orb}}$. To suppress initial acoustic transients at startup, the secondary mass ratio grows smoothly from zero to its target value over a brief ramp interval through a fourth-order continuously differentiable polynomial while keeping the total mass fixed.
+
+The four-dimensional spacetime metric is constructed by linear superposition of two Lorentz-boosted black-hole perturbations on flat Minkowski spacetime $\eta_{\mu\nu}$,
+\begin{equation}
+  g_{\mu\nu} = \eta_{\mu\nu} + h^{(1)}_{\mu\nu} + h^{(2)}_{\mu\nu}.
+\end{equation}
+The primary metric perturbation $h^{(1)}_{\mu\nu}$ takes the boosted horizon-penetrating Kerr--Schild form, allowing gas to flow smoothly across the event horizon without coordinate singularities. The secondary perturbation $h^{(2)}_{\mu\nu}$ takes the Lorentz-boosted Plummer-softened isotropic Schwarzschild form,
+\begin{align}
+  h^{(2)}_{\mu\nu} &= (A + B) \bar{U}_{2\mu} \bar{U}_{2\nu} + B \eta_{\mu\nu}, \\
+  A &= \frac{4\phi}{(1 + \phi)^2}, \\
+  B &= (1 + \phi)^4 - 1,
+\end{align}
+where $\bar{U}_{2\mu} = \gamma_2(-1, v_2^x, v_2^y, 0)$ is the Minkowski-normalized boost covector of the secondary ($\eta^{\mu\nu}\bar{U}_{2\mu}\bar{U}_{2\nu} = -1$ with boost Lorentz factor $\gamma_2$), $\phi = M_2 / (2 r_{\mathrm{iso}})$, and $r_{\mathrm{iso}}$ is the softened rest-frame distance regularized by a Plummer core length $\epsilon_2$ scaled to the local disk scale height. Choosing isotropic coordinates for the secondary eliminates the rest-frame mixed time-space component $g_{0i}$ present in Kerr--Schild coordinates, avoiding artificial clock-tilt asymmetries in gravitational torque integrals around an orbiting perturber while approaching the boosted post-Newtonian and strong-field Schwarzschild geometry outside the softening core up to quadratic core-radius corrections.
+
+We decompose the superposed binary metric into standard Arnowitt--Deser--Misner three-plus-one variables: lapse $\alpha$, shift vector $\beta^i$, induced spatial three-metric $\gamma_{ij}$ with determinant $\gamma = \det\gamma_{ij}$, and extrinsic curvature $K_{ij}$. Evaluating all first spacetime derivatives of the analytical metric through exact four-dimensional dual-number automatic differentiation yields exact spatial Christoffel symbols and exact extrinsic curvature,
+\begin{equation}
+  K_{ij} = \frac{1}{2\alpha}\left(D_i \beta_j + D_j \beta_i - \partial_t \gamma_{ij}\right),
+\end{equation}
+where $D_i$ denotes the spatial covariant derivative compatible with $\gamma_{ij}$.
+
+\subsection{Equatorial Disk Equilibrium and Covariant Cooling}\label{sec:disk_eq}
+
+The fluid obeys an ideal-gas equation of state linking rest-mass surface density $\rho$, vertically integrated pressure $P$, specific internal energy $\epsilon$, fluid temperature $T$, and specific enthalpy $h$,
+\begin{align}
+  P &= \rho T, \\
+  h &= 1 + \frac{\Gamma}{\Gamma - 1} T,
+\end{align}
+with adiabatic index $\Gamma$. The target equatorial temperature profile follows a constant disk aspect ratio $h/r$,
+\begin{equation}
+  T_{\mathrm{eq}}(r) = \frac{1}{\Gamma}\left(\frac{h}{r}\right)^2 \frac{M}{r_{\mathrm{eff}}},
+\end{equation}
+where $r_{\mathrm{eff}}$ smoothly regularizes the cylindrical radius $r$ inside the primary horizon. The initial surface density follows a power law in radius tapered smoothly toward the primary horizon by an inner exponential cutoff between the horizon and the innermost stable circular orbit.
+
+Initial orbital velocities satisfy exact relativistic radial force balance in the axisymmetric Kerr background of the primary. Denoting the equatorial Boyer--Lindquist metric components by $g_{tt}$, $g_{t\phi}$, and $g_{\phi\phi}$ with radial derivatives indicated by primes, and setting $G_p = P_{\mathrm{eq}}' / (\rho_{\mathrm{eq}} h_{\mathrm{eq}})$, the equilibrium angular velocity $\Omega$ solves the relativistic radial force-balance condition
+\begin{align}
+  &\left(\frac{1}{2} g_{\phi\phi}' + G_p g_{\phi\phi}\right)\Omega^2
+  + \left(g_{t\phi}' + 2 G_p g_{t\phi}\right)\Omega \nonumber\\
+  &\quad + \left(\frac{1}{2} g_{tt}' + G_p g_{tt}\right) = 0.
+\end{align}
+Transforming the resulting circular four-velocity into Cartesian Kerr--Schild coordinates and adding the leading steady-state viscous radial drift velocity initializes a quiet relativistic disk.
+
+To counteract viscous and shock heating and maintain a controlled disk thickness over long evolutions, we apply a manifestly covariant rest-frame thermal relaxation source to the energy-momentum balance,
+\begin{equation}
+  \nabla_\mu T^{\mu\nu}\Big|_{\mathrm{cool}} = -\mathcal{L}_{\mathrm{cool}} u^\nu.
+\end{equation}
+The rest-frame cooling luminosity $\mathcal{L}_{\mathrm{cool}}$ relaxes the internal energy density toward its local equilibrium value on a local orbital cooling timescale $t_{\mathrm{cool}} = \beta_{\mathrm{cool}} / \Omega_{\mathrm{K}}$, where $\Omega_{\mathrm{K}} = M^{1/2} r^{-3/2}$ is the local Keplerian angular frequency. Because this covariant cooling law aligns strictly with the fluid four-velocity $u^\nu$, it preserves the fluid four-velocity direction in the comoving frame while accounting self-consistently for the relativistic radiative momentum and angular momentum carried away by isotropic rest-frame emission.
+
+Outside the active science domain, a wave-damping outer collar absorbs outgoing spiral density waves and supplies a steady inward mass flux matched to the viscous accretion rate of the unperturbed constant-viscosity uniform-density disk, while leaving the evolved viscous tensor undamped so semi-implicit relaxation maintains smooth Keplerian shear across the damping boundary.

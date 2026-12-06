@@ -1,0 +1,43 @@
+\documentclass[aps,prd,twocolumn,10pt,superscriptaddress,nofootinbib,longbibliography,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcommand{\TF}{\mathrm{TF}}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
+
+\begin{document}
+
+\title{Causal General-Relativistic Viscous Hydrodynamics of Extreme-Mass-Ratio Inspirals in Active Galactic Nucleus Disks}
+
+\author{Haiyang Wang}
+\email{haiyangw@princeton.edu}
+\affiliation{Department of Astrophysical Sciences, Princeton University, Princeton, NJ 08544, USA}
+
+\date{\today}
+
+\begin{abstract}
+Compact stellar-mass remnants embedded in active galactic nucleus accretion disks undergo gas-driven migration toward the central supermassive black hole, imprinting environmental phase shifts onto millihertz gravitational-wave signals. Near the innermost stable circular orbit, strong spacetime curvature, relativistic frame dragging, and supersonic spiral shocks invalidate Newtonian thin-disk prescriptions and non-covariant parabolic viscosity models. We formulate a four-dimensionally covariant, causal, and hyperbolic framework for long-term relativistic viscous hydrodynamics of extreme-mass-ratio inspirals in thin active galactic nucleus disks. Shear transport follows a trace-free simplified Israel--Stewart relaxation theory whose auxiliary tensor eliminates all time derivatives and Christoffel symbols from the viscous evolution equation, removes bulk dissipation and negative pressure shifts in cold supersonic gas, and preserves causal wave speeds across adaptive mesh hierarchies. Secondary accretion enters through a covariant isentropic sink that preserves fluid four-velocity and specific entropy while isolating the gravitational mass-energy accretion rate. Combining total viscous-fluid gravitational torques, zero-offset relativistic excess accretion torques, and exact azimuthal Killing angular momentum fluxes yields a closed conservation budget and a relativistic circular-orbit inspiral law that captures strong-field migration amplification toward the innermost stable circular orbit.
+\end{abstract}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/spacetime_disk}
+\input{sections/viscosity}
+\input{sections/sink_torques_fluxes}
+\input{sections/numerical_methods}
+\input{sections/verification_scaling}
+
+\appendix
+\input{sections/appendix_parameters}
+
+\bibliography{references}
+
+\end{document}

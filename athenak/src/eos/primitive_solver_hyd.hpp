@@ -34,6 +34,7 @@
 #include "athena.hpp"
 #include "globals.hpp"
 #include "dyn_grmhd/dyn_grmhd.hpp"
+#include "dyn_grmhd/gr_visc_is.hpp"
 #include "mesh/mesh.hpp"
 #include "parameter_input.hpp"
 #include "coordinates/adm.hpp"
@@ -127,13 +128,15 @@ class PrimitiveSolverHydro {
   MeshBlockPack* pmy_pack;
   unsigned int nerrs;
   unsigned int errcap;
+  dyngr::GRViscISParams visc_is;
 
   PrimitiveSolverHydro(std::string block, MeshBlockPack *pp, ParameterInput *pin) :
 //        pmy_pack(pp), ps{&eos} {
         pmy_pack(pp), nerrs(0) {
     SetPolicyParams(block, pin);
     Real mb = ps.GetEOS().GetBaryonMass();
-    ps.GetEOSMutable().SetDensityFloor(pin->GetOrAddReal(block, "dfloor", (FLT_MIN))/mb);
+    const Real dfloor_in = pin->GetOrAddReal(block, "dfloor", (FLT_MIN));
+    ps.GetEOSMutable().SetDensityFloor(dfloor_in/mb);
     ps.GetEOSMutable().SetTemperatureFloor(pin->GetOrAddReal(block, "tfloor", (FLT_MIN)));
     ps.GetEOSMutable().SetThreshold(pin->GetOrAddReal(block, "dthreshold", 1.0));
     ps.tol = pin->GetOrAddReal(block, "c2p_tol", 1e-15);
@@ -153,6 +156,50 @@ class PrimitiveSolverHydro {
       spec_name << "s" << n << "_atmosphere";
       ps.GetEOSMutable().SetSpeciesAtmosphere(
           pin->GetOrAddReal(block, spec_name.str(), 0.0), n);
+    }
+
+    // Optional SKS-2017 trace-free simplified Israel-Stewart shear viscosity
+    visc_is.enable = pin->GetOrAddBoolean(block, "gr_visc_is", false);
+    if (visc_is.enable) {
+      visc_is.is_2d = !pp->pmesh->three_d;
+      visc_is.scal_offset = pin->GetOrAddInteger(block, "visc_scal_offset", 0);
+      visc_is.visc_nu0 = pin->GetOrAddReal(block, "visc_nu0", 0.0);
+      visc_is.visc_alpha = pin->GetOrAddReal(block, "visc_alpha", 0.0);
+      visc_is.h_over_r = pin->GetOrAddReal(block, "visc_h_over_r", 0.07);
+      visc_is.m_tot = pin->GetOrAddReal(block, "visc_m_tot", 1.0);
+      visc_is.r_temp_soft = pin->GetOrAddReal(block, "visc_r_temp_soft", 1.0);
+      visc_is.zeta_fac = pin->GetOrAddReal(block, "visc_zeta_fac", 5.0);
+      visc_is.zeta_const = pin->GetOrAddReal(block, "visc_zeta_const", 0.0);
+      visc_is.stress_cap = pin->GetOrAddReal(block, "visc_stress_cap", 0.1);
+      visc_is.dfloor = dfloor_in;
+      visc_is.r_hor_cut = pin->GetOrAddReal(block, "visc_r_hor_cut", 2.0);
+      visc_is.w_hor_cut = pin->GetOrAddReal(block, "visc_w_hor_cut", 0.8);
+      visc_is.bh1_x = 0.0;
+      visc_is.bh1_y = 0.0;
+      visc_is.bh1_m = visc_is.m_tot;
+
+      const int nvisc_req = visc_is.is_2d ? 4 : 6;
+      const int nscal_in = pin->GetOrAddInteger(block, "nscalars", 0);
+      if (nscal_in < visc_is.scal_offset + nvisc_req) {
+        std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__
+                  << std::endl << "<mhd> gr_visc_is=true requires nscalars >= "
+                  << (visc_is.scal_offset + nvisc_req) << " (got " << nscal_in << ")"
+                  << std::endl;
+        std::exit(EXIT_FAILURE);
+      }
+      if constexpr (std::is_same_v<Primitive::IdealGas, EOSPolicy>) {
+        for (int s = 0; s < nvisc_req; ++s) {
+          ps.GetEOSMutable().SetSpeciesLimits(visc_is.scal_offset + s, -1.0e20, 1.0e20);
+        }
+      }
+      if (global_variable::my_rank == 0 && visc_is.visc_nu0 > 0.0 && visc_is.zeta_const > 0.0) {
+        const Real c_visc_sq = (4.0 / 3.0) * visc_is.visc_nu0 * visc_is.zeta_const;
+        if (c_visc_sq >= 0.99) {
+          std::cout << "### WARNING in " << __FILE__ << " at line " << __LINE__
+                    << ": SKS-2017 shear wave speed squared (4/3)*nu0*zeta_const = "
+                    << c_visc_sq << " >= 0.99 (acausal; will be clamped in wave speeds)\n";
+        }
+      }
     }
   }
 
@@ -222,8 +269,13 @@ class PrimitiveSolverHydro {
     //auto &flat = pmy_pack->pcoord->coord_data.is_minkowski;
     auto &eos_ = ps.GetEOS();
     auto &ps_  = ps;
+    const auto visc_is_ = visc_is;
 
     auto &adm = pmy_pack->padm->adm;
+    auto &indcs = pmy_pack->pmesh->mb_indcs;
+    auto &size = pmy_pack->pmb->mb_size;
+    const int is = indcs.is, js = indcs.js, ks = indcs.ks;
+    const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
 
     int &nhyd = pmy_pack->pmhd->nmhd;
     int &nscal = pmy_pack->pmhd->nscalars;
@@ -242,7 +294,8 @@ class PrimitiveSolverHydro {
       g3d[S22] = adm.g_dd(m, 1, 1, k, j, i);
       g3d[S23] = adm.g_dd(m, 1, 2, k, j, i);
       g3d[S33] = adm.g_dd(m, 2, 2, k, j, i);
-      Real sdetg = sqrt(Primitive::GetDeterminant(g3d));
+      Real detg = Primitive::GetDeterminant(g3d);
+      Real sdetg = sqrt(detg);
 
       // The magnetic field is densitized, but the PrimToCon calculation is
       // done with undensitized variables.
@@ -259,11 +312,6 @@ class PrimitiveSolverHydro {
       for (int n = 0; n < nscal; n++) {
         prim_pt[PYF + n] = prim(m, nhyd + n, k, j, i);
       }
-      // FIXME: Debug only! Use specific energy to validate other
-      // hydro functions before breaking things.
-      //Real e = prim(m, IDN, k, j, i) + prim(m, IEN, k, j, i);
-      //prim_pt[PTM] = eos_.GetTemperatureFromE(prim_pt[PRH], e, &prim_pt[PYF]);
-      //prim_pt[PPR] = eos_.GetPressure(prim_pt[PRH], prim_pt[PTM], &prim_pt[PYF]);
       prim_pt[PPR] = prim(m, IPR, k, j, i);
 
       // Apply the floor to make sure these values are physical.
@@ -272,6 +320,35 @@ class PrimitiveSolverHydro {
                                            prim_pt[PPR], prim_pt[PTM], &prim_pt[PYF]);
 
       ps_.PrimToCon(prim_pt, cons_pt, b, g3d);
+
+      if (visc_is_.enable) {
+        Real g3u[NSPMETRIC];
+        adm::SpatialInv(1.0/detg,
+                        g3d[S11], g3d[S12], g3d[S13], g3d[S22], g3d[S23], g3d[S33],
+                        &g3u[S11], &g3u[S12], &g3u[S13], &g3u[S22], &g3u[S23], &g3u[S33]);
+        const Real x1v = CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+        const Real x2v = (nx2 > 1)
+            ? CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+        const Real x3v = (nx3 > 1)
+            ? CellCenterX(k - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
+        const int nvisc = visc_is_.is_2d ? 4 : 6;
+        Real T_scal[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+        for (int s = 0; s < nvisc; ++s) {
+          T_scal[s] = prim_pt[PYF + visc_is_.scal_offset + s];
+        }
+        const Real rho_loc = prim_pt[PRH] * mb;
+        const Real h_loc = eos_.GetEnthalpy(prim_pt[PRH], prim_pt[PTM], &prim_pt[PYF]);
+        const Real uu_loc[3] = {prim_pt[PVX], prim_pt[PVY], prim_pt[PVZ]};
+        Real eta_eff = 0.0, E_visc = 0.0, S_visc_d[3];
+        Real tau_tf_dd[3][3], Pi_uu[3][3], Pi_ud[3][3];
+        dyngr::ComputeViscStress3p1(visc_is_, rho_loc, h_loc, uu_loc, g3d, g3u, T_scal,
+                                    x1v, x2v, x3v, eta_eff, tau_tf_dd, E_visc, S_visc_d,
+                                    Pi_uu, Pi_ud);
+        cons_pt[CSX] += S_visc_d[0];
+        cons_pt[CSY] += S_visc_d[1];
+        cons_pt[CSZ] += S_visc_d[2];
+        cons_pt[CTA] += E_visc;
+      }
 
       // Check for NaNs
       if (CheckForConservedNaNs(cons_pt)) {
@@ -305,6 +382,149 @@ class PrimitiveSolverHydro {
     return;
   }
 
+  // Helper for ideal or SKS-2017 Picard-wrapped C2P without nested lambdas or prim_new stack array.
+  KOKKOS_INLINE_FUNCTION
+  static Primitive::SolverResult SolveViscPointC2P(
+      const Primitive::PrimitiveSolver<EOSPolicy, ErrorPolicy> &ps_,
+      const Primitive::EOS<EOSPolicy, ErrorPolicy> &eos_,
+      const dyngr::GRViscISParams &visc_is_,
+      const Real mb,
+      const Real x1v, const Real x2v, const Real x3v,
+      Real prim_pt[NPRIM], Real cons_pt[NCONS], const Real cons_pt_old[NCONS],
+      Real b3u[NMAG], Real g3d[NSPMETRIC], Real g3u[NSPMETRIC],
+      bool &picard_conv) {
+    if (!visc_is_.enable) {
+      picard_conv = true;
+      return ps_.ConToPrim(prim_pt, cons_pt, b3u, g3d, g3u);
+    }
+
+    const int nvisc = visc_is_.is_2d ? 4 : 6;
+    Real T_scal[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    const Real D_safe = fmax(cons_pt_old[CDN], 1.0e-30);
+    for (int s = 0; s < nvisc; ++s) {
+      T_scal[s] = cons_pt_old[CYD + visc_is_.scal_offset + s] / D_safe;
+    }
+
+    // Initial iterate: solve ideal C2P on total conserved variables
+    Real cons_work[NCONS] = {0.0};
+    for (int n = 0; n < NCONS; ++n) cons_work[n] = cons_pt_old[n];
+    Primitive::SolverResult res = ps_.ConToPrim(prim_pt, cons_work, b3u, g3d, g3u);
+    if (res.error != Primitive::Error::SUCCESS) {
+      for (int n = 0; n < NCONS; ++n) cons_pt[n] = cons_work[n];
+      picard_conv = false;
+      return res;
+    }
+
+    picard_conv = false;
+    Real E_visc = 0.0, S_visc_d[3] = {0.0, 0.0, 0.0};
+    Real Ev_use = 0.0, Sv0_use = 0.0, Sv1_use = 0.0, Sv2_use = 0.0;
+    const Real cons_scale = 1.0 + fabs(cons_pt_old[CTA]) + fabs(cons_pt_old[CSX]) +
+                            fabs(cons_pt_old[CSY]) + fabs(cons_pt_old[CSZ]);
+    Real eta_eff = 0.0, tau_tf_dd[3][3], Pi_uu[3][3], Pi_ud[3][3];
+    for (int it = 0; it < 32; ++it) {
+      const Real rho_cur = prim_pt[PRH] * mb;
+      const Real h_cur = eos_.GetEnthalpy(prim_pt[PRH], prim_pt[PTM], &prim_pt[PYF]);
+      const Real uu_cur[3] = {prim_pt[PVX], prim_pt[PVY], prim_pt[PVZ]};
+      dyngr::ComputeViscStress3p1(visc_is_, rho_cur, h_cur, uu_cur, g3d, g3u, T_scal,
+                                  x1v, x2v, x3v, eta_eff, tau_tf_dd, E_visc, S_visc_d,
+                                  Pi_uu, Pi_ud);
+      if (eta_eff <= 0.0) {
+        if (it > 0) {
+          for (int n = 0; n < NCONS; ++n) cons_work[n] = cons_pt_old[n];
+          res = ps_.ConToPrim(prim_pt, cons_work, b3u, g3d, g3u);
+          picard_conv = (res.error == Primitive::Error::SUCCESS);
+        } else {
+          picard_conv = true;
+        }
+        break;
+      }
+
+      // Undamped Picard for fast contraction (it < 8); 0.5 under-relaxation fallback for
+      // high-Lorentz-factor stress-capped shocks where undamped Picard can oscillate.
+      if (it < 8) {
+        Sv0_use = S_visc_d[0];
+        Sv1_use = S_visc_d[1];
+        Sv2_use = S_visc_d[2];
+        Ev_use  = E_visc;
+      } else {
+        Sv0_use = 0.5 * (Sv0_use + S_visc_d[0]);
+        Sv1_use = 0.5 * (Sv1_use + S_visc_d[1]);
+        Sv2_use = 0.5 * (Sv2_use + S_visc_d[2]);
+        Ev_use  = 0.5 * (Ev_use  + E_visc);
+      }
+
+      for (int n = 0; n < NCONS; ++n) cons_work[n] = cons_pt_old[n];
+      cons_work[CSX] -= Sv0_use;
+      cons_work[CSY] -= Sv1_use;
+      cons_work[CSZ] -= Sv2_use;
+      cons_work[CTA] -= Ev_use;
+
+      const Real rho_prev = prim_pt[PRH];
+      const Real p_prev   = prim_pt[PPR];
+      const Real ux_prev  = prim_pt[PVX];
+      const Real uy_prev  = prim_pt[PVY];
+      const Real uz_prev  = prim_pt[PVZ];
+      Primitive::SolverResult res_it = ps_.ConToPrim(prim_pt, cons_work, b3u, g3d, g3u);
+      res = res_it;
+      if (res_it.error != Primitive::Error::SUCCESS) {
+        break;
+      }
+      const Real drho = fabs(prim_pt[PRH] - rho_prev) / fmax(rho_prev, 1.0e-30);
+      const Real dP   = fabs(prim_pt[PPR] - p_prev) / fmax(p_prev, 1.0e-2 * rho_prev * mb);
+      const Real du   = (fabs(prim_pt[PVX] - ux_prev) +
+                         fabs(prim_pt[PVY] - uy_prev) +
+                         fabs(prim_pt[PVZ] - uz_prev)) /
+                        (1.0 + fabs(ux_prev) + fabs(uy_prev) + fabs(uz_prev));
+      const Real ds_rel = (fabs(S_visc_d[0] - Sv0_use) + fabs(S_visc_d[1] - Sv1_use) +
+                           fabs(S_visc_d[2] - Sv2_use) + fabs(E_visc - Ev_use)) / cons_scale;
+      if (drho + dP + du < 1.0e-11 && ds_rel < 1.0e-11) {
+        picard_conv = true;
+        break;
+      }
+    }
+
+    // If C2P failed or density floored, reset auxiliary tensor to zero-stress state T_ab = -zeta * gamma_ab
+    if (res.error != Primitive::Error::SUCCESS ||
+        ((res.prim_floor || res.cons_floor) && (prim_pt[PRH] * mb <= 2.0 * visc_is_.dfloor))) {
+      Real nu_l = 0.0, zeta_l = 0.0, dz_l[3] = {0.0, 0.0, 0.0}, wh_l = 0.0;
+      dyngr::EvalNuZetaAndGrad(visc_is_, x1v, x2v, x3v, nu_l, zeta_l, dz_l, wh_l);
+      const Real g_mat[3][3] = {
+        {-zeta_l * g3d[S11], -zeta_l * g3d[S12], -zeta_l * g3d[S13]},
+        {-zeta_l * g3d[S12], -zeta_l * g3d[S22], -zeta_l * g3d[S23]},
+        {-zeta_l * g3d[S13], -zeta_l * g3d[S23], -zeta_l * g3d[S33]}
+      };
+      dyngr::PackAuxTensor(visc_is_.is_2d, g_mat, T_scal);
+      for (int s = 0; s < nvisc; ++s) {
+        prim_pt[PYF + visc_is_.scal_offset + s] = T_scal[s];
+        cons_work[CYD + visc_is_.scal_offset + s] = cons_work[CDN] * T_scal[s];
+      }
+      res.cons_adjusted = true;
+      E_visc = 0.0;
+      S_visc_d[0] = S_visc_d[1] = S_visc_d[2] = 0.0;
+    } else if (res.cons_floor || res.cons_adjusted) {
+      // Recompute final viscous stress on adjusted primitives to keep cons total & consistent
+      const Real rho_cur = prim_pt[PRH] * mb;
+      const Real h_cur = eos_.GetEnthalpy(prim_pt[PRH], prim_pt[PTM], &prim_pt[PYF]);
+      const Real uu_cur[3] = {prim_pt[PVX], prim_pt[PVY], prim_pt[PVZ]};
+      for (int s = 0; s < nvisc; ++s) {
+        T_scal[s] = prim_pt[PYF + visc_is_.scal_offset + s];
+      }
+      dyngr::ComputeViscStress3p1(visc_is_, rho_cur, h_cur, uu_cur, g3d, g3u, T_scal,
+                                  x1v, x2v, x3v, eta_eff, tau_tf_dd, E_visc, S_visc_d,
+                                  Pi_uu, Pi_ud);
+      cons_work[CSX] += S_visc_d[0];
+      cons_work[CSY] += S_visc_d[1];
+      cons_work[CSZ] += S_visc_d[2];
+      cons_work[CTA] += E_visc;
+    }
+    if (res.cons_floor || res.cons_adjusted) {
+      for (int n = 0; n < NCONS; ++n) cons_pt[n] = cons_work[n];
+    } else {
+      for (int n = 0; n < NCONS; ++n) cons_pt[n] = cons_pt_old[n];
+    }
+    return res;
+  }
+
   void ConsToPrim(DvceArray5D<Real> &cons, const DvceFaceFld4D<Real> &bfc,
                   DvceArray5D<Real> &bcc0, DvceArray5D<Real> &prim,
                   DvceArray5D<Real> &temperature,
@@ -326,11 +546,15 @@ class PrimitiveSolverHydro {
     auto &adm  = pmy_pack->padm->adm;
     auto &eos_ = ps.GetEOS();
     auto &ps_  = ps;
+    const auto visc_is_ = visc_is;
 
     auto &indcs = pmy_pack->pmesh->mb_indcs;
     int &is = indcs.is;
     int &js = indcs.js;
     int &ks = indcs.ks;
+    const int nx1 = indcs.nx1;
+    const int nx2 = indcs.nx2;
+    const int nx3 = indcs.nx3;
     auto &size = pmy_pack->pmb->mb_size;
 
     const int ni = (iu - il + 1);
@@ -391,7 +615,7 @@ class PrimitiveSolverHydro {
                  &g3u[S11], &g3u[S12], &g3u[S13], &g3u[S22], &g3u[S23], &g3u[S33]);
 
       // Extract the conserved variables
-      Real cons_pt[NCONS], cons_pt_old[NCONS], prim_pt[NPRIM];
+      Real cons_pt[NCONS] = {0.0}, cons_pt_old[NCONS] = {0.0}, prim_pt[NPRIM] = {0.0};
       cons_pt[CDN] = cons_pt_old[CDN] = cons(m, IDN, k, j, i)*isdetg;
       cons_pt[CSX] = cons_pt_old[CSX] = cons(m, IM1, k, j, i)*isdetg;
       cons_pt[CSY] = cons_pt_old[CSY] = cons(m, IM2, k, j, i)*isdetg;
@@ -417,44 +641,65 @@ class PrimitiveSolverHydro {
         b3u[IBZ] = bcc0(m, IBZ, k, j, i)*isdetg;
       }
 
-      // If we're in an excised region, set the primitives to some default value.
-      Primitive::SolverResult result;
-      if (excise) {
-        // If smooth excision is enabled, do C2P everywhere.
-        if (smoothing) {
-          result = ps_.ConToPrim(prim_pt, cons_pt, b3u, g3d, g3u);
-        } else {
-          if (excision_floor_(m,k,j,i)) {
-            prim_pt[PRH] = dexcise_/mb;
-            prim_pt[PVX] = 0.0;
-            prim_pt[PVY] = 0.0;
-            prim_pt[PVZ] = 0.0;
-            for (int n = 0; n < nscal; n++) {
-              // FIXME: Particle abundances should probably be set to a
-              // default inside an excised region.
-              prim_pt[PYF + n] = cons_pt[CYD]/cons_pt[CDN];
-            }
-            prim_pt[PPR] = eos_.GetPressure(prim_pt[PRH], texcise_, &prim_pt[PYF]);
-            prim_pt[PTM] = texcise_;
-            result.error = Primitive::Error::SUCCESS;
-            result.iterations = 0;
-            result.cons_floor = false;
-            result.prim_floor = false;
-            result.cons_adjusted = true;
-            ps_.PrimToCon(prim_pt, cons_pt, b3u, g3d);
-          } else {
-            result = ps_.ConToPrim(prim_pt, cons_pt, b3u, g3d, g3u);
-          }
-        }
-      } else {
-        result = ps_.ConToPrim(prim_pt, cons_pt, b3u, g3d, g3u);
+      bool picard_conv = true;
+      Real x1v = 0.0, x2v = 0.0, x3v = 0.0;
+      if (visc_is_.enable) {
+        x1v = CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+        x2v = (nx2 > 1)
+            ? CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max) : 0.0;
+        x3v = (nx3 > 1)
+            ? CellCenterX(k - ks, nx3, size.d_view(m).x3min, size.d_view(m).x3max) : 0.0;
       }
 
-      if (result.error != Primitive::Error::SUCCESS && floors_only) {
+      // If we're in an excised region (hard excision), set primitives to excised floor;
+      // otherwise run ideal or SKS-2017 Picard-wrapped C2P via static helper.
+      Primitive::SolverResult result;
+      const bool do_c2p = !(excise && !smoothing && excision_floor_(m,k,j,i));
+      if (!do_c2p) {
+        prim_pt[PRH] = dexcise_/mb;
+        prim_pt[PVX] = 0.0;
+        prim_pt[PVY] = 0.0;
+        prim_pt[PVZ] = 0.0;
+        for (int n = 0; n < nscal; n++) {
+          prim_pt[PYF + n] = cons_pt[CYD + n]/fmax(cons_pt[CDN], 1.0e-30);
+        }
+        if (visc_is_.enable) {
+          Real nu_l = 0.0, zeta_l = 0.0, dz_l[3] = {0.0, 0.0, 0.0}, wh_l = 0.0;
+          dyngr::EvalNuZetaAndGrad(visc_is_, x1v, x2v, x3v, nu_l, zeta_l, dz_l, wh_l);
+          const Real g_mat[3][3] = {
+            {-zeta_l * g3d[S11], -zeta_l * g3d[S12], -zeta_l * g3d[S13]},
+            {-zeta_l * g3d[S12], -zeta_l * g3d[S22], -zeta_l * g3d[S23]},
+            {-zeta_l * g3d[S13], -zeta_l * g3d[S23], -zeta_l * g3d[S33]}
+          };
+          Real T_ex[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+          dyngr::PackAuxTensor(visc_is_.is_2d, g_mat, T_ex);
+          const int nvisc = visc_is_.is_2d ? 4 : 6;
+          for (int s = 0; s < nvisc; ++s) {
+            prim_pt[PYF + visc_is_.scal_offset + s] = T_ex[s];
+          }
+        }
+        prim_pt[PPR] = eos_.GetPressure(prim_pt[PRH], texcise_, &prim_pt[PYF]);
+        prim_pt[PTM] = texcise_;
+        result.error = Primitive::Error::SUCCESS;
+        result.iterations = 0;
+        result.cons_floor = false;
+        result.prim_floor = false;
+        result.cons_adjusted = true;
+        ps_.PrimToCon(prim_pt, cons_pt, b3u, g3d);
+      } else {
+        result = SolveViscPointC2P(ps_, eos_, visc_is_, mb, x1v, x2v, x3v,
+                                   prim_pt, cons_pt, cons_pt_old, b3u, g3d, g3u,
+                                   picard_conv);
+      }
+
+      if ((result.error != Primitive::Error::SUCCESS || (visc_is_.enable && !picard_conv)) && floors_only) {
         fofc_(m,k,j,i) = true;
       } else if (!floors_only) {
-        if (result.error != Primitive::Error::SUCCESS && (nerrs_ + sumerrs < errcap_)) {
+        if ((result.error != Primitive::Error::SUCCESS || (visc_is_.enable && !picard_conv)) &&
+            (nerrs_ + sumerrs < errcap_)) {
           sumerrs++;
+          const char *err_str = (result.error != Primitive::Error::SUCCESS)
+              ? ErrorToString(result.error) : "PICARD_UNCONVERGED";
           // Find out where the point went bad and report a bunch of information about it.
           Real &x1min = size.d_view(m).x1min;
           Real &x1max = size.d_view(m).x1max;
@@ -488,7 +733,7 @@ class PrimitiveSolverHydro {
                  "    beta = {%.17g, %.17g, %.17g}\n"
                  "    psi4 = %.17g\n"
                  "    K_dd = {%.17g, %.17g, %.17g, %.17g, %.17g, %.17g}\n",
-                 ErrorToString(result.error),
+                 err_str,
                  m, k, j, i,
                  x1v, x2v, x3v,
                  cons_pt_old[CDN], cons_pt_old[CSX], cons_pt_old[CSY], cons_pt_old[CSZ],
@@ -575,7 +820,7 @@ class PrimitiveSolverHydro {
   void GetGRFastMagnetosonicSpeeds(Real& lambda_p, Real& lambda_m,
                                    Real prim[NPRIM], Real bsq, Real g3d[NSPMETRIC],
                                    Real beta_u[3], Real alpha, Real gii,
-                                   int pvx) const {
+                                   int pvx, Real c_visc_sq = 0.0) const {
     Real uu[3] = {prim[PVX], prim[PVY], prim[PVZ]};
     Real usq = Primitive::SquareVector(uu, g3d);
     int index = pvx - PVX;
@@ -592,7 +837,7 @@ class PrimitiveSolverHydro {
 
     // Calculate the sound speed and the Alfven speed
     Real cs = ps.GetEOS().GetSoundSpeed(prim[PRH], prim[PTM], &prim[PYF]);
-    Real csq = cs*cs;
+    Real csq = fmin(cs*cs + c_visc_sq, 0.99);
     Real H = ps.GetEOS().GetBaryonMass()*prim[PRH]*
              ps.GetEOS().GetEnthalpy(prim[PRH], prim[PTM], &prim[PYF]);
     Real vasq = bsq/(bsq + H);

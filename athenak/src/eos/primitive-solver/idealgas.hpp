@@ -140,6 +140,14 @@ class IdealGas : public EOSPolicyInterface {
     n_species = n;
   }
 
+  /// Override species bounds (e.g., signed tensor components in viscous GRHD).
+  KOKKOS_INLINE_FUNCTION void SetSpeciesLimits(int i, Real lo, Real hi) {
+    if (i >= 0 && i < MAX_SPECIES) {
+      min_Y[i] = lo;
+      max_Y[i] = hi;
+    }
+  }
+
   /// Set the EOS unit system.
   KOKKOS_INLINE_FUNCTION void SetEOSUnitSystem(UnitSystem units) {
     eos_units = units;

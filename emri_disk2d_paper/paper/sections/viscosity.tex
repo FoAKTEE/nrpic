@@ -1,0 +1,139 @@
+\section{Causal General-Relativistic Shear Viscosity}\label{sec:viscosity}
+
+Angular momentum transport in active galactic nucleus disks arises from magnetorotational turbulence~\cite{Balbus_1991}, which is commonly parameterized in long-term global disk models by an effective Shakura--Sunyaev kinematic viscosity~\cite{Shakura_1973}. Incorporating shear viscosity into general-relativistic hydrodynamics requires care because standard parabolic Navier--Stokes operators violate causality and general covariance. Adding flat spatial velocity gradients directly to curved-spacetime momentum equations mixes coordinate and normal-frame velocities, omits metric curvature couplings, breaks exact energy conservation in Kerr--Schild coordinates with nonvanishing shift vectors, and introduces strong-field errors of order the gravitational compactness near the innermost stable circular orbit.
+
+Covariant first-order dissipative theories of the Eckart and Landau--Lifshitz type suffer from generic linear instabilities around equilibrium~\cite{Hiscock_1985}. Recent causal and stable first-order formulations resolve these instabilities through general hydrodynamic frames~\cite{Bemfica_2018,Kovtun_2019,Bemfica_2022}, and mixed-order conservative algorithms eliminate auxiliary constraint-cleaning fields in relativistic astrophysics benchmarks~\cite{Patel_2026}. In cold supersonic thin disks, however, thermal pressure is tiny compared to rest-mass energy density, narrowing the causal frame-stability window for nonconformal ideal gases while requiring a full redesign of the principal hyperbolic fluxes and gradient-coupled primitive recovery. A second-order hyperbolic relaxation theory of the Israel--Stewart type~\cite{Israel_1979,Hiscock_1983}, specifically the simplified Lie-derivative formulation developed for relativistic differentially rotating flows~\cite{Shibata_2017,Fujibayashi_2018}, avoids these drawbacks. Its finite relaxation timescale also matches the physical response of magnetorotational turbulence, whose Reynolds and Maxwell stresses adjust to shear variations on a local orbital timescale.
+
+\subsection{Covariant Stress-Energy Tensor and Trace-Free Auxiliary System}\label{sec:visc_cov}
+
+Following the simplified Israel--Stewart framework~\cite{Shibata_2017,Fujibayashi_2018}, we write the total four-dimensional stress-energy tensor as the viscous stress-energy decomposition
+\begin{align}
+  T_{\mu\nu} &= \rho h u_\mu u_\nu + P g_{\mu\nu} + \Pi_{\mu\nu}, \\
+  \Pi_{\mu\nu} &= -\eta_{\mathrm{eff}} \tau^{0\,\TF}_{\mu\nu}.
+\end{align}
+Here $\eta_{\mathrm{eff}}$ is the effective dynamic shear viscosity and $\tau^{0\,\TF}_{\mu\nu}$ is a symmetric, four-dimensionally trace-free shear tensor orthogonal to the fluid four-velocity. Defining the fluid rest-frame spatial projection tensor $\Delta_{\mu\nu} = g_{\mu\nu} + u_\mu u_\nu$, these algebraic constraints read
+\begin{align}
+  \tau^{0\,\TF}_{\mu\nu} u^\nu &= 0, \\
+  \Delta^{\mu\nu} \tau^{0\,\TF}_{\mu\nu} &= 0.
+\end{align}
+Writing the fluid four-velocity as $u^\mu = u^0(1, v^i)$ in terms of the coordinate three-velocity $v^i$, the orthogonality closure determines all temporal components of any orthogonal symmetric tensor $\mathcal{A}_{\mu\nu}$ algebraically from its spatial components $\mathcal{A}_{ij}$:
+\begin{align}
+  \mathcal{A}_{0i} &= -\mathcal{A}_{ij} v^j, \\
+  \mathcal{A}_{00} &= \mathcal{A}_{ij} v^i v^j.
+\end{align}
+Only spatial tensor components therefore require dynamical evolution.
+
+To drive the viscous stress toward the relativistic rate-of-strain tensor on a relaxation timescale $\tau_{\mathrm{rel}} = \zeta^{-1}$, we introduce a traceful symmetric orthogonal tensor $\tilde{\tau}^0_{\mu\nu}$ satisfying the Lie-derivative relaxation equation
+\begin{equation}
+  \Lie_u \tilde{\tau}^0_{\mu\nu} = -\zeta\left(\tilde{\tau}^0_{\mu\nu} - \sigma_{\mu\nu}\right),
+\end{equation}
+where $\zeta$ is a positive local relaxation rate and $\sigma_{\mu\nu}$ is the four-dimensional projected velocity gradient,
+\begin{equation}
+  \sigma_{\mu\nu} = \Delta_\mu^\alpha \Delta_\nu^\beta \left(\nabla_\alpha u_\beta + \nabla_\beta u_\alpha\right).
+\end{equation}
+Because $\Lie_u u^\nu$ vanishes identically, the Lie derivative preserves orthogonality to $u^\nu$ without introducing Christoffel symbols. Expanding $\Lie_u \Delta_{\mu\nu}$ directly using $\Lie_u g_{\mu\nu} = \nabla_\mu u_\nu + \nabla_\nu u_\mu$ and $\Lie_u u_\mu = u^\alpha \nabla_\alpha u_\mu$ yields the exact geometric identity
+\begin{equation}
+  \sigma_{\mu\nu} = \Lie_u \Delta_{\mu\nu}.
+\end{equation}
+
+Defining the auxiliary symmetric orthogonal tensor $\mathcal{T}_{\mu\nu} = \tilde{\tau}^0_{\mu\nu} - \zeta \Delta_{\mu\nu}$ absorbs the entire $\zeta \Lie_u \Delta_{\mu\nu}$ term from the right-hand side of the relaxation equation, leaving
+\begin{equation}
+  \Lie_u \mathcal{T}_{\mu\nu} = -\zeta\left(\mathcal{T}_{\mu\nu} + \zeta \Delta_{\mu\nu}\right) - \Delta_{\mu\nu}\, u^\alpha \partial_\alpha \zeta.
+\end{equation}
+Expanding the spatial components of $\Lie_u \mathcal{T}_{ij}$ in coordinates and substituting the orthogonality closure cancels every spatial derivative of $u^0$ identically:
+\begin{equation}
+  \Lie_u \mathcal{T}_{ij} = u^0\left(\partial_t \mathcal{T}_{ij} + v^k \partial_k \mathcal{T}_{ij} + \mathcal{T}_{kj} \partial_i v^k + \mathcal{T}_{ik} \partial_j v^k\right).
+\end{equation}
+
+Multiplying by the densitized rest-mass density $\tilde{D} = \sqrt{\gamma}\rho W$ (which equals $\alpha\sqrt{\gamma}\rho u^0$) and combining with the baryon continuity law
+\begin{equation}
+  \partial_t \tilde{D} + \partial_k\!\left(\tilde{D} v^k\right) = 0
+\end{equation}
+produces the conservative auxiliary tensor evolution law for a time-independent relaxation profile $\zeta(\mathbf{x})$:
+\begin{align}
+  \partial_t\!\left(\tilde{D} \mathcal{T}_{ij}\right)
+  + \partial_k\!\left(\tilde{D} v^k \mathcal{T}_{ij}\right)
+  &= -\tilde{D}\left(\mathcal{T}_{ik}\partial_j v^k + \mathcal{T}_{jk}\partial_i v^k\right) \nonumber\\
+  &\quad - \frac{\alpha\zeta}{W}\tilde{D}\left(\mathcal{T}_{ij} + \zeta\Delta_{ij}\right) \nonumber\\
+  &\quad - \tilde{D}\Delta_{ij} v^k \partial_k \zeta.
+\end{align}
+Every time derivative of the metric, velocity, and Lorentz factor, as well as every four-dimensional Christoffel symbol, disappears completely from the evolution equation. The final term accounts exactly for advection across a radially varying relaxation rate $\zeta(r)$, guaranteeing that steady radial inflow introduces zero spurious stress offset.
+
+\subsection{Exact Four-Dimensional Trace-Free Projection and Causal Dispersion}\label{sec:visc_tf}
+
+Using the original traceful tensor directly in $T_{\mu\nu}$ shifts the effective isotropic pressure downward by $\rho h \nu \zeta$ and introduces an effective bulk viscosity equal to two-thirds of the shear viscosity~\cite{Shibata_2017}. In a cold thin active galactic nucleus disk, the thermal pressure can be comparable to $\rho h \nu \zeta$ for rapid relaxation rates, risking negative effective pressure and artificial bulk damping of spiral density waves.
+
+We remove both artifacts simultaneously by projecting $\tilde{\tau}^0_{\mu\nu}$ onto its exact four-dimensional trace-free part before entering the stress-energy tensor. Using the unit hypersurface normal $n^\mu = (\alpha^{-1}, -\beta^i/\alpha)$ and the normal-frame fluid three-velocity $\tilde{v}^i = \tilde{u}^i / W$, the four-dimensional trace of any orthogonal tensor $\mathcal{A}_{\mu\nu}$ simplifies to a purely spatial contraction with $\Delta^{kl} = \gamma^{kl} - \tilde{v}^k \tilde{v}^l$, the exact three-by-three matrix inverse of $\Delta_{kl}$:
+\begin{equation}
+  g^{\mu\nu} \mathcal{A}_{\mu\nu} = \Delta^{\mu\nu} \mathcal{A}_{\mu\nu} = \Delta^{kl} \mathcal{A}_{kl}.
+\end{equation}
+Because $\Delta^{\mu\nu}\Delta_{\mu\nu}$ equals three, the shift $\zeta\Delta_{\mu\nu}$ is purely isotropic and cancels identically under the trace-free shear projection:
+\begin{equation}
+  \tau^{0\,\TF}_{ij} = \mathcal{T}_{ij} - \frac{1}{3}\left(\Delta^{kl}\mathcal{T}_{kl}\right)\Delta_{ij}.
+\end{equation}
+This tensor remains strictly four-dimensionally covariant, strictly orthogonal to $u^\nu$, and strictly trace-free at every spacetime point. In the Navier--Stokes limit of large $\zeta$, the traceful tensor approaches $\Lie_u \Delta_{\mu\nu}$ with four-dimensional trace $2\nabla_\alpha u^\alpha$, so $\tau^{0\,\TF}_{\mu\nu}$ converges to the exact relativistic pure shear tensor with zero bulk viscosity:
+\begin{align}
+  \tau^{0\,\TF}_{\mu\nu} &\to \Delta_\mu^\alpha \Delta_\nu^\beta\left(\nabla_\alpha u_\beta + \nabla_\beta u_\alpha\right) \nonumber\\
+  &\quad - \frac{2}{3}\Delta_{\mu\nu}\nabla_\alpha u^\alpha.
+\end{align}
+Furthermore, the isotropic pressure shift vanishes identically, keeping the thermodynamic pressure strictly positive even in highly supersonic cold disks. In equatorial reflection symmetry, evolving four independent spatial components $(\mathcal{T}_{xx}, \mathcal{T}_{xy}, \mathcal{T}_{yy}, \mathcal{T}_{zz})$ preserves exact four-dimensional trace-freeness under horizontal compression and retains curved-spacetime vertical metric couplings in the curvature sources, under the thin-disk symmetry assumption that vertical expansion $\partial_z v^z$ vanishes at the midplane.
+
+Linearizing the coupled system around a uniform flat-space resting state with $\mathcal{T}_{ij}^{(0)} = -\zeta \delta_{ij}$ confirms hyperbolicity and causality. A transverse shear perturbation with wave number $k$ and frequency $\omega$ satisfies the transverse shear dispersion relation
+\begin{equation}
+  \omega^2 + i\zeta\omega - \nu\zeta k^2 = 0,
+\end{equation}
+which is a telegraph equation yielding damped shear diffusion at low wave number and finite shear wave propagation at high wave number:
+\begin{align}
+  \omega_{\mathrm{diff}} &= -i\nu k^2, \\
+  c_{\mathrm{shear}} &= \sqrt{\nu\zeta}.
+\end{align}
+A longitudinal acoustic perturbation obeys the longitudinal sound dispersion relation
+\begin{equation}
+  (\zeta - i\omega)\left(\omega^2 - c_s^2 k^2\right) + \frac{4}{3} i\omega \nu\zeta k^2 = 0,
+\end{equation}
+which recovers exact pure-shear Navier--Stokes sound attenuation at low frequency and a finite causal longitudinal wave speed at high frequency:
+\begin{align}
+  \omega_{\mathrm{sound}} &= \pm c_s k - \frac{2}{3} i \nu k^2, \\
+  c_{\mathrm{long}} &= \sqrt{c_s^2 + \frac{4}{3}\nu\zeta}.
+\end{align}
+
+Both characteristic speeds remain strictly subluminal whenever the squared longitudinal speed stays below unity. Choosing a local relaxation rate $\zeta(r) = \zeta_0 \Omega_{\mathrm{eff}}(r)$ matched to the regularized Keplerian frequency $\Omega_{\mathrm{eff}}(r) = M^{1/2} r_{\mathrm{eff}}^{-3/2}$ yields $\nu\zeta = \nu_0 \zeta_0 M^{1/2} r_{\mathrm{eff}}^{-3/2}$ for our benchmark constant-viscosity models with $\nu_0 = \alpha_{\mathrm{v}} (h/r)^2 (M r_{\mathrm{orb}})^{1/2}$ (and $\nu\zeta = \alpha_{\mathrm{v}} \zeta_0 (h/r)^2 M / r_{\mathrm{eff}}$ for radially varying alpha-disk profiles). In both cases $\nu\zeta$ remains far below unity throughout the entire disk and preserves causality with negligible time-step overhead, while keeping $\mathcal{T}_{ij}$ and $\zeta\Delta_{ij}$ comparable in magnitude across all radii to avoid floating-point cancellation at large distance.
+
+\subsection{Valencia Fluxes, Curvature Sources, Limiter, and Primitive Recovery}\label{sec:visc_valencia}
+
+Projecting the viscous stress onto the Eulerian hypersurface normal $n^\mu$ and spatial hypersurface $\gamma_{\mu\nu}$ via the orthogonality closure gives exact three-plus-one viscous energy density, momentum density, and spatial stress:
+\begin{align}
+  E_{\mathrm{visc}} &= \Pi_{\mu\nu} n^\mu n^\nu = -\eta_{\mathrm{eff}} \tau^{0\,\TF}_{ij} \tilde{v}^i \tilde{v}^j, \\
+  S_{\mathrm{visc}, i} &= -\gamma_{i\mu} n_\nu \Pi^{\mu\nu} = -\eta_{\mathrm{eff}} \tau^{0\,\TF}_{ij} \tilde{v}^j, \\
+  \Pi^{\mathrm{(3+1)}\,ij} &= \gamma^i_\mu \gamma^j_\nu \Pi^{\mu\nu} = -\eta_{\mathrm{eff}} \gamma^{ia}\gamma^{jb} \tau^{0\,\TF}_{ab}.
+\end{align}
+Adding these viscous projections to the ideal fluid densities yields the total densitized Valencia conserved momentum and energy~\cite{Banyuls_1997},
+\begin{align}
+  \tilde{S}_i &= \tilde{S}_{\mathrm{ideal},i} + \sqrt{\gamma}\, S_{\mathrm{visc},i}, \\
+  \tilde{\tau} &= \tilde{\tau}_{\mathrm{ideal}} + \sqrt{\gamma}\, E_{\mathrm{visc}}.
+\end{align}
+With the mixed spatial viscous stress $\Pi^{\mathrm{(3+1)}\,j}{}_i = \gamma^{ja}\Pi^{\mathrm{(3+1)}}_{ai}$, the viscous contributions to the conservative momentum and energy fluxes obey the exact viscous Valencia flux identities
+\begin{align}
+  F^j_{S_i,\mathrm{visc}} &= \sqrt{\gamma}\left(\alpha \Pi^{\mathrm{(3+1)}\,j}{}_i - \beta^j S_{\mathrm{visc},i}\right), \\
+  F^j_{\tau,\mathrm{visc}} &= F^j_{S_l,\mathrm{visc}} \tilde{v}^l.
+\end{align}
+Contracting the momentum flux with the normal-frame velocity $\tilde{v}^l$ removes the unphysical shift-induced negative dissipation that afflicts non-covariant coordinate-velocity energy fluxes in Kerr--Schild spacetimes. Including $E_{\mathrm{visc}}$, $S_{\mathrm{visc},i}$, and $\Pi^{\mathrm{(3+1)}\,ij}$ inside the total Arnowitt--Deser--Misner stress-energy components $E$, $S_i$, and $S^{ij}$ couples viscosity self-consistently into all Valencia geometric curvature source terms,
+\begin{align}
+  \mathcal{S}^{\mathrm{geom}}_{S_i} &= \sqrt{\gamma}\left(\frac{1}{2}\alpha S^{kl}\partial_i\gamma_{kl} + S_k \partial_i \beta^k - E \partial_i \alpha\right), \\
+  \mathcal{S}^{\mathrm{geom}}_{\tau} &= \sqrt{\gamma}\left(\alpha S^{kl} K_{kl} - S^k \partial_k \alpha\right).
+\end{align}
+
+To guarantee the dominant energy condition and contractive primitive recovery across strong spiral shocks and low-density atmosphere cells, we form the Lorentz-invariant scalar norm $\|\tau^0\| = (\tau^{0\,\TF}_{\mu\nu}\tau^{0\,\TF\,\mu\nu})^{1/2}$ from the purely spatial contraction $\Delta^{ac}\Delta^{bd}\tau^{0\,\TF}_{ab}\tau^{0\,\TF}_{cd}$ and apply the smooth stress-ratio limiter
+\begin{equation}
+  \eta_{\mathrm{eff}} = \frac{\eta_{\mathrm{dyn}}}{\sqrt{1 + \left(\dfrac{\eta_{\mathrm{dyn}}\|\tau^0\|}{f_{\mathrm{cap}}\rho h}\right)^2}},
+\end{equation}
+where $\eta_{\mathrm{dyn}} = \rho h \nu w_{\mathrm{hor}}$ includes a smooth horizon taper $w_{\mathrm{hor}}$ vanishing inside the primary event horizon, $f_{\mathrm{cap}}$ sets the maximum fractional stress relative to enthalpy density, and viscosity is switched off in vacuum atmosphere cells within a factor of two of the density floor. Throughout smooth disk regions the denominator departs from unity only at second order in the small viscous stress ratio, while at strong shocks it bounds the viscous stress smoothly below $f_{\mathrm{cap}}\rho h$.
+
+Time integration advances the conservative advection flux and explicit velocity-gradient terms of the auxiliary tensor evolution law alongside the hydrodynamic Runge--Kutta stage, followed by the exact steady-state-preserving semi-implicit relaxation update
+\begin{equation}
+  \left(\tilde{D}\mathcal{T}_{ij}\right)^{\mathrm{new}} =
+  \frac{\left(\tilde{D}\mathcal{T}_{ij}\right)^{\star} - \Delta t_{\mathrm{sub}} \lambda_{\mathrm{rel}} \zeta \tilde{D}^{\mathrm{new}} \Delta_{ij}}{1 + \Delta t_{\mathrm{sub}} \lambda_{\mathrm{rel}}},
+\end{equation}
+where $\lambda_{\mathrm{rel}} = \alpha\zeta / W$, $\Delta t_{\mathrm{sub}}$ is the substep size, and $(\tilde{D}\mathcal{T}_{ij})^{\star}$ is the state after explicit flux divergence and Lie-derivative source updates. This per-stage backward-Euler update is first-order accurate in time across stiff relaxation transients while remaining unconditionally stable for arbitrary relaxation stiffness and recovering the exact steady-state equilibrium across every Runge--Kutta stage independent of time-step size.
+
+Primitive variable recovery exploits the small viscous stress ratio in thin disks through a fixed-point Picard wrap around an ideal relativistic primitive solver~\cite{Kastaun_2021,Fields_2025}. Because $\mathcal{T}_{ij} = (\tilde{D}\mathcal{T}_{ij}) / \tilde{D}$ is known directly from the evolved conserved variables prior to inversion, each iteration evaluates $(E_{\mathrm{visc}}, S_{\mathrm{visc},i})$ from the current primitive iterate, subtracts them from $(\tilde{\tau}, \tilde{S}_i)$ to form effective ideal conserved densities, and invokes the bracketed one-dimensional ideal solver. Because the stress-ratio limiter bounds the contraction factor below $f_{\mathrm{cap}}$, the outer fixed-point loop converges rapidly to tight tolerance within a few iterations, with up to twelve iterations permitted and automatic first-order flux fallback if any strongly shocked cell fails to converge.

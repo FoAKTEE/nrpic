@@ -50,6 +50,12 @@ def make_athinput(
     sigma_slope: float = 0.5,
     visc_alpha: float = 0.0,
     visc_nu0: float = 0.0,
+    gr_visc_is: bool = False,
+    visc_zeta_fac: float = 5.0,
+    visc_zeta_const: float = 0.0,
+    visc_stress_cap: float = 0.1,
+    visc_r_hor_cut: float = 2.0,
+    visc_w_hor_cut: float = 0.8,
     beta_cool: float = 0.1,
     r_damp: float = 96.0,
     r_feed: float = 116.0,
@@ -179,6 +185,28 @@ def make_athinput(
             f"dt        = {adm_dt:.6f}\n"
         )
 
+    mhd_visc_block = ""
+    prob_visc_alpha = visc_alpha
+    prob_visc_nu0 = visc_nu0
+    if gr_visc_is:
+        mhd_visc_block = (
+            f"\nnscalars        = 4\n"
+            f"gr_visc_is      = true\n"
+            f"visc_nu0        = {visc_nu0:.12g}\n"
+            f"visc_alpha      = {visc_alpha:.12g}\n"
+            f"visc_h_over_r   = {h_over_r:.6f}\n"
+            f"visc_m_tot      = {m_tot:.12g}\n"
+            f"visc_r_temp_soft = 1.0\n"
+            f"visc_zeta_fac   = {visc_zeta_fac:.6f}\n"
+            f"visc_zeta_const = {visc_zeta_const:.12g}\n"
+            f"visc_stress_cap = {visc_stress_cap:.6f}\n"
+            f"visc_r_hor_cut  = {visc_r_hor_cut:.6f}\n"
+            f"visc_w_hor_cut  = {visc_w_hor_cut:.6f}"
+        )
+        # Ensure legacy flat-2D viscosity in <problem> is disabled when SKS-2017 is active
+        prob_visc_alpha = 0.0
+        prob_visc_nu0 = 0.0
+
     return f"""<comment>
 problem = 2D EMRI-disk interaction ({name}) Q {mass_ratio} r_orb {r_orb} dx1 M/{1.0/dx_bh1:.0f} dx2 M/{1.0/dx_bh2:.0f} mb {mb_nx}^2
 
@@ -251,7 +279,7 @@ gamma           = 1.6666666666666667
 dyn_scratch     = 1
 fofc            = true
 enforce_maximum = true
-gamma_max       = 20.0
+gamma_max       = 20.0{mhd_visc_block}
 
 <adm>
 dynamic = true
@@ -281,8 +309,8 @@ r_isco        = 6.0
 r_temp_soft   = 1.0
 rho_cav       = 1.0e-3
 rho_atm       = 1.0e-5
-visc_alpha    = {visc_alpha:.12g}
-visc_nu0      = {visc_nu0:.12g}
+visc_alpha    = {prob_visc_alpha:.12g}
+visc_nu0      = {prob_visc_nu0:.12g}
 beta_cool       = {beta_cool:.6f}
 r_damp          = {r_damp:.6f}
 r_feed          = {r_feed:.6f}
@@ -1541,6 +1569,213 @@ def write_sink_hr1000(norbits: float = 1000.0) -> tuple[Path, Path, Path]:
     return runner4, runner2, sbatch_path
 
 
+def write_agndisk_sks_lr200(norbits: float = 200.0):
+    """8-GPU low-resolution (M/16, 64^2 MB) 200-orbit AGN-disk EMRI campaign
+    using SKS-2017 covariant trace-free Israel-Stewart viscosity + 4D-covariant
+    isentropic secondary sink across Q in {200, 1000}, alpha in {0.10, 0.03},
+    r_orb in {10 M, 20 M}, gamma_s = 1.0, r_s = 0.25 r_H.
+    """
+    study_name = "agndisk_sks_lr200"
+    out_dir = RUN_ROOT / study_name
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    h_over_r = 0.07
+    beta_cool = 0.1
+    rs_frac = 0.25
+    gamma_s = 1.0
+    bh1_lev = 5
+    bh2_lev = 5
+    mb_nx = 64
+    base_nx = 128
+    domain_half = 128.0
+    dx0 = (2.0 * domain_half) / base_nx
+    dx_bh1 = dx0 / (2 ** bh1_lev)
+    dx_bh2 = dx0 / (2 ** bh2_lev)
+
+    # (gpu_id, name, Q, alpha_eff, r_orb)
+    cases_spec = [
+        (0, "S01_Q200_a010_r10_M16",  200.0,  0.10, 10.0),
+        (1, "S02_Q200_a003_r10_M16",  200.0,  0.03, 10.0),
+        (2, "S03_Q1000_a010_r10_M16", 1000.0, 0.10, 10.0),
+        (3, "S04_Q1000_a003_r10_M16", 1000.0, 0.03, 10.0),
+        (4, "S05_Q200_a010_r20_M16",  200.0,  0.10, 20.0),
+        (5, "S06_Q200_a003_r20_M16",  200.0,  0.03, 20.0),
+        (6, "S07_Q1000_a010_r20_M16", 1000.0, 0.10, 20.0),
+        (7, "S08_Q1000_a003_r20_M16", 1000.0, 0.03, 20.0),
+    ]
+
+    manifest_cases = []
+    for gpu_id, cname, q_val, alpha_eff, r_orb in cases_spec:
+        cst = orbit_constants(q_val, r_orb=r_orb, h_over_r=h_over_r)
+        t_orb = cst["t_orb"]
+        r_hill = cst["r_hill"]
+        tlim = norbits * t_orb
+        visc_nu0 = alpha_eff * (h_over_r ** 2) * math.sqrt(r_orb)
+        r_sink = rs_frac * r_hill
+        mdot0_target = 3.0 * math.pi * visc_nu0
+
+        if r_orb <= 12.0:
+            r_lev1, r_lev2, r_lev3, r_lev4 = 64.0, 36.0, 22.0, 14.5
+            radprof_rmax = 80.0
+        else:
+            r_lev1, r_lev2, r_lev3, r_lev4 = 68.0, 42.0, 26.0, 14.5
+            radprof_rmax = 90.0
+
+        cdir = out_dir / cname
+        cdir.mkdir(parents=True, exist_ok=True)
+        inp_text = make_athinput(
+            cname,
+            q_val,
+            tlim,
+            r_orb=r_orb,
+            t_ramp_orbits=1.0,
+            h_over_r=h_over_r,
+            sigma_slope=0.0,
+            visc_alpha=0.0,
+            visc_nu0=visc_nu0,
+            gr_visc_is=True,
+            visc_zeta_fac=5.0,
+            visc_stress_cap=0.1,
+            visc_r_hor_cut=2.0,
+            visc_w_hor_cut=0.8,
+            beta_cool=beta_cool,
+            const_mdot_feed=True,
+            sink_2_enable=True,
+            sink_2_radius=r_sink,
+            sink_2_rate=gamma_s,
+            sink_2_mode=0,
+            sink_diag_enable=True,
+            radprof_enable=True,
+            radprof_nbin=160,
+            radprof_rmin=2.05,
+            radprof_rmax=radprof_rmax,
+            radprof_stride=20,
+            bh1_level=bh1_lev,
+            bh2_level=bh2_lev,
+            r_lev1=r_lev1,
+            r_lev2=r_lev2,
+            r_lev3=r_lev3,
+            r_lev4=r_lev4,
+            domain_half=domain_half,
+            base_nx=base_nx,
+            mb_nx=mb_nx,
+            cfl=0.40,
+            hst_dt=0.02 * t_orb,
+            bin_dt=2.0 * t_orb,
+            adm_dt=20.0 * t_orb,
+            rst_dt=10.0 * t_orb,
+            ncycle_check=32,
+            max_nmb_per_rank=1024,
+            ndiag=500,
+        )
+        inp_path = cdir / "input.athinput"
+        inp_path.write_text(inp_text)
+
+        manifest_cases.append({
+            "gpu_id": gpu_id,
+            "name": cname,
+            "Q": q_val,
+            "q": 1.0 / q_val,
+            "r_orb": r_orb,
+            "omega_orb": cst["omega_orb"],
+            "t_orb": t_orb,
+            "norbits": norbits,
+            "tlim": tlim,
+            "soft_2": cst["soft_2"],
+            "r_hill": r_hill,
+            "mb_nx": mb_nx,
+            "bh1_level": bh1_lev,
+            "bh2_level": bh2_lev,
+            "dx_bh1": dx_bh1,
+            "dx_bh2": dx_bh2,
+            "visc_mode": "sks2017_const_nu",
+            "alpha_eff": alpha_eff,
+            "visc_nu0": visc_nu0,
+            "visc_zeta_fac": 5.0,
+            "visc_stress_cap": 0.1,
+            "mdot0_target": mdot0_target,
+            "sink_2_enable": True,
+            "sink_2_mode": 0,
+            "sink_2_mode_label": "covariant_isentropic",
+            "rs_over_rhill": rs_frac,
+            "sink_2_radius": r_sink,
+            "sink_2_rate": gamma_s,
+            "dir": str(cdir),
+            "athinput": str(inp_path),
+        })
+
+    manifest = {
+        "wave": study_name,
+        "norbits": norbits,
+        "mb_nx": mb_nx,
+        "bh1_level": bh1_lev,
+        "bh2_level": bh2_lev,
+        "rs_over_rhill": rs_frac,
+        "gamma_s": gamma_s,
+        "const_mdot_feed": True,
+        "h_over_r": h_over_r,
+        "sigma_slope": 0.0,
+        "beta_cool": beta_cool,
+        "visc_scheme": "sks2017_trace_free_is",
+        "cases": manifest_cases,
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+    sbatch_path = WT_ROOT / "emri_disk2d" / f"{study_name}.sbatch"
+    log_pattern = out_dir / f"slurm_{study_name}_%j.log"
+    lines = [
+        "#!/usr/bin/env bash",
+        "#SBATCH --job-name=emri_sks_lr",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=8",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=512G",
+        "#SBATCH --gres=gpu:8",
+        "#SBATCH --time=24:00:00",
+        f"#SBATCH --output={log_pattern}",
+        f"#SBATCH --error={log_pattern}",
+        "",
+        "set -euo pipefail",
+        f'echo "=== {study_name} (8-GPU M/16 64^2 SKS-2017 {norbits:.0f} orbits) started on $(hostname -s) job=${{SLURM_JOB_ID:-none}} ==="',
+        "",
+        "run_case_1gpu() {",
+        '  local gid="$1"',
+        '  local rdir="$2"',
+        '  local inp="$3"',
+        '  if [[ -f "${rdir}/.done" ]]; then echo "[GPU ${gid}] Already done: ${rdir}"; return 0; fi',
+        "  local latest_rst",
+        '  latest_rst=$(ls -1 "${rdir}/rst/"*.rst 2>/dev/null | sort | tail -n 1 || true)',
+        '  if [[ -n "${latest_rst}" ]]; then',
+        '    echo "[GPU ${gid}] Resuming ${rdir} from ${latest_rst}"',
+        f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -r "${{latest_rst}}" -t 23:30:00',
+        "  else",
+        '    echo "[GPU ${gid}] Starting ${rdir} fresh"',
+        f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -i "${{inp}}" -t 23:30:00',
+        "  fi",
+        '  if grep -q "Terminating on time limit" "${rdir}/stdout.log" 2>/dev/null; then',
+        '    touch "${rdir}/.done"',
+        '    echo "[GPU ${gid}] Completed ${rdir}"',
+        "  fi",
+        "}",
+        "",
+        "pids=()",
+    ]
+    for c in manifest_cases:
+        lines.append(f'run_case_1gpu {c["gpu_id"]} "{c["dir"]}" "{c["athinput"]}" & pids+=("$!")')
+    lines.extend([
+        "fail=0",
+        'for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done',
+        'if [[ "${fail}" -ne 0 ]]; then echo "One or more agndisk_sks_lr200 runs exited non-zero" >&2; exit 1; fi',
+        f'echo "=== {study_name} segment finished cleanly ==="',
+    ])
+    sbatch_path.write_text("\n".join(lines) + "\n")
+    sbatch_path.chmod(0o755)
+    return sbatch_path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-checks", action="store_true")
@@ -1556,6 +1791,8 @@ def main():
     ap.add_argument("--sink-orbits", type=float, default=150.0)
     ap.add_argument("--sink-hr1000", action="store_true")
     ap.add_argument("--hr-orbits", type=float, default=1000.0)
+    ap.add_argument("--agndisk-lr200", action="store_true")
+    ap.add_argument("--lr200-orbits", type=float, default=200.0)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--scale-orbits", type=float, default=1.0)
     ap.add_argument("--diag-orbits", type=float, default=20.0)
@@ -1588,6 +1825,9 @@ def main():
     if args.sink_hr1000:
         r4, r2, sb = write_sink_hr1000(args.hr_orbits)
         print(f"Wrote high-res 1000-orbit launchers: {r4} , {r2} , {sb}")
+    if args.agndisk_lr200:
+        sb = write_agndisk_sks_lr200(args.lr200_orbits)
+        print(f"Wrote 8-GPU SKS-2017 low-res 200-orbit sbatch: {sb}")
 
 
 if __name__ == "__main__":

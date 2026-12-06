@@ -188,6 +188,7 @@ add_executable(
         pgen/nrpic/emv_extremal.cpp
         pgen/nrpic/var_benchmarks.cpp
         pgen/dyn_grmhd/emri_disk_2d.cpp
+        pgen/dyn_grmhd/gr_visc_bench.cpp
 
         pgen/unit_tests/eos_compose.cpp
         pgen/unit_tests/gauss_legendre.cpp
