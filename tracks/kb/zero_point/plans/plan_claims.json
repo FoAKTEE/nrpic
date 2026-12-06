@@ -1,0 +1,396 @@
+{
+ "by": "kb-lead-b78",
+ "actions": [
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "InflationEasy evolves the scale factor with the second Friedmann equation sourced by the lattice averages <rho> and <p> of the field (gradient energy included) and uses the first Friedmann equation only as an energy-conservation check, as LATTICEEASY does.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2506.11797",
+   "locator": "2506.11797v2:main.tex:L91-114",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@0",
+   "locator": "2506.11797v2:main.tex:L91-114",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "InflationEasy sets the initial a' from the background energy density, then, after the vacuum fluctuations are drawn, updates it to include the lattice-averaged gradient energy; the authors state that quantum vacuum fluctuations should not source the background equations, that including them reflects the semi-classical approximation, and that omitting the gradient term would leave a residual curvature term in the second Friedmann equation.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2506.11797",
+   "locator": "2506.11797v2:main.tex:L217-222",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@2",
+   "locator": "2506.11797v2:main.tex:L217-222",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "InflationEasy's UV cut-off is the lattice one, k_UV = 2 sqrt(3) N_pts/L, with the recommended box L of order 1/(aH) at the start, so every lattice mode up to the corner of the cube is populated with its vacuum amplitude; no separate cut-off of the initial spectrum is described.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2506.11797",
+   "locator": "2506.11797v2:main.tex:L475-484",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@4",
+   "locator": "2506.11797v2:main.tex:L475-484",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "Caravano et al. (lattice simulations of inflation) compute the initial a' from the background only and then add the lattice average of the gradient energy of the drawn fluctuations, stating that sub-horizon quantum vacuum fluctuations should not contribute to the Friedmann equations but are kept for consistency of the discrete system (a residual curvature otherwise) and for the energy-conservation check.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2102.06378",
+   "locator": "2102.06378v3:InflationSim.tex:L640",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@6",
+   "locator": "2102.06378v3:InflationSim.tex:L640",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "Caravano's thesis states that the lattice energy density contains sub-horizon UV-divergent contributions that an analytical renormalisation subtracts, and that they are not subtracted on the lattice because subtraction would produce an unphysical spatial curvature in the first Friedmann equation.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2209.13616",
+   "locator": "2209.13616v2:chapter04.tex:L465",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@8",
+   "locator": "2209.13616v2:chapter04.tex:L465",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "The USR lattice simulations of 2410.23942 solve the second Friedmann equation with the mean energy density and pressure of the lattice, the metric fixed to FLRW.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2410.23942",
+   "locator": "2410.23942v3:main.tex:L447-451",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@10",
+   "locator": "2410.23942v3:main.tex:L447-451",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "In 2410.23942 the fluctuations of every lattice momentum start in the discrete Bunch-Davies vacuum at N = -2 on a 512^3 lattice covering 0.22 to 45 k_ref, all modes sub-Hubble at the start.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2410.23942",
+   "locator": "2410.23942v3:main.tex:L455-480",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@12",
+   "locator": "2410.23942v3:main.tex:L455-480",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "2410.23942 notes that the kinetic and gradient energies of the inflaton are comparable at the start (N = -2) because sub-Hubble quantum fluctuations are initialised as stochastic noise, as is common in lattice simulations, and judges that this does not affect the dynamics.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2410.23942",
+   "locator": "2410.23942v3:main.tex:L719",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@14",
+   "locator": "2410.23942v3:main.tex:L719",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "The Bunch-Davies initial slice of arXiv:2502.06783 satisfies the constraints at first order in perturbation theory, with violations only at second order and beyond.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2502.06783",
+   "locator": "2502.06783v3:main_V2PRD.tex:L368",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@16",
+   "locator": "2502.06783v3:main_V2PRD.tex:L368",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "Launay, Rigopoulos and Shellard claim that a full-GR simulation cannot go too deep sub-Hubble because of the UV divergences of the Mukhanov solutions, write that the vacuum energy might need to be removed, and instead apply a simple momentum cut-off sigma_max to stay within perturbation theory and negligible backreaction at the initial time.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2502.06783",
+   "locator": "2502.06783v3:main_V2PRD.tex:L380-381",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@18",
+   "locator": "2502.06783v3:main_V2PRD.tex:L380-381",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "In arXiv:2502.06783 the mean constraint violation relative to its first-order size grows as more UV modes (larger sigma) are included; some authors argue for a regularisation, for instance the adiabatic method, and the paper states that evolving those diverging modes in NR would probably lead to unphysical non-linearities.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2502.06783",
+   "locator": "2502.06783v3:main_V2PRD.tex:L950-956",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@20",
+   "locator": "2502.06783v3:main_V2PRD.tex:L950-956",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "number",
+   "track": "E-stoch-inf",
+   "text": "arXiv:2502.06783 draws modes up to sigma = 4 (k_max = 4 aH) in a patch of size 32/H for its inflection-point (USR) case.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2502.06783",
+   "locator": "2502.06783v3:main_V2PRD.tex:L590",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@22",
+   "locator": "2502.06783v3:main_V2PRD.tex:L590",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "GABERel (Giblin and Tishue) initialises Bunch-Davies fluctuations in full GR by the linearised constraints, with K_0 = -3H from the background; the constraints hold only at the linear level, judged sufficient.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "1907.10601",
+   "locator": "1907.10601v3:GABERel.tex:L323-340",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@24",
+   "locator": "1907.10601v3:GABERel.tex:L323-340",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "GABERel suppresses the initial power above a cut-off frequency f_c = xi_c times the Nyquist frequency (xi_c < 1) by a window function, to delay the loss of accuracy at the grid scale.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "1907.10601",
+   "locator": "1907.10601v3:GABERel.tex:L344-345",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@26",
+   "locator": "1907.10601v3:GABERel.tex:L344-345",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "Florio and Shellard note that the mean of the absolute Hamiltonian constraint measures twice the energy density, that the energy density of the tensor perturbations is not put into the initial matter sector, and they track the second-order violation H_h = H_abs - 12 H^2.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2412.19731",
+   "locator": "2412.19731v1:results.tex:L294-299",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@28",
+   "locator": "2412.19731v1:results.tex:L294-299",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "For the inflationary part of the induced gravitational waves, 2604.03628 states that the classical calculation must be renormalised (sub-Hubble quantum regime) and sets an arbitrary cut-off, leaving the renormalisation procedure for future work.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2604.03628",
+   "locator": "2604.03628v2:main.tex:L643-644",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@30",
+   "locator": "2604.03628v2:main.tex:L643-644",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "The art of simulating the early Universe (part I) sources the Friedmann equations in self-consistent expansion with the volume averages of the local energy and pressure densities of the fields.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2006.15122",
+   "locator": "2006.15122v3:main.tex:L628",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@32",
+   "locator": "2006.15122v3:main.tex:L628",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "CosmoLattice's parameter kCutOff sets the initial fluctuations of all scalar fields to zero above the given momentum; without it no initial cut-off is applied.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2102.01031",
+   "locator": "2102.01031v2:mainV2.tex:L1000",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@34",
+   "locator": "2102.01031v2:mainV2.tex:L1000",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "In full-GR simulations of vanilla preheating (2504.08939) the Friedmann constraint with the box-averaged density is violated by 0.005 per cent over the whole domain and by about 10 per cent on small subdomains.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2504.08939",
+   "locator": "2504.08939v1:main.tex:L66",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@36",
+   "locator": "2504.08939v1:main.tex:L66",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "To compare a classical lattice with a 2PI Hartree calculation, 2406.17468 subtracts the vacuum part from the two-point function measured on the lattice (analysis only; the spectator evolves on a background solved separately).",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2406.17468",
+   "locator": "2406.17468v1:main.tex:L219-222",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@38",
+   "locator": "2406.17468v1:main.tex:L219-222",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "2204.11867 states that the bare lattice potential of a real-time semi-classical simulation is not the tree-level potential of the mean field: integrating out the inhomogeneities renormalises the mean-field dynamics (an effective lattice potential), which matters when comparing with Euclidean decay rates.",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2204.11867",
+   "locator": "2204.11867v2:rg-effects-bec.tex:L124-127",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@40",
+   "locator": "2204.11867v2:rg-effects-bec.tex:L124-127",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "The gradient-expansion lattice framework of 2604.00978 sets the initial background Hubble rate from the homogeneous Friedmann equation and starts with zero curvature perturbation, all inhomogeneity in the scalar field (populated with adiabatic-vacuum modes).",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "2604.00978",
+   "locator": "2604.00978v3:main.tex:L1393-1407",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@42",
+   "locator": "2604.00978v3:main.tex:L1393-1407",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "LATTICEEASY solves the Friedmann equations self-consistently with the field energy and pressure, using a combination of the two equations; its initial field values are quantum fluctuations with <|f_k|^2> = 1/(2 omega_k).",
+   "evidence": "read at the locator, kb lead b78 (tracks/kb/zero_point/ZERO_POINT.md; decision 0090 item 5)",
+   "paper": "hep-ph/0011159",
+   "locator": "hep-ph/0011159v1:lepaper.tex:L209-222; hep-ph/0011159v1:lepaper.tex:L244-248",
+   "origin": "tracks/kb/zero_point"
+  },
+  {
+   "do": "verify",
+   "id": "@44",
+   "locator": "hep-ph/0011159v1:lepaper.tex:L209-222; hep-ph/0011159v1:lepaper.tex:L244-248",
+   "evidence": "kb lead b78: read at the source lines (ZERO_POINT.md verdict table); wording checked against the text"
+  }
+ ]
+}

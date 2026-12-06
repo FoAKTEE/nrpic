@@ -1943,3 +1943,19 @@ Entry b78-2 (2026-12-06T14:05Z): what was queried and fetched; predictions of ru
   rows; 0809.4904 not parsed); golden hybrid 27 to 29 of 32 papers; every claim locator row resolved;
   verify-downloads exit 1 for the known gr-qc/9412071 and 0809.4904; kb-data grows by 0.07 GB raw and about 1.1 GB
   in db (one snapshot); /data free about 3.0 T. Refuted by a figure outside these.
+
+Entry b78-3 (2026-12-06T14:12Z): outcomes of run A; ZERO_POINT.md written; run B next.
+- Run kb-20261206-140425-180e0f3 (completed, exit 0).
+  Q HELD: the query table equals the scratch test in every column; the figure is byte-identical to the scratch
+  one. I looked at it: panel (a) has the hit counts with the in-corpus and fetched marks; panel (b) has the
+  continuum estimate with the cut-offs the papers state or imply.
+  I FAILED AS WRITTEN for one source: 2209.13616 (the thesis, 106 sections) was ingested with status "review",
+  score 0.6969, below my bar of 0.85. The other five are "ok" (0.9466 to 1.0). Corpus 787 -> 793 papers, as
+  predicted. The remap touched no claim row. Vector check clean (missing 0, stale 0). The thesis is in the
+  corpus and its claim locator resolves (dry run below). Only its parse score is low.
+- ZERO_POINT.md written (verdict table of 22 sources with locators, header paragraph, what was not found,
+  predictions judged). The outcomes of P-ZP1 to P-ZP4 and P-ZPQ are in its section 6.
+  P-ZP3 is PARTLY REFUTED: no NR source solves the constraints with the fluctuation energy in K; all four
+  stop at linear order.
+- Claims plan: 23 add+verify pairs. Dry run in scratch/kb/tmp/b78/dry: new ids 1047-1069, every locator row
+  resolved, others unchanged. Run B prediction as in b78-2.

@@ -1,0 +1,11 @@
+qid	family	hits_total	returned	in_corpus_before	fetched_now	fetched_utc	file	query
+z1	z	130	25	0	0	2026-12-06T13:56:24Z	8f6ad70ae28dc7a0.json	fulltext "zero-point energy" and fulltext "lattice" and fulltext "Friedmann" and fulltext "inflation"
+z2	z	42	25	2	2	2026-12-06T13:56:30Z	c6443a3821aecb5b.json	fulltext "vacuum energy" and fulltext "lattice simulation" and fulltext "renormalization" and fulltext "preheating"
+z3	z	12	12	1	1	2026-12-06T13:56:37Z	9585288989625fdf.json	fulltext "classical lattice" and fulltext "vacuum fluctuations" and fulltext "Friedmann equation" and fulltext "ultraviolet"
+z4	z	25	25	0	1	2026-12-06T13:56:42Z	a1fd9a166bb24601.json	fulltext "subtract" and fulltext "vacuum contribution" and fulltext "lattice" and fulltext "preheating" and fulltext "energy density"
+z5	z	39	25	2	0	2026-12-06T13:56:47Z	b46b1f18d45581c4.json	fulltext "zero-point" and fulltext "classical-statistical" and fulltext "expanding universe"
+z6	z	1	1	1	0	2026-12-06T13:56:53Z	b6cda1f09b25fe09.json	t "lattice simulations of inflation"
+n1	n	11	11	1	0	2026-12-06T13:56:57Z	bc5d23dbb5a9e606.json	fulltext "numerical relativity" and fulltext "inflation" and fulltext "quantum fluctuations" and fulltext "Hamiltonian constraint" and fulltext "zero-point"
+n2	n	28	25	14	0	2026-12-06T13:57:03Z	b8900c4f9a7ca11b.json	fulltext "numerical relativity" and fulltext "Bunch-Davies" and fulltext "Hamiltonian constraint"
+n3	n	0	0	0	0	2026-12-06T13:57:08Z	1cd4949c9a8e4d77.json	t "numerical relativity" and t "inflation" and t "initial conditions"
+n4	n	5	5	2	2	2026-12-06T13:57:11Z	c220da14e28aa821.json	fulltext "Hubble constraint" and fulltext "lattice" and fulltext "initial fluctuations"
