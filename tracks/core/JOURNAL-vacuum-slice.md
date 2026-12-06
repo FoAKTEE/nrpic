@@ -406,3 +406,45 @@ e-fold, a shoulder near 1e-3 at ln a = 1.2 to 1.8, a dip at ln a = 2.55 and a ri
   t = 3.2 is -3.70e-7 in today's members (-3.70e-7, -3.70e-7, -3.68e-7) and -3.49e-7,
   -3.48e-7, -3.36e-7 with the solved slice. The lag that exists WITHOUT the option is 17
   times the effect of the K_0 shift at 32 cells; its cause was not read here.
+
+## Entry 10 (06:02): texts, and what a release still needs
+
+Written: `tracks/core/interfaces/vacuum_slice.md` (status line; T7 in section 8;
+section 9; new section 12 "Rulings of decision 0090"; new section 13 "The lockstep
+background against the shift of K_0", measured at 32 cells and extrapolated to 64 and
+512 cells, each extrapolation labelled); `READY` (tracked copy and the published copy in
+`scratch/core/exe/core_vacuum-slice/`, the executables unchanged: SHA256SUMS still holds).
+No source change, no build, no card run in this session; main not merged (nothing of it
+was needed).
+
+**RELEASE READINESS of `<problem> slice_constraints = solved` (2026-12-06 06:02):** NOT
+READY. Done: processor tests T2 to T6, byte regression with the option absent (75 of 75,
+180 of 180), restart exact, card check T7 PASS as written. Still needed: (1) Track E's
+independent check of the three points named in the post `vacuum-slice-what-to-check`
+(decision 0090 item 3), its outcome read and any finding answered; (2) the rulings stated
+in every deck and note that uses it (interface section 12: the band rule, `noise_draws =
+independent`, the printed shift of K_0, the two slicing choices as scouting default until
+E's check), and the knowledge base's reading on the zero-point energy before any member
+of P2 or P3 (decision 0090 item 5); (3) several MPI ranks (it stops there today; source
+item S6, widened by decision 0090 item 7, for this solve and the consistent kicks), which
+is not a condition of a one-rank release but of any box above about 320^3; (4) a release
+session: merge into `core/nrpic` on the release then current, the byte regression on the
+merged tree, the changelog entry.
+
+## Handoff (06:02), for a reader with no memory
+
+State: branch `core/vacuum-slice` (worktree `wt/core-s2`), source commit 2085a7a59
+unchanged since batch 77; executables in `/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/`
+(READY updated today). The card check q0184 is judged: PASS as written on all five cases
+(journal entries 7 and 9; run core-20261206-135446-1354f27). The lockstep inconsistency
+is measured at 32 cells (entries 8 and 9; run core-20261206-135811-725b0d7) and written
+into the interface text, section 13.
+1. Nothing of this item waits in the card queue. No local run is running.
+2. Waiting on others: Track E's independent check (post `vacuum-slice-what-to-check`);
+   the knowledge base's reading on the zero-point energy (decision 0090 item 5).
+3. Open, not started: the lag of the mesh's e-fold clock behind the lockstep's WITHOUT the
+   option (-3.7e-7 at 32 cells, 17 times the effect of the shift; cause not read); the
+   k^4 law and the lockstep offset above 64 cells; several ranks; the set-up of
+   arXiv:2412.19731.
+Run next: when Track E's CHECK.md for the slice exists, read it against the three points
+and answer each finding; then a release session.
