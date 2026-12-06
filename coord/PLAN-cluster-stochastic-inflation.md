@@ -8,7 +8,8 @@ Code state: release `core-v0.13` (tag on 7644b0ed3).
 
 **Update 2026-12-06** (decision 0091). (1) The constraint-solved slice passed its card check
 as written and an independent check by Track E (its own constraint evaluation; the K_0 shift
-predicted from the mode file alone to nine digits); it goes into release `core-v0.15`.
+predicted from the mode file alone to 3e-9 of its value at 32 cells and 1e-6 at 64); it goes
+into release `core-v0.15`.
 (2) The published practice on the zero-point energy (22 sources read): lattice codes leave
 it in the expansion rate, numerical-relativity codes solve the constraints at linear order
 only and leave it as a constraint violation; none subtracts it or prints its size. We keep
