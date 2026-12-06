@@ -319,3 +319,31 @@ the standing rules only (decisions 0063 item 2, 0068 item 3, 0083 item 5: the tw
 yardsticks made before the card, step realisations and the contraction-off build; 0086
 item 2 only where the design shows a changed order of a sum is the only difference, which
 is not the case between card and processor). Anything else that fails stays failed.
+
+## Entry 8 (06:02): the lockstep background against the shift of K_0, prediction before the reading
+
+Item (ii) of the task: the size of the inconsistency that the lockstep background does
+not follow the shift of K_0. Measured so far (batch 77): the shift itself, -3.766e-7 at
+32 cells and -6.0125e-6 at 64 (K_0 = -3; run core-20261205-165118-6b78e30). What was not
+read: how the mesh's mean expansion and the lockstep clock separate DURING a run. The
+evolved members of T4 (run core-20261205-163835-a3403ea: E4n_p/E4s_p one draw, E4ni/E4si
+two draws, R4n/R4s the resolved louder pair; F6 deck, 32 cells, geodesic lapse, no
+damping, noise level 0, to t = 3.2) hold it in `.sf.hst` (column 5 <K>, 6 <chi>, 18 to 21
+the lockstep time, phi_b, Pi_b, ln a). A reading of existing outputs (`kzero_read.py`, a
+registered processor run, no simulation). D(t) = -ln<chi>/2 - ln a is the lag of the
+mesh's e-fold clock behind the lockstep's; Delta X = X(solved) - X(today).
+PREDICTION:
+- P-L1. Columns 18 to 21 are bit-identical between the two members of each pair at every
+  record (the option does not touch the lockstep; interface section 7).
+- P-L2. Delta <K> at t = 0 equals the logged change of K_0 within 1e-12.
+- P-L3. |Delta <K>| falls; at t = 3.2 it is below 1e-2 of its value at t = 0 on the two
+  F6 pairs; its local decay rate lies between 2 and 4 per e-fold [JUDGEMENT: an offset of
+  K with the same matter decays as a^-2 by the linearised Raychaudhuri equation; the
+  zero-point energy itself redshifts as a^-4].
+- P-L4. Delta D at t = 3.2 is positive (the solved mesh expands faster) and lies between
+  1.5e-8 and 1.3e-7 on the one-draw F6 pair (1.255e-7/n for n = 2 to 4, a factor 2 of
+  margin).
+REFUTED IF a lockstep column differs (then the option touches the background), or
+|Delta <K>(3.2)| > 1e-2 |Delta <K>(0)| (then the shift does not redshift away and the
+inconsistency accumulates), or Delta D outside the bracket. D itself in today's members
+(the lag that exists without the option) is recorded with no prediction.
