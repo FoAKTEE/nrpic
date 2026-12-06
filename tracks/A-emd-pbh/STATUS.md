@@ -10,7 +10,7 @@ headline:    The continuum reference is the density at the PEAK, 1.4763 rho_m, c
              tends to the peak value as h^2; not a reference.
              Batch 78: at 8 particles per root cell the cubic cloud LAGS the linear one (P2C-a behind P2p by 8.5 code
              units at equal min J at t = 45, growing); at 1 ppc it LEADS (P0C ahead of P0K by up to 5.1). PC2 refuted.
-last-result: batch 78 (05:53-06:15 PST):
+last-result: batch 78 (05:53-06:10 (date printed 06:09:00 at the close) PST):
              - q0183 closed (A-20261205-171255-c7546e2, job 6258, 56:03, cut by its wall at t = 46.99; 0.63 s per
                cycle on the card; 231 files, 16.08 GB). Reader A-20261206-140044-af63d85 (a2_invariant --n 128): no
                J <= 0 to t = 45 (min J 0.0153). Comparison A-20261206-140412-4eab712 (p2c_compare.py; figures looked

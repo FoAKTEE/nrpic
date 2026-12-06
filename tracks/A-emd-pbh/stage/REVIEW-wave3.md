@@ -881,7 +881,7 @@ Own work of this batch, checked by its own predictions (periodic_threshold JOURN
 - P2C-a: smoke test A-20261205-162138-0300b77 (SC1 holds; SC2 holds at 8 ppc, its card clause failed: the processor
   ratio pcs/cic 1.07 at 1 ppc against the card's 1.7) and one card job, q0183 (reaches t ~ 16-69 [ESTIMATE]).
 
-## 29. Batch 78 (2026-12-06 05:53-~06:15 PST, lead; P2C-a read to t = 45; its continuation entered; one continuum reference)
+## 29. Batch 78 (2026-12-06 05:53-~06:10 (date printed 06:09:00 at the close) PST, lead; P2C-a read to t = 45; its continuation entered; one continuum reference)
 
 No helper ran in this batch; the lead's own work was checked against its predictions written before each run.
 - q0183 (A-20261205-171255-c7546e2) CLOSED: job 6258 COMPLETED after 56:03, "Terminating on wall clock limit" at

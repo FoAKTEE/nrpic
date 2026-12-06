@@ -925,7 +925,7 @@ open: q0183 (P2C-a, waiting in the queue at 08:59; reaches t ~ 16-69 [ESTIMATE f
 cut before its crossing; the outbox request's "t ~ 20-30" was the middle of that band); its continuation and the
 continuum reference wait for orch; (a) inner leg; (d); the Delta run list after the port tests; STAGE_REPORT of G2.
 
-## 2026-12-06 05:53-06:15 PST (date printed at start 05:53:43) - lead of batch 78 (decision 0090 item 8)
+## 2026-12-06 05:53-06:10 (date printed 06:09:00 at the close) PST (date printed at start 05:53:43) - lead of batch 78 (decision 0090 item 8)
 did: merged main (rulings 0090); closed q0183 (P2C-a, A-20261205-171255-c7546e2: job 6258, 56:03, cut by its wall at
 t = 46.99, 16.08 GB); wrote what the reading judges before the reader (periodic_threshold JOURNAL 2026-12-06 06:00);
 read it with a2_invariant.py --n 128 (A-20261206-140044-af63d85) and a new p2c_compare.py (A-20261206-140412-4eab712:

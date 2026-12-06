@@ -1,6 +1,6 @@
 # HANDOFF of A-emd-pbh
 
-Written for a reader with no memory, by the lead of batch 78 (wave 3), 2026-12-06 ~06:15 PST (clock times from `date`).
+Written for a reader with no memory, by the lead of batch 78 (wave 3), 2026-12-06 ~06:10 (date printed 06:09:00 at the close) PST (clock times from `date`).
 
 State in three lines: G0 and G1 are signed. Gate G2 was NOT PASSED (decision 0047) and stays so; the second review is
 limited to conditions (a)-(d) and is NOT asked for (0089 item 4). State in stage/G2/OPEN.md: (a) NOT met (inner leg),
