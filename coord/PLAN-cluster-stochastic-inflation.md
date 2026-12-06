@@ -6,6 +6,18 @@ run id, a decision of `coord/DECISIONS/`, or a source line read by the knowledge
 are marked [ESTIMATE] and are to be re-measured on the new machine before they are relied on.
 Code state: release `core-v0.13` (tag on 7644b0ed3).
 
+**Update 2026-12-06** (decision 0091). (1) The constraint-solved slice passed its card check
+as written and an independent check by Track E (its own constraint evaluation; the K_0 shift
+predicted from the mode file alone to nine digits); it goes into release `core-v0.15`.
+(2) The published practice on the zero-point energy (22 sources read): lattice codes leave
+it in the expansion rate, numerical-relativity codes solve the constraints at linear order
+only and leave it as a constraint violation; none subtracts it or prints its size. We keep
+it in the mean expansion and state the shift. (3) The band rule touches the SIZES quoted for
+the second-order ambiguity (finding F2) and the per-cell constraint numbers, which came from
+bands at 0.5 of Nyquist and above; P1 re-measures them at a resolved band: P1 is now 192^3
+(192 members) and 256^3 (32 members), 54.9 card-hours and 0.52 TB. The net momentum of
+finding F1 is a box mean and is not touched.
+
 **Update 2026-12-05** (decision 0090). Source item S2 was run and its premise is refuted:
 the first-order violation of the momentum constraint in the vacuum-slice form is NOT in the
 initial slice. It is the truncation error of the evolution for modes above about 3/8 of the

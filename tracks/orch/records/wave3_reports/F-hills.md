@@ -1172,3 +1172,55 @@ Still running: q0177 (output in scratch/F-hills/F-20261204-133539-46cbefe/) and 
 - q0177 F-m24r12-to80: run F-20261204-133539-46cbefe, Slurm job 6202 pending; output /data/haiyangw/nrpic/scratch/F-hills/F-20261204-133539-46cbefe/; read by b76_pair80.py (to be written) against P76-1 and P76-2
 - q0178 F-clump-alone-m2: waiting in the shared queue (run id given at dispatch, see nrpic-queue show q0178); read by tracks/F-hills/clump_alone/scripts/read_clump.py against P76-3
 
+
+
+## Batch 78 (2026-12-06), F-hills:lead
+
+**paused**: False
+
+**summary**: Batch 78 lead session for F-hills. Both batch-76 runs are closed and read. The branch is pushed at f4eb29c67.
+
+Established:
+- **q0177, the 80-M member** (F-20261204-133539-46cbefe, 9.20 card-hours, 12 of 12 segments). I wrote stage/review_wave3/b76_pair80.py from b75_pair12.py. On the 30-M data alone it reproduces b75's 169 numbers exactly (F-20261206-135735-cd775d3). The reading is F-20261206-140219-ac12539, figures read. P76-1 (= P60-1) as written holds in all four clauses, m/24 at the 1.2-m region against bin_m16 to 80 M:
+  - largest phase difference 4.144 deg (bound 5);
+  - largest separation difference 0.0822 M (bound 0.15);
+  - first separation minimum: time difference -0.043 M (bound 2), depth difference -0.082 M (bound 0.15).
+- P76-2 held: 9.20 of 12 card-hours, tree at most 2134 blocks, peak memory 73125 MiB, 14.5 GB on disk.
+- **C7:** P76-1 held, so the passage stays a gate item and is judged on the m/16 family. m/16 is admissible for the pair to 80 M, with error at most 4.14 deg and 0.082 M. Inside the passage the pair's own pericentre is deeper (2.110 M at 76.37 M), and the encounter with the large hole comes after 96 M. No second admissible mesh covers the encounter or the fate. C7 stays FAIL as worded, with the passage stated to 80 M.
+- **q0178, the clump alone** (F-20261204-135740-5868ebb, 0.73 card-hours). Readings F-20261206-135821-3a00e1e (read_clump.py) and F-20261206-140026-c8fccae (new b78_clump.py), figures read. C4 is met as a run: all 10000 particles kept to 1600 M, every value finite.
+- **C8 failed by the rule fixed before the run:** t_relax 1259 M, 2-sigma range 800-2954 M, against 16000 M. Over the run r50 fell to 0.877 and r90 rose to 1.095 of their starting values. docs/TESTLOG.md already records a core oscillation of this model [BACKGROUND]. I name no cause.
+- stage/G2 rewritten: EVIDENCE, OPEN, CHECKLIST (C4 PASS, C7 FAIL as stated, C8 FAIL), PLAN section 12. `nrpic-stage verify F-hills G2 --no-rerun` passes with 0 failed checks.
+
+Failed:
+- Predictions: P76-3b (lapse clause: 0.782-0.828 against 0.80-0.82), P76-3c (profile), and C8 by P76-3d.
+- My expectation bands: all four of P76-1 (the bounds held with only 1.2x room on phase, not the 2.5x I expected), P76-3d's t_relax band, and P76-2's card-hour and block-count bands (both came in low).
+- I wrote P76-3 without reading the TESTLOG record of this model. That is my error; new risk R38.
+- No failed runs.
+
+Gates: G0 and G1 are signed. G2 is not met and not ready for a gate review. It can go to a fresh verifier for the items already read; OPEN.md section 3 item 9 lists what it must be given.
+
+Card-hours: this session used none. The two closed runs used 9.93, so G2 stands at 62.94 of 70 with 7.06 free. Nothing was entered: the C8 rule calls for the 1e5-particle member only when C8 is UNDECIDED.
+
+Runs pending: none.
+
+**gates_complete**
+
+**failed**
+- P76-3b lapse clause failed: central lapse 0.7824-0.8281 against 0.80-0.82, out of band in 1264 of 3201 rows from 277 M (F-20261206-140026-c8fccae)
+- P76-3c failed: r50 0.877 and r90 1.095 of their t = 0 values at 1600 M; they leave the 3-per-cent band at 320 M and 140 M
+- C8 failed by its rule (P76-3d): t_relax 1259 M, 2-sigma range 800-2954 M < 16000 M; my expectation band 5e3-1e5 M was refuted
+- P76-1 expectation bands refuted in all four clauses (the criterion itself held): phase 4.14 deg (expected 0.3-2), separation 0.082 M (expected 0.01-0.08), minimum depth 0.082 M (expected 0.005-0.06), minimum time 0.043 M (expected 0.1-1)
+- P76-2 expectation bands missed low (the criterion held): 9.20 card-hours against 9.6-10.5; tree down to 1812 blocks against 1950-2300
+- Process defect: P76-3 was written without the docs/TESTLOG.md record of this model's core oscillation (risk R38)
+
+**next**
+- Act on orch's rulings on outbox b78-c7-c8-read. For C7: G2 review with the passage stated to 80 M, or a passage whose encounter falls inside the admissible time. For C8: the y_c 0.819 clump at 1e5 particles and/or the y_c 0.900 clump, each 1-2 card-hours and below 5 GB, prediction first and after reading docs/TESTLOG.md
+- Hand the read items (C2 mesh leg, C3, C4, C7 as stated, C8 as failed) to a fresh verifier (decision 0016) with the inputs listed in stage/G2/OPEN.md section 3 item 9
+- No-card package items: C10-C13 figures in the note (fig_b76_pair80, fig_b78_clump), note v3, STAGE_REPORT, full checksum pass
+
+**requests_to_orch**
+- Rule on C7 (outbox b78-c7-c8-read): does G2 go to review with the D = 1.23 passage stated to 80 M under decision 0059 item 3(b), m/16 admissible with error at most 4.14 deg and 0.082 M and the encounter with M not covered? Or is a passage whose encounter falls inside the admissible time wanted? That needs new initial data and a second mesh that does not fit one 80-GB card, beyond the 7.06 free card-hours.
+- Rule on C8 after it failed by its rule: approve one, both or neither of the y_c 0.819 clump at 1e5 particles (separates particle noise from the model) and the less compact y_c 0.900 clump. Each costs 1-2 card-hours, below 5 GB, within the 7.06 free; nothing is entered without a ruling.
+
+**runs_pending**
+

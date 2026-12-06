@@ -4134,3 +4134,120 @@ Pending runs: q0179 (job 6252) and q0180 (job 6253) were waiting in Slurm at 16:
 - q0179 E-f1-half256p, job 6252, run E-20261205-161035-ef2ab3d (s=+0.5, v0.12 card build): pending (Priority) at 16:21 UTC; output scratch/E-stoch-inf/E-20261205-161035-ef2ab3d/USR256HP; read by round1 entry 9
 - q0180 E-f1-half256m, job 6253, run E-20261205-161037-c720b39 (s=-0.5): pending (Priority) at 16:21 UTC; output scratch/E-stoch-inf/E-20261205-161037-c720b39/USR256HM; read by round1 entry 9
 
+
+
+## Batch 78 (2026-12-06), E-stoch-inf:lead
+
+**paused**: False
+
+**summary**: Lead of E, batch 78 (13:53 to 14:31 UTC by `date`). Everything is committed and pushed (df5aaf5e7). No gate was signed or passed. Card-hours used: 0, no card entry. Processor: 5 registered runs, at most 4 cores, about 0.6 core-hours.
+
+1. U1 read. My prediction was first order; it failed.
+- q0179 and q0180 are closed (E-20261205-161035-ef2ab3d and E-20261205-161037-c720b39).
+- The new four-member reader `future/round1/scripts/u1read.py` passed its planted test first (E-20261206-135942-a883df2: recovered within 1.3e-12, pure orders within 5e-12; figure looked at).
+- The read (E-20261206-140329-b2a0172, figure looked at), judged against entry 9 as written:
+  - (a) holds.
+  - (P1) refuted: R_O median is 1.027 over the 80 U1 class-shells; first order would give 0.25.
+  - K1 refuted (0.335) and K2 refuted (0.993); both show the same term.
+  - K3 holds: the even part scales as second order to 0.4 per cent.
+- What U1 is, by the candidates of entry 9: its size matches (iv), but it is deterministic, not rounding noise between two runs. The odd fields of the two pairs are the same field (cosine 0.9996), and P(h3)/P(h1) = 0.339 matches the 16/49 a pure amplitude-independent field gives. It follows the sign of noise_mode_scale, not its size, at 1.7e-3 of the even power. The even power, the quantity the note quotes, is unaffected.
+- Origin untested; my guess is asymmetric rounding near 1. One processor run would locate it: a 32^3 list with s = ±1, ±1/2, ±2^-10, read with u1read (round1 entry 12).
+
+2. Band rule (decision 0090 item 2):
+- `stage/BANDS.md` covers 11 deck families. Statements the rule touches come from bands at 0.50 to 0.99 of Nyquist: G2 halving, G3-C, the paper set-up's sign-flip and per-cell constraint numbers, the 128^3 tensor runs and 128^3 references, the draws ensembles, the F6 decks, the level-2 runs and the kick residuals.
+- Not touched: the 256^3 pairs (0.25), the tails (T), the variance (V), the sixty seeds, and the first-order tensor power.
+- The note now has a qualifying paragraph in the Discussion and the answered U1 sentence: ledger R29 E-20261206-141004-1857c89, compile E-20261206-141255-59f60f2 (45 pages), pages 21-22 read.
+
+3. Delta plan: P1-128 (0.50 of Nyquist) is now P1-192 (0.33) with the same seeds, kicks, draws and band.
+- Lists were regenerated in four parts of 48 members.
+- P1 now costs 54.9 card-hours and 0.52 TB (was 25.8 and 0.26).
+- P4 is unchanged: it quotes one-point statistics only.
+- Smoke test of one changed line (E-20261206-140514-eda1958) held: return code 0, 17 dump names, the predicted file size, 9.34 GiB memory, 25.8 min. One sub-clause failed as worded: the kick report appeared only at t=0, not every cycle.
+
+Gates: G0, G1, G2, G2T and G3 are already signed. G4 is not started, so no package is ready for review.
+
+Runs pending: none.
+
+**gates_complete**
+
+**failed**
+- round1 entry 9 (P1): U1 predicted first order (R_O in [0.20, 0.30]); measured median 1.027 (E-20261206-140329-b2a0172)
+- round1 entry 9 (K1): face/generic 16<|n|<=32 median R_O 0.335, outside [0.20, 0.30] as written
+- round1 entry 9 (K2): 32<|n|<=40 median R_O 0.993, outside [0.008, 0.035] as written
+- future/delta entry 4 sub-clause: the consistent-kick report line was predicted every cycle; it appears only at t=0 (E-20261206-140514-eda1958)
+
+**next**
+- Locate U1: write round1 entry 13's prediction first, then one registered 32^3 processor run (usr256_pair deck reduced to 32^3, s = ±1, ±1/2, ±2^-10) read with u1read.py; read core's answer to the posted question first
+- Core's three checks of the solved slice (vacuum-slice-what-to-check) if batch 78's stage-2 second-agent session did not do them; then core's four-rank byte check of one G3 deck with box_sums = ordered
+- On Delta after port tests D1, D2, D4, D5, D6(a) and D8: P1-192 (four lists of 48), then P1-256, then P4 (future/delta/PLAN.md section 6)
+
+**requests_to_orch**
+- Update HANDOFF-DELTA.md section 7 step 2: P1 is now 192^3 (192 members) plus 256^3 (32 members), 54.9 card-hours at anta's speed and 0.52 TB (was 128^3, 26 card-hours, 0.26 TB); or rule that P1 drops to 128^3 with |n| <= 24 at unchanged cost (posted: tracks/E-stoch-inf/outbox/20261206T142439Z__to-orch__u1-read-band-rule-delta-p1.md)
+- Allow the single 32^3 processor run that locates U1 (about 0.1 core-hours) in the next E batch
+
+**runs_pending**
+
+
+
+## Batch 78 (2026-12-06), E-stoch-inf:future/vacuum_slice_check
+
+**status**: done
+
+**established**
+- Verdict (tracks/E-stoch-inf/future/vacuum_slice_check/CHECK.md, first line): nothing in the code of slice_constraints = solved blocks a release. Section 3 of core's interface text vacuum_slice.md must be corrected before it ships as documentation. This is a text fix only; no code or rerun is needed.
+- My own ADM constraint evaluator (scripts/adm_eval.py: textbook equations in the code's variables, order-6 stencils of finite_diff.hpp or spectral) was tested on two slices whose H and M_i are known in closed form. It converges at order 6 (factors 44 to 62 per doubling) and the spectral version is at rounding. Run E-20261206-144217-188279d, fig/fig_closed_form.png.
+- Check 1, the cause, on our own sign pairs E-20261202-192634-7ccfca8 and E-20261202-194934-2e3d68e with my own M: at t=0 the odd part is rounding (2.4e-11 and 4.8e-11 of the odd matter term). At t=1.80 the odd part carries 0.9997 of M^2 and scales by 2.00000; the even part scales by 4.00000. 0.99592 of the odd power lies at n^2>64. The per-shell ratio is <=9.3e-3 for |n|<=6 and >=0.21 for |n|>=12, so the violation sits in the high shells only. Runs E-20261206-144359-9b7380d and E-20261206-145019-e5f47db.
+- New in check 1: after ultra slow roll the odd part of M is third order, not first. It scales by 7.69 at t=3.57 and 6.78 at t=7.13 between the amplitudes (third order gives 8), and by 2.04 at t=5.38. Core's 'doubles exactly' therefore holds only through ultra slow roll.
+- Core's fixed-band ladder, read from the code's records with my own reader: max <|M|/[M]> is 0.1703, 8.120e-3 and 1.882e-4 at 16, 32 and 64 cells (factors 20.98 and 43.14). This is the basis of the band rule. Run E-20261206-145159-34a6c28.
+- Check 2, the solve: eight one-cycle runs of core_vacuum-slice athena_cpu (E-20261206-144314-d1e7135), read with my own evaluation (E-20261206-144642-909676b). phi, Pi and gt_ij are bit-identical between off and solved. K is shifted by one constant (spread 0) and <chi> stays 1. rms H goes from 2.116e-6 to 1.36e-13 at 32 cells and from 3.376e-5 to 5.43e-13 at 64. My H and M agree with the code's dumped values to <=1.4e-12 and 2.3e-14. After the solve M is the box mean plus the seven Nyquist corners plus <=5e-15. The box mean is -3.708471e-7, equal to 8 pi <Pi D_x phi> to 6.5e-8 relative.
+- Two-draw remainder: the fractions of rms M that stay (0.406/0.411 with one draw, 0.0109/0.0044 with two) are reproduced. With two draws the box mean (net momentum) is only 0.51 and 0.20 per cent; the rest is the Nyquist corners. Seen in the continuum (spectral derivatives), H after the solve is not at rounding (7.4e-6 at 32 cells), because the first-order slice is built with the stencil symbol.
+- Check 3a, slicing family: my own derivation gives delta K -> delta K - (3 eps1 H^2 + k^2/a^2) T. Core's section 3 prints the k^2 term with the opposite sign. A displaced linear slice keeps H with my sign (max|H|/(4Hk^2 tau) = 7e-5 to 1.4e-4) and violates it with core's (2.00, i.e. 8Hk^2 tau). Both signs keep M. Consequences: the uniform-K slicing has no pole, the shear sign is fixed, and R_c is unchanged by T to 7e-21, so the choice of slicing changes no first-order invariant. Core's size estimate eps1 aH/k holds to a factor 1.2. Run E-20261206-145001-17d475d.
+- Check 3b, net momentum: I derived and verified <sqrt(g) M_a> = -8 pi <sqrt(g) S_a> - (1/2)<sqrt(g) pi^bc D_a g_bc> on all eight dumps (to 2.5e-11 of the geometric part). The geometric part is 1.1e-4 (32 cells) and 2.7e-5 (64) of the momentum part. The solve leaves the box mean unchanged (6.5e-8). No second-order datum enters the identity, so no metric of the torus can absorb the box mean.
+- Check 3c, K_0 shift predicted from the mode file alone (zero-point energy, -(3/(4K_0))<H_slice>): -3.765922e-7 at 32 cells and -6.012510e-6 at 64 with the deck's draws; measured -3.765922e-7 (2.7e-9 relative) and -6.012504e-6. The ratio 64/32 is 15.966, the same as core's numbers. Runs E-20261206-144941-06deacb (corrected) and E-20261206-144520-d919d9c (superseded: factor-2 error in the q^2 symbol).
+
+**files**
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/CHECK.md
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/README.md
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/JOURNAL.md
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/adm_eval.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/test_closed_form.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/check1_cause.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/ladder_read.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/run_slices.sh
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/check_solve.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/predict_k0.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/check3a_slicing.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/figstyle.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_closed_form.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_check1_cause.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_check2_solve.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_check3a_slicing.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_predict_k0.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_ladder_read.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/ (manifests E-20261206-144217-188279d, -144314-d1e7135, -144359-9b7380d, -144520-d919d9c, -144642-909676b, -144941-06deacb, -145001-17d475d, -145019-e5f47db, -145159-34a6c28)
+
+**commits**
+- bfc40c9db vacuum_slice_check: predictions for the three checks, before any number (own derivations D1-D4)
+- 188279db4 own ADM constraint evaluator and its closed-form test
+- d1e7135 (run script of check 2)
+- 9b7380d (check-1 reader)
+- d919d9c (K_0 predictor; strict |n|>8 fraction)
+- 909676b70 check 1 read; K_0 predicted; check-2 reader
+- 06deacba5 fix the second-difference symbol in predict_k0; slicing-sign test
+- 6878cfcb2 check 2, 3b, 3c outcomes; 3a core's delta K sign refuted
+- 34a6c28 (ladder reader, journal times)
+- bfc5e1277 CHECK.md, README with requests, journal entry 4
+- (plus the nrpic-run register/finish manifest commits E(run) for the nine runs)
+
+**failed_or_open**
+- Not pushed, as instructed (the orchestrator pushes the branch).
+- Not checked by me: section 5's second-order freedom and its sizes (0.64 and 0.56 per cent second-order K); the Hamiltonian-only control (slice_solve_momentum=false); T3's order 5.99 of the solution; T4 evolutions with and without the option; T5-T7 (regression, restart, card); section 13 (lockstep against the K_0 shift) and every 512-cell extrapolation; the tensor example deck; several ranks or fields; the set-up of arXiv:2412.19731; what lattice codes do with the zero-point energy (the knowledge base's reading).
+- My first K_0 prediction run (E-20261206-144520-d919d9c) had a factor-2 error in the second-difference symbol. It is kept on record and superseded by E-20261206-144941-06deacb (change in the fifth digit only).
+- A smoke test (one 32-cell cycle, 06:42 PST) wrote athena.log, sigw.* and rst/ (about 47 MB) into the pre-existing directory scratch/E-stoch-inf/tmp/smoke. Nothing older was touched or deleted, and the files were left in place.
+- Card time used: 0. Nothing is pending in the queue.
+
+**requests**
+- To core (text only): in tracks/core/interfaces/vacuum_slice.md section 3, correct the rule to delta K -> delta K - (3 eps1 H^2 + k^2/a^2) T and At_ij -> At_ij - (k_i k_j - delta_ij k^2/3) T/a^2 (core's sign of T). Remove the pole of the uniform-K slicing and the sentence that the shear sign is not fixed. Update section 9's 'tested by no run'. Evidence: run E-20261206-145001-17d475d.
+- To core (qualifications): in section 1 item 1 and section 4, say that the odd part doubles with the amplitude only through ultra slow roll; afterwards it is third order (factor 7.69 at t=3.57, run E-20261206-145019-e5f47db). In sections 6 and 12, say that with two draws the remainder after the solve is mostly the seven Nyquist corners: the box mean is 0.51 and 0.20 per cent of today's rms M, out of 1.09 and 0.44 per cent (run E-20261206-144642-909676b).
+- To the orchestrator: decision 0090 item 4 attributes 1.1 and 0.44 per cent to the net momentum with two draws; the net-momentum part is 0.51 and 0.20 per cent, the rest is the Nyquist corners. Nothing found blocks the release of the option.
+

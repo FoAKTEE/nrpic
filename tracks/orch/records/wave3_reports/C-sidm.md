@@ -1177,3 +1177,47 @@ Next actions:
 - q0181 G3A-56-N4: run C-20261205-162439-c71aa28, Slurm job 6254 (queued), mesh A to 800 M, 3 card-hours requested, about 36 GB; output in scratch/C-sidm/C-20261205-162439-c71aa28/
 - q0182 G3A-56-N2: run C-20261205-162440-7a2af1e, Slurm job 6255 (queued), mesh A to 800 M, 3 card-hours requested, about 39 GB; output in scratch/C-sidm/C-20261205-162440-7a2af1e/
 
+
+
+## Batch 78 (2026-12-06), C-sidm:lead
+
+**paused**: False
+
+**summary**: C-sidm lead, batch 78 (2026-12-06, 13:53Z to 14:11Z). Branch track/C-sidm pushed (head f4b84f02a); worktree clean.
+
+Established:
+- q0182 (N/2, run C-20261205-162440-7a2af1e) stopped at 783.19 M because its chain hit MAX_SEGMENTS=3; the run itself did not fail. Measured speed is 261.6 M per 50-minute segment, so one segment reaches 800 M. It continues as q0185 through continue_chain.sh with max_segments 4, priority 5, keep-rst 3 plus the list (about 0.2 card-hours, about 3 GB more). That is job 6307, pending at 14:09Z. q0182 is marked done. Prediction CONT82 is in JOURNAL at 13:54Z.
+- q0181 (N/4, run C-20261205-162439-c71aa28) is closed: 1.9294 card-hours over 3 jobs. It collapses at t_c = 300.54 M; the first horizon is found at t_H = 310.0 M and holds in all 245 searches to 798 M (reader C-20261206-140312-6d89973).
+- Offline horizon at 410 M (run C-20261206-140233-9bfe1fb, figure -140940-cbc1c53): 0.99951 on 33 angular points, trapped to 0.046. On 65 points it is 6.30e-3 higher and not trapped.
+- Law L1 (scope 0h) is refuted, as predicted: it needs t_c(N/4) >= 385.8 M. Fitted through N/8 and N/4, L1 would put t_c(N) near 344 M, but N holds 600 M in two seeds. My reading [JUDGEMENT]: N/8 and N/4 collapse in the first compression of the radial oscillation, while N/2 and N survive it.
+- N/2, read only as PARTIAL to 783 M: no horizon found, alpha_min >= 0.618 and falling. It is in a second compression deeper than its first (risk 44).
+- Table of t_c against N (N/8 278.61 M, N/4 300.54 M, N/2 partial, N two seeds) and what G3 still lacks: stage/G3/OPEN.md. Verdict: scope 0i. Note section sec:g3 with figure fig_g3_ppc (run C-20261206-140704-d2e4349); note compiled, 20 pages, pages read.
+- The g3a_read.py legend is fixed. Every figure was looked at. Review section 28 written, one inbox message acknowledged, outbox 20261206T141018Z sent.
+
+Failed predictions: CD4.2, as worded, at two blocks: N/4 sits 3.2 and 5.0 per cent above A-56-s1 at 50 M and 110 M; the refutation threshold is not met. PPC.1, PPC.H, PPC.L1, CD4.1, FL4 and OF56N4 hold. No run failed. One note-figure run (C-20261206-140638-d24e24b) is superseded because its table overflowed the page.
+Deviations: the offline search started while q0181's close was still hashing. One journal header was first written from an estimate and then corrected. note/main.pdf is 1.55 MB; it was already tracked at 1.51 MB.
+
+Gates: G0, G1 and G2 are signed. G3 is not complete for review: it still needs N/2 to 800 M, the harness files (CHECKLIST, EVIDENCE, STAGE_REPORT) and an independent check.
+Card-hours: 1.93 closed this session; G3 has used 37.96 of 80. q0182 (about 2.5) and q0185 (about 0.2) are not yet closed.
+Running: q0185 (job 6307), output in scratch/C-sidm/C-20261205-162440-7a2af1e/. Read it as HANDOFF.md says.
+
+**gates_complete**
+
+**failed**
+- CD4.2 failed as worded: N/4 / A-56-s1 central-density block means 1.032 (50 M) and 1.050 (110 M) exceed the stated 3 per cent; N/4 above N/8 by more than 3 per cent in two blocks; refutation (three blocks) not met (C-20261206-140330-242cde1)
+- Law L1 of scope 0h refuted (the predicted outcome, PPC.L1 holds): t_c(N/4) = 300.54 M < 385.8 M
+- Superseded run C-20261206-140638-d24e24b: note ledger table overflowed by 41.6 pt; replaced by C-20261206-140704-d2e4349
+- q0182 chain cut by MAX_SEGMENTS=3 at 783.19 M (not a run failure); continued as q0185
+
+**next**
+- When q0185 (job 6307) ends: close q0182 (nrpic-run finish C-20261205-162440-7a2af1e), judge CONT82 and PPC.2 and L1's third clause, rerun g3a_read/cd_read with label G3A-56-N2, offline horizon if it collapsed, rerun note fig_g3_ppc and the table in stage/G3/OPEN.md
+- With the orchestrator's answers to requests A and B: nrpic-stage collect/verify/report for G3 (CHECKLIST, EVIDENCE, STAGE_REPORT) and an independent check of the t_c table
+- If ruled: continue N/2 from its own restart file to 1000 M (second compression under way at 800 M); otherwise read N/2 at 800 M as 'no collapse to 800 M, second compression under way'
+
+**requests_to_orch**
+- A: The N/2 member ends its tlim (800 M) inside a second, deeper compression; does the G3 review (decision 0090 item 9) take N/2 at 800 M with that caveat, or should it be continued from its own restart file to 1000 M first (about 0.8 card-hours, about 5 GB)? Not entered without a ruling. (outbox 20261206T141018Z)
+- B: Schedule an independent check (decision 0009) of the t_c table (five members' histories and finder status files, g3a_read.py, scope 0h numbers) once q0182 is read; and say whether G3 goes to review with the nrpic-stage CHECKLIST/EVIDENCE/STAGE_REPORT (not yet made) or with stage/G3/OPEN.md alone.
+
+**runs_pending**
+- q0185 G3A-56-N2-cont: continuation of run C-20261205-162440-7a2af1e from cc.00081.rst (783.19 M) to 800 M, Slurm job 6307 (pending at 14:09Z), output scratch/C-sidm/C-20261205-162440-7a2af1e/ (chain/events.log, cc.*); read per HANDOFF.md
+

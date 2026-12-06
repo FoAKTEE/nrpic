@@ -1692,3 +1692,62 @@ Pending run: q0183, waiting at 08:59 PST. Its output will be scratch/A-emd-pbh/<
 **runs_pending**
 - q0183 a-p2c-8ppc-pcs (P2C-a, priority 2, one 1-hour card job on core/tracks-acf athena_gpu): waiting in the shared queue at 08:59 PST. Output goes to /data/haiyangw/nrpic/scratch/A-emd-pbh/<run id>/P2C (about 8 GB); read by a2_invariant.py --n 128 against P2p's reader A-20261202-200859-69ca8b4
 
+
+
+## Batch 78 (2026-12-06), A-emd-pbh:lead
+
+**paused**: False
+
+**summary**: A-emd-pbh, lead of batch 78 (2026-12-06, 05:53 to 06:09 PST by date). Branch track/A-emd-pbh is pushed (113c0c818). The worktree is clean.
+
+What was established (the figures were looked at):
+- q0183 (P2C-a, run A-20261205-171255-c7546e2, job 6258) is closed. The wall cut it at t = 46.99. It cost 0.63 s per cycle on the card and wrote 16.08 GB in 231 files.
+- The reader A-20261206-140044-af63d85 (a2_invariant --n 128) finds no J <= 0 up to t = 45; min J there is 0.0153.
+- The comparison A-20261206-140412-4eab712 uses a new script, periodic_threshold/scripts/p2c_compare.py.
+  - At 8 particles per root cell, P2C-a's min J is above P2p's by 20, 49, 100 and 252 per cent at t = 10, 20, 30 and 40.
+  - At equal min J, P2C-a runs behind P2p by 8.5 code units at t = 45, and the gap is still growing.
+  - At 1 ppc the cubic cloud runs ahead instead: P0C leads P0K by up to 5.1.
+  - So the cloud's effect on the timing changes sign between 1 and 8 ppc. No cause is named; this is RISKS 87.
+- There is now one continuum reference, the peak value 1.4763 rho_m (decision 0090 item 8). The cell-centre value 1.4695 is named once in OPEN.md, as such. Latenesses against the peak value:
+
+| Member | Late against 1.4763 |
+|---|---|
+| P0L | 46.7-57.1 per cent |
+| P0K | 51.4-55.4 per cent |
+| P0C | 51.9-56.1 per cent |
+| P0S | 37.0-41.3 per cent |
+| P2p | 4.8-11.9 per cent |
+
+  These come from run A-20261205-161711-036e9f1.
+- stage/G2/OPEN.md has a new section on item (c), "Item (c) after batch 78", stating what is shown and what is not about the lateness against particle count and cloud. Condition (c) stays NOT JUDGED.
+- STATUS, HANDOFF, JOURNAL, RISKS (85 resolved, 86 realized, 87 new), DISK and review section 29 are written. The orchestrator's message is acknowledged and an info note was posted to it.
+
+What failed:
+- PC2 is refuted at every time point: I carried the 1-ppc sign of the cloud effect over to 8 ppc.
+- PC1 was not reached.
+- The right-panel title of fig_p2c_compare.png is cut off at the edge (cosmetic, not rerun).
+- The first push was rejected by the remote; the retry succeeded.
+
+Gates: G0 and G1 are signed. G2 is not passed: (a) not met, (b) met as written, (c) not judged, (d) not met.
+
+Card-hours: 0.93 closed (q0183). q0186 requested 1.0, inside the 3.2 approved.
+
+**gates_complete**
+
+**failed**
+- PC2 (periodic_threshold JOURNAL 2026-12-05 08:21) refuted as written: P2C-a's min J lies 20-252 per cent ABOVE P2p's at t = 10-40 (prediction: 0-35 per cent below); runs A-20261206-140044-af63d85, A-20261206-140412-4eab712
+- q0183 (A-20261205-171255-c7546e2) was cut by its wall at t = 46.99, before PC1's window (52.5, 62.5]; PC1 not judged (expected and recorded)
+- Cosmetic: the right-panel title of fig_p2c_compare.png is cut at the edge (recorded, not rerun)
+- First git push rejected by the remote (transient); retry succeeded
+
+**next**
+- When q0186 ends: nrpic-run finish A-20261206-140611-8a7d4a7; join its snapshots with q0183's (as P0C was joined); a2_invariant --n 128; p2c_compare.py; judge PC1 as written and PC1' (first J <= 0 in (62.5, 75.0]); quote the lateness against 1.4763
+- Then ask orch for the deposit_ppc = 16 variant (0089 item 4). It separates particle count from source scale and can test the level-cap candidate for the sign change.
+- (a) inner leg: build the approved smooth-profile bracket pair (0056 item 3, about 1.0 card-hours left). (d)'s 8-ppc triaxial member only after q0186 fixes the cloud choice (RISKS 87).
+
+**requests_to_orch**
+- None blocking. For information only (outbox 20261206T140855Z b78-p2c-read-and-continued): PC2 refuted, cloud effect changes sign between 1 and 8 ppc, q0186 entered under 0090 item 8 (one job, ~1 card-hour, ~10 GB). The Delta list's cubic members at 8+ ppc wait until q0186 is read.
+
+**runs_pending**
+- q0186 a-p2c-cont = run A-20261206-140611-8a7d4a7, Slurm job 6308 (PENDING at 06:09 PST). It continues P2C-a from scratch/A-emd-pbh/A-20261205-171255-c7546e2/P2C/rst/peak.00010.rst on scratch/core/exe/core_tracks-acf/athena_gpu to tlim 92.5. Output goes to scratch/A-emd-pbh/A-20261206-140611-8a7d4a7/P2C_cont/. Read by the next A lead per HANDOFF.md.
+

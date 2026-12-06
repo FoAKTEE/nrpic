@@ -5360,3 +5360,71 @@
 - To E-stoch-inf (post `vacuum-slice-what-to-check`): three independent checks. (1) The cause, from E's own sign pairs E-20261202-192634-7ccfca8 and E-20261202-194934-2e3d68e with E's reader. (2) The solve, from a cycle-0 dump with E's own constraint evaluation, not my clone. (3) Three statements of the derivation no run of mine tests: the slicing family of section 3, the net-momentum statement of section 6, and the K_0 shift predicted from the mode file alone.
 - To the core lead: judge q0184 when it has run and push the manifest commit; fold the option into the next release only after the rulings and Track E's check. The stopped regression, the two failed starts, the debug passes scratch/core/tmp/vs_* and the contraction-off build can go once the branch is merged or dropped, on the user's word.
 
+
+
+## Batch 78 (2026-12-06), core:vacuum-slice
+
+**status**: done
+
+**established**
+- Card check of <problem> slice_constraints = solved (q0184, decision 0090 item 3): PASS AS WRITTEN on all five cases. Judged by the rule and prediction of journal entry 5, which were written before the card ran: |card - P| <= 10 max(|Pu-P|, |Pd-P|, |Poff-P|, floor). Yardsticks from run core-20261205-171214-23fd27e. Card run core-20261205-174518-bb22c19 (job 6260, COMPLETED, 8 s of a card), closed today with nrpic-run finish. Judge run core-20261206-135446-1354f27 (vs_card.py). Figure fig_vs_card.png looked at: it agrees with the numbers; its only defects are cosmetic (bound line on the frame, legend over the bound).
+- K1 (the slice) HELD: largest |card - P| over the cells is 8.9e-16 (UT, chi); K differs by 0 on all five cases; worst D/Y is 0.089 against a floor of 1e-14.
+- K2 (the solve) HELD: 2, 2, 1, 1 corrections on card and processors (F6s, F6p, US, UT). rms H of the card's last iteration is 1.30e-13, 1.32e-13, 5.4e-14 and 4.5e-14. The part of M not removed equals the processors' value to all seven printed digits.
+- K3 (end records) HELD: worst D/Y 4.98, 4.91, 4.97, 6.21, 6.22 against a bound of 10. Above 1 there are only (a) the same eleven box means of order-one quantities (<phi>, <Pi>, <K>, <chi>, <E>, <[H]>, the e-fold clock), judged at the floor 1e-13|q|+1e-15, where the card differs by 5e-13 to 6e-13 of the value, and (b) three maxima of |M| judged against their yardsticks, at D/Y 1.1 to 1.9. The control case without the option passes too.
+- Because no clause failed, the standing rules (decisions 0063, 0068, 0083 item 5, 0086 item 2) were not needed.
+- Lockstep background against the K_0 shift, measured at 32 cells. Reading run core-20261206-135811-725b0d7 (new kzero_read.py) on the evolved pairs of run core-20261205-163835-a3403ea; prediction written first in journal entry 8; figure fig_kzero.png looked at.
+- P-L1 held: the lockstep columns are bit-identical with and without the option at all 106 records of three pairs.
+- P-L2 held: Delta<K>(0) equals the logged shift within 6e-14.
+- P-L3 first part held: |Delta<K>(3.2)|/|Delta K_0| = 6.7e-5.
+- P-L3 second part FAILED as written. The decay is not a power law between a^-2 and a^-4: it is faster than a^-4 in the first e-fold, then shows a shoulder near 1e-3 and a near-zero at ln a = 2.55. All three pairs fall on one curve once normalised by Delta K_0.
+- P-L4 held: the solved mesh's e-fold clock ends ahead of the lockstep's by a constant Delta D = 2.110e-8 (one draw), 2.132e-8 (two draws) and 3.196e-8 (resolved pair). This is 0.1681 |Delta K_0/K_0| on all three pairs.
+- Without the option the mesh's clock already lags the lockstep's by 3.70e-7 at t = 3.2, which is 17 times the effect of the shift; its cause was not investigated.
+- Extrapolated, not run, and labelled [JUDGEMENT]: Delta D about 3.4e-7 e-folds at 64 cells. At 512 cells, Delta K_0 about -2.5e-2 (0.82% of K_0) and Delta D about 1.4e-3 e-folds.
+- Interface text tracks/core/interfaces/vacuum_slice.md updated: status line; section 8 T7 with the card result; section 9; new section 12 'Rulings of decision 0090' (band rule, use with noise_draws = independent, every deck states the printed K_0 shift, the two slicing choices are the scouting default until Track E's check); new section 13 giving the size of the lockstep inconsistency, marking what is measured and what is extrapolated.
+- Release-readiness line in journal entry 10: NOT READY. Still needed: Track E's independent check, read and answered; the rulings stated in every deck, plus the knowledge base's zero-point reading before any P2 or P3 member; several ranks (S6) for boxes above about 320^3; a release session.
+- READY updated in tracks/core/analysis/vacuum_slice/ and in the published scratch/core/exe/core_vacuum-slice/. The executables are unchanged: sha256sum -c of SHA256SUMS passes.
+- No source change, no build, no card run, main not merged (the judge needed nothing from main). Branch pushed to origin/core/vacuum-slice at 0d194492f; post to orch begins with PASS.
+
+**files**
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/JOURNAL-vacuum-slice.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/interfaces/vacuum_slice.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/kzero_read.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/READY
+- /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/READY
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/outbox/20261206T140253Z__to-orch__vacuum-slice-card-check-pass.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261205-174518-bb22c19/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261206-135446-1354f27/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261206-135811-725b0d7/manifest.json
+- /data/haiyangw/nrpic/scratch/core/core-20261206-135446-1354f27/vs_card.json
+- /data/haiyangw/nrpic/scratch/core/core-20261206-135446-1354f27/fig_vs_card.png
+- /data/haiyangw/nrpic/scratch/core/core-20261206-135811-725b0d7/kzero.json
+- /data/haiyangw/nrpic/scratch/core/core-20261206-135811-725b0d7/fig_kzero.png
+
+**commits**
+- f78dda875 core(run): finish core-20261205-174518-bb22c19 (completed)
+- dc904c509 card run q0184 closed; judging rule restated (journal entry 7)
+- 1354f2703 journal entry 7 precision
+- 86460f451 / c43fa31fd register and finish judge run core-20261206-135446-1354f27
+- 7b9fc6ee7 journal entry 8 prediction (lockstep vs K_0 shift); 1935e1d73 time fix
+- 725b0d788 kzero_read.py
+- 3757f66b6 / 7716aa071 register and finish reading run core-20261206-135811-725b0d7
+- c9f43f032 card check T7 PASS as written; K_0 offset reading (journal entry 9); 738bb6bcf wording
+- b8998906f vacuum_slice.md: T7 result, section 12 rulings of 0090, section 13 lockstep inconsistency; 980ba67c9 fix
+- f98ab3fa6 / f47ce79f5 READY updated and republished
+- d4d69a395 journal entry 10: release readiness and handoff
+- 0d194492f core(ctx): info to orch: vacuum-slice-card-check-pass (pushed)
+
+**failed_or_open**
+- Prediction P-L3, second part (decay of the K_0 offset between a^-2 and a^-4), FAILED as written. It is recorded in journal entry 9 and in interface section 13. The actual curve is a response of the homogeneous background that is the same for all three pairs; its mechanism was not derived.
+- fig_vs_card.png has two cosmetic defects: the bound line sits on the top frame of the right panel, and the legend overlaps the bound line in the left panel. The script was left unchanged so the figure stays the registered output of the judge.
+- Extrapolations to 64 and 512 cells (the k^4 law of the K_0 shift beyond 64 cells; linear response at a 0.8% offset) were not run.
+- The 3.7e-7 lag of the mesh's e-fold clock behind the lockstep's without the option (32 cells) was not explained.
+- The card check covered only 32 cells and short runs; there was no card run above 32 cells and none on several cards. The option still stops on several MPI ranks (source item S6).
+- Release of the option is not ready: it waits for Track E's independent check (post vacuum-slice-what-to-check) and the knowledge base's zero-point reading (decision 0090 item 5), then a release session.
+- No pending card runs and no local runs left running.
+
+**requests**
+- orch: the verdict is posted (tracks/core/outbox/20261206T140253Z__to-orch__vacuum-slice-card-check-pass.md, first word PASS). Please record q0184 as judged PASS as written for decision 0090 item 3.
+- E-stoch-inf: the independent check of the solved slice (the three points in vacuum-slice-what-to-check) is the remaining gate for a release. Interface section 13 now also gives the size of the lockstep inconsistency, so it can be checked.
+- kb: the reading on the zero-point energy (decision 0090 item 5) decides whether the lockstep background should follow the K_0 shift or a counter-term should be used. Interface section 13 gives the measured offset of the e-fold clock (0.168 |dK_0/K_0|) for that reading.
+

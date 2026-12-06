@@ -1,0 +1,267 @@
+[
+ {
+  "r": {
+   "status": "done",
+   "established": [
+    "Card check of <problem> slice_constraints = solved (q0184, decision 0090 item 3): PASS AS WRITTEN on all five cases. Judged by the rule and prediction of journal entry 5, which were written before the card ran: |card - P| <= 10 max(|Pu-P|, |Pd-P|, |Poff-P|, floor). Yardsticks from run core-20261205-171214-23fd27e. Card run core-20261205-174518-bb22c19 (job 6260, COMPLETED, 8 s of a card), closed today with nrpic-run finish. Judge run core-20261206-135446-1354f27 (vs_card.py). Figure fig_vs_card.png looked at: it agrees with the numbers; its only defects are cosmetic (bound line on the frame, legend over the bound).",
+    "K1 (the slice) HELD: largest |card - P| over the cells is 8.9e-16 (UT, chi); K differs by 0 on all five cases; worst D/Y is 0.089 against a floor of 1e-14.",
+    "K2 (the solve) HELD: 2, 2, 1, 1 corrections on card and processors (F6s, F6p, US, UT). rms H of the card's last iteration is 1.30e-13, 1.32e-13, 5.4e-14 and 4.5e-14. The part of M not removed equals the processors' value to all seven printed digits.",
+    "K3 (end records) HELD: worst D/Y 4.98, 4.91, 4.97, 6.21, 6.22 against a bound of 10. Above 1 there are only (a) the same eleven box means of order-one quantities (<phi>, <Pi>, <K>, <chi>, <E>, <[H]>, the e-fold clock), judged at the floor 1e-13|q|+1e-15, where the card differs by 5e-13 to 6e-13 of the value, and (b) three maxima of |M| judged against their yardsticks, at D/Y 1.1 to 1.9. The control case without the option passes too.",
+    "Because no clause failed, the standing rules (decisions 0063, 0068, 0083 item 5, 0086 item 2) were not needed.",
+    "Lockstep background against the K_0 shift, measured at 32 cells. Reading run core-20261206-135811-725b0d7 (new kzero_read.py) on the evolved pairs of run core-20261205-163835-a3403ea; prediction written first in journal entry 8; figure fig_kzero.png looked at.",
+    "P-L1 held: the lockstep columns are bit-identical with and without the option at all 106 records of three pairs.",
+    "P-L2 held: Delta<K>(0) equals the logged shift within 6e-14.",
+    "P-L3 first part held: |Delta<K>(3.2)|/|Delta K_0| = 6.7e-5.",
+    "P-L3 second part FAILED as written. The decay is not a power law between a^-2 and a^-4: it is faster than a^-4 in the first e-fold, then shows a shoulder near 1e-3 and a near-zero at ln a = 2.55. All three pairs fall on one curve once normalised by Delta K_0.",
+    "P-L4 held: the solved mesh's e-fold clock ends ahead of the lockstep's by a constant Delta D = 2.110e-8 (one draw), 2.132e-8 (two draws) and 3.196e-8 (resolved pair). This is 0.1681 |Delta K_0/K_0| on all three pairs.",
+    "Without the option the mesh's clock already lags the lockstep's by 3.70e-7 at t = 3.2, which is 17 times the effect of the shift; its cause was not investigated.",
+    "Extrapolated, not run, and labelled [JUDGEMENT]: Delta D about 3.4e-7 e-folds at 64 cells. At 512 cells, Delta K_0 about -2.5e-2 (0.82% of K_0) and Delta D about 1.4e-3 e-folds.",
+    "Interface text tracks/core/interfaces/vacuum_slice.md updated: status line; section 8 T7 with the card result; section 9; new section 12 'Rulings of decision 0090' (band rule, use with noise_draws = independent, every deck states the printed K_0 shift, the two slicing choices are the scouting default until Track E's check); new section 13 giving the size of the lockstep inconsistency, marking what is measured and what is extrapolated.",
+    "Release-readiness line in journal entry 10: NOT READY. Still needed: Track E's independent check, read and answered; the rulings stated in every deck, plus the knowledge base's zero-point reading before any P2 or P3 member; several ranks (S6) for boxes above about 320^3; a release session.",
+    "READY updated in tracks/core/analysis/vacuum_slice/ and in the published scratch/core/exe/core_vacuum-slice/. The executables are unchanged: sha256sum -c of SHA256SUMS passes.",
+    "No source change, no build, no card run, main not merged (the judge needed nothing from main). Branch pushed to origin/core/vacuum-slice at 0d194492f; post to orch begins with PASS."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/JOURNAL-vacuum-slice.md",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/interfaces/vacuum_slice.md",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/kzero_read.py",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/READY",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/outbox/20261206T140253Z__to-orch__vacuum-slice-card-check-pass.md",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261205-174518-bb22c19/manifest.json",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261206-135446-1354f27/manifest.json",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261206-135811-725b0d7/manifest.json",
+    "/data/haiyangw/nrpic/scratch/core/core-20261206-135446-1354f27/vs_card.json",
+    "/data/haiyangw/nrpic/scratch/core/core-20261206-135446-1354f27/fig_vs_card.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261206-135811-725b0d7/kzero.json",
+    "/data/haiyangw/nrpic/scratch/core/core-20261206-135811-725b0d7/fig_kzero.png"
+   ],
+   "commits": [
+    "f78dda875 core(run): finish core-20261205-174518-bb22c19 (completed)",
+    "dc904c509 card run q0184 closed; judging rule restated (journal entry 7)",
+    "1354f2703 journal entry 7 precision",
+    "86460f451 / c43fa31fd register and finish judge run core-20261206-135446-1354f27",
+    "7b9fc6ee7 journal entry 8 prediction (lockstep vs K_0 shift); 1935e1d73 time fix",
+    "725b0d788 kzero_read.py",
+    "3757f66b6 / 7716aa071 register and finish reading run core-20261206-135811-725b0d7",
+    "c9f43f032 card check T7 PASS as written; K_0 offset reading (journal entry 9); 738bb6bcf wording",
+    "b8998906f vacuum_slice.md: T7 result, section 12 rulings of 0090, section 13 lockstep inconsistency; 980ba67c9 fix",
+    "f98ab3fa6 / f47ce79f5 READY updated and republished",
+    "d4d69a395 journal entry 10: release readiness and handoff",
+    "0d194492f core(ctx): info to orch: vacuum-slice-card-check-pass (pushed)"
+   ],
+   "failed_or_open": [
+    "Prediction P-L3, second part (decay of the K_0 offset between a^-2 and a^-4), FAILED as written. It is recorded in journal entry 9 and in interface section 13. The actual curve is a response of the homogeneous background that is the same for all three pairs; its mechanism was not derived.",
+    "fig_vs_card.png has two cosmetic defects: the bound line sits on the top frame of the right panel, and the legend overlaps the bound line in the left panel. The script was left unchanged so the figure stays the registered output of the judge.",
+    "Extrapolations to 64 and 512 cells (the k^4 law of the K_0 shift beyond 64 cells; linear response at a 0.8% offset) were not run.",
+    "The 3.7e-7 lag of the mesh's e-fold clock behind the lockstep's without the option (32 cells) was not explained.",
+    "The card check covered only 32 cells and short runs; there was no card run above 32 cells and none on several cards. The option still stops on several MPI ranks (source item S6).",
+    "Release of the option is not ready: it waits for Track E's independent check (post vacuum-slice-what-to-check) and the knowledge base's zero-point reading (decision 0090 item 5), then a release session.",
+    "No pending card runs and no local runs left running."
+   ],
+   "requests": [
+    "orch: the verdict is posted (tracks/core/outbox/20261206T140253Z__to-orch__vacuum-slice-card-check-pass.md, first word PASS). Please record q0184 as judged PASS as written for decision 0090 item 3.",
+    "E-stoch-inf: the independent check of the solved slice (the three points in vacuum-slice-what-to-check) is the remaining gate for a release. Interface section 13 now also gives the size of the lockstep inconsistency, so it can be checked.",
+    "kb: the reading on the zero-point energy (decision 0090 item 5) decides whether the lockstep background should follow the K_0 shift or a counter-term should be used. Interface section 13 gives the measured offset of the e-fold clock (0.168 |dK_0/K_0|) for that reading."
+   ]
+  },
+  "label": "core:vacuum-slice",
+  "owner": "core"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh, lead of batch 78 (2026-12-06, 05:53 to 06:09 PST by date). Branch track/A-emd-pbh is pushed (113c0c818). The worktree is clean.\n\nWhat was established (the figures were looked at):\n- q0183 (P2C-a, run A-20261205-171255-c7546e2, job 6258) is closed. The wall cut it at t = 46.99. It cost 0.63 s per cycle on the card and wrote 16.08 GB in 231 files.\n- The reader A-20261206-140044-af63d85 (a2_invariant --n 128) finds no J <= 0 up to t = 45; min J there is 0.0153.\n- The comparison A-20261206-140412-4eab712 uses a new script, periodic_threshold/scripts/p2c_compare.py.\n  - At 8 particles per root cell, P2C-a's min J is above P2p's by 20, 49, 100 and 252 per cent at t = 10, 20, 30 and 40.\n  - At equal min J, P2C-a runs behind P2p by 8.5 code units at t = 45, and the gap is still growing.\n  - At 1 ppc the cubic cloud runs ahead instead: P0C leads P0K by up to 5.1.\n  - So the cloud's effect on the timing changes sign between 1 and 8 ppc. No cause is named; this is RISKS 87.\n- There is now one continuum reference, the peak value 1.4763 rho_m (decision 0090 item 8). The cell-centre value 1.4695 is named once in OPEN.md, as such. Latenesses against the peak value:\n\n| Member | Late against 1.4763 |\n|---|---|\n| P0L | 46.7-57.1 per cent |\n| P0K | 51.4-55.4 per cent |\n| P0C | 51.9-56.1 per cent |\n| P0S | 37.0-41.3 per cent |\n| P2p | 4.8-11.9 per cent |\n\n  These come from run A-20261205-161711-036e9f1.\n- stage/G2/OPEN.md has a new section on item (c), \"Item (c) after batch 78\", stating what is shown and what is not about the lateness against particle count and cloud. Condition (c) stays NOT JUDGED.\n- STATUS, HANDOFF, JOURNAL, RISKS (85 resolved, 86 realized, 87 new), DISK and review section 29 are written. The orchestrator's message is acknowledged and an info note was posted to it.\n\nWhat failed:\n- PC2 is refuted at every time point: I carried the 1-ppc sign of the cloud effect over to 8 ppc.\n- PC1 was not reached.\n- The right-panel title of fig_p2c_compare.png is cut off at the edge (cosmetic, not rerun).\n- The first push was rejected by the remote; the retry succeeded.\n\nGates: G0 and G1 are signed. G2 is not passed: (a) not met, (b) met as written, (c) not judged, (d) not met.\n\nCard-hours: 0.93 closed (q0183). q0186 requested 1.0, inside the 3.2 approved.",
+   "gates_complete": [],
+   "failed": [
+    "PC2 (periodic_threshold JOURNAL 2026-12-05 08:21) refuted as written: P2C-a's min J lies 20-252 per cent ABOVE P2p's at t = 10-40 (prediction: 0-35 per cent below); runs A-20261206-140044-af63d85, A-20261206-140412-4eab712",
+    "q0183 (A-20261205-171255-c7546e2) was cut by its wall at t = 46.99, before PC1's window (52.5, 62.5]; PC1 not judged (expected and recorded)",
+    "Cosmetic: the right-panel title of fig_p2c_compare.png is cut at the edge (recorded, not rerun)",
+    "First git push rejected by the remote (transient); retry succeeded"
+   ],
+   "next": [
+    "When q0186 ends: nrpic-run finish A-20261206-140611-8a7d4a7; join its snapshots with q0183's (as P0C was joined); a2_invariant --n 128; p2c_compare.py; judge PC1 as written and PC1' (first J <= 0 in (62.5, 75.0]); quote the lateness against 1.4763",
+    "Then ask orch for the deposit_ppc = 16 variant (0089 item 4). It separates particle count from source scale and can test the level-cap candidate for the sign change.",
+    "(a) inner leg: build the approved smooth-profile bracket pair (0056 item 3, about 1.0 card-hours left). (d)'s 8-ppc triaxial member only after q0186 fixes the cloud choice (RISKS 87)."
+   ],
+   "requests_to_orch": [
+    "None blocking. For information only (outbox 20261206T140855Z b78-p2c-read-and-continued): PC2 refuted, cloud effect changes sign between 1 and 8 ppc, q0186 entered under 0090 item 8 (one job, ~1 card-hour, ~10 GB). The Delta list's cubic members at 8+ ppc wait until q0186 is read."
+   ],
+   "runs_pending": [
+    "q0186 a-p2c-cont = run A-20261206-140611-8a7d4a7, Slurm job 6308 (PENDING at 06:09 PST). It continues P2C-a from scratch/A-emd-pbh/A-20261205-171255-c7546e2/P2C/rst/peak.00010.rst on scratch/core/exe/core_tracks-acf/athena_gpu to tlim 92.5. Output goes to scratch/A-emd-pbh/A-20261206-140611-8a7d4a7/P2C_cont/. Read by the next A lead per HANDOFF.md."
+   ]
+  },
+  "label": "A-emd-pbh:lead",
+  "owner": "A-emd-pbh"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "Batch 78 lead session for F-hills. Both batch-76 runs are closed and read. The branch is pushed at f4eb29c67.\n\nEstablished:\n- **q0177, the 80-M member** (F-20261204-133539-46cbefe, 9.20 card-hours, 12 of 12 segments). I wrote stage/review_wave3/b76_pair80.py from b75_pair12.py. On the 30-M data alone it reproduces b75's 169 numbers exactly (F-20261206-135735-cd775d3). The reading is F-20261206-140219-ac12539, figures read. P76-1 (= P60-1) as written holds in all four clauses, m/24 at the 1.2-m region against bin_m16 to 80 M:\n  - largest phase difference 4.144 deg (bound 5);\n  - largest separation difference 0.0822 M (bound 0.15);\n  - first separation minimum: time difference -0.043 M (bound 2), depth difference -0.082 M (bound 0.15).\n- P76-2 held: 9.20 of 12 card-hours, tree at most 2134 blocks, peak memory 73125 MiB, 14.5 GB on disk.\n- **C7:** P76-1 held, so the passage stays a gate item and is judged on the m/16 family. m/16 is admissible for the pair to 80 M, with error at most 4.14 deg and 0.082 M. Inside the passage the pair's own pericentre is deeper (2.110 M at 76.37 M), and the encounter with the large hole comes after 96 M. No second admissible mesh covers the encounter or the fate. C7 stays FAIL as worded, with the passage stated to 80 M.\n- **q0178, the clump alone** (F-20261204-135740-5868ebb, 0.73 card-hours). Readings F-20261206-135821-3a00e1e (read_clump.py) and F-20261206-140026-c8fccae (new b78_clump.py), figures read. C4 is met as a run: all 10000 particles kept to 1600 M, every value finite.\n- **C8 failed by the rule fixed before the run:** t_relax 1259 M, 2-sigma range 800-2954 M, against 16000 M. Over the run r50 fell to 0.877 and r90 rose to 1.095 of their starting values. docs/TESTLOG.md already records a core oscillation of this model [BACKGROUND]. I name no cause.\n- stage/G2 rewritten: EVIDENCE, OPEN, CHECKLIST (C4 PASS, C7 FAIL as stated, C8 FAIL), PLAN section 12. `nrpic-stage verify F-hills G2 --no-rerun` passes with 0 failed checks.\n\nFailed:\n- Predictions: P76-3b (lapse clause: 0.782-0.828 against 0.80-0.82), P76-3c (profile), and C8 by P76-3d.\n- My expectation bands: all four of P76-1 (the bounds held with only 1.2x room on phase, not the 2.5x I expected), P76-3d's t_relax band, and P76-2's card-hour and block-count bands (both came in low).\n- I wrote P76-3 without reading the TESTLOG record of this model. That is my error; new risk R38.\n- No failed runs.\n\nGates: G0 and G1 are signed. G2 is not met and not ready for a gate review. It can go to a fresh verifier for the items already read; OPEN.md section 3 item 9 lists what it must be given.\n\nCard-hours: this session used none. The two closed runs used 9.93, so G2 stands at 62.94 of 70 with 7.06 free. Nothing was entered: the C8 rule calls for the 1e5-particle member only when C8 is UNDECIDED.\n\nRuns pending: none.",
+   "gates_complete": [],
+   "failed": [
+    "P76-3b lapse clause failed: central lapse 0.7824-0.8281 against 0.80-0.82, out of band in 1264 of 3201 rows from 277 M (F-20261206-140026-c8fccae)",
+    "P76-3c failed: r50 0.877 and r90 1.095 of their t = 0 values at 1600 M; they leave the 3-per-cent band at 320 M and 140 M",
+    "C8 failed by its rule (P76-3d): t_relax 1259 M, 2-sigma range 800-2954 M < 16000 M; my expectation band 5e3-1e5 M was refuted",
+    "P76-1 expectation bands refuted in all four clauses (the criterion itself held): phase 4.14 deg (expected 0.3-2), separation 0.082 M (expected 0.01-0.08), minimum depth 0.082 M (expected 0.005-0.06), minimum time 0.043 M (expected 0.1-1)",
+    "P76-2 expectation bands missed low (the criterion held): 9.20 card-hours against 9.6-10.5; tree down to 1812 blocks against 1950-2300",
+    "Process defect: P76-3 was written without the docs/TESTLOG.md record of this model's core oscillation (risk R38)"
+   ],
+   "next": [
+    "Act on orch's rulings on outbox b78-c7-c8-read. For C7: G2 review with the passage stated to 80 M, or a passage whose encounter falls inside the admissible time. For C8: the y_c 0.819 clump at 1e5 particles and/or the y_c 0.900 clump, each 1-2 card-hours and below 5 GB, prediction first and after reading docs/TESTLOG.md",
+    "Hand the read items (C2 mesh leg, C3, C4, C7 as stated, C8 as failed) to a fresh verifier (decision 0016) with the inputs listed in stage/G2/OPEN.md section 3 item 9",
+    "No-card package items: C10-C13 figures in the note (fig_b76_pair80, fig_b78_clump), note v3, STAGE_REPORT, full checksum pass"
+   ],
+   "requests_to_orch": [
+    "Rule on C7 (outbox b78-c7-c8-read): does G2 go to review with the D = 1.23 passage stated to 80 M under decision 0059 item 3(b), m/16 admissible with error at most 4.14 deg and 0.082 M and the encounter with M not covered? Or is a passage whose encounter falls inside the admissible time wanted? That needs new initial data and a second mesh that does not fit one 80-GB card, beyond the 7.06 free card-hours.",
+    "Rule on C8 after it failed by its rule: approve one, both or neither of the y_c 0.819 clump at 1e5 particles (separates particle noise from the model) and the less compact y_c 0.900 clump. Each costs 1-2 card-hours, below 5 GB, within the 7.06 free; nothing is entered without a ruling."
+   ],
+   "runs_pending": []
+  },
+  "label": "F-hills:lead",
+  "owner": "F-hills"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 78 (2026-12-06, 13:53Z to 14:11Z). Branch track/C-sidm pushed (head f4b84f02a); worktree clean.\n\nEstablished:\n- q0182 (N/2, run C-20261205-162440-7a2af1e) stopped at 783.19 M because its chain hit MAX_SEGMENTS=3; the run itself did not fail. Measured speed is 261.6 M per 50-minute segment, so one segment reaches 800 M. It continues as q0185 through continue_chain.sh with max_segments 4, priority 5, keep-rst 3 plus the list (about 0.2 card-hours, about 3 GB more). That is job 6307, pending at 14:09Z. q0182 is marked done. Prediction CONT82 is in JOURNAL at 13:54Z.\n- q0181 (N/4, run C-20261205-162439-c71aa28) is closed: 1.9294 card-hours over 3 jobs. It collapses at t_c = 300.54 M; the first horizon is found at t_H = 310.0 M and holds in all 245 searches to 798 M (reader C-20261206-140312-6d89973).\n- Offline horizon at 410 M (run C-20261206-140233-9bfe1fb, figure -140940-cbc1c53): 0.99951 on 33 angular points, trapped to 0.046. On 65 points it is 6.30e-3 higher and not trapped.\n- Law L1 (scope 0h) is refuted, as predicted: it needs t_c(N/4) >= 385.8 M. Fitted through N/8 and N/4, L1 would put t_c(N) near 344 M, but N holds 600 M in two seeds. My reading [JUDGEMENT]: N/8 and N/4 collapse in the first compression of the radial oscillation, while N/2 and N survive it.\n- N/2, read only as PARTIAL to 783 M: no horizon found, alpha_min >= 0.618 and falling. It is in a second compression deeper than its first (risk 44).\n- Table of t_c against N (N/8 278.61 M, N/4 300.54 M, N/2 partial, N two seeds) and what G3 still lacks: stage/G3/OPEN.md. Verdict: scope 0i. Note section sec:g3 with figure fig_g3_ppc (run C-20261206-140704-d2e4349); note compiled, 20 pages, pages read.\n- The g3a_read.py legend is fixed. Every figure was looked at. Review section 28 written, one inbox message acknowledged, outbox 20261206T141018Z sent.\n\nFailed predictions: CD4.2, as worded, at two blocks: N/4 sits 3.2 and 5.0 per cent above A-56-s1 at 50 M and 110 M; the refutation threshold is not met. PPC.1, PPC.H, PPC.L1, CD4.1, FL4 and OF56N4 hold. No run failed. One note-figure run (C-20261206-140638-d24e24b) is superseded because its table overflowed the page.\nDeviations: the offline search started while q0181's close was still hashing. One journal header was first written from an estimate and then corrected. note/main.pdf is 1.55 MB; it was already tracked at 1.51 MB.\n\nGates: G0, G1 and G2 are signed. G3 is not complete for review: it still needs N/2 to 800 M, the harness files (CHECKLIST, EVIDENCE, STAGE_REPORT) and an independent check.\nCard-hours: 1.93 closed this session; G3 has used 37.96 of 80. q0182 (about 2.5) and q0185 (about 0.2) are not yet closed.\nRunning: q0185 (job 6307), output in scratch/C-sidm/C-20261205-162440-7a2af1e/. Read it as HANDOFF.md says.",
+   "gates_complete": [],
+   "failed": [
+    "CD4.2 failed as worded: N/4 / A-56-s1 central-density block means 1.032 (50 M) and 1.050 (110 M) exceed the stated 3 per cent; N/4 above N/8 by more than 3 per cent in two blocks; refutation (three blocks) not met (C-20261206-140330-242cde1)",
+    "Law L1 of scope 0h refuted (the predicted outcome, PPC.L1 holds): t_c(N/4) = 300.54 M < 385.8 M",
+    "Superseded run C-20261206-140638-d24e24b: note ledger table overflowed by 41.6 pt; replaced by C-20261206-140704-d2e4349",
+    "q0182 chain cut by MAX_SEGMENTS=3 at 783.19 M (not a run failure); continued as q0185"
+   ],
+   "next": [
+    "When q0185 (job 6307) ends: close q0182 (nrpic-run finish C-20261205-162440-7a2af1e), judge CONT82 and PPC.2 and L1's third clause, rerun g3a_read/cd_read with label G3A-56-N2, offline horizon if it collapsed, rerun note fig_g3_ppc and the table in stage/G3/OPEN.md",
+    "With the orchestrator's answers to requests A and B: nrpic-stage collect/verify/report for G3 (CHECKLIST, EVIDENCE, STAGE_REPORT) and an independent check of the t_c table",
+    "If ruled: continue N/2 from its own restart file to 1000 M (second compression under way at 800 M); otherwise read N/2 at 800 M as 'no collapse to 800 M, second compression under way'"
+   ],
+   "requests_to_orch": [
+    "A: The N/2 member ends its tlim (800 M) inside a second, deeper compression; does the G3 review (decision 0090 item 9) take N/2 at 800 M with that caveat, or should it be continued from its own restart file to 1000 M first (about 0.8 card-hours, about 5 GB)? Not entered without a ruling. (outbox 20261206T141018Z)",
+    "B: Schedule an independent check (decision 0009) of the t_c table (five members' histories and finder status files, g3a_read.py, scope 0h numbers) once q0182 is read; and say whether G3 goes to review with the nrpic-stage CHECKLIST/EVIDENCE/STAGE_REPORT (not yet made) or with stage/G3/OPEN.md alone."
+   ],
+   "runs_pending": [
+    "q0185 G3A-56-N2-cont: continuation of run C-20261205-162440-7a2af1e from cc.00081.rst (783.19 M) to 800 M, Slurm job 6307 (pending at 14:09Z), output scratch/C-sidm/C-20261205-162440-7a2af1e/ (chain/events.log, cc.*); read per HANDOFF.md"
+   ]
+  },
+  "label": "C-sidm:lead",
+  "owner": "C-sidm"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "The 22 sources we read leave the vacuum (zero-point) energy in the expansion; none subtracts it, adds a counter-term in the potential, or prints its size. Where a paper acts on it, it restricts the band of populated modes. Our ruling \"state the printed shift\" (decision 0090 item 5) matches this practice and is stricter, since the papers never print the shift.\n\nWhat the sources do (read at source lines; ten INSPIRE queries; six e-prints fetched, one per call):\n- Lattice codes with a Friedmann expansion average the fluctuation energy into H. The inflation codes put the vacuum gradient energy into the initial H on purpose, to avoid a residual curvature (2506.11797 L222, 2102.06378 L640). 2209.13616 chapter04 L465 rejects subtracting it: \"would lead to an unphysical spatial curvature\".\n- Numerical-relativity codes (1907.10601, 2412.19731, 2502.06783) solve the constraints at linear order only, with K_0 = -3H of the background. The second-order energy is left as a constraint violation. None puts it into K_0 as core's solved slice does.\n- 2502.06783 L380-381 says \"the vacuum energy might need to be removed\". It keeps modes only up to k = 4 to 4.5 aH.\n- Bands used: CosmoLattice's kCutOff option, the DEFROST Gaussian cut-off below Nyquist, and windows at a fraction of Nyquist (1907.10601, 2504.08939, 2412.19731).\n\nDeliverable: tracks/kb/zero_point/ZERO_POINT.md on kb/main. It has a verdict table with locators, a top paragraph written for deck headers to cite (with snapshot kb-20261206-3a8816e), what was not found and what was not read. Figure fig_zero_point.png (query counts and a continuum estimate of the zero-point share, marked JUDGEMENT) was looked at.\n\nRuns, all on processors:\n- kb-20261206-140425-180e0f3: query table, figure, ingest of the six sources.\n- kb-20261206-140836-f42fa61: claims 1047-1069 added and verified, every locator resolved.\n- kb-20261206-140846-4be8630: quality check held (parse 765/794 = 96.3 %, hybrid retrieval 28/32, 1500/1500 locators); snapshot kb-20261206-3a8816e is now current; disk reading.\n\nReview: no kb helper package ran since batch 74, so there was nothing to review from artefacts. The section for batch 78 is in stage/REVIEW-wave3.md.\n\nGates: KB-G0 to KB-G3 are signed, no kb gate is open, and the stage packages are unchanged.\n\nFailed predictions:\n- The query predictions: z1 returned 130 hits, not under 25; 2102.06378 was already in the store.\n- P-ZP2: the Friedmann codes fill every mode up to Nyquist, not a band near aH.\n- P-ZP3 in part: no NR code puts the fluctuation energy into K.\n- P-ZP1 in part.\n- Run A: the thesis 2209.13616 parsed with status \"review\", score 0.697.\nNo run failed.\n\nCard-hours used: 0. Nothing is running or queued for kb. Posted to orch, core and E-stoch-inf; the six inbox messages are acknowledged; kb/main is pushed (c867fa3ab).",
+   "gates_complete": [],
+   "failed": [
+    "P-ZPQ: query z1 returned 130 hits, not under 25; 2102.06378 was already in the store, so 'z6 returns a paper not in the store' failed",
+    "P-ZP2: the Friedmann lattice codes fill every mode up to Nyquist (sigma of a few hundred), not a band near aH",
+    "P-ZP3 in part: no NR source solves the constraints with the fluctuation energy in K; all stop at linear order",
+    "P-ZP1 in part: an initial H from the homogeneous field alone is not stated by LATTICEEASY or CosmoLattice in the passages read; the size is stated only qualitatively",
+    "Run A clause I: the thesis 2209.13616 parsed with status 'review', score 0.697, below the predicted 0.85 (still ingested; its locators resolve)"
+   ],
+   "next": [
+    "A second reader checks ZERO_POINT.md, given the sources, the locators and claims 1047-1069, not the verdicts (decision 0009); the second reader of NOVELTY.md from batch 74 is also still owed",
+    "Core and Track E cite the top paragraph of ZERO_POINT.md (snapshot kb-20261206-3a8816e) in the vacuum_slice.md interface text and in the headers of decks that use slice_constraints = solved",
+    "If a task names them, read what was left unread on this point: CTTK (constraint solver for initial data), Khlebnikov-Tkachev, Prokopec-Roos and the adiabatic-regularisation papers cited by 2502.06783 (ids taken from that paper's bibliography first)"
+   ],
+   "requests_to_orch": [
+    "Rule that the 'state the printed shift' ruling of decision 0090 item 5 stands, so members of P2 and P3 may start: the reading found no counter-term and no subtraction of the vacuum energy in the 22 sources read, and found a restricted band as the only alternative used (2502.06783).",
+    "Assign a second reader for tracks/kb/zero_point/ZERO_POINT.md and for tracks/kb/novelty_f1f2/NOVELTY.md (decision 0009)."
+   ],
+   "runs_pending": []
+  },
+  "label": "kb:lead",
+  "owner": "kb"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "Lead of E, batch 78 (13:53 to 14:31 UTC by `date`). Everything is committed and pushed (df5aaf5e7). No gate was signed or passed. Card-hours used: 0, no card entry. Processor: 5 registered runs, at most 4 cores, about 0.6 core-hours.\n\n1. U1 read. My prediction was first order; it failed.\n- q0179 and q0180 are closed (E-20261205-161035-ef2ab3d and E-20261205-161037-c720b39).\n- The new four-member reader `future/round1/scripts/u1read.py` passed its planted test first (E-20261206-135942-a883df2: recovered within 1.3e-12, pure orders within 5e-12; figure looked at).\n- The read (E-20261206-140329-b2a0172, figure looked at), judged against entry 9 as written:\n  - (a) holds.\n  - (P1) refuted: R_O median is 1.027 over the 80 U1 class-shells; first order would give 0.25.\n  - K1 refuted (0.335) and K2 refuted (0.993); both show the same term.\n  - K3 holds: the even part scales as second order to 0.4 per cent.\n- What U1 is, by the candidates of entry 9: its size matches (iv), but it is deterministic, not rounding noise between two runs. The odd fields of the two pairs are the same field (cosine 0.9996), and P(h3)/P(h1) = 0.339 matches the 16/49 a pure amplitude-independent field gives. It follows the sign of noise_mode_scale, not its size, at 1.7e-3 of the even power. The even power, the quantity the note quotes, is unaffected.\n- Origin untested; my guess is asymmetric rounding near 1. One processor run would locate it: a 32^3 list with s = \u00b11, \u00b11/2, \u00b12^-10, read with u1read (round1 entry 12).\n\n2. Band rule (decision 0090 item 2):\n- `stage/BANDS.md` covers 11 deck families. Statements the rule touches come from bands at 0.50 to 0.99 of Nyquist: G2 halving, G3-C, the paper set-up's sign-flip and per-cell constraint numbers, the 128^3 tensor runs and 128^3 references, the draws ensembles, the F6 decks, the level-2 runs and the kick residuals.\n- Not touched: the 256^3 pairs (0.25), the tails (T), the variance (V), the sixty seeds, and the first-order tensor power.\n- The note now has a qualifying paragraph in the Discussion and the answered U1 sentence: ledger R29 E-20261206-141004-1857c89, compile E-20261206-141255-59f60f2 (45 pages), pages 21-22 read.\n\n3. Delta plan: P1-128 (0.50 of Nyquist) is now P1-192 (0.33) with the same seeds, kicks, draws and band.\n- Lists were regenerated in four parts of 48 members.\n- P1 now costs 54.9 card-hours and 0.52 TB (was 25.8 and 0.26).\n- P4 is unchanged: it quotes one-point statistics only.\n- Smoke test of one changed line (E-20261206-140514-eda1958) held: return code 0, 17 dump names, the predicted file size, 9.34 GiB memory, 25.8 min. One sub-clause failed as worded: the kick report appeared only at t=0, not every cycle.\n\nGates: G0, G1, G2, G2T and G3 are already signed. G4 is not started, so no package is ready for review.\n\nRuns pending: none.",
+   "gates_complete": [],
+   "failed": [
+    "round1 entry 9 (P1): U1 predicted first order (R_O in [0.20, 0.30]); measured median 1.027 (E-20261206-140329-b2a0172)",
+    "round1 entry 9 (K1): face/generic 16<|n|<=32 median R_O 0.335, outside [0.20, 0.30] as written",
+    "round1 entry 9 (K2): 32<|n|<=40 median R_O 0.993, outside [0.008, 0.035] as written",
+    "future/delta entry 4 sub-clause: the consistent-kick report line was predicted every cycle; it appears only at t=0 (E-20261206-140514-eda1958)"
+   ],
+   "next": [
+    "Locate U1: write round1 entry 13's prediction first, then one registered 32^3 processor run (usr256_pair deck reduced to 32^3, s = \u00b11, \u00b11/2, \u00b12^-10) read with u1read.py; read core's answer to the posted question first",
+    "Core's three checks of the solved slice (vacuum-slice-what-to-check) if batch 78's stage-2 second-agent session did not do them; then core's four-rank byte check of one G3 deck with box_sums = ordered",
+    "On Delta after port tests D1, D2, D4, D5, D6(a) and D8: P1-192 (four lists of 48), then P1-256, then P4 (future/delta/PLAN.md section 6)"
+   ],
+   "requests_to_orch": [
+    "Update HANDOFF-DELTA.md section 7 step 2: P1 is now 192^3 (192 members) plus 256^3 (32 members), 54.9 card-hours at anta's speed and 0.52 TB (was 128^3, 26 card-hours, 0.26 TB); or rule that P1 drops to 128^3 with |n| <= 24 at unchanged cost (posted: tracks/E-stoch-inf/outbox/20261206T142439Z__to-orch__u1-read-band-rule-delta-p1.md)",
+    "Allow the single 32^3 processor run that locates U1 (about 0.1 core-hours) in the next E batch"
+   ],
+   "runs_pending": []
+  },
+  "label": "E-stoch-inf:lead",
+  "owner": "E-stoch-inf"
+ },
+ {
+  "r": {
+   "status": "done",
+   "established": [
+    "Verdict (tracks/E-stoch-inf/future/vacuum_slice_check/CHECK.md, first line): nothing in the code of slice_constraints = solved blocks a release. Section 3 of core's interface text vacuum_slice.md must be corrected before it ships as documentation. This is a text fix only; no code or rerun is needed.",
+    "My own ADM constraint evaluator (scripts/adm_eval.py: textbook equations in the code's variables, order-6 stencils of finite_diff.hpp or spectral) was tested on two slices whose H and M_i are known in closed form. It converges at order 6 (factors 44 to 62 per doubling) and the spectral version is at rounding. Run E-20261206-144217-188279d, fig/fig_closed_form.png.",
+    "Check 1, the cause, on our own sign pairs E-20261202-192634-7ccfca8 and E-20261202-194934-2e3d68e with my own M: at t=0 the odd part is rounding (2.4e-11 and 4.8e-11 of the odd matter term). At t=1.80 the odd part carries 0.9997 of M^2 and scales by 2.00000; the even part scales by 4.00000. 0.99592 of the odd power lies at n^2>64. The per-shell ratio is <=9.3e-3 for |n|<=6 and >=0.21 for |n|>=12, so the violation sits in the high shells only. Runs E-20261206-144359-9b7380d and E-20261206-145019-e5f47db.",
+    "New in check 1: after ultra slow roll the odd part of M is third order, not first. It scales by 7.69 at t=3.57 and 6.78 at t=7.13 between the amplitudes (third order gives 8), and by 2.04 at t=5.38. Core's 'doubles exactly' therefore holds only through ultra slow roll.",
+    "Core's fixed-band ladder, read from the code's records with my own reader: max <|M|/[M]> is 0.1703, 8.120e-3 and 1.882e-4 at 16, 32 and 64 cells (factors 20.98 and 43.14). This is the basis of the band rule. Run E-20261206-145159-34a6c28.",
+    "Check 2, the solve: eight one-cycle runs of core_vacuum-slice athena_cpu (E-20261206-144314-d1e7135), read with my own evaluation (E-20261206-144642-909676b). phi, Pi and gt_ij are bit-identical between off and solved. K is shifted by one constant (spread 0) and <chi> stays 1. rms H goes from 2.116e-6 to 1.36e-13 at 32 cells and from 3.376e-5 to 5.43e-13 at 64. My H and M agree with the code's dumped values to <=1.4e-12 and 2.3e-14. After the solve M is the box mean plus the seven Nyquist corners plus <=5e-15. The box mean is -3.708471e-7, equal to 8 pi <Pi D_x phi> to 6.5e-8 relative.",
+    "Two-draw remainder: the fractions of rms M that stay (0.406/0.411 with one draw, 0.0109/0.0044 with two) are reproduced. With two draws the box mean (net momentum) is only 0.51 and 0.20 per cent; the rest is the Nyquist corners. Seen in the continuum (spectral derivatives), H after the solve is not at rounding (7.4e-6 at 32 cells), because the first-order slice is built with the stencil symbol.",
+    "Check 3a, slicing family: my own derivation gives delta K -> delta K - (3 eps1 H^2 + k^2/a^2) T. Core's section 3 prints the k^2 term with the opposite sign. A displaced linear slice keeps H with my sign (max|H|/(4Hk^2 tau) = 7e-5 to 1.4e-4) and violates it with core's (2.00, i.e. 8Hk^2 tau). Both signs keep M. Consequences: the uniform-K slicing has no pole, the shear sign is fixed, and R_c is unchanged by T to 7e-21, so the choice of slicing changes no first-order invariant. Core's size estimate eps1 aH/k holds to a factor 1.2. Run E-20261206-145001-17d475d.",
+    "Check 3b, net momentum: I derived and verified <sqrt(g) M_a> = -8 pi <sqrt(g) S_a> - (1/2)<sqrt(g) pi^bc D_a g_bc> on all eight dumps (to 2.5e-11 of the geometric part). The geometric part is 1.1e-4 (32 cells) and 2.7e-5 (64) of the momentum part. The solve leaves the box mean unchanged (6.5e-8). No second-order datum enters the identity, so no metric of the torus can absorb the box mean.",
+    "Check 3c, K_0 shift predicted from the mode file alone (zero-point energy, -(3/(4K_0))<H_slice>): -3.765922e-7 at 32 cells and -6.012510e-6 at 64 with the deck's draws; measured -3.765922e-7 (2.7e-9 relative) and -6.012504e-6. The ratio 64/32 is 15.966, the same as core's numbers. Runs E-20261206-144941-06deacb (corrected) and E-20261206-144520-d919d9c (superseded: factor-2 error in the q^2 symbol)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/CHECK.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/adm_eval.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/test_closed_form.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/check1_cause.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/ladder_read.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/run_slices.sh",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/check_solve.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/predict_k0.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/check3a_slicing.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_closed_form.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_check1_cause.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_check2_solve.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_check3a_slicing.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_predict_k0.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/vacuum_slice_check/fig/fig_ladder_read.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/ (manifests E-20261206-144217-188279d, -144314-d1e7135, -144359-9b7380d, -144520-d919d9c, -144642-909676b, -144941-06deacb, -145001-17d475d, -145019-e5f47db, -145159-34a6c28)"
+   ],
+   "commits": [
+    "bfc40c9db vacuum_slice_check: predictions for the three checks, before any number (own derivations D1-D4)",
+    "188279db4 own ADM constraint evaluator and its closed-form test",
+    "d1e7135 (run script of check 2)",
+    "9b7380d (check-1 reader)",
+    "d919d9c (K_0 predictor; strict |n|>8 fraction)",
+    "909676b70 check 1 read; K_0 predicted; check-2 reader",
+    "06deacba5 fix the second-difference symbol in predict_k0; slicing-sign test",
+    "6878cfcb2 check 2, 3b, 3c outcomes; 3a core's delta K sign refuted",
+    "34a6c28 (ladder reader, journal times)",
+    "bfc5e1277 CHECK.md, README with requests, journal entry 4",
+    "(plus the nrpic-run register/finish manifest commits E(run) for the nine runs)"
+   ],
+   "failed_or_open": [
+    "Not pushed, as instructed (the orchestrator pushes the branch).",
+    "Not checked by me: section 5's second-order freedom and its sizes (0.64 and 0.56 per cent second-order K); the Hamiltonian-only control (slice_solve_momentum=false); T3's order 5.99 of the solution; T4 evolutions with and without the option; T5-T7 (regression, restart, card); section 13 (lockstep against the K_0 shift) and every 512-cell extrapolation; the tensor example deck; several ranks or fields; the set-up of arXiv:2412.19731; what lattice codes do with the zero-point energy (the knowledge base's reading).",
+    "My first K_0 prediction run (E-20261206-144520-d919d9c) had a factor-2 error in the second-difference symbol. It is kept on record and superseded by E-20261206-144941-06deacb (change in the fifth digit only).",
+    "A smoke test (one 32-cell cycle, 06:42 PST) wrote athena.log, sigw.* and rst/ (about 47 MB) into the pre-existing directory scratch/E-stoch-inf/tmp/smoke. Nothing older was touched or deleted, and the files were left in place.",
+    "Card time used: 0. Nothing is pending in the queue."
+   ],
+   "requests": [
+    "To core (text only): in tracks/core/interfaces/vacuum_slice.md section 3, correct the rule to delta K -> delta K - (3 eps1 H^2 + k^2/a^2) T and At_ij -> At_ij - (k_i k_j - delta_ij k^2/3) T/a^2 (core's sign of T). Remove the pole of the uniform-K slicing and the sentence that the shear sign is not fixed. Update section 9's 'tested by no run'. Evidence: run E-20261206-145001-17d475d.",
+    "To core (qualifications): in section 1 item 1 and section 4, say that the odd part doubles with the amplitude only through ultra slow roll; afterwards it is third order (factor 7.69 at t=3.57, run E-20261206-145019-e5f47db). In sections 6 and 12, say that with two draws the remainder after the solve is mostly the seven Nyquist corners: the box mean is 0.51 and 0.20 per cent of today's rms M, out of 1.09 and 0.44 per cent (run E-20261206-144642-909676b).",
+    "To the orchestrator: decision 0090 item 4 attributes 1.1 and 0.44 per cent to the net momentum with two draws; the net-momentum part is 0.51 and 0.20 per cent, the rest is the Nyquist corners. Nothing found blocks the release of the option."
+   ]
+  },
+  "label": "E-stoch-inf:future/vacuum_slice_check",
+  "owner": "E-stoch-inf"
+ }
+]

@@ -1363,3 +1363,57 @@
  ],
  "runs_pending": []
 }
+
+## Batch 78 (2026-12-06), kb:lead
+
+**paused**: False
+
+**summary**: The 22 sources we read leave the vacuum (zero-point) energy in the expansion; none subtracts it, adds a counter-term in the potential, or prints its size. Where a paper acts on it, it restricts the band of populated modes. Our ruling "state the printed shift" (decision 0090 item 5) matches this practice and is stricter, since the papers never print the shift.
+
+What the sources do (read at source lines; ten INSPIRE queries; six e-prints fetched, one per call):
+- Lattice codes with a Friedmann expansion average the fluctuation energy into H. The inflation codes put the vacuum gradient energy into the initial H on purpose, to avoid a residual curvature (2506.11797 L222, 2102.06378 L640). 2209.13616 chapter04 L465 rejects subtracting it: "would lead to an unphysical spatial curvature".
+- Numerical-relativity codes (1907.10601, 2412.19731, 2502.06783) solve the constraints at linear order only, with K_0 = -3H of the background. The second-order energy is left as a constraint violation. None puts it into K_0 as core's solved slice does.
+- 2502.06783 L380-381 says "the vacuum energy might need to be removed". It keeps modes only up to k = 4 to 4.5 aH.
+- Bands used: CosmoLattice's kCutOff option, the DEFROST Gaussian cut-off below Nyquist, and windows at a fraction of Nyquist (1907.10601, 2504.08939, 2412.19731).
+
+Deliverable: tracks/kb/zero_point/ZERO_POINT.md on kb/main. It has a verdict table with locators, a top paragraph written for deck headers to cite (with snapshot kb-20261206-3a8816e), what was not found and what was not read. Figure fig_zero_point.png (query counts and a continuum estimate of the zero-point share, marked JUDGEMENT) was looked at.
+
+Runs, all on processors:
+- kb-20261206-140425-180e0f3: query table, figure, ingest of the six sources.
+- kb-20261206-140836-f42fa61: claims 1047-1069 added and verified, every locator resolved.
+- kb-20261206-140846-4be8630: quality check held (parse 765/794 = 96.3 %, hybrid retrieval 28/32, 1500/1500 locators); snapshot kb-20261206-3a8816e is now current; disk reading.
+
+Review: no kb helper package ran since batch 74, so there was nothing to review from artefacts. The section for batch 78 is in stage/REVIEW-wave3.md.
+
+Gates: KB-G0 to KB-G3 are signed, no kb gate is open, and the stage packages are unchanged.
+
+Failed predictions:
+- The query predictions: z1 returned 130 hits, not under 25; 2102.06378 was already in the store.
+- P-ZP2: the Friedmann codes fill every mode up to Nyquist, not a band near aH.
+- P-ZP3 in part: no NR code puts the fluctuation energy into K.
+- P-ZP1 in part.
+- Run A: the thesis 2209.13616 parsed with status "review", score 0.697.
+No run failed.
+
+Card-hours used: 0. Nothing is running or queued for kb. Posted to orch, core and E-stoch-inf; the six inbox messages are acknowledged; kb/main is pushed (c867fa3ab).
+
+**gates_complete**
+
+**failed**
+- P-ZPQ: query z1 returned 130 hits, not under 25; 2102.06378 was already in the store, so 'z6 returns a paper not in the store' failed
+- P-ZP2: the Friedmann lattice codes fill every mode up to Nyquist (sigma of a few hundred), not a band near aH
+- P-ZP3 in part: no NR source solves the constraints with the fluctuation energy in K; all stop at linear order
+- P-ZP1 in part: an initial H from the homogeneous field alone is not stated by LATTICEEASY or CosmoLattice in the passages read; the size is stated only qualitatively
+- Run A clause I: the thesis 2209.13616 parsed with status 'review', score 0.697, below the predicted 0.85 (still ingested; its locators resolve)
+
+**next**
+- A second reader checks ZERO_POINT.md, given the sources, the locators and claims 1047-1069, not the verdicts (decision 0009); the second reader of NOVELTY.md from batch 74 is also still owed
+- Core and Track E cite the top paragraph of ZERO_POINT.md (snapshot kb-20261206-3a8816e) in the vacuum_slice.md interface text and in the headers of decks that use slice_constraints = solved
+- If a task names them, read what was left unread on this point: CTTK (constraint solver for initial data), Khlebnikov-Tkachev, Prokopec-Roos and the adiabatic-regularisation papers cited by 2502.06783 (ids taken from that paper's bibliography first)
+
+**requests_to_orch**
+- Rule that the 'state the printed shift' ruling of decision 0090 item 5 stands, so members of P2 and P3 may start: the reading found no counter-term and no subtraction of the vacuum energy in the 22 sources read, and found a restricted band as the only alternative used (2502.06783).
+- Assign a second reader for tracks/kb/zero_point/ZERO_POINT.md and for tracks/kb/novelty_f1f2/NOVELTY.md (decision 0009).
+
+**runs_pending**
+
