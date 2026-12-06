@@ -309,7 +309,8 @@ core-20261205-174518-bb22c19 closed with `nrpic-run finish` at 05:54 (65 files h
 The prediction and the rule are those of entry 5, written before the card ran, and the
 yardsticks P, Pu, Pd, Poff are those of run core-20261205-171214-23fd27e, made before it;
 nothing in them is changed now. The judge is `vs_card.py` as committed in 32310662b
-(unchanged since the dry run core-20261205-171616-15a954f). Read from the card's log
+(since the dry run core-20261205-171616-15a954f, at 15a954fb5, only the label of the
+x axis of its right panel changed; checked with `git diff`). Read from the card's log
 before the judge (not a result): the solved cases print 2, 2, 1, 1 corrections (F6s,
 F6p, US, UT), as the processor members did in entry 4.
 How a failure would be judged, fixed now: a clause that fails as written is reported as
