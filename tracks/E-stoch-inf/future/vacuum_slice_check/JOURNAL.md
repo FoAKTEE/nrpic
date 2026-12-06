@@ -8,7 +8,7 @@ to 6 read for WHAT is claimed), executables `scratch/core/exe/core_vacuum-slice/
 track's sign pairs E-20261202-192634-7ccfca8 (amplitude 1) and E-20261202-194934-2e3d68e
 (amplitude 1/2).
 
-## Entry 1, 2026-12-06 14:40 UTC: predictions, before any number of this package
+## Entry 1, 2026-12-06 14:39 UTC (commit bfc40c9db): predictions, before any number of this package
 
 **What I have seen before writing this.** The task told me to read core's post and sections 1
 to 6 of the interface text; both quote core's numbers (odd part rounding at t = 0, 0.989 to
@@ -131,7 +131,7 @@ off and solved, one and two draws per pair; cycle-0 dumps; my own evaluator).**
   with the mesh). Then compared with core's two numbers. Refutation: a difference above 3
   per cent between my prediction and the measured shift that I cannot trace to a term of D4.
 
-## Entry 2, 2026-12-06 14:47 UTC: evaluator tested; check 1 read; K_0 predicted (before any solved dump is read)
+## Entry 2, 2026-12-06 14:46 UTC (commit 909676b70): evaluator tested; check 1 read; K_0 predicted (before any solved dump is read)
 
 **C2a, the evaluator (run E-20261206-144217-188279d, figure `fig/fig_closed_form.png`, looked
 at).** Order-6 stencils against the closed forms: slice A (conformally flat, R non-zero)
@@ -186,7 +186,7 @@ pair-realisation value within 1e-3 relative for pair draws, and lies within 3 pe
 expectation for independent draws (a different realisation). I had seen core's two numbers
 before writing this (entry 1); the formula and the code that produced these are mine.
 
-## Entry 3, 2026-12-06 15:00 UTC: outcomes of check 2, 3a, 3b, 3c (still before reading core's tests)
+## Entry 3, 2026-12-06 14:51 UTC (commit 6878cfcb2): outcomes of check 2, 3a, 3b, 3c (still before reading core's tests)
 
 **Correction to entry 2.** `predict_k0.py` had the second-difference symbol twice too large
 (q^2 h^2 = 49/18 - 3 cos + 0.3 cos 2 - cos 3/45, I had multiplied by 2). It enters Psi and
