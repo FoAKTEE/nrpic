@@ -1,7 +1,9 @@
 # The vacuum slice with the constraints (source item S2)
 
-Status: PROPOSAL of core (branch `core/vacuum-slice`, 2026-12-05, batch 77). Not a
-release. Clients: Track E (programs P2 and P3 of
+Status: PROPOSAL of core (branch `core/vacuum-slice`, 2026-12-05, batch 77; updated
+2026-12-06, batch 78: the card check judged, PASS as written (section 8, T7); the rulings
+of decision 0090 (section 12); the size of the lockstep inconsistency (section 13)). Not
+a release. Clients: Track E (programs P2 and P3 of
 `coord/PLAN-cluster-stochastic-inflation.md`), the orchestrator (two rulings asked,
 section 6). Predictions and outcomes, the failed ones included:
 `tracks/core/JOURNAL-vacuum-slice.md`. Every number carries a run id
@@ -30,6 +32,8 @@ labels as in the brief. Reference: `python/nrpic/sf_vacuum.py`.
    the first-order field content, and is left; (ii) the box mean of H goes into the mean
    expansion, so the zero-point energy of every lattice mode gravitates: the shift of K_0
    grows as the fourth power of the cut-off (measured: times 16.0 from 32 to 64 cells).
+   The lockstep background does not follow that shift: section 13 gives the size. How
+   the option is to be used is ruled by decision 0090 (section 12).
 
 ## 2. Variables and constraints
 
@@ -202,7 +206,8 @@ the F6 form, a factor 15.97 (run core-20261205-165118-6b78e30). Scaled with the 
 power to 512 cells it would be 0.8 per cent of K_0 [JUDGEMENT: an extrapolation, not a
 run]. Today's slice has the same energy as a violation of H (rms 2.1e-6 and 3.4e-5 at 32
 and 64 cells). The lockstep background of
-`noise_level = 0` (the mode functions, the linear reference) does not know of it. The
+`noise_level = 0` (the mode functions, the linear reference) does not know of it (its
+size during a run: section 13). The
 alternative is a counter-term: a constant taken from the potential (`v_offset`, no source
 change) so that K_0 keeps the Friedmann value at t*; it stops matching as the modes
 redshift. Neither paper of the lattice set-ups was read on this point here.
@@ -291,7 +296,7 @@ directories named.
 | T4. Where the band is resolved and the amplitude larger (\|n\| <= 4 at 32 cells, amplitude 10, two draws) the solve pays through the whole run: maximum of <\|M\|/[M]> 7.7e-4 against 5.8e-3; <\|H\|/[H]> 3.1e-10 against 1.07e-7 at t = 0.1 and 4.7e-10 against 6.9e-9 at t = 1; equal from t = 2 on | the same |
 | T5. With the option absent the branch writes the bytes of release core-v0.14: 75 of 75 items of the twelve set-ups; scalar-field regression 180 of 180 files | runs core-20261205-165614-2085a7a, core-20261205-170937-d0221ec (its first start, core-20261205-170628-c64c4eb, failed on a relative path) |
 | T6. A run from the solved slice continued from the restart file of cycle 10 writes the dump of cycle 20 and the ten later records of `.sf.hst` and `.sf.con.hst` byte for byte, and does not solve again. One MeshBlock against eight: the 20 variables of the dump of cycle 0 bit-identical. With `noise_kick_consistent` (which shares the transforms and the work array) the deck runs, both log lines present | run core-20261205-170738-3312c1e (the first, core-20261205-170633-633539b, failed on a missing table file of the test script) |
-| T7. Card check: NOT RUN. List, judge and both yardsticks are made: five cases at 32 cells, 20 processor members (twins, the step changed by 1e-12 either way, a build with `-ffp-contract=off`); the dry run of the judge with the contraction-off members in the card's place passes, and the slices of the two processor builds differ by at most 1.8e-15 | `tracks/core/analysis/vacuum_slice/{card.list,vs_card.py,vs_card_runs.py}`, twins core-20261205-171214-23fd27e, dry run core-20261205-171616-15a954f, queue entry q0184 (`core-vs-card`, waiting at 09:17 PST behind five jobs of other owners) |
+| T7. Card check, PASS AS WRITTEN on all five cases (rule fixed before the card ran, journal entry 5: \|card - P\| <= 10 max(\|Pu - P\|, \|Pd - P\|, \|Poff - P\|, floor)). K1, the slice: card and processor differ by at most 8.9e-16 over the cells (chi at most 8.9e-16, K by 0), D/Y at most 0.089. K2, the solve: 2, 2, 1, 1 corrections on card and processors, rms H of the last iteration 4.5e-14 to 1.32e-13, the part of M not removed equal to seven digits. K3, the last records: D/Y at most 6.22; above 1 only eleven box means of order-one quantities, judged at the floor 1e-13 \|q\| + 1e-15 (the card differs there by 5e-13 to 6e-13 of the value), and three maxima of \|M\| at D/Y 1.1 to 1.9. The case without the option holds the same clauses (the rule is not blind). No clause failed, so no standing rule (decisions 0063, 0068, 0083 item 5, 0086 item 2) was needed | card run core-20261205-174518-bb22c19 (q0184, job 6260, 8 s of a card), judge core-20261206-135446-1354f27 (`fig_vs_card.png`), twins and both yardsticks core-20261205-171214-23fd27e (made before the card ran), dry run core-20261205-171616-15a954f; journal entries 5, 7, 9 |
 
 Failed predictions and criteria kept (journal entries 2 to 4): the axis wave vectors
 (P-a4); the odd share at t = 3.2 (P-a2); the first twin criterion (relative to what the
@@ -305,8 +310,8 @@ the change 1.9e-15, rounding.
 
 ## 9. Limits and what is not done
 
-- A card run of the option (the build compiles for the card; the kernels use the
-  constructs of `scalar_field_kick2.cpp`): judged when the queue entry has run.
+- Cards: one card, five cases at 32 cells, 12 or 20 cycles (section 8, T7). Not run on
+  a card: meshes above 32 cells, long evolutions, several cards.
 - Several MPI ranks (the option stops; the solve needs the whole mesh in one array, as
   the consistent kicks do: source item S6 of the plan would serve both), refined meshes,
   `nfields > 1`, `noise_level = 2` (not tested, not stopped: the slice does not depend on
@@ -316,7 +321,8 @@ the change 1.9e-15, rounding.
   decision 0077 item 4) was not run.
 - The alternatives of sections 3, 5 and 6 (another slicing; a second-order K; a cure of
   the net momentum; a counter-term for the zero-point energy) are not implemented.
-- The lockstep background and the linear reference do not follow the shift of K_0.
+- The lockstep background and the linear reference do not follow the shift of K_0
+  (size: section 13; measured at 32 cells only).
 - The displacement rules of section 3 were derived on paper and tested by no run.
 - The 92-character line 327 of `scalar_field_slice_solve.cpp` exceeds the 90 of the
   style check; left, so that the published executables are those of the tests.
@@ -341,6 +347,102 @@ two box sums, journal entry 6). Script: `tracks/core/analysis/vacuum_slice/publi
     harness/bin/nrpic-run submit ... -- python3 $A/t6_restart.py '$NRPIC_RUN_DIR' --exe $X
     harness/bin/nrpic-run submit ... -- python3 $A/vs_card_runs.py '$NRPIC_RUN_DIR' --exe $X --off <build with -ffp-contract=off>
     python3 $A/vs_card.py OUT --card <card batch directory> --proc <twins' run directory>
+    harness/bin/nrpic-run submit ... -- python3 $A/kzero_read.py '$NRPIC_RUN_DIR' --members <members' run directory>
 
 The member lists are in the manifests of runs core-20261205-161446-db7e198 and
 core-20261205-163835-a3403ea.
+
+## 12. Rulings of decision 0090
+
+Decision 0090 (2026-12-05) ruled on what sections 4 to 6 put to the orchestrator. Every
+deck and note that uses `slice_constraints = solved` follows these four rules; they are
+conditions of use, not options of the code.
+
+1. **The band rule (item 2).** A run whose constraints or second-order quantities are
+   quoted ends its band at 3/8 of the Nyquist wave number or below: there the largest
+   <|M|/[M]> through ultra slow roll is 8.12e-3, at 3/16 it is 1.88e-4, at 3/4 about 0.2
+   (fixed band, F6 deck; runs core-20261205-161446-db7e198, core-20261205-163438-06d3631;
+   section 4). At 512 cells that is |n| <= 96. A band to 3/4 of Nyquist runs only as a
+   labelled scouting comparison, with its violation of M stated as a truncation error of
+   the evolution. The solved slice does not relax the rule: it removes what is second
+   order at t*, not the truncation error, which takes over within the first step on a
+   band the mesh does not resolve (section 8, T4). One difference operator for every
+   second derivative of the evolution and of the diagnostic is NOT a source item.
+2. **Use it with `<scalar_field> noise_draws = independent` (item 4).** The box mean of
+   M_i is 8 pi times the net momentum of the realisation and no metric of the torus
+   absorbs it (section 6). With one draw per pair of opposite wave vectors 41 per cent of
+   today's rms M stays after the solve, with two draws 1.1 per cent (32 cells) and 0.44
+   per cent (64 cells) (run core-20261205-165118-6b78e30). The field content is not
+   changed to remove it; the remainder the log prints ("not removed (box mean and
+   Nyquist corners of M)") is quoted with every result.
+3. **Every deck states the printed shift of K_0 (item 5).** The log's summary line ends
+   with `K_0 <value>, changed by <shift>`; the README or note of every run that uses the
+   option quotes that shift (on the F6 deck -3.766e-7 at 32 cells with one draw,
+   -3.805e-7 with two, -6.0125e-6 at 64 cells). The alternative, a counter-term taken
+   from the potential so that K_0 keeps its Friedmann value, is not used before the
+   knowledge base has read what the lattice papers do on this point, and no member of
+   programs P2 or P3 starts before that reading. That the lockstep background does not
+   follow the shift is stated with its size (section 13).
+4. **The two slicing choices are the scouting default until Track E's check (item 6).**
+   Zero shear at first order, as today's slice (section 3), and all of the second-order
+   momentum constraint into a longitudinal At_ij with K homogeneous beyond its first-order
+   part (section 5). The alternatives (flat or uniform-K slicing at first order; a
+   second-order K) are not implemented and change, by the numbers of sections 3 and 5,
+   second-order quantities only.
+
+Also ruled (items 3 and 7): the option enters a release only after its card check (held,
+section 8, T7) and after Track E's independent check of the three points this session
+named (post `vacuum-slice-what-to-check`); on several ranks it stops, and source item S6
+(the Fourier solves of the scalar-field module on several ranks) would serve it and the
+consistent kicks alike.
+
+## 13. The lockstep background against the shift of K_0 (decision 0090 item 5)
+
+**What is inconsistent.** The background integrated on the host in lockstep with the mesh
+(phi_b, Pi_b, ln a, its Friedmann H from `phi0`, `pi0`) does not contain the energy of
+the perturbations. The mode functions, the linear reference and the window read it, and
+the kicks at noise levels above 0 take their coefficients from it. The solved slice puts
+that energy into the mean expansion of the mesh (K_0 shifted); the lockstep background is
+not changed (section 7). Today's slice carries the same energy as a violation of H, and
+its lockstep background ignores it too.
+
+**Measured** (F6 deck, 32 cells unless said; reading run core-20261206-135811-725b0d7 of
+the evolved pairs of run core-20261205-163835-a3403ea, geodesic lapse, no damping, to
+t = 3.2, i.e. 3.17 e-folds of the lockstep; figure `fig_kzero.png` looked at; journal
+entries 8 and 9). D = -ln<chi>/2 - ln a is the lead of the mesh's e-fold clock over the
+lockstep's; Delta is solved minus today's.
+
+| Quantity | Value | Run |
+|---|---|---|
+| shift of K_0 at t* (K_0 = -3) | -3.766e-7 (one draw), -3.805e-7 (two draws); -6.0125e-6 at 64 cells | core-20261205-165118-6b78e30; card log of q0184 |
+| relative mismatch of the expansion rate at t*, Delta K_0/K_0 | 1.255e-7, 1.268e-7; 2.004e-6 at 64 cells | the same |
+| lockstep columns (time, phi_b, Pi_b, ln a), solved against today's | bit-identical at all 106 records of three pairs | core-20261206-135811-725b0d7 |
+| \|Delta<K>\| at t = 3.2 over its value at t* | 6.75e-5, 6.76e-5 (and 6.68e-5 for the resolved pair \|n\| <= 4, amplitude 10) | the same |
+| Delta D: the lead of the solved mesh's clock, constant from ln a = 1 on | 2.110e-8, 2.132e-8 (resolved pair 3.196e-8) | the same |
+| Delta D / \|Delta K_0/K_0\| | 0.1681 on all three pairs | the same |
+| D in today's members at t = 3.2 (the lag that exists without the option) | -3.70e-7 (-3.68e-7 resolved pair) | the same |
+
+So the inconsistency is a transient of the expansion rate that falls to 1e-2 of its
+start within about one e-fold, and a constant offset of the e-fold clock that it leaves
+behind; it does not accumulate over the 3.2 e-folds measured. The offset evolves as a
+linear response of the homogeneous background: the three pairs, with two bands, two
+amplitudes and one or two draws, fall on one curve once divided by Delta K_0 (my
+prediction of a decay between a^-2 and a^-4 failed: faster than a^-4 in the first
+e-fold, a shoulder near 1e-3, a near-zero at ln a = 2.55). At 32 cells the offset due to
+the shift (2.1e-8 e-folds) is 1/17 of the lag the lockstep background already has without
+the option (3.7e-7, cause not read here).
+
+**Extrapolated, not run** [JUDGEMENT]. With the linear response (Delta D = 0.168 |Delta
+K_0/K_0|, measured at 32 cells only) and the measured shift at 64 cells: Delta D of about
+3.4e-7 e-folds at 64 cells. With the fourth power of the cut-off, measured only from 32 to
+64 cells (factor 15.97), at 512 cells: Delta K_0 of about -2.5e-2 (0.82 per cent of K_0)
+and Delta D of about 1.4e-3 e-folds; that is a mismatch of about 1.4e-3 in ln(k/aH)
+between a mode on the mesh and the lockstep's mode functions and kick coefficients for
+the rest of the run, after a transient of about one e-fold in which the expansion rates
+differ by up to 0.8 per cent. Neither the k^4 law beyond 64 cells, nor the linear
+response at an offset of 0.8 per cent, nor the lag without the option at any other mesh
+was run.
+
+**Not done.** A lockstep background that follows the shift (the box mean of the energy
+of the perturbations in its Friedmann equation) or the counter-term of section 6: both
+wait for the knowledge base's reading of the lattice papers (decision 0090 item 5).
