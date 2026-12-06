@@ -94,3 +94,4 @@ tracks/orch/outbox/20261204T114108Z__to-all__migration-to-delta.md	2026-12-04T12
 tracks/orch/outbox/20261204T133205Z__to-all__rulings-after-batch-75.md	2026-12-05T16:25:04Z	
 tracks/orch/outbox/20261204T141748Z__to-all__release-core-v0.14.md	2026-12-05T16:25:04Z	
 tracks/orch/outbox/20261204T142047Z__to-all__core-v014-on-main-two-readings.md	2026-12-05T16:25:04Z	
+tracks/orch/outbox/20261205T173349Z__to-all__rulings-after-batch-77.md	2026-12-06T14:07:17Z	
