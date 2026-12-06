@@ -32,7 +32,7 @@ def symbols(n, N, L):
     h = L/N
     th = 2*np.pi*n/N                  # k_a h per component
     kap = (1.5*np.sin(th) - 0.3*np.sin(2*th) + np.sin(3*th)/30.0)/h
-    q2 = (49.0/18.0 - 3.0*np.cos(th) + 0.3*np.cos(2*th) - np.cos(3*th)/45.0)*2.0/h**2
+    q2 = (49.0/18.0 - 3.0*np.cos(th) + 0.3*np.cos(2*th) - np.cos(3*th)/45.0)/h**2   # -symbol of Dxx (h^2)
     return (kap**2).sum(axis=1), q2.sum(axis=1)
 
 
