@@ -289,3 +289,25 @@ as written; this entry is the wording any later text uses):
    |n| = 11.40, a move by 2.06.
 Also corrected (CHECK.md section 4 item 5): E-20261204-120607-ee229ba recomputed (c) and (d) from pair256.json, not
 from the dumps; check256 is the first recomputation of all four from the dumps.
+
+## entry-11 (2026-12-06 14:05 UTC, lead of E, batch 78): q0179 and q0180 ended; the four-member reader u1read.py and its test (before any read)
+
+- q0179 E-f1-half256p: job 6252, run E-20261205-161035-ef2ab3d; q0180 E-f1-half256m: job 6253, run
+  E-20261205-161037-c720b39. batch.list.status: `rc=0` for both (09:12:10 and 09:44:31 PST 2026-12-05); five lean dumps
+  usr.sf.00000-00004.dump each (2147484056 bytes, as the s = +-1 pair), peak card memory 19243 MiB each (athena.log
+  footer), 1702 MeshBlock-cycles each. Closed this session (nrpic-run finish).
+- Reader `scripts/u1read.py` (written now): check256.py's NRSFDMP2 reader and coefficients (FFT/N^3, half-cell phase),
+  its continuum TT projector (tt_chunk) and, with the same function, the stencil projector of nghost 4 (unit vectors
+  kappa/|kappa|, kappa_i = qh(2 pi n_i/N), tensor/check/tt_power.py); only the sub-cube |n_i| <= 40 of the coefficients
+  is projected. Classes as in check256.py (axis, face, body, generic). E, O, Eh, Oh and h1..h4 by the formulas of entry 9.
+- How entry 9 is applied (fixed now, before the outputs are read): (P1) on the U1 set with the continuum projector (the
+  check defined U1 with it); (K1) with the stencil projector (entry 9: "the stencil projector of pair256.py for the
+  face/generic rows"); (K2), (K3) with the continuum projector. Every clause is also printed with the other projector;
+  where the two verdicts differ the journal says so and the as-written verdict is the one named here.
+- Prediction of `u1read.py selftest` (32^3, four synthetic members g = delta + sum_k s^k h_k with planted random
+  symmetric tensors h1..h4, trace and longitudinal parts included, one-MeshBlock NRSFDMP2 dumps with phi and Pi before
+  the metric, read back through the run path): (S1) the TT shell power of the recovered h1..h4 equals that of the
+  planted ones on every class-shell, both projectors, within 1e-10; (S2) per vector within 1e-10 of the shell maximum;
+  (S3) pure orders give R_O = 1/4 (h1 alone) and 1/64 (h3 alone), R_E = 1/16 (h2) and 1/256 (h4) within 1e-10; (S4)
+  the projectors agree on axis and body classes within 1e-12 and differ on face/generic. Refuted by any deviation above
+  these. A 16^3 dry check ran unregistered before this entry (all held, largest 2.0e-12); it is not evidence.
