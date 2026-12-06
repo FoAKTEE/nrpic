@@ -1,0 +1,96 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "A-20261206-140044-af63d85",
+  "track": "A-emd-pbh",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "periodic_threshold: P2C-a (q0183, A-20261205-171255-c7546e2; P2p's 8-ppc data on core/tracks-acf athena_gpu, pcs uniform spread; cut by its wall at t = 46.99) read with a2_invariant.py --n 128 (the lattice of P2p's reader A-20261202-200859-69ca8b4); judges PC2 at t = 10-40 (JOURNAL 2026-12-05 08:21 and 2026-12-06 06:00); PC1 not reachable",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "-c",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -I tracks/A-emd-pbh/periodic_threshold/scripts/a2_invariant.py --run /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261205-171255-c7546e2/P2C --out \"$NRPIC_RUN_DIR\" --n 128 --reference 4.638 --band 4.865 5.783 --label P2C-a"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "af63d8558de2ca45bb19024efe1c2b89e2b5e2bb",
+    "branch": "track/A-emd-pbh",
+    "dirty": false,
+    "package": [
+      "tracks/A-emd-pbh/periodic_threshold"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "4ecebf731d27f37b4d1331eb07502c1ddb5c3e0d",
+    "worktree": "wt/A-emd-pbh"
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "46f4d1a5cb5180239b029f570da0fc00850783ac62633032515229acbcfe2487",
+    "machine_file_sha256": "99c5020ad64a5ea9746f76ab05fd313ec7b5e713b9a1415a0fa80da2f6035443",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/A-emd-pbh/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261205-171255-c7546e2/sha256sums.txt",
+      "role": "input",
+      "sha256": "6ab5020319d79b808a999462b11343b671d610f316a9c5b40d743be8e8cdf800",
+      "bytes": 21613,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/A-emd-pbh/A-20261206-140044-af63d85",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-06T14:00:44Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 60.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 43.2195,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.1686,
+    "cores_busy": 0,
+    "runs": 449,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + 0088-rulings-after-batch-75.md"
+  }
+}
