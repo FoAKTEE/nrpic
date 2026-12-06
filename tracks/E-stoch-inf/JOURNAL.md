@@ -1052,3 +1052,29 @@ compile: repro/note entry 47; review reruns: stage/REVIEW-wave3.md X.1), outcome
   DISK.md (+35.8 GB expected for the half pair; q0169/q0170 restart files class B). Inbox 1-4 acknowledged; one info
   to orch.
 Card-hours: 0 used; 2 entries (about 1.07 expected). Processor: 7 registered runs, at most 4 cores, under 0.2 core-hours.
+
+## 2026-12-06 13:53-14:31 UTC (date), lead of E, batch 78 (alone; decision 0090; no card entry)
+
+Prediction before every test (reader self-test and the read plan: future/round1 entry 11, committed before any read;
+the U1 clauses themselves: entry 9 of batch 77; smoke test: future/delta entry 4), outcomes after.
+- q0179/q0180 closed (E-20261205-161035-ef2ab3d, E-20261205-161037-c720b39). Four-member reader u1read.py: self-test
+  E-20261206-135942-a883df2 HOLDS (planted h1..h4 recovered to 1.3e-12; pure orders give 1/4 and 1/64 to 5e-12).
+- U1 read E-20261206-140329-b2a0172 (figure looked at), judged as written: (a) holds; (P1) REFUTED (R_O median 1.027,
+  none of 80 class-shells in [0.18, 0.35]); (K1) refuted (0.335), (K2) refuted (0.993), (K3) holds (0.0623-0.0625).
+  The odd fields of the two pairs are the same field (cosine 0.9996): an odd part that follows the sign of
+  noise_mode_scale, not its size, at 1.7e-3 of the even power; P(h3)/P(h1) = 0.339 against 16/49 for a pure
+  amplitude-independent field. Origin untested ([JUDGEMENT] asymmetric rounding near 1); the 32^3 processor sextet
+  that locates it is written down (round1 entry 12), not run. My prediction (first order) failed.
+- Band rule: stage/BANDS.md (eleven families; touched: G3-C and level-2 shifts, the 128^3 references, the 128^3 tensor
+  constraint/induced readings, the draws ensembles, F6, the G2 halving and the paper set-up's sign-flip/per-cell
+  numbers, the kick residuals; not touched: 256^3 pairs, (T), (V), A4, A5, sixty seeds, first-order tensor power).
+  Note: U1 sentence and a band paragraph; R29 E-20261206-141004-1857c89 (eight rows), compile E-20261206-141255-59f60f2
+  (45 pages, 0 undefined), pages 21-22 read.
+- future/delta: P1-128 -> P1-192 (band 0.50 -> 0.33), lists regenerated in parts of 48, costs 54.9 card-h and 0.52 TB;
+  P4 not touched (one-point only). Smoke E-20261206-140514-eda1958 holds (rc 0, 17 names, size, 9.34 GiB, 25.8 min);
+  one sub-clause (a kick report per cycle) failed as worded.
+- Outbox: orch (results; request to update HANDOFF-DELTA.md step 2), core (U1 question). Inbox: core's slice-check
+  request (batch-78 stage-2 session), orch's rulings, kb's zero-point reading acknowledged. RISKS R69 update, R70, R71.
+Failed predictions: U1 (P1), K1, K2 (as written); the smoke test's per-cycle report line. Failed runs: none.
+Card-hours: 0 used, 0 entered. Processor: 5 registered runs, at most 4 cores, about 0.6 core-hours (the 192^3 smoke
+0.43 of it).

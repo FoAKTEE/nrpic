@@ -109,3 +109,10 @@ seed 20262000; release processor build core-v0.13, one core, `time/nlim=2`), wri
 - Processor memory (maximum resident set) between 6 and 14 GB (the card fit gives 8.6 GiB; processors hold no extra
   card copies) [JUDGEMENT]; wall below 30 min on one core.
 - Refuted by rc other than 0, a start-up stop (the kick's mesh rule, an unknown key), other names or another size.
+- Outcome of the smoke test (run E-20261206-140514-eda1958, 2026-12-06 14:05-14:31 UTC by its manifest): HOLDS on
+  every clause that decides it. rc 0; log names noise_draws = independent (second draw on dof + 256) and the
+  consistent kick on 192 x 192 x 192 cells; MeshBlock-cycles = 2; the t = 0 lean dump holds the 17 names phi Pi chi K
+  alpha gxx..gzz Axx..Azz, nx = 192 each way, 962593192 bytes (as predicted); maximum resident set 9.34 GiB (predicted
+  6-14 GB); wall 25 min 47 s on one core (predicted below 30 min). One sub-clause failed as worded: I predicted one
+  kick report line per cycle; only the t = 0 line appears (the 32^3 smoke of entry 1 prints the same single line), so
+  noise_kick_consistent_report = 1 reports at the first kick only, not each cycle [not checked in the source].
