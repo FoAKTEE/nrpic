@@ -2868,3 +2868,25 @@ read_clump.py with t_fit0 = 200 M.
   the open chain q0177 (no sha256sums.txt before it is closed).
 - Card-hours: none used by this session; 13.8 reserved by the two entries. Processors: 6 cores for 3
   minutes (smoke test), 1 core for seconds (reading). No local run writes into the worktree.
+
+## Batch 78 (2026-12-06 13:53 UTC-, lead session): the 80-M member and the clump alone read
+
+Start: `git merge main` (decisions 0089, 0090 new; 0090 names no Track F item; its band rule concerns
+periodic boxes with a Nyquist band, not this track's asymptotically flat decks; its disk rule: no card run
+above 10 GB unless a gate waits for it, no processor run above 5 GB). No pause flag. Queue: q0177 and q0178
+both `done` (chain STATUS DONE: q0177 reached tlim 80 at cycle 61464 in segment 12 of 12, job 6263; q0178
+reached tlim 1600 at cycle 12800 in its first segment, job 6203). Disk: /data 3047 GiB free at 13:54 UTC.
+Closing: q0178 closed by `nrpic-run finish` (183 files, 3.27 GB hashed; 0.7272 card-hours by sacct); q0177
+closing in the background (about 15 GB to hash).
+
+### Prediction R78-0 before the reader test (b76_pair80.py --check30 on the 30-M data)
+
+`stage/review_wave3/b76_pair80.py` is written from b75_pair12.py with its own difference code (a grid
+argument: "hi" = b75's choice of the partner's tracker times, "lo" = the m/24 tracker times P76-1 names),
+its own first-minimum rule (b56) and the chain join of q0162 + q0177. Test: `--check30` runs the difference
+code on the 30-M data alone (no continuation, TS and tmax of b75, grid "hi") and compares every summary
+value, every row at TS and the da/de at the last common fit (27.75 M) with b75_pair12.json of
+F-20261204-114833-4a5537b. Expect: every number equal, max |difference| exactly 0 (same arithmetic on the
+same files; the trackers of the 30-M run are not changed by the new run, which writes into its own
+directory). Refuted by any difference above 1e-12; a difference of 0 < x <= 1e-12 would mean a change of
+reading order and is recorded, not a failure.
