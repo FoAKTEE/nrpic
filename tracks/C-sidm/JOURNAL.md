@@ -2882,3 +2882,22 @@ looked at: case a and g32 on the in-run curve at 0.99951, g32n65 above it; panel
   0074 item 9 the ntheta-65 surface is not quoted as a horizon; the N/4 horizon at t_H + 100 is 0.99951 (ntheta 33, lmax 32,
   trapped to 0.046). It enters no G3 number (scope 0b, 0d): G3's statement is t_c and H1.
 - q0185 (continuation of q0182) was dispatched as job 6307 (pending at 14:09Z); CONT82 and PPC.2 wait for it.
+
+## 2026-12-06T14:11Z  session C-sidm lead (batch 78)  commits a573e9fb5..(this entry's commit)  runs C-20261206-140233-9bfe1fb, -140312-6d89973, -140330-242cde1, -140638-d24e24b (superseded), -140704-d2e4349, -140940-cbc1c53 (closed: C-20261205-162439-c71aa28); entered q0185 (continuation of C-20261205-162440-7a2af1e, job 6307)
+
+- did: merged main (0090 read: item 9 sends G3 to review when q0181/q0182 are read); continued q0182 (cut by its
+  segment cap at 783.19 M) as q0185 with the wrapper (prediction CONT82), marked q0182 done; closed q0181 and read it
+  with g3a_read.py and cd_read.py beside N/8 and N (both seeds) and N/2 PARTIAL; offline horizon at 410 M on 33 and
+  65 points; fixed the g3a_read legend; stage/G3/OPEN.md table and lacks; scope 0i; note sec:g3 with fig_g3_ppc and
+  ledger_g3 (compiled, pages read); review 28; RISKS 42, 44; one ack; outbox 20261206T141018Z (requests A, B).
+- found: N/4 collapses at t_c 300.54 M (t_H 310.0 M), 21.9 M after N/8; L1 refuted; N/2 survives the first
+  compression and is in a deeper second one at 783 M (partial).
+- changed my mind about: the shape of t_c(N): not a logarithm (L1) and not a slow drift (L2) but a step set by
+  which compression the noise carries over the edge [JUDGEMENT]; risk 42 rewritten, 44 added.
+- failed predictions: CD4.2 failed as worded (two blocks above the stated 3 per cent; refutation not met). None
+  of PPC.1, PPC.H, PPC.L1, CD4.1, FL4, OF56N4 failed. Failed runs: none (the first note-figure run is superseded,
+  its table overflowed by 41.6 pt). Deviations: the offline horizon started while q0181's close was hashing; one
+  journal header first written from an estimate (14:03Z for 13:56Z), corrected.
+- open: q0185 (job 6307); requests A, B; G3 harness files; independent check; B1(c).
+- card-hours: closed this session 1.9294 (q0181); G3 used 37.96 of 80; q0182 (about 2.5) and q0185 (about 0.2)
+  not closed.

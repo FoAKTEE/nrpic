@@ -1,47 +1,40 @@
 # STATUS of C-sidm
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with
-             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours; 36.03 used after
-             q0155's close; q0181 and q0182 request 3 each, so about 38 left). G3 redefined by decision
-             0082 item 1(a): t_c against particles per cell on mesh A (scope 0h). G3 not ready for review.
-headline:    q0155 read: the 0.52 member (below the binding-energy maximum 0.5404) holds 800 M on mesh B
-             (Q52B held; no trapped surface offline at 800 M on 33 and 65 angular points). A stable
-             member stays stable on A and B; the members past the maximum (0.56, 0.60) collapse at times
-             set by particles per cell. The law of 0082 (L1: t_c linear in ln N) needs t_c(N/4) >= 385.8 M
-             and t_c(N/2) >= 492.9 M given N/8 at 278.61 M and N > 600 M (scope 0h); my prediction PPC says
-             N/4 collapses at 295-385 M and N/2 holds 800 M, which would refute L1 [JUDGEMENT].
-last-result: batch 77 (JOURNAL 2026-12-05 16:05Z predictions, 16:11Z outcomes, 16:13Z PPC):
-             - q0155 closed (C-20261203-024021-8922c3a; 7.98 card-hours, 11 jobs, 50.3 GB); g3a_read
-               C-20261205-161012-6da7ff3: Q52B HOLDS (400 searches none found, alpha_min >= 0.6416,
-               block means within +-0.016)
-             - offline horizon at 800 M (C-20261205-160519-1237419, figure -160957-aef541e): OF52B holds
-             - cd_read C-20261205-161024-3e2472f: B-52 centre about 10 per cent denser than A-52, saturating
-               (Q52B-CD holds but for one block); filter ratio below 2.92e-4 (Q52B-FL holds)
-             - particle files N/4, N/2 (C-20261205-160656-8c51476); decks; smoke test C-20261205-161216-39336cb
-in-flight:   q0181 G3A-56-N4 and q0182 G3A-56-N2 (mesh A, 800 M, priority 5, keep-rst 3 + list; waiting;
-             prediction PPC). Two chains of this owner, the most allowed.
-budget:      G3 80 card-hours: used 36.03 (`nrpic-run budget`), 6 requested by q0181, q0182
-delta:       (decision 0087; nothing of it run here)
-             Peak card memory of every card member of this track since 2026-11-25 (log footers,
-             gpu_mem_peak_MiB, anta's 80 GB A100): 13243 to 17103 MiB. Mesh A at N = 1e6 15203-15445
-             (C-20261128-140309-671b7ff, C-20261201-222241-029f6b3), at N/8 15253 (C-20261202-165348-9a5f815);
-             mesh B at N = 1e6 16817-17103 (C-20261129-140759-a5946b3, C-20261203-024021-8922c3a); mesh C 13243
-             (C-20261129-104548-586c485); G2 King members 14135-15889. NONE exceeds 38 GB.
-             Planned runs above 38 GB on the card: none.
-             Particles-per-cell series as ONE 48-hour job on an A100: `longruns/lists/delta_ppc.list`
-             (members P8, P4q, P2h, P1, P2x, P4x: the 0.56 member on mesh A at N/8, N/4, N/2, N, 2N, 4N to
-             1200 M in one build). Memory 15.2 to 16.1 GiB [ESTIMATE, 15230 MiB + about 230 bytes a particle
-             from the two mesh-A counts]. Card-hours 2.8, 3.1, 3.8, 5.2, 7.9, 13.4 = 36.3 [ESTIMATE: line
-             1.23 + 1.37 N/1e6 per 600 M through C-20261202-165348-9a5f815 (1.40), C-20261128-140309-671b7ff
-             (2.63), C-20261128-150913-51d43ec (2.66), C-20261201-222241-029f6b3 (2.56), doubled]; wall time
-             asked 45.5 h. Second job: mesh B at 8N to 800 M, about 18.6 GiB and 34 card-hours [ESTIMATE].
-             Before it: port tests, one build for all members, a 20-minute timing job of P4x.
-next:        1. q0181, q0182 end: close first, read with g3a_read.py and cd_read.py beside N/8 and N; judge PPC
-                and the clauses of scope 0h (L1); offline horizon at t_H + 100 on 33 and 65 points if they collapse
-             2. the orchestrator's answer to requests A (when G3 goes to review) and B (Delta list in step 4)
-             3. B1(c) (S9): core's record is a mass only on large spheres before the gauge passage (core's
-                outbox 20261204T132537Z); the conservative filter option; windows around t_c left out
-risks:       RISKS.md 1-43; 36 updated, 42 (the series may not decide the law), 43 (Delta numbers estimated)
+             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours; 37.96 used after
+             q0181's close, q0182 not closed). G3 as redefined by decision 0082 item 1(a): t_c against particles
+             per cell on mesh A (scope 0h, 0i). G3 NOT complete for review: N/2 to 800 M, harness files, check.
+headline:    The 0.56 member (past the binding-energy maximum 0.5404) on mesh A collapses at N/8 (t_c 278.61 M)
+             and N/4 (t_c 300.54 M, t_H 310.0 M) and survives at N/2 (to 783 M, PARTIAL) and N (600 M, two
+             seeds). The law L1 written before the runs (t_c linear in ln N; needs t_c(N/4) >= 385.8 M) is
+             REFUTED, as predicted. Reading [JUDGEMENT]: N/8 and N/4 collapse in the first compression of the
+             radial oscillation, N/2 and N survive it: a step in N, not a logarithm. N/2 is in a second, deeper
+             compression at 783 M (risk 44).
+last-result: batch 78 (JOURNAL 2026-12-06 13:54Z CONT82, 13:56Z predictions, 14:04Z and 14:09Z outcomes):
+             - q0181 closed (C-20261205-162439-c71aa28; 1.9294 card-hours, 3 jobs, 34.6 GB)
+             - g3a_read C-20261206-140312-6d89973: PPC.1 holds (300.54 in [295, 385]), PPC.H holds (9.46 M),
+               PPC.L1 holds (L1 refuted); N/2 PARTIAL: 392 searches none found, alpha_min >= 0.618 falling
+             - cd_read C-20261206-140330-242cde1: CD4.1 holds (scatter 1.72x), CD4.2 FAILED as worded (50 M and
+               110 M blocks +3.2 and +5.0 per cent; refutation not met), FL4 holds (3.01e-4)
+             - offline horizon at 410 M C-20261206-140233-9bfe1fb, figure -140940-cbc1c53: OF56N4 holds
+               (0.99951 on 33 points, trapped to 0.046; 65 points +6.30e-3, not trapped)
+             - note sec:g3 + fig_g3_ppc (C-20261206-140704-d2e4349); stage/G3/OPEN.md table and lacks
+             - g3a_read.py legend fixed (each member's own end and horizon time)
+in-flight:   q0185 G3A-56-N2-cont: continuation of q0182 (run C-20261205-162440-7a2af1e) from cc.00081.rst
+             (783.19 M) to 800 M, one segment, job 6307 (pending 14:09Z), priority 5; about 0.2 card-hours,
+             about 3 GB more. The only chain of this owner.
+budget:      G3 80 card-hours: used 37.96 (`nrpic-run budget` 14:10Z), reserved 2.95 (q0182), left 39.09
+delta:       (decision 0087; nothing of it run here) Peak card memory of every card member since 2026-11-25:
+             13243 to 17103 MiB (log footers; anta's 80 GB A100); none above 38 GB. Particles-per-cell series as
+             ONE 48-hour A100 job: `longruns/lists/delta_ppc.list` (0.56 on mesh A at N/8 .. 4N to 1200 M; 36.3
+             card-hours, 15.2-16.1 GiB [ESTIMATES]; a 20-minute timing job of P4x first). After batch 78 its
+             purpose is the fate per compression (L1 is refuted); its list is unchanged.
+next:        1. q0185 ends: close q0182 (nrpic-run finish C-20261205-162440-7a2af1e), judge CONT82 and PPC.2,
+                rerun g3a_read/cd_read with label G3A-56-N2 (not PARTIAL), offline horizon if it collapsed,
+                rerun note fig_g3_ppc (common.RUNS["g3_read"]) and stage/G3/OPEN.md's table
+             2. the orchestrator's answer to requests A (N/2 to 1000 M or not) and B (independent check; stage
+                files) of outbox 20261206T141018Z; then nrpic-stage collect/verify/report for G3
+             3. B1(c) (S9): waits for core's conservative filter; windows around t_c left out
+risks:       RISKS.md 1-44; 42 updated (L1 refuted), 44 new (N/2 censored at 800 M in a second compression)
 open G2 owed: bracket-leg constraint histories in a package figure; two labels of schem_ladder.png say
              "turning-point"; OPEN.md 'runs' item can close with C-20261129-060708-dd630c3
-small defect: g3a_read.py panel (d) legend prints "no horizon to 600 M" for every stable member (q0155 ran 800 M)

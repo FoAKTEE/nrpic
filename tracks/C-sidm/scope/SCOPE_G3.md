@@ -572,3 +572,17 @@ What G3 delivers now (decision 0082 item 1(a), replacing the bracket per mesh of
   before 385.8 M, L1 is refuted whatever N/2 does, and N/2 is still read (it fixes the shape of t_c(N)). Delta:
   the whole series in one build to 1200 M, with 2N and 4N, is the run list `longruns/lists/delta_ppc.list`
   (STATUS.md); nothing of it runs from here.
+
+## 0i. Amended 2026-12-06 (batch 78): q0181 read; the verdict on L1; N/2 partial
+
+Nothing above is deleted. [VERIFIED by the runs named; JOURNAL 2026-12-06T13:54Z, 13:56Z (predictions), 14:04Z,
+14:09Z (outcomes)]
+- N/4 (q0181, C-20261205-162439-c71aa28; reader C-20261206-140312-6d89973): t_c = 300.54 M, t_H = 310.0 M (H1),
+  horizon at t_H + 100 0.99951 (ntheta 33, trapped to 0.046; offline C-20261206-140233-9bfe1fb).
+- L1 (section 0h) is REFUTED by its first clause: t_c(N/4) < 385.8 M. "t_c grows with particles per cell" holds.
+- N/2 (q0182, C-20261205-162440-7a2af1e) PARTIAL to 783.19 M: no found search; continued to 800 M as q0185.
+- What G3 states (criterion C-PPC, unchanged): the table of fates at N/8, N/4, N/2, N (stage/G3/OPEN.md) and the
+  verdict on L1 above. The reading that replaces L1 [JUDGEMENT, not a criterion]: a member past the binding-energy
+  maximum collapses in the first compression of its radial oscillation below a particle number between N/4 and
+  N/2 on mesh A and survives it above; later compressions are not yet resolved (risk 44). No new law is written
+  as a criterion before the Delta series, whose run list fixes its numbers before it runs.

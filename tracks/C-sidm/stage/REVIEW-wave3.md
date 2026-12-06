@@ -743,3 +743,30 @@ this session, from the outputs.
 What the track does: Q52B holds and closes the bracket work on mesh B; G3 is redefined by decision 0082 as t_c
 against particles per cell on mesh A (scope 0h written, law L1 with numbers before the runs, prediction PPC);
 the members N/4 and N/2 are entered (HANDOFF); G3 is not ready for a gate review.
+
+## 28. Batch 78 (2026-12-06 UTC, lead session; no helper package ended): what the lead checked
+
+No helper package ended since batch 77; the session read the two card members of G3 (decision 0082 item 1(a)).
+- q0182 (N/2, C-20261205-162440-7a2af1e): chain/events.log read before anything else: three segments of 50 min,
+  each exit 0:0, wall-clock stops at 262.16, 521.59, 783.19 M; STATUS FAILED only from MAX_SEGMENTS = 3. Wrapper
+  dry run read (newest restart cc.00081.rst, executable byte-identical with chain/athena, KEEP_RST and the list
+  passed on), prediction CONT82 committed, then q0185 entered with max_segments 4 (one segment from the measured
+  261.6 M per segment); q0182 marked done; the wrapper committed the manifest's continuation (job 6307).
+- q0181 (N/4, C-20261205-162439-c71aa28): closed before the readers (completed, 34.57 GB hashed, 1.9294
+  card-hours). Before writing the reader predictions only the finder status columns 2-3 were seen (245 found from
+  310 M); this is said in the 13:56Z entry. g3a_read.py (C-20261206-140312-6d89973) and cd_read.py
+  (C-20261206-140330-242cde1) rerun with N/8 and both seeds at N beside it; both figures read. PPC.1, PPC.H, CD4.1,
+  FL4 hold; CD4.2 failed as worded in two blocks (refutation not met); L1 refuted as predicted.
+- Offline horizon at 410 M (C-20261206-140233-9bfe1fb) started while the close of q0181 was still hashing (it
+  reads one restart file written on 2026-12-05); figure C-20261206-140940-cbc1c53 read. OF56N4 holds in all three
+  parts.
+- N/2 read only PARTIAL (labelled in both readers, the table and the note). Seen in the figure: a second
+  compression under way at 783 M, deeper than the first; recorded as a judgement, request A to orch.
+- Defect fixed: g3a_read.py panel (d) legend (each member's own end time; checked in fig_g3a.png of this session).
+  Defect of this session, corrected: the 13:56Z journal header was first written as 14:03Z from an estimate.
+- New: note section sec:g3 with fig_g3_ppc.py (reads g3a_read.json, checksummed) and tables/ledger_g3.tex, run
+  C-20261206-140704-d2e4349; an earlier run of the same script (C-20261206-140638-d24e24b) wrote a one-column table
+  that overflowed by 41.6 pt and is superseded. Note compiled (20 pages, no undefined references), pages 12-14 read.
+What the track does: G3's table has N/8 and N/4 read and N/2 partial; the package lacks N/2 to 800 M (q0185),
+the harness files of G3 (CHECKLIST, EVIDENCE, STAGE_REPORT) and an independent check (OPEN.md, request B).
+G3 is not yet complete for review.
