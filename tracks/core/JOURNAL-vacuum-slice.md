@@ -347,3 +347,60 @@ REFUTED IF a lockstep column differs (then the option touches the background), o
 |Delta <K>(3.2)| > 1e-2 |Delta <K>(0)| (then the shift does not redshift away and the
 inconsistency accumulates), or Delta D outside the bracket. D itself in today's members
 (the lag that exists without the option) is recorded with no prediction.
+
+## Entry 9 (06:00): outcomes of T7 (the card check) and of entry 8
+
+**T7, judged as written (rule and prediction of entry 5): every clause holds on all five
+cases; VERDICT PASS.** Judge run core-20261206-135446-1354f27 (`vs_card.py`, card run
+core-20261205-174518-bb22c19 = q0184, job 6260; yardsticks of run
+core-20261205-171214-23fd27e). Figure `fig_vs_card.png` of the judge run looked at: both
+panels show every D/Y below the dashed bound at 10, as the numbers say (two cosmetic
+defects of the figure, not of the judgement: the bound of the right panel lies on the top
+frame, and the legend of the left panel sits on the bound line).
+- K1 HELD (slice, cycle 0). Largest |card - P| over the cells: 1.1e-16 (F6n), 2.9e-16
+  (F6s), 3.4e-16 (F6p), 6.9e-18 (US), 8.9e-16 (UT); in chi at most 8.9e-16 (UT), in K 0 on
+  all five. Worst D/Y 0.011, 0.029, 0.034, 6.9e-4, 0.089 (Y the floor 1e-14 everywhere).
+  The refutation of entry 5 (card slice off by more than 1e-13 in chi or K) is not met.
+- K2 HELD. Corrections 2, 2, 1, 1 on the card as on processors (F6s, F6p, US, UT); rms H
+  of the card's last iteration 1.30e-13, 1.32e-13, 5.4e-14, 4.5e-14 (bound 1e-11); the part
+  of M not removed equals the processors' to the seven printed digits (8.246812e-9,
+  3.724669e-7, 3.783975e-11, 8.439333e-13). The card prints K_0 changed by -3.805101644e-7
+  (F6s) and -3.765922179e-7 (F6p).
+- K3 HELD. Worst D/Y over the 48 (F6) and 41 (US, UT) columns of the last records: 4.98
+  (F6n), 4.91 (F6s), 4.97 (F6p), 6.21 (US), 6.22 (UT). The 11 to 13 columns per case above
+  D/Y = 1 are box means of order-one quantities (<phi>, <Pi>, <K>, <chi>, <E>, <[H]>, the
+  e-fold clock) where all three yardsticks lie below the floor 1e-13 |q_P| + 1e-15: there
+  the card differs from the processors by 5e-13 to 6e-13 of the value (<K>: 1.5e-12 to
+  1.9e-12; <[H]>: 5.9e-12 to 7.3e-12). What makes that difference (the order of the box
+  sums on the device or the device's arithmetic) was not separated by any run and is not
+  named.
+- The control C_F6n (option absent) holds K1 and K3 as well: the rule is not blind.
+- PREDICTION "every clause holds on all five cases": HELD. No clause failed as written, so
+  the standing rules (0063, 0068, 0083 item 5, 0086 item 2) were not needed.
+
+**Entry 8 (the lockstep background against the shift of K_0).** Reading run
+core-20261206-135811-725b0d7 (`kzero_read.py` on the evolved pairs of run
+core-20261205-163835-a3403ea); figure `fig_kzero.png` looked at: the left panel shows
+the three normalised curves on top of one another, under the a^-4 guide in the first
+e-fold, a shoulder near 1e-3 at ln a = 1.2 to 1.8, a dip at ln a = 2.55 and a rise to
+7e-5; the right panel shows Delta D rising within one e-fold to a constant.
+- P-L1 HELD: the lockstep columns (and the time column) are bit-identical between the two
+  members of each of the three pairs at all 106 records.
+- P-L2 HELD: Delta<K>(0) = -3.7659224e-7 (one draw), -3.8051018e-7 (two draws), -5.7033456e-7
+  (resolved louder pair) against the logged -3.765922076e-7, -3.805101687e-7,
+  -5.703344974e-7 (within 6e-14).
+- P-L3 first part HELD: |Delta<K>(3.2)|/|Delta<K>(0)| = 6.75e-5, 6.76e-5, 6.68e-5 (bound
+  1e-2). Second part FAILED as written: the decay is not a power law between a^-2 and
+  a^-4; it is faster than a^-4 in the first e-fold (median local rate 4.8 per e-fold over
+  the run), has a shoulder near 1e-3, a near-zero at ln a = 2.55 and grows again; the mean
+  rate start to end is 3.0. Not predicted and the main fact of the reading: the three
+  pairs (two bands, two amplitudes, one and two draws) fall on ONE curve once divided by
+  Delta K_0, so the offset evolves as a linear perturbation of the homogeneous background,
+  independent of the field content. My a^-2 / a^-4 reasoning is not the mechanism.
+- P-L4 HELD: Delta D(3.2) = +2.110e-8 (one draw), +2.132e-8 (two draws), +3.196e-8
+  (resolved pair); it saturates by ln a = 1 (the solved mesh's e-fold clock leads by a
+  constant afterwards). Delta D / |Delta K_0/K_0| = 0.1681 on all three pairs.
+- Recorded without prediction: D itself (the mesh's clock minus the lockstep's) at
+  t = 3.2 is -3.70e-7 in today's members (-3.70e-7, -3.70e-7, -3.68e-7) and -3.49e-7,
+  -3.48e-7, -3.36e-7 with the solved slice. The lag that exists WITHOUT the option is 17
+  times the effect of the K_0 shift at 32 cells; its cause was not read here.
