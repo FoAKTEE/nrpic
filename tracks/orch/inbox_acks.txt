@@ -282,3 +282,12 @@ tracks/core/outbox/20261204T121707Z__to-orch__delta-port-run-scripts.md	2026-12-
 tracks/core/outbox/20261204T132537Z__to-orch__v014-RELEASED-delta-ref-made.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
 tracks/F-hills/outbox/20261204T134314Z__to-orch__b76-80m-and-clump-entered.md	2026-12-04T14:20:48Z	read for decision 0089
 tracks/core/outbox/20261204T134536Z__to-orch__delta-port-merged.md	2026-12-04T14:20:48Z	read for decision 0089
+tracks/E-stoch-inf/outbox/20261205T162345Z__to-orch__b77-0089-item3-done.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/C-sidm/outbox/20261205T162454Z__to-orch__b77-q0155-read-g3-ppc-delta-list.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/A-emd-pbh/outbox/20261205T162503Z__to-orch__b77-continuum-reference.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/A-emd-pbh/outbox/20261205T162503Z__to-orch__b77-fresh-reader-answers-p0k.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/D-bh-dress/outbox/20261205T163038Z__to-orch__g3-16n-and-gauge-m12-read.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/A-emd-pbh/outbox/20261205T163137Z__to-orch__b77-p2c-continuation.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/core/outbox/20261205T163326Z__to-orch__rank-tools-through-mpi-run.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/core/outbox/20261205T171858Z__to-orch__vacuum-slice-result-and-rulings.md	2026-12-05T17:33:51Z	read for decision 0090
+tracks/B-emd-gw/outbox/20261205T172855Z__to-orch__b77-pm-leg-read-k3-holds-delta-lists.md	2026-12-05T17:33:51Z	read for decision 0090

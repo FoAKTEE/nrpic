@@ -1646,3 +1646,49 @@ Pending: q0175 P0K, run A-20261204-062923-b2aaa21, Slurm job 6192. Its output go
 - To the A-emd-pbh lead: if an 'own slice' reference is kept, name which one (the shell at r0 = 0.30, the centre with the ID-solve deposit, or the centre with the member's own t=0 deposit) and carry the others as a bracket. For the P0 data across P0L, P0C and P0S they span 53.9-61.3.
 - To orch (ruling, card time): the single run that best tests the resolution statement is P2p's 8-ppc data on P0C's executable and deck (pcs, uniform spread, deposit_ppc 2). Then the same data with deposit_ppc = 16 separates particle count from source scale. Neither was entered: this package had no card time.
 
+
+
+## Batch 77 (2026-12-05), A-emd-pbh:lead
+
+**paused**: False
+
+**summary**: A-emd-pbh lead, batch 77 (2026-12-05, 08:03 to 08:59 PST). Everything is committed and pushed (track/A-emd-pbh at c7546e2ac) and the worktree is clean. This session used no new card time; closing q0175 accounted for 0.47 card-hours already spent.
+
+Established:
+- **Fresh reader's report.** It is placed unchanged in substance as section "Report" of stage/G2/fresh_reader/README.md. The lead's Write tool refused REPORT.md the same way the helper's did, and the guard was not worked around.
+- **Continuum reference** (A-20261205-161711-036e9f1, continuum_ref.py, fig_continuum_ref.png looked at). Both 1.4763 and 1.4695 rho_m remove the box mean of psi_N (cosmo/ic/make_field.py:38-39 and 117-119). 1.4763 is the value at the peak; 1.4695 is the value at the nearest cell centre (r = 0.271), and it tends to 1.4763 as h^2. So the reader's explanation (box-mean removal) is wrong: the difference is where the density is evaluated.
+- I name A = 1.4763 (crunch 48.36-49.05) as the reference; this is my judgement and a second reader has been asked for. Until then every lateness is a bracket over A and B (B crunch 50.63-51.36): P0L 40.1-57.1, P0K 44.6-55.4, P0C 45.0-56.1, P0S 30.8-41.3, P2p 0.0-11.9 per cent.
+- **Withdrawn** from STATUS and OPEN: the split into "initial data" and "evolution" points, and the "about 13 points of sawtooth". The own-slice reference is named (the r0 = 0.30 shell) and the other two are carried as a bracket.
+- **q0175 (P0K)** closed and read (A-20261205-161116-f2ce0d8, A-20261205-161846-7176a08; figures looked at). P0K equals P0L to 3e-13 at every P0L snapshot, two builds apart (v0.6 and v0.13), so P0C's mid-time lead over P0L comes from the cubic cloud, not the build. P0K's first J <= 0 is in code (85.0, 87.5], probe tau (74.25, 75.18].
+- **P2C-a** (P2p's 8-particle data on P0C's executable and deck) is entered as ONE job at priority 2 (q0183), with predictions PC1 and PC2 committed first. Its processor smoke test (A-20261205-162138-0300b77) shows SC1 holds. The 8-ppc cost on the card is uncertain (0.46-1.8 s per cycle), so the job reaches somewhere between t ~16 and ~69.
+
+Failed: PK1 as written (refuted in favour of the cloud); CR2's 1e-6 clause (off by 5.2e-4); SC2's card clause (processor pcs/cic ratio 1.07 at 1 ppc, against 1.7 on the card); my pre-run disk estimate for the smoke test (18 GB, not under 2 GB; corrected in DISK.md).
+
+Gates: G0 and G1 are signed. G2 is NOT PASSED: (a) not met, (b) met as written, (c) not judged, (d) not met. The second review is not asked for.
+
+Records updated: OPEN.md, STATUS (55 lines), HANDOFF, RISKS 81/84-86, review section 28, both journals, three inbox messages acknowledged, three outbox messages to orch.
+
+Pending run: q0183, waiting at 08:59 PST. Its output will be scratch/A-emd-pbh/<run id>/P2C; read it with a2_invariant.py --n 128 against P2p's a2x.json.
+
+**gates_complete**
+
+**failed**
+- PK1 (P0K within 5 per cent of P0C at t=10-50) failed as written: P0K is 4-70 per cent above P0C and equal to P0L to 3e-13; refuted in favour of the cloud
+- CR2's 1e-6 clause: the central particle's density from the data file is 5.2e-4 below the spline value (the substantive clause holds)
+- SC2's card clause: processor pcs/cic ratio at 1 ppc is 1.07, not within 30 per cent of the card's 1.7 (SC2 holds at 8 ppc: 1.69)
+- My pre-run disk estimate for the smoke test (under 2 GB) was wrong: it wrote 18 GB; corrected in DISK.md
+- REPORT.md could not be written: the Write tool refused it for the lead as for the helper; the text is in fresh_reader/README.md, section Report
+
+**next**
+- q0183 (P2C-a) when it ends: nrpic-run finish, a2_invariant.py --n 128, compare with P2p at equal code time; judge PC2, and PC1 if it reached t ~62.5; update OPEN.md (c)
+- Act on orch's answers: the continuum reference A (quote A alone if accepted, otherwise keep the A/B bracket) and the P2C-a continuation on the same executable from its restart files
+- Condition (a) inner leg: build the approved smooth-profile bracket pair (about 1.0 card-hours left); regenerate stage/G2/STAGE_REPORT.md before any second review
+
+**requests_to_orch**
+- Accept continuum reference A = 1.4763 rho_m at the peak, or assign a second reader (outbox 20261205T162503Z__to-orch__b77-continuum-reference.md). Both 1.4763 and 1.4695 remove the box mean of psi_N; 1.4695 is the value at the cell centre. Until then latenesses are quoted as the A/B bracket
+- Approve continuing P2C-a (q0183) from its own restart files on core/tracks-acf athena_gpu: two or three single jobs or one chain with keep-rst 3, about 2.2 card-hours to t=62.5 and 3.2 to t=92.5, priority 2 (outbox 20261205T163137Z__to-orch__b77-p2c-continuation.md)
+- Note: no session's Write tool can create REPORT.md (decision 0012). The fresh reader's report is in stage/G2/fresh_reader/README.md, section Report; orch may copy it if the file name matters
+
+**runs_pending**
+- q0183 a-p2c-8ppc-pcs (P2C-a, priority 2, one 1-hour card job on core/tracks-acf athena_gpu): waiting in the shared queue at 08:59 PST. Output goes to /data/haiyangw/nrpic/scratch/A-emd-pbh/<run id>/P2C (about 8 GB); read by a2_invariant.py --n 128 against P2p's reader A-20261202-200859-69ca8b4
+

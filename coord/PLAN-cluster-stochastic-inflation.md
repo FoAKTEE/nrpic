@@ -6,6 +6,23 @@ run id, a decision of `coord/DECISIONS/`, or a source line read by the knowledge
 are marked [ESTIMATE] and are to be re-measured on the new machine before they are relied on.
 Code state: release `core-v0.13` (tag on 7644b0ed3).
 
+**Update 2026-12-05** (decision 0090). Source item S2 was run and its premise is refuted:
+the first-order violation of the momentum constraint in the vacuum-slice form is NOT in the
+initial slice. It is the truncation error of the evolution for modes above about 3/8 of the
+Nyquist wave number (0.2 of its terms with a band to 3/4 of Nyquist, 8e-3 at 3/8, 2e-4 at
+3/16; it converges away with the mesh at a fixed band). Consequences: (1) every member of P2
+and P3 ends its band at 3/8 of Nyquist, so 512 cells hold 0.22 to about 21 reference wave
+numbers (the peaks at 4.2 and 5.3 are inside) and the published band to 45 would need about
+1100 cells; section 3's limit 2 and the row S2 below are superseded by this. (2) What S2
+did deliver, on branch `core/vacuum-slice` and not released: `<problem> slice_constraints =
+solved`, a non-linear solve of both constraints at the start (Hamiltonian residual 2e-6 to
+1e-13); it matters at large amplitude and resolved bands. (3) Two things no slice can fix
+and that a paper must state: with one draw per pair the net momentum of a realisation
+leaves 41 per cent of the momentum-constraint residual (finding F1 again; with two draws
+about 1 per cent), and the zero-point energy of the populated modes gravitates (a shift
+of the mean expansion that grows as the fourth power of the cut-off; 0.8 per cent
+extrapolated to 512 cells, not run).
+
 **Update 2026-12-04** (decisions 0087, 0088). (1) The cluster is NCSA Delta; the migration
 handoff is `HANDOFF-DELTA.md` at the root of the repository, and it replaces section 6 below.
 Delta's A100 cards hold 40 GB (ours 80 GB). (2) MEASURED card memory of a stochastic box
