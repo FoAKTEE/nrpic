@@ -2867,3 +2867,18 @@ the run is not closed and its continuation q0185 waits; every N/2 number below i
 - FL4 HOLDS: |int E_filtered / int E - 1| up to t_c - 10 M at most 3.01e-4 on N/4 (between A-56-s1's 1.74e-4 and
   N/8's 4.56e-4); above 3e-4 first at 290.25 M, above 1e-3 at 298.75 M (t_c - 1.8 M), as on every collapsing
   member. N/2 PARTIAL: at most 2.63e-4 to 783 M.
+
+## 2026-12-06T14:09Z  batch 78: outcome OF56N4 (all three hold): the N/4 horizon at t_H + 100 = 410 M on 33 and 65 angular points
+
+Run C-20261206-140233-9bfe1fb (offline_grid.sh "32 32n65" on cc.00042.rst of C-20261205-162439-c71aa28, threaded core-v0.10
+processor build, 2 threads x 2 cases; started after the close of q0181 had begun hashing, before it ended: the restart file it
+reads was not written by anything after 2026-12-05 14:03 PST); figure of_grid_fig.py C-20261206-140940-cbc1c53 (fig_of_grid.png
+looked at: case a and g32 on the in-run curve at 0.99951, g32n65 above it; panel b: g32 below the 0.05 line, g32n65 above).
+- OF56N4.1 HOLDS: case a 0.9995104270 against the in-run 0.9995104278 at 410 M (8.4e-10).
+- OF56N4.2 HOLDS: g32 (ntheta 33, lmax 32, scan, trapped_tol 0.05): found, reason 0, 105 iterations, the same area mass as
+  case a, column 16 = 0.0456, start radius 1.433 from the scan, 14 trapped round spheres.
+- OF56N4.3 HOLDS: g32n65 (ntheta 65): not found, reason 7 (mass rule met, not trapped to 0.05), 400 iterations, column 16 =
+  0.0735, area mass 1.005806: m(65) - m(33) = +6.30e-3 (predicted 4e-3 to 8e-3; N/8 +6.31e-3, q0135 +6.28e-3). By decision
+  0074 item 9 the ntheta-65 surface is not quoted as a horizon; the N/4 horizon at t_H + 100 is 0.99951 (ntheta 33, lmax 32,
+  trapped to 0.046). It enters no G3 number (scope 0b, 0d): G3's statement is t_c and H1.
+- q0185 (continuation of q0182) was dispatched as job 6307 (pending at 14:09Z); CONT82 and PPC.2 wait for it.
