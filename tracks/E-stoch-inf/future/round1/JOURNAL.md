@@ -311,3 +311,48 @@ from the dumps; check256 is the first recomputation of all four from the dumps.
   (S3) pure orders give R_O = 1/4 (h1 alone) and 1/64 (h3 alone), R_E = 1/16 (h2) and 1/256 (h4) within 1e-10; (S4)
   the projectors agree on axis and body classes within 1e-12 and differ on face/generic. Refuted by any deviation above
   these. A 16^3 dry check ran unregistered before this entry (all held, largest 2.0e-12); it is not evidence.
+
+## entry-12 (2026-12-06 14:08 UTC (date), lead of E, batch 78): U1 read against entry 9 as written
+
+Self-test of the reader (entry 11): run E-20261206-135942-a883df2, `fig_u1read_selftest.png` looked at (planted and
+recovered powers on the diagonal; R_O of the pure orders flat at 1/4 and 1/64): HOLDS. S1 1.2e-12, S2 1.3e-12, S3
+5.1e-12 (all below 1e-10); S4 projectors equal on axis/body to 3.3e-16 and 15 per cent apart on face/generic.
+Read: run E-20261206-140329-b2a0172 (`u1read.json`, `u1read_judge.json`, `fig_u1read.png` looked at), the four last
+dumps at t = 10.437508874065651, cycle 1702 (names and times checked in the reader).
+- (a) HOLDS: both members rc 0; five lean dumps each with the sixteen names; last dump at t = 10.437508874065651, cycle
+  1702 (headers of all ten dumps read).
+- (P1) REFUTED (continuum projector, as fixed in entry 11; the stencil projector gives the same to 1e-9): on the 80
+  class-shells of the U1 set R_O = P(Oh)/P(O) has median 1.027 (min 0.80, max 1.27), none in [0.18, 0.35]; per class
+  axis 0.99 (32), body 0.98 (18), face 1.18 (4), generic 1.16 (26). By the bands of entry 9 this is reading (iv),
+  "independent of s". My prediction (first order, R_O = 1/4) failed.
+- (K1) REFUTED as written: face/generic 16 < |n| <= 32, median R_O 0.335 (p10 0.283, p90 0.586; stencil projector;
+  continuum 0.335), outside [0.20, 0.30]. In the figure R_O falls from about 1 at |n| ~ 10 to 0.28 at |n| = 32: the
+  linear leak (1/4) mixed with the same amplitude-independent part as on U1.
+- (K2) REFUTED as written: all classes 32 < |n| <= 40, median R_O 0.993 (p10 0.965, p90 1.023), not near 1/64: above
+  the mode set the odd part is the amplitude-independent part alone; no third-order odd part shows above it.
+- (K3) HOLDS: R_E on the 15 class-shells |n|^2 <= 16 lies in 0.0623-0.0625 (1/16 = 0.0625), median on face/generic
+  20 < |n| <= 32 0.0627. The even part is second order to 0.4 per cent on the lowest shells.
+- Beyond the clauses (read off the json, not predicted): the per-vector cosine of Oh against O has median 0.9996 on U1
+  (p10 0.9966), 0.9957 on K1, 0.9935 on K2: the half-amplitude pair carries the SAME odd field as the full-amplitude
+  pair, at the same size. So it is not "the rounding difference of two members" as entry 9 (iv) worded it (two
+  independent rounding differences would have a cosine near 0, and no sign relation to A128, whose signed cosine with
+  O256 is 0.99999, batch 77). P(h3)/P(h1) by the formulas of entry 9 is 0.339 on U1 and 0.341 on K2; a pure
+  amplitude-independent odd field X gives h1 = 7X/3, h3 = -4X/3, i.e. 16/49 = 0.327. Size: P(O)/P(E) median 1.7e-3 on
+  U1 (1.5e-7 to 9.1e-2), O per vector 1.4e-34 to 6.5e-31.
+- What U1 is, by the candidates of entry 9: none of (i)-(iii); (iv) by its scaling (R_O = 1 to 3 per cent in the median)
+  but deterministic, i.e. an odd part that depends on the SIGN of noise_mode_scale and not on its size. [JUDGEMENT, no
+  run has tested it] One mechanism that would give exactly this: the rounding of numbers near 1 is asymmetric (the
+  spacing of doubles is 2.2e-16 above 1 and 1.1e-16 below), so a rounding bias of g_ij = delta_ij + h_ij, alpha, chi
+  follows the sign pattern of the first-order field and not its amplitude; flipping s flips the pattern (an odd part),
+  halving s keeps it (R_O = 1, cosine 1), and the 128^3 amplitude pair (both s > 0) carries it as 4b - b = 3b with a
+  positive sign, as A128 does. Its level, O per vector about 1e-33 (a per-cell field of order 1e-13 in real space,
+  some hundred ulp after 1702 cycles), is that of accumulated rounding. Not named as the cause.
+- The single processor run that locates it (not run; prediction to be written before it runs): one registered list at
+  32^3 on the release processor build (the usr256_pair deck reduced to 32^3, nmax2 = 36), six members s = +-1, +-1/2,
+  +-2^-10, read with u1read on |n| <= 6 and the axis/body classes. A sign-pattern rounding term predicts P(O) the same
+  at all three amplitudes (cosine near 1) while P(E) falls by 2^20 at 2^-10; any order k of the noise predicts
+  P(O) ~ s^(2k). Processors are deterministic, so it also separates the card's nondeterminism from the arithmetic.
+- What changes in the record: entry 10 item 2 ("on the low shells and on the axis and body classes the odd part is NOT
+  the leak") stands; its open order is now answered "no order in the amplitude": the odd part there is an
+  amplitude-independent term at 1.7e-3 of the even power (median), below every statement made about E. The even part E
+  (the quoted quantity) is untouched: K3 holds to 0.4 per cent.
