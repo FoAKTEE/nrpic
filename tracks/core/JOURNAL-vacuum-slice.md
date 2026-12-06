@@ -348,7 +348,7 @@ REFUTED IF a lockstep column differs (then the option touches the background), o
 inconsistency accumulates), or Delta D outside the bracket. D itself in today's members
 (the lag that exists without the option) is recorded with no prediction.
 
-## Entry 9 (06:00): outcomes of T7 (the card check) and of entry 8
+## Entry 9 (05:59): outcomes of T7 (the card check) and of entry 8
 
 **T7, judged as written (rule and prediction of entry 5): every clause holds on all five
 cases; VERDICT PASS.** Judge run core-20261206-135446-1354f27 (`vs_card.py`, card run
@@ -364,14 +364,16 @@ frame, and the legend of the left panel sits on the bound line).
 - K2 HELD. Corrections 2, 2, 1, 1 on the card as on processors (F6s, F6p, US, UT); rms H
   of the card's last iteration 1.30e-13, 1.32e-13, 5.4e-14, 4.5e-14 (bound 1e-11); the part
   of M not removed equals the processors' to the seven printed digits (8.246812e-9,
-  3.724669e-7, 3.783975e-11, 8.439333e-13). The card prints K_0 changed by -3.805101644e-7
+  3.724669e-7, 3.783975e-11, 8.439333e-13). The card prints K_0 changed by -3.805101643e-7
   (F6s) and -3.765922179e-7 (F6p).
 - K3 HELD. Worst D/Y over the 48 (F6) and 41 (US, UT) columns of the last records: 4.98
-  (F6n), 4.91 (F6s), 4.97 (F6p), 6.21 (US), 6.22 (UT). The 11 to 13 columns per case above
-  D/Y = 1 are box means of order-one quantities (<phi>, <Pi>, <K>, <chi>, <E>, <[H]>, the
-  e-fold clock) where all three yardsticks lie below the floor 1e-13 |q_P| + 1e-15: there
-  the card differs from the processors by 5e-13 to 6e-13 of the value (<K>: 1.5e-12 to
-  1.9e-12; <[H]>: 5.9e-12 to 7.3e-12). What makes that difference (the order of the box
+  (F6n), 4.91 (F6s), 4.97 (F6p), 6.21 (US), 6.22 (UT). Above D/Y = 1 are, on every case, the
+  same eleven box means (<phi>, <Pi>, <K>, <chi>, <E>, <[H]>, the e-fold clock; some in
+  both files) at D/Y 3.4 to 6.2, judged against the FLOOR 1e-13 |q_P| + 1e-15 because all
+  three yardsticks lie below it: there the card differs from the processors by 5e-13 to
+  6e-13 of the value (<K>: 1.5e-12 to 1.9e-12; <[H]>: 5.9e-12 to 7.3e-12); and on three
+  cases one or two maxima (max|M|, max(|M|/[M])) judged against their yardsticks, D/Y 1.1
+  to 1.9. What makes that difference (the order of the box
   sums on the device or the device's arithmetic) was not separated by any run and is not
   named.
 - The control C_F6n (option absent) holds K1 and K3 as well: the rule is not blind.
@@ -391,8 +393,8 @@ e-fold, a shoulder near 1e-3 at ln a = 1.2 to 1.8, a dip at ln a = 2.55 and a ri
   -5.703344974e-7 (within 6e-14).
 - P-L3 first part HELD: |Delta<K>(3.2)|/|Delta<K>(0)| = 6.75e-5, 6.76e-5, 6.68e-5 (bound
   1e-2). Second part FAILED as written: the decay is not a power law between a^-2 and
-  a^-4; it is faster than a^-4 in the first e-fold (median local rate 4.8 per e-fold over
-  the run), has a shoulder near 1e-3, a near-zero at ln a = 2.55 and grows again; the mean
+  a^-4; it is faster than a^-4 in the first e-fold (median local rate 4.6 to 4.8 per e-fold
+  over the run), has a shoulder near 1e-3, a near-zero at ln a = 2.55 and grows again; the mean
   rate start to end is 3.0. Not predicted and the main fact of the reading: the three
   pairs (two bands, two amplitudes, one and two draws) fall on ONE curve once divided by
   Delta K_0, so the offset evolves as a linear perturbation of the homogeneous background,
