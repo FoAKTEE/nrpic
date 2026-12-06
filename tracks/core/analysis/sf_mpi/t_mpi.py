@@ -13,12 +13,26 @@ All cases of a comparison share the division into MeshBlocks.  A run on more ran
 the session may use cores (--cores) is pinned to that many cores (not a timing).
 Output: OUT/summary.json (per group: checks with true or false, numbers), figures by
 fig_mpi.py from that file and the dumps.
+
+Launcher (batch 77, decision 0089 item 2): a run on N >= 2 ranks starts through
+scripts/mpi_run.sh (ATHENA_EXE = the --mpi build, NP = N, CPUS = 1, GPUS_PER_RANK = 0),
+which writes mpirun where the program exists and srun where it does not (Cray MPICH, NCSA
+Delta).  With mpirun the line is that of release core-v0.14, "mpirun --bind-to none -np N
+--oversubscribe <exe> -i <deck> -d <case>" (MPIRUN_EXTRA, default --oversubscribe); the
+program is --mpirun, else $MPIRUN, else Open MPI of anta (MPIRUN_ANTA) if it exists, else
+mpirun on PATH; none of them: srun (SRUN_EXTRA, default --overcommit, so that a
+job of fewer tasks than N still starts N [TO VERIFY ON DELTA]).  MPI_LAUNCH chooses by hand.
+One rank (the MPI build without a launcher) and the serial builds run as before.  Logs of a
+case on N ranks: athena.log -> athena.<stamp>.log (header, athena's output, footer with the
+exit status; scripts/_athena_job.sh) and launch.log (the launcher's own lines); neither is
+an output that a comparison reads.
 """
 import argparse
 import concurrent.futures as cf
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -30,7 +44,22 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 DECKS = os.path.join(REPO, "problems", "scalar")
-MPIRUN = "/home/emost/codes/openmpi/bin/mpirun"
+MPI_RUN = os.path.join(REPO, "scripts", "mpi_run.sh")
+MPIRUN_ANTA = "/home/emost/codes/openmpi/bin/mpirun"     # Open MPI of anta, off the harness PATH
+# files a launcher writes into a case directory beside athena's outputs (never compared)
+LAUNCH_FILES = re.compile(r"^(launch\.log|athena\.\d{8}-\d{6}\.(log|gpumem\.csv|exe)|slurm-\d+\.out)$")
+
+
+def find_mpirun(given=None):
+    """the mpirun program, or None (then scripts/mpi_run.sh starts the ranks with srun).
+    Order: --mpirun, $MPIRUN, Open MPI of anta (the MPI the release's builds link and the
+    release's line named), mpirun on PATH.  Open MPI of anta comes before PATH because the
+    harness PATH of anta holds /usr/bin/mpirun, the system's Open MPI 4.1.2 (run
+    core-20261205-161212-0c45891 started its ranks with it: same bytes, other program)."""
+    for c in (given, os.environ.get("MPIRUN"), MPIRUN_ANTA, shutil.which("mpirun")):
+        if c and (shutil.which(c) or (os.path.isfile(c) and os.access(c, os.X_OK))):
+            return shutil.which(c) or c
+    return None
 
 
 # ---------------------------------------------------------------- decks
@@ -79,9 +108,10 @@ def mesh_keys(cells, block):
 
 # ---------------------------------------------------------------- runs
 class Runner:
-    def __init__(self, out, serial, mpi, cores, nofma=None):
+    def __init__(self, out, serial, mpi, cores, nofma=None, mpirun=None):
         self.out, self.serial, self.mpi, self.cores = out, serial, mpi, cores
         self.nofma = nofma
+        self.mpirun = find_mpirun(mpirun)
         self.lock = threading.Condition()
         self.free = cores
         self.pin = None
@@ -103,12 +133,16 @@ class Runner:
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d)
         if restart is None:
-            open(os.path.join(d, "deck.athinput"), "w").write(make_deck(deck, keys))
-            args = ["-i", os.path.join(d, "deck.athinput"), "-d", d]
+            src = os.path.join(d, "deck.athinput")
+            open(src, "w").write(make_deck(deck, keys))
+            args = ["-i", src, "-d", d]
         else:
+            src = restart
             args = ["-r", restart, "-d", d]
         args += list(extra)
         nr = 1 if tag in ("s1", "n1") else int(tag[1:])
+        env = dict(os.environ, OMP_NUM_THREADS="1")
+        logname = "athena.log"
         if tag == "s1":
             cmd = [self.serial] + args
         elif tag == "n1":
@@ -116,7 +150,16 @@ class Runner:
         elif nr == 1:
             cmd = [self.mpi] + args
         else:
-            cmd = [MPIRUN, "--bind-to", "none", "--oversubscribe", "-np", str(nr), self.mpi] + args
+            # several ranks: scripts/mpi_run.sh <case> <deck | rst> [extra] (same athena arguments:
+            # -i|-r <src> -d <case> [extra]); it writes athena.log itself
+            cmd = [MPI_RUN, d, src] + list(extra)
+            env.pop("BATCH", None)
+            env.update(ATHENA_EXE=self.mpi, NP=str(nr), CPUS="1", GPUS_PER_RANK="0",
+                       MPIRUN_EXTRA=os.environ.get("MPIRUN_EXTRA", "--oversubscribe"),
+                       SRUN_EXTRA=os.environ.get("SRUN_EXTRA", "--overcommit"))
+            if self.mpirun:
+                env["MPIRUN"] = self.mpirun
+            logname = "launch.log"
             if nr > self.cores and self.pin:
                 cmd = ["taskset", "-c", self.pin] + cmd
         need = min(nr, self.cores)
@@ -126,8 +169,7 @@ class Runner:
             self.free -= need
         try:
             t0 = time.time()
-            env = dict(os.environ, OMP_NUM_THREADS="1")
-            with open(os.path.join(d, "athena.log"), "w") as f:
+            with open(os.path.join(d, logname), "w") as f:
                 rc = subprocess.run(cmd, cwd=d, stdout=f, stderr=subprocess.STDOUT, env=env).returncode
             dt = time.time() - t0
         finally:
@@ -136,6 +178,14 @@ class Runner:
                 self.lock.notify_all()
         res = dict(status=rc, seconds=dt, cmd=" ".join(cmd), ranks=nr,
                    pinned=bool(nr > self.cores and self.pin))
+        if logname == "launch.log":
+            # the line that started the ranks, as scripts/_athena_job.sh wrote it into the log
+            try:
+                res["launch"] = next((ln[len("# cmd: "):].strip() for ln in
+                                      open(os.path.join(d, "athena.log"), errors="replace")
+                                      if ln.startswith("# cmd: ")), None)
+            except OSError:
+                res["launch"] = None
         json.dump(res, open(os.path.join(d, "DONE"), "w"))
         return res
 
@@ -150,7 +200,8 @@ def outputs(d):
     out = {}
     for p in glob.glob(os.path.join(d, "**", "*"), recursive=True):
         rel = os.path.relpath(p, d)
-        if os.path.isdir(p) or rel in ("athena.log", "DONE", "deck.athinput") or rel.startswith("rst"):
+        if os.path.isdir(p) or rel in ("athena.log", "DONE", "deck.athinput") or rel.startswith("rst") \
+                or LAUNCH_FILES.match(rel):
             continue
         out[rel] = p
     return out
@@ -648,17 +699,20 @@ def main():
     ap.add_argument("--cells", default="32,64")
     ap.add_argument("--nofma", default="")
     ap.add_argument("--deck-dir", default="")
+    ap.add_argument("--mpirun", default="", help="the mpirun program (default: $MPIRUN, mpirun on "
+                    "PATH, Open MPI of anta; none found: srun through scripts/mpi_run.sh)")
     a = ap.parse_args()
     out = os.path.abspath(a.out)
     os.makedirs(out, exist_ok=True)
     R = Runner(out, os.path.abspath(a.serial), os.path.abspath(a.mpi), a.cores,
-               os.path.abspath(a.nofma) if a.nofma else None)
+               os.path.abspath(a.nofma) if a.nofma else None, a.mpirun or None)
     sp = os.path.join(out, "summary.json")
     summary = json.load(open(sp)) if os.path.exists(sp) else {}
     summary["exe_sha256"] = {
         k: subprocess.run(["sha256sum", v], capture_output=True, text=True).stdout.split()[0]
         for k, v in (("serial", R.serial), ("mpi", R.mpi))}
     summary["pin"] = R.pin
+    summary["launcher"] = dict(script=MPI_RUN, mpirun=R.mpirun, mpi_launch=os.environ.get("MPI_LAUNCH"))
     for g in a.groups.split(","):
         res = {}
         if g == "bytes":

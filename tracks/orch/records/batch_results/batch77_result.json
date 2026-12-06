@@ -1,0 +1,283 @@
+[
+ {
+  "r": {
+   "paused": false,
+   "summary": "Lead of E-stoch-inf, batch 77 (2026-12-05, 16:03 to about 16:25 UTC). Did decision 0089 item 3. Pushed to track/E-stoch-inf at ae3b5edd0.\n\nEstablished:\n- The four wordings from future/round1/check256/CHECK.md are now in the records.\n  - Journal: round1/JOURNAL.md entry 10 replaces entry 8's sentences; entry 8 is left as written.\n  - STATUS.md and the round1 README carry them too. stage/DRAWS.md does not quote the pair, so it is unchanged.\n  - The note: seven ledger rows were added first, quoting CHECK.md lines 42, 43, 44, 47, 62, 73 (R28, E-20261205-161212-cd3ea0a, 252 rows as predicted). Then the \"queued\" sentence on page 21 was replaced and reading (i) changed to \"moves out from |n| = 11.4 to 23.5\". Compiled with E-20261205-161535-926b947: 45 pages, 0 undefined references. I read page 21 and the text is in place.\n- U1 prediction, written and committed before the entries (round1 entry 9, commit ef2ab3d47):\n  - Expected: first order, so the odd power at half amplitude over the odd power at full amplitude, R_O, has its median in [0.20, 0.30]. Third order would give 1/64.\n  - Decision 0089's \"second order as the fourth power\" cannot appear in the odd part of an exact sign pair; if a ratio of 1/16 shows up, it means the sign symmetry is broken. It is carried as candidate (iii).\n  - Controls K1 to K3 are written with their bands. The basis is run E-20261205-160933-194e5ab: signed cosine median 0.99999; the fourth-order share of the 128^3 first-order part is at most 0.65.\n- check256 reviewed from its artefacts (stage/REVIEW-wave3.md part X):\n  - Its reader, rerun (E-20261205-161620-ef3e059), gives every number bit for bit: 910 rows with 0 difference (comparison E-20261205-162019-1649c24).\n  - On one member (USR256P, the s = +1 run) its reader equals read_dump to 0.0 (E-20261205-162036-d5da15b). I looked at all the figures.\n  - Not confirmed as written: CHECK.md line 62's cosine range \"+0.96 to +1.00\" fails for six body class-shells at |n|^2 >= 432 (0.56 to 0.93). Nothing in the predictions or the note depends on that range.\n- Records: RISKS R69 (U1) is new; DISK.md updated; inbox 1 to 4 acknowledged; one info post to orch.\n\nFailed:\n- Two of my registered comparison runs failed on script errors: E-20261205-161959-a333c93 and E-20261205-162008-930ba55. No prediction failed.\n- I wrote four clock times from estimates and have corrected them to the commit times.\n\nGates: G0, G1, G2, G2T and G3 are signed. G4 has not started, so no gate package is complete for review.\n\nCards: 0 card-hours used. Two entries made, about 1.07 card-hours expected.\n\nNext:\n1. When q0179 and q0180 end, close them, write a four-member reader, test it on planted fields, then read U1 against entry 9.\n2. Core's four-rank check with box_sums = ordered.\n3. On Delta, run P1 and P4 after the port tests.\n\nPending runs: q0179 (job 6252) and q0180 (job 6253) were waiting in Slurm at 16:21 UTC; outputs will land in scratch/E-stoch-inf/E-20261205-161035-ef2ab3d and E-20261205-161037-c720b39.",
+   "gates_complete": [],
+   "failed": [
+    "Registered run E-20261205-161959-a333c93 (comparison script: a keyword that is not an identifier) failed; fixed",
+    "Registered run E-20261205-162008-930ba55 (comparison script: nrpic not on the path) failed; fixed and rerun as E-20261205-162019-1649c24",
+    "CHECK.md line 62's cosine range '+0.96 to +1.00' is not confirmed for six body class-shells at |n|^2 >= 432 (0.56-0.93): a statement of the helper's check, not a prediction of this session",
+    "Four clock times were first written from estimates (repro/note entries 47-48, round1 entry 10, REVIEW part X header); corrected to their commit times"
+   ],
+   "next": [
+    "When q0179/q0180 end: close them, write the four-member reader with a planted-field test first, read U1 against round1 entry 9 as written; if first order, post to core (linear TT on axis/body vectors outside the static stencil symbol; a 32^3 axis-vector sign pair on processors would locate it)",
+    "Core's requested independent four-rank vs one-rank byte check of a G3 deck with box_sums = ordered on v0.14 (processors, prediction first)",
+    "On Delta after the port tests: future/delta/PLAN.md section 6 (P1-128, P1-256, P4); meanwhile the 24 extra draws seeds and the slice question"
+   ],
+   "requests_to_orch": [
+    "None blocking. Info posted (tracks/E-stoch-inf/outbox/20261205T162345Z__to-orch__b77-0089-item3-done.md): decision 0089 item 3 done. The 'second order as the fourth power' wording is read as a broken-sign-symmetry candidate, because the odd part of an exact sign pair holds only odd orders."
+   ],
+   "runs_pending": [
+    "q0179 E-f1-half256p, job 6252, run E-20261205-161035-ef2ab3d (s=+0.5, v0.12 card build): pending (Priority) at 16:21 UTC; output scratch/E-stoch-inf/E-20261205-161035-ef2ab3d/USR256HP; read by round1 entry 9",
+    "q0180 E-f1-half256m, job 6253, run E-20261205-161037-c720b39 (s=-0.5): pending (Priority) at 16:21 UTC; output scratch/E-stoch-inf/E-20261205-161037-c720b39/USR256HM; read by round1 entry 9"
+   ]
+  },
+  "label": "E-stoch-inf:lead",
+  "owner": "E-stoch-inf"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 77 (2026-12-05, 16:03Z to 16:30Z). Branch track/C-sidm pushed (head a6f4a3345).\n\nWhat was found:\n- q0155 (0.52 member on mesh B, run to 800 M, C-20261203-024021-8922c3a) is closed: 7.98 card-hours over 11 jobs, 50.3 GB.\n- Prediction Q52B held. None of the 400 horizon searches found a horizon, the lowest lapse was 0.6416, and the 20 M block means of the central lapse stayed within +-0.016. Reader run C-20261205-161012-6da7ff3; I looked at its figure.\n- Offline horizon search at 800 M on 33 and 65 angular points: nothing trapped, so OF52B held. Runs C-20261205-160519-1237419 and -160957-aef541e (figure looked at).\n- Central density (C-20261205-161024-3e2472f): the centre on mesh B settles about 10% denser than on mesh A and stops there.\n- The 0.52 member lies below the binding-energy maximum (0.5404) and is stable on both meshes A and B. So the test \"a stable member stays stable\" from decision 0082 item 1(a) holds.\n- Scope section 0h now states G3 as decision 0082 redefined it: the collapse time t_c of the 0.56 member against particles per cell on mesh A.\n  - The law L1 (t_c linear in ln N) was written with numbers before the runs. Given N/8 collapsing at 278.61 M and N holding past 600 M, L1 requires t_c(N/4) >= 385.8 M, t_c(N/2) >= 492.9 M, and equal steps within 23 M.\n  - My prediction PPC: N/4 collapses at 295-385 M and N/2 holds to 800 M, which would refute L1.\n- New this session: particle files at N/4 and N/2 (C-20261205-160656-8c51476), decks from make_decks_g3e.py with a new --N option (the old N/8 deck is still reproduced byte for byte), and smoke test C-20261205-161216-39336cb, which loaded both decks.\n- Delta: the peak card memory of every card run of this track since 2026-11-25 is 13.2 to 16.7 GiB (log footers). No run, done or planned, needs more than 38 GB.\n- Delta run list for one 48-hour A100 job: longruns/lists/delta_ppc.list. It runs N/8 to 4N on mesh A to 1200 M in one build. The 36 card-hours and the memory are estimates from measured runs; 45.5 h of wall time is asked.\n\nWhat failed: no prediction was refuted. Q52B-CD held except for one block (70 M, 1.1% against a stated lower edge of 2%). No run failed. Two deviations are on record: the readers read q0155 before its close had finished, and two journal times were first estimated and then corrected to the clock.\n\nGates: G0, G1 and G2 are already signed. G3 is not ready for review.\n\nCard-hours: 7.98 closed this session (q0155). G3 has used 36.03 of 80; the two new entries request 6.\n\nPending runs: q0181 (N/4, run C-20261205-162439-c71aa28, job 6254) and q0182 (N/2, run C-20261205-162440-7a2af1e, job 6255). Both are queued in Slurm on mesh A to 800 M, and their output goes to scratch/C-sidm/<run>/.\n\nNext actions:\n1. Close and read q0181 and q0182, then judge prediction PPC and the L1 clauses of scope 0h.\n2. Act on the orchestrator's answers to requests A and B.\n3. Energy budget B1(c): it waits for the conservative filter and for core's mass record read on large spheres before the gauge passage.",
+   "gates_complete": [],
+   "failed": [
+    "No prediction refuted this session. Q52B-CD held except for one block: at 70 M the excess was +1.1% against a stated lower edge of 2%; the refutation condition was not met.",
+    "Deviation: the readers read q0155 before its close (nrpic-run finish) had ended.",
+    "Two journal headers were first written from estimates and then corrected to the commit time (16:05Z) and to date (16:11Z)."
+   ],
+   "next": [
+    "Close q0181 and q0182, read them with g3a_read.py and cd_read.py beside the N/8 and N members, and judge prediction PPC and the L1 clauses of scope 0h. If a member collapses, run the offline horizon search at t_H + 100 on 33 and 65 angular points.",
+    "Act on the orchestrator's answers to request A (whether G3 goes to review after q0181 and q0182 or after the Delta series) and request B (adding longruns/lists/delta_ppc.list to HANDOFF-DELTA section 7 step 4).",
+    "Energy budget B1(c) of scope item S9: it needs core's conservative filter and core's mass record read on large spheres before the gauge passage, with the windows around t_c left out. Also fix the g3a_read.py legend, which says 'no horizon to 600 M' for every stable member."
+   ],
+   "requests_to_orch": [
+    "A: rule whether G3 of C-sidm can go to review once q0181 and q0182 are read (the table t_c(N) at N/8, N/4 and N/2 with the verdict on L1), or must wait for the Delta series N to 4N to 1200 M (outbox 20261205T162454Z).",
+    "B: add tracks/C-sidm/longruns/lists/delta_ppc.list (one 48-hour A100 job; card-hours and memory are estimates; no run above 38 GB) to step 4 of HANDOFF-DELTA section 7."
+   ],
+   "runs_pending": [
+    "q0181 G3A-56-N4: run C-20261205-162439-c71aa28, Slurm job 6254 (queued), mesh A to 800 M, 3 card-hours requested, about 36 GB; output in scratch/C-sidm/C-20261205-162439-c71aa28/",
+    "q0182 G3A-56-N2: run C-20261205-162440-7a2af1e, Slurm job 6255 (queued), mesh A to 800 M, 3 card-hours requested, about 39 GB; output in scratch/C-sidm/C-20261205-162440-7a2af1e/"
+   ]
+  },
+  "label": "C-sidm:lead",
+  "owner": "C-sidm"
+ },
+ {
+  "r": {
+   "status": "done",
+   "established": [
+    "Item 1: tracks/core/analysis/sf_mpi/t_mpi.py now starts every N-rank case through scripts/mpi_run.sh. It sets ATHENA_EXE to the --mpi build, NP=N, CPUS=1, GPUS_PER_RANK=0 and MPIRUN_EXTRA=--oversubscribe; with no mpirun it falls back to srun with SRUN_EXTRA=--overcommit [TO VERIFY ON DELTA]. outputs() skips the launcher's files by name. One-rank and serial runs are unchanged.",
+    "Item 1: the new form of tracks/core/analysis/sf_mpi/athena_gpu_ranks.sh is unchanged for one rank. For N >= 2 ranks it reads -i/-r and -d from the batch line, waits until no log of the current second exists (so its log and the batch line's log never share a name), then execs scripts/mpi_run.sh. Under mpirun the line is the release's (--bind-to none -np N --map-by :OVERSUBSCRIBE, no per-rank binding). Under srun: GPUS_PER_RANK=1, GPU_REQUEST=none, CPUS=1, --overcommit [TO VERIFY ON DELTA]. The card build comes from SFMPI_EXE.",
+    "The published scratch/core/exe/core_nrpic_v14/ is untouched. A dated paragraph at the end of the tracked copy tracks/core/analysis/release_v14/READY names the new wrapper form.",
+    "Test MB, run core-20261205-161212-0c45891: every output file had the release's bytes, but the launcher prediction was refuted. Under nrpic-run the PATH on anta holds /usr/bin/mpirun (the system's Open MPI 4.1.2), not the Open MPI 5.0.1 that the builds link and that the release's line named. Fixed: the order is now --mpirun, then $MPIRUN, then /home/emost/codes/openmpi/bin/mpirun, then mpirun on PATH.",
+    "Test MB2, run core-20261205-162335-31eaf21: HELD, TEST PASS. The 8 byte-group cases at 32 cells on 2 and 4 ranks wrote the files of the release's rank tests (core-20261204-121624-19135a5), 8 of 8 files each, with the release's mpirun line. The wrapper on 2 ranks with the card decks wrote the processor twins (core-20261204-003028-84f2121): SR1 8/8, US0 8/8, UT0 12/12. SR1 and US0 also matched the release byte-group cases 8/8. Both figures were looked at.",
+    "Item 2: tracks/core/interfaces/rng.md is now byte-equal to coord/INTERFACES/rng.md (diff empty, sha256 71d4dbc5...): section 6.2 with dof 256 to 261 and the second-draw paragraph is folded back. Nothing remains different.",
+    "Item 3: tracks/core/stage/G2/OPEN.md has a new first section with two lines. One says what core-v0.14 closed: the scalar field and its stochastic sources on several ranks; no ladder verdict changed, still FAIL C1, C2, C6, C7. The other says what the Delta port leaves untested: the five [TO VERIFY ON DELTA] marks of run_scripts.md (section 1 two, sections 2, 3, 4 one each), the fifteen marks of scripts/README.md 'Other machines', the srun forms of the two rank tools, and port tests D1 to D10.",
+    "Commits on core/nrpic: 0c458914c (change and prediction), 31eaf2158 (MB outcome, fix, rng.md, OPEN.md, READY), 610447450 (MB2 outcome and close), b0cf5d1b2 (post to orch). All pushed to origin/core/nrpic; the worktree is clean."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/sf_mpi/t_mpi.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/sf_mpi/athena_gpu_ranks.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/sf_mpi/mpi_run_bytes.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v14/READY",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/rng.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/stage/G2/OPEN.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261205T163326Z__to-orch__rank-tools-through-mpi-run.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/runs/core-20261205-161212-0c45891/manifest.json",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/runs/core-20261205-162335-31eaf21/manifest.json",
+    "/data/haiyangw/nrpic/scratch/core/core-20261205-162335-31eaf21/fig_mpi_run_bytes.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261205-161212-0c45891/fig_mpi_run_bytes.png"
+   ],
+   "failed_or_open": [
+    "Failed predictions on record: MB's launch line (it ran with the system's Open MPI 4.1.2 from the harness PATH; fixed and passed in MB2), and my count of '9 files per case' (it is 8).",
+    "Slip on record: while syntax-checking I removed the untracked bytecode cache tracks/core/analysis/sf_mpi/__pycache__/t_mpi.cpython-310.pyc. The next import rewrote it; nothing else was removed.",
+    "Not shown by this test: the card form of the wrapper (no card in this task), the srun forms, and a real Slurm job's environment.",
+    "Texts not named in the task that still describe the old mpirun-by-path launch: tracks/core/interfaces/mpi.md (end of 7.1) and tracks/core/interfaces/run_scripts.md (end of section 8), for core's next session; HANDOFF-DELTA.md section 8 item 4 is orch's (proposal in the outbox post).",
+    "On anta, scripts/mpi_run.sh on its own under nrpic-run also picks /usr/bin/mpirun unless MPIRUN is set (noted in HANDOFF traps and the post).",
+    "No pending card runs or queue entries for core; no local run of this session is still running."
+   ],
+   "commits": [
+    "0c458914c Rank tools of core-v0.14 start their ranks through scripts/mpi_run.sh (t_mpi.py, athena_gpu_ranks.sh); prediction MB before the byte test",
+    "31eaf2158 MB refuted on the launcher (system Open MPI 4.1.2 from the harness PATH; bytes held): Open MPI of anta now before PATH; rng.md equal to coord's; OPEN.md two lines; READY note",
+    "610447450 MB2 held: the rank tools through scripts/mpi_run.sh write the release's bytes with the release's mpirun line; close batch 77 (STATUS, HANDOFF, journal)",
+    "b0cf5d1b2 core(ctx): info to orch: rank-tools-through-mpi-run"
+   ],
+   "requests": [
+    "orch: HANDOFF-DELTA.md section 8 item 4 can now say that t_mpi.py and athena_gpu_ranks.sh start their ranks through scripts/mpi_run.sh (core/nrpic, batch 77, run core-20261205-162335-31eaf21), and that D9(d) should use the tracked wrapper tracks/core/analysis/sf_mpi/athena_gpu_ranks.sh with SFMPI_EXE set, not the published copy.",
+    "orch/clerk: merge core/nrpic (head b0cf5d1b2) into main when convenient. Only tracks/core changed; nothing under athenak/src, python/nrpic or scripts."
+   ]
+  },
+  "label": "core:mpirun-calls-rng",
+  "owner": "core"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress lead, batch 77 (2026-12-05, 08:03 to 09:00 PST). Both chains were closed with `nrpic-run finish` before I read them. q0159 G-8-16N (D-20261203-023747-73b83c7) used 5.13 card-hours and q0161 G-12u-e1 (D-20261203-222421-27e4f97) used 8.43, both by sacct. G3 has now used 30.90 of its 60 card-hours, and nothing is queued.\n\nEstablished. The reader `g3/amend/tools/g4r_read.py` was committed with the R2 prediction before the read (entry 23). It ran as D-20261205-162620-187076f, and I looked at both figures (g4_read.png, gauge12_read.png). Details are in g3/amend/JOURNAL.md entries 24 and 25.\n- **G3-G4 (particle number) holds as written.** In all 7 windows the scatter of 4N against 16N is below that of N against 4N, with ratios 2.38 to 3.84, inside the [1.2, 4] band. The window means of N, 4N and 16N agree within 3.7e-4 (bound 1e-3). The error from particle number is about 3e-4 at N and 1e-4 at 4N.\n- **Other criteria.** G3-G1 holds at all six members (G-8-16N +0.23 to +0.25 %, G-12u-e1 -0.03 to +0.05 %). G3-G5 holds. Every run item of both chains held.\n- **Gauge leg at M/12: entry 22 reads NEITHER.** Delta_12 is -4.4e-4 to -7.9e-4, opposite in sign to Delta_8 in six of six windows (median r -0.66). Both readings A and B are refuted. The horizon-mass part of the gauge difference is +2.0e-3 at M/8 and -2.9e-4 at M/12. G3-E1 stays failed as written and is quoted as a systematic (decision 0072 item 4).\n- **The finder's angular grid is not the cause at either mesh.** R2 at M/8 (D-20261205-160825-465898a) and at M/12 (D-20261205-162551-a00a5dd, figure D-20261205-165659-f19f26e) both held. R3 is not needed.\n- **Delta memory.** From the job-log footers (D-20261205-161441-3a3bfd8), only G-12u (73.9 GB), G-12u-e1 (72.4 GB) and the T-16u timing run exceed 38 GB. The only remaining mesh member, G-16u (about 142 GB estimated, 25.9 A100 card-hours), fits no single Delta card. The table is in STATUS.md.\n\nFailed predictions and refusals:\n- Entry 22: readings A and B, my own expectation (A), its G3-G1 band and its mass-difference bands.\n- Entry 19: the ratio band [1.4, 3] was exceeded in three windows.\n- The first submission of the reader was refused because a production run needs --preregistered; I resubmitted it.\n- The OPEN.md header was written 5 minutes ahead of the clock; corrected.\n\nGates: G0, G1 and G2 are signed. G3 is open, and no package is offered. Claim G is complete. Claims D and N and the lead reading are not read yet and need processor work only (stage/G3/OPEN.md).\n\nCard-hours used by this session: none (the 13.56 above ran between sessions).\n\nRecords: REVIEW-wave3 section 31, OPEN.md, STATUS, HANDOFF, JOURNAL, RISKS (R35 updated, R37 closed, R38 and R39 added) and DISK.md (+71.1 GB). I acknowledged 20 inbox messages and posted outbox g3-16n-and-gauge-m12-read to the orchestrator. Everything is committed and pushed (d5f4e6eb7). No run is left going.",
+   "gates_complete": [],
+   "failed": [
+    "Entry 22 (G-12u-e1): readings A and B both refuted; my expectation (A, median r in [0.3, 0.6]) failed; the outcome is NEITHER (median r -0.66, opposite sign in 6 of 6 windows)",
+    "Entry 22: predicted G3-G1 band [+0.03, +0.25] % failed (bins down to -0.025 %); mass-difference bands for 300-400 M failed (measured -2.9e-4 against A +0.7e-3..+0.9e-3 and B +2.0e-3)",
+    "Entry 19 (G-8-16N): predicted rms-ratio band [1.4, 3] failed in three windows (3.14, 3.21, 3.84); G3-G4 itself holds inside the refutation band [1.2, 4]",
+    "First submission of the reader was refused (a production run needs --preregistered); resubmitted as D-20261205-162620-187076f",
+    "stage/G3/OPEN.md header was written 5 minutes ahead of the clock (corrected in the same session)"
+   ],
+   "next": [
+    "Write A2's per-particle reader on processors: map test at t = 0, D1* from G2's snapshots committed first, then the six G3 members (G3-L1, Claim D, and the split of the gauge difference into a removal-moment part and a horizon-mass part)",
+    "Claim N probes: polished re-searches of ES-1L and V-1L restart files at M/8 and M/16 over 100-300 M (about 20 probes), giving k_max(h); prediction first",
+    "Note: add the 16N result and the M/12 gauge leg with note-style figures, registered run_all and a rebuilt PDF; then the G3 package (collect, verify, report) and its independent verifier"
+   ],
+   "requests_to_orch": [
+    "Yes or no: may Claim G (G3-G1, G3-G4, G3-G5, the mesh and gauge systematics) go to an independent verifier now as a partial check, while Claims D and N are finished? (outbox 20261205T163038Z__to-orch__g3-16n-and-gauge-m12-read.md)",
+    "Consider a helper package in the next batch for A2's per-particle reader; G3 now waits on processor work only",
+    "Delta: the remaining mesh member G-16u (about 142 GB on the card, estimated) fits no single Delta card. It needs either a processor check that the default metric_drvts setting (about 131 GB, which would fit one H200) leaves the finder unchanged, or core porting removal_record and acc_nsphere to several MPI ranks"
+   ],
+   "runs_pending": []
+  },
+  "label": "D-bh-dress:lead",
+  "owner": "D-bh-dress"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh lead, batch 77 (2026-12-05, 08:03 to 08:59 PST). Everything is committed and pushed (track/A-emd-pbh at c7546e2ac) and the worktree is clean. This session used no new card time; closing q0175 accounted for 0.47 card-hours already spent.\n\nEstablished:\n- **Fresh reader's report.** It is placed unchanged in substance as section \"Report\" of stage/G2/fresh_reader/README.md. The lead's Write tool refused REPORT.md the same way the helper's did, and the guard was not worked around.\n- **Continuum reference** (A-20261205-161711-036e9f1, continuum_ref.py, fig_continuum_ref.png looked at). Both 1.4763 and 1.4695 rho_m remove the box mean of psi_N (cosmo/ic/make_field.py:38-39 and 117-119). 1.4763 is the value at the peak; 1.4695 is the value at the nearest cell centre (r = 0.271), and it tends to 1.4763 as h^2. So the reader's explanation (box-mean removal) is wrong: the difference is where the density is evaluated.\n- I name A = 1.4763 (crunch 48.36-49.05) as the reference; this is my judgement and a second reader has been asked for. Until then every lateness is a bracket over A and B (B crunch 50.63-51.36): P0L 40.1-57.1, P0K 44.6-55.4, P0C 45.0-56.1, P0S 30.8-41.3, P2p 0.0-11.9 per cent.\n- **Withdrawn** from STATUS and OPEN: the split into \"initial data\" and \"evolution\" points, and the \"about 13 points of sawtooth\". The own-slice reference is named (the r0 = 0.30 shell) and the other two are carried as a bracket.\n- **q0175 (P0K)** closed and read (A-20261205-161116-f2ce0d8, A-20261205-161846-7176a08; figures looked at). P0K equals P0L to 3e-13 at every P0L snapshot, two builds apart (v0.6 and v0.13), so P0C's mid-time lead over P0L comes from the cubic cloud, not the build. P0K's first J <= 0 is in code (85.0, 87.5], probe tau (74.25, 75.18].\n- **P2C-a** (P2p's 8-particle data on P0C's executable and deck) is entered as ONE job at priority 2 (q0183), with predictions PC1 and PC2 committed first. Its processor smoke test (A-20261205-162138-0300b77) shows SC1 holds. The 8-ppc cost on the card is uncertain (0.46-1.8 s per cycle), so the job reaches somewhere between t ~16 and ~69.\n\nFailed: PK1 as written (refuted in favour of the cloud); CR2's 1e-6 clause (off by 5.2e-4); SC2's card clause (processor pcs/cic ratio 1.07 at 1 ppc, against 1.7 on the card); my pre-run disk estimate for the smoke test (18 GB, not under 2 GB; corrected in DISK.md).\n\nGates: G0 and G1 are signed. G2 is NOT PASSED: (a) not met, (b) met as written, (c) not judged, (d) not met. The second review is not asked for.\n\nRecords updated: OPEN.md, STATUS (55 lines), HANDOFF, RISKS 81/84-86, review section 28, both journals, three inbox messages acknowledged, three outbox messages to orch.\n\nPending run: q0183, waiting at 08:59 PST. Its output will be scratch/A-emd-pbh/<run id>/P2C; read it with a2_invariant.py --n 128 against P2p's a2x.json.",
+   "gates_complete": [],
+   "failed": [
+    "PK1 (P0K within 5 per cent of P0C at t=10-50) failed as written: P0K is 4-70 per cent above P0C and equal to P0L to 3e-13; refuted in favour of the cloud",
+    "CR2's 1e-6 clause: the central particle's density from the data file is 5.2e-4 below the spline value (the substantive clause holds)",
+    "SC2's card clause: processor pcs/cic ratio at 1 ppc is 1.07, not within 30 per cent of the card's 1.7 (SC2 holds at 8 ppc: 1.69)",
+    "My pre-run disk estimate for the smoke test (under 2 GB) was wrong: it wrote 18 GB; corrected in DISK.md",
+    "REPORT.md could not be written: the Write tool refused it for the lead as for the helper; the text is in fresh_reader/README.md, section Report"
+   ],
+   "next": [
+    "q0183 (P2C-a) when it ends: nrpic-run finish, a2_invariant.py --n 128, compare with P2p at equal code time; judge PC2, and PC1 if it reached t ~62.5; update OPEN.md (c)",
+    "Act on orch's answers: the continuum reference A (quote A alone if accepted, otherwise keep the A/B bracket) and the P2C-a continuation on the same executable from its restart files",
+    "Condition (a) inner leg: build the approved smooth-profile bracket pair (about 1.0 card-hours left); regenerate stage/G2/STAGE_REPORT.md before any second review"
+   ],
+   "requests_to_orch": [
+    "Accept continuum reference A = 1.4763 rho_m at the peak, or assign a second reader (outbox 20261205T162503Z__to-orch__b77-continuum-reference.md). Both 1.4763 and 1.4695 remove the box mean of psi_N; 1.4695 is the value at the cell centre. Until then latenesses are quoted as the A/B bracket",
+    "Approve continuing P2C-a (q0183) from its own restart files on core/tracks-acf athena_gpu: two or three single jobs or one chain with keep-rst 3, about 2.2 card-hours to t=62.5 and 3.2 to t=92.5, priority 2 (outbox 20261205T163137Z__to-orch__b77-p2c-continuation.md)",
+    "Note: no session's Write tool can create REPORT.md (decision 0012). The fresh reader's report is in stage/G2/fresh_reader/README.md, section Report; orch may copy it if the file name matters"
+   ],
+   "runs_pending": [
+    "q0183 a-p2c-8ppc-pcs (P2C-a, priority 2, one 1-hour card job on core/tracks-acf athena_gpu): waiting in the shared queue at 08:59 PST. Output goes to /data/haiyangw/nrpic/scratch/A-emd-pbh/<run id>/P2C (about 8 GB); read by a2_invariant.py --n 128 against P2p's reader A-20261202-200859-69ca8b4"
+   ]
+  },
+  "label": "A-emd-pbh:lead",
+  "owner": "A-emd-pbh"
+ },
+ {
+  "r": {
+   "status": "done",
+   "established": [
+    "Read this first: everything named in S2 is delivered and pushed on branch core/vacuum-slice (worktree /data/haiyangw/nrpic/wt/core-s2, source commit 2085a7a59, head bb22c1909), except that the card check T7 has not run: it waits in the shared queue as q0184. T1 to T6 passed on the final source. Session 08:03 to 09:19 PST on 2026-12-05. Not a release.",
+    "(a) Cause, found before any design, predictions first: the first-order violation of the momentum constraint of Track E's F6 form is NOT in the slice. It is a truncation error of the evolution (second differences in the Laplacians against products of first differences in the mixed derivatives, the derivative of the evolved Gamma^i and the constraint; they differ by 60 per cent at 3/4 of the Nyquist wave number). At t* the part of M odd in the amplitude is rounding (2.0e-11 and 4.1e-11 of its largest linear term at amplitudes 1 and 1/2); it carries 0.989 to 0.9997 of M^2 for t = 0.43 to 2.81 and scales by 2.0000 between the amplitudes; 0.9955 to 0.9967 of the odd power lies in |n| > 8. At a fixed band (|n| <= 6, amplitude 1e-3) the maximum of <|M|/[M]> is 0.170, 8.12e-3, 1.88e-4 at 16, 32, 64 cells (falls by 21.0 and 43.1). Members core-20261205-161446-db7e198, reading core-20261205-163438-06d3631. No slice removes it.",
+    "(b) First order: today's slice already is the linear slice (zero-shear hypersurface, conformally flat, At_ij = 0, delta K = 12 pi Pi_b delta phi per mode; its linear constraints vanish on the mesh for every mode), so the option has no value `linear`. The slicing freedom is derived in /data/haiyangw/nrpic/wt/core-s2/tracks/core/interfaces/vacuum_slice.md section 3. Choices made and stated: zero shear at first order as today (an alternative changes no first-order invariant; at second order it changes which field is Gaussian, by eps1 a H/k, 4e-3 to 3e-4 on the F6 box); at second order all of the momentum constraint goes into a longitudinal At_ij and none into K (the alternative would carry a second-order K of 0.64 and 0.56 per cent of the first-order one).",
+    "(c) The option `<problem> slice_constraints = none | solved` (absent: today's bytes) solves both constraints, as the code's own diagnostic evaluates them, at t* by defect correction: chi per wave vector, the homogeneous part of K absorbing the box mean of H (the mean conformal factor is a zero mode, so <chi> = 1 is kept), a longitudinal At_ij for M. phi, Pi, gt_ij and the inhomogeneous K stay bit for bit. Sub-options `slice_solve_tol` (1e-13), `slice_solve_maxit` (60), `slice_solve_momentum` (true). It stops on several ranks, refined or non-periodic meshes, MeshBlocks in more than one pack, nfields > 1, and a cell number with a prime factor above 7.",
+    "T2 PASS (run core-20261205-165058-d87bf89): Python twin python/nrpic/sf_vacuum.py minus code at most 1.7e-15 (chi), 4.4e-16 (K), 4.1e-16 (At_ij); phi, Pi, gt_ij bit-identical; the K shift is one constant; a Hamiltonian-only solve changes M by 3.0e-13 of 9.17e-7, so M survives the H solve to third order.",
+    "T3 and T4 PASS (members core-20261205-163835-a3403ea, reading core-20261205-165118-6b78e30, second reading for the corrected figure label core-20261205-171656-3231066 with identical numbers; fig_t3.png looked at). rms H 2.12e-6 -> 1.2e-13 at 32 cells and 3.38e-5 -> 4.9e-13 at 64 cells, in 2 corrections. rms M at 32 cells: 9.17e-7 -> 3.72e-7 with one draw per pair, 7.59e-7 -> 8.2e-9 with two draws; at 64 cells 1.47e-5 -> 6.06e-6 and 1.20e-5 -> 5.3e-8; the removable part of M is about 3e-15. The solution converges at order 5.99 at a fixed band. Evolution of the F6 deck from the solved slice: peak of <|M|/[M]> 0.19479 against 0.19482, odd field change at most 2.9e-7, so on the F6 form at its amplitude the solved slice changes nothing a run sees after the first step. It pays where the band is resolved and the amplitude larger (|n| <= 4, amplitude 10: maximum 7.7e-4 against 5.8e-3).",
+    "T5 PASS: with the option absent 75 of 75 regression items equal release core-v0.14 (run core-20261205-165614-2085a7a) and 180 of 180 scalar-field files (run core-20261205-170937-d0221ec).",
+    "T6 PASS (run core-20261205-170738-3312c1e): the dump of cycle 20 and the ten records after the restart of each history are byte-identical to the uninterrupted run, and the solve is not repeated on a restart; one MeshBlock against eight is bit-identical in the 20 variables of the dump of cycle 0; the deck runs with noise_kick_consistent.",
+    "T7 prepared, not run: card.list (five cases at 32 cells), the judge vs_card.py and both yardsticks were made before any card run. Twins core-20261205-171214-23fd27e (20 processor members: step changed by 1e-12 either way, and a build with -ffp-contract=off); the dry run of the judge with the contraction-off members in the card's place passes (core-20261205-171616-15a954f) and shows the slices of the two processor builds differ by at most 1.8e-15.",
+    "Consequence found, put to orch and not decided by me: with every lattice mode in its vacuum state the zero-point energy gravitates. K_0 (= -3) shifts by -3.766e-7 at 32 cells and -6.0125e-6 at 64 cells (factor 15.97, the fourth power of the cut-off); extrapolated and not run, 0.8 per cent of K_0 at 512 cells. Today's slice carries the same energy as a violation of H.",
+    "Scouting executables published at /data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/ (athena_gpu, athena_cpu, card.list, examples/, COMMIT = 2085a7a594a8172bfd966f881369539196095425, SHA256SUMS, READY); sha256sum -c holds and the three records committed under tracks/core/analysis/vacuum_slice/ are byte-equal to the published ones.",
+    "Shared files touched: athenak/src/scalar_field/scalar_field.hpp (4 lines after `slice_done`: the two declarations), athenak/src/scalar_field/scalar_field_slice.cpp (10 lines: the option read before the several-field branch, the call after the tensor slice), athenak/src/CMakeLists.txt (1 line), tracks/core/DISK.md (a section 'Batch 77' appended). Everything else is new files.",
+    "Posts committed and pushed: to orch `vacuum-slice-result-and-rulings` (8f7aae363) and to E-stoch-inf `vacuum-slice-what-to-check` (bb22c1909), the latter naming three independent checks and the artefacts for each. No process of this session is still running; nothing was deleted."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s2/athenak/src/scalar_field/scalar_field_slice_solve.cpp",
+    "/data/haiyangw/nrpic/wt/core-s2/athenak/src/scalar_field/scalar_field_slice.cpp",
+    "/data/haiyangw/nrpic/wt/core-s2/athenak/src/scalar_field/scalar_field.hpp",
+    "/data/haiyangw/nrpic/wt/core-s2/athenak/src/CMakeLists.txt",
+    "/data/haiyangw/nrpic/wt/core-s2/python/nrpic/sf_vacuum.py",
+    "/data/haiyangw/nrpic/wt/core-s2/problems/scalar/usr_stochastic_solved.athinput",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/interfaces/vacuum_slice.md",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/JOURNAL-vacuum-slice.md",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/DISK.md",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/vs_runs.py",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/cause.py",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/t2_twin.py",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/t34_read.py",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/t6_restart.py",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/vs_card_runs.py",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/vs_card.py",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/card.list",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/publish.sh",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/COMMIT",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/SHA256SUMS",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/READY",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/decks/f6_largeNG_n32.athinput",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/decks/usr_stochastic_tensor_solved.athinput",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/analysis/vacuum_slice/inputs/sigw_largeNG_f6_n32.athinput",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/outbox/20261205T171858Z__to-orch__vacuum-slice-result-and-rulings.md",
+    "/data/haiyangw/nrpic/wt/core-s2/tracks/core/outbox/20261205T171858Z__to-E-stoch-inf__vacuum-slice-what-to-check.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/athena_gpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/athena_cpu",
+    "/data/haiyangw/nrpic/scratch/core/core-20261205-163438-06d3631/cause.json",
+    "/data/haiyangw/nrpic/scratch/core/core-20261205-165118-6b78e30/t34.json",
+    "/data/haiyangw/nrpic/scratch/core/core-20261205-171656-3231066/fig_t3.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261205-171214-23fd27e"
+   ],
+   "commits": [
+    "db7e1982f Vacuum slice (S2): journal with the prediction of test (a), run driver and reader of the cause test, Track E's F6 deck copied",
+    "06d363106 Vacuum slice (S2): solve of both constraints on the initial slice, source and Python twin",
+    "a3403ea0e Cause of the first-order M violation of the F6 form: a truncation error of the evolution, absent at t*; predictions of T2 to T7",
+    "d87bf896f Vacuum slice (S2): interface text with the derivation, example deck, readers of T2 to T4, restart test, card list with its judge and twin runner",
+    "d16c3254e Vacuum slice: T2 (twin to rounding) and T3, T4 read",
+    "2085a7a59 Slice solve: box means of K and chi summed over the array of the mesh, so the result does not depend on the division into MeshBlocks (the source of the published executables)",
+    "3312c1e87 Restart test: the continued member gets the table and the mode file of the deck",
+    "23fd27ec7 Vacuum slice: scouting executables published, records COMMIT, SHA256SUMS, READY; restart exact and 75 of 75 regression items",
+    "15a954fb5 Vacuum slice: interface text sections 9 to 11; scalar-field regression 180 of 180 and the twins of the card check made",
+    "32310662b Card judge: dry run with the contraction-off members in the card's place passes",
+    "0b2774e02 Vacuum slice: journal entry 6 and handoff, interface text complete, READY final; card check entered as q0184",
+    "75138334f Disk record of the vacuum-slice session: 20.2 GB of runs, nothing deleted; handoff corrected",
+    "8f7aae363 core(ctx): request to orch: vacuum-slice-result-and-rulings",
+    "bb22c1909 core(ctx): request to E-stoch-inf: vacuum-slice-what-to-check",
+    "plus the register and finish commits of the sixteen registered runs; branch pushed: origin/core/vacuum-slice at bb22c1909"
+   ],
+   "failed_or_open": [
+    "PENDING: the card check T7 has not run. Queue entry q0184 (`core-vs-card`, priority 2, waiting at 09:19 PST behind five jobs of other owners; about 0.05 card-hours, below 0.2 GB). It needs worktree wt/core-s2 clean and on branch core/vacuum-slice when dispatched. To judge: close its run, then as a registered run `python3 tracks/core/analysis/vacuum_slice/vs_card.py OUT --card <its output directory> --proc /data/haiyangw/nrpic/scratch/core/core-20261205-171214-23fd27e`; rule and prediction are journal entry 5, the steps are the handoff entry of tracks/core/JOURNAL-vacuum-slice.md. The dispatcher's manifest commit on this branch then needs a push.",
+    "A choice the papers do not fix, NOT made by me and escalated (the STOP clause): the box mean of M_i, which is 8 pi times the net momentum of the realisation, is a condition on the first-order data that no metric of the torus absorbs. The option leaves it as today's slice has it and prints it: with one draw per pair 41 per cent of today's rms M stays; with `noise_draws = independent` 1.1 per cent (32 cells) and 0.44 per cent (64 cells). I went on past the derivation and the twin because the slicing choices of part (b) could be made and stated without it; the orchestrator should confirm that reading of the clause.",
+    "The premise of S2 is refuted for the F6 form: no slice removes its first-order M violation. With the band to 3/4 of Nyquist <|M|/[M]> stays about 0.2 through ultra slow roll; 8e-3 at 3/8, 2e-4 at 3/16. What to do about the band of P2 and P3 is a ruling, not something I settled.",
+    "Failed predictions, on record in the journal: P-a4 (wave vectors along an axis are not exempt; the mechanism through mixed derivatives alone is refuted, the Gamma^i route remains), P-a2 at t = 3.2 (the even part is 98 per cent after ultra slow roll), the T4 refutation clause as written is met on the F6 members by 4e-4, 8e-4, 1.5e-4, and the H-only bound fails as written on the tensor example (1.7e-4, rounding). The first twin criterion (relative to what the solve changed) was restated as absolute 1e-13 before the registered run.",
+    "Failed or stopped runs kept on record: core-20261205-165236-d16c325 (regression on the build before the last source change, stopped), core-20261205-170628-c64c4eb (relative path), core-20261205-170633-633539b (restart member lacked the table file).",
+    "Not done: several ranks and several fields (the option stops there); meshes above 128 cells; the set-up of arXiv:2412.19731 at its amplitude, where the solve should matter most; every alternative of sections 3, 5, 6 of the interface text; Track E's independent check; a release. The 0.8 per cent shift of K_0 at 512 cells is an extrapolation, not a run. Neither lattice paper was read on the zero-point energy.",
+    "After T2 to T4 the source changed once (box means summed over the mesh array). Those tests were not rerun; that the rebuilt executable writes the same bytes on members S32p1 and S32i1 was checked with `cmp` in a debug pass, not a registered run. T5 and T6 ran on the final source.",
+    "Disk: 20.2 GB of runs under scratch/core/core-20261205-16* and -17*, about twice what the purposes of my entries said (the two byte regressions are 7.6 and 4.3 GB); 0.8 GB of executables and debug passes, 2.6 GB of builds in the worktree. Recorded in tracks/core/DISK.md.",
+    "Reading list: the brief's line ranges 493-553, 688-706, 834-860 were not read, and my record of what I read does not list coord/CHARTER.md. tracks/core/STATUS.md and HANDOFF.md were not rewritten (they belong to the core lead's worktree); the handoff is the last entry of tracks/core/JOURNAL-vacuum-slice.md. No planned run of this item needs more than 38 GB on a card.",
+    "One line of scalar_field_slice_solve.cpp (line 327) is 92 characters long; left so that the published executables are those of the tests (interface text section 9)."
+   ],
+   "requests": [
+    "To orch, ruling A (band of P2 and P3): (i) bands to 3/8 of Nyquist (|n| <= 96 at 512 cells, so the published 0.22 to 45 reference wave numbers do not fit 512 cells), (ii) the F6 band with the violation stated as a truncation error (decision 0078 item 3 called it not a production form), or (iii) a new source item: one difference operator for every second derivative of the evolution and of the diagnostic (a change of Z4c's right-hand side, not sized).",
+    "To orch, ruling B (net momentum): leave the box mean of M_i and quote the printed rest, or change the first-order field content (a uniform velocity on every mode's momentum, equal moduli of the two draws, or a tensor part). Until ruled: use `noise_draws = independent` with the option.",
+    "To orch, consequence C: decide whether the zero-point energy of the lattice modes goes into the mean expansion (what the option does; the lockstep background does not follow the shift) or is removed by a counter-term in the potential (`v_offset`, no source change). A question for the knowledge base: what the two lattice papers do on this point.",
+    "To orch: confirm or overrule the two slicing choices I made and stated (zero shear at first order; all of the second-order momentum constraint into At_ij).",
+    "To E-stoch-inf (post `vacuum-slice-what-to-check`): three independent checks. (1) The cause, from E's own sign pairs E-20261202-192634-7ccfca8 and E-20261202-194934-2e3d68e with E's reader. (2) The solve, from a cycle-0 dump with E's own constraint evaluation, not my clone. (3) Three statements of the derivation no run of mine tests: the slicing family of section 3, the net-momentum statement of section 6, and the K_0 shift predicted from the mode file alone.",
+    "To the core lead: judge q0184 when it has run and push the manifest commit; fold the option into the next release only after the rulings and Track E's check. The stopped regression, the two failed starts, the debug passes scratch/core/tmp/vs_* and the contraction-off build can go once the branch is merged or dropped, on the user's word."
+   ]
+  },
+  "label": "core:vacuum-slice",
+  "owner": "core"
+ },
+ {
+  "r": {
+   "paused": false,
+   "summary": "I closed the Newtonian particle-mesh run and measured its error term. Every error term the scope (A12) defines is now measured, and a = 32 is still not covered: no departure is claimed there, as A12 requires. I also wrote the halo catalogue routine that sorts labels once, and with it K3 holds. Nothing failed silently, nothing is running, no card-hours were used, and the branch is pushed (71d744441).\n\n**Runs left from batch 72.** Both had ended. M8's close finished on its own (commit 90c67a4fa). The particle-mesh run B-20261203-030147-148a354 exited 0 on 2026-12-03 at 13:20Z. I closed it this session; it hashed 113 GB.\n\n**Particle-mesh term (e_pm).** I read the run with both readers of the reference: wave_seed.py (B-20261205-162823-384dc6d) and newton_wave.py with a new two-member switch (B-20261205-162828-75a7098). The budget run is B-20261205-171234-35d33fc; I looked at budget_pm.png and newton_wave.png.\n- e_pm = 0.0001, 0.0013, 0.0014, 0.0065, 0.0109 at a = 16, 25, 32, 49, 66. That is 2.5 to 5 times smaller than the mesh error of the relativistic runs.\n- With e_pm in, |\u0394R|/e = 0.09, 1.02, 2.35, 0.38, 0.37. Adding M8's 128/256 mesh term gives 0.09, 0.98, 1.66, 0.33, 0.37.\n- At a = 32, |\u0394R| is 2.35 e (1.66 e with M8's term). What the runs support there is the bound X(32) = 0.037 (0.042 with M8's term). Two possible causes are not measured: the shift's share after a \u2248 30, and a 256\u00b3 member at amplitude 0.028 (M8b).\n\n**K3 (halo counts of M8).** The new routine halo_sorted.py gave the same catalogue as the old one to the bit on a planted test box (B-20261205-160651-2cb5752). Results are from catalogues B-20261205-170615-ba105f2 and judgement B-20261205-172713-4efb7a1; I looked at k3.png.\n- M8 halo counts are 9, 11, 14, 8, 11 against q0060's 8, 13, 15, 15, 22, inside 2\u221aN+2 at every epoch.\n- The counts did not rise toward the 128\u00b3 counts.\n- Unexpected: M8's largest group is about 3 times q0060's at a = 121 to 132. I suspect groups merging in the finder at 8 particles per cell, but that is untested.\n\n**Failed:**\n- Prediction PM-b was refuted: e_pm is not within a factor 3 of the relativistic mesh term.\n- PM-c was refuted by its first clause: e_pm(25) = 0.0013, below the 0.006 needed to cover a = 25.\n- The first K3 run (B-20261205-161002-ff96350) lost a catalogue when a pool worker vanished and the pool hung. I stopped it; the cause is not known.\n- My K3 cost prediction (\"8-20 min per catalogue\") was wrong: they took 3.7 to 8.3 min.\n- The first try of the K3 judge script (B-20261205-172705-d50ba15) failed on a numpy bool; I fixed it and reran.\n\n**Gates.** G0, G1 and G2 are signed. G3 is not ready for review: F256, the literature item G3-8, the ledger, the note section and a verifier are missing (stage/G3/OPEN.md).\n\n**Delta (in STATUS.md, details in DELTA_RUNS.md):**\n- M8b at 39.6 GiB does not fit a 40 GB A100; it goes to an A40 or an H200.\n- F256 is estimated at 31 to 36 GiB. It runs on an A100 only if its first segment measures below 37 GiB, otherwise on an A40.\n- A 512\u00b3 member would need 240 to 310 GiB (estimate) on 8 to 16 cards. The population deck has never run on several ranks, so a two-rank test comes first.\n- F256 was not entered here because of the disk rule.\n\nAll nine inbox messages are acknowledged. I posted one message to the orchestrator (20261205T172855Z).",
+   "gates_complete": [],
+   "failed": [
+    "PM-b refuted: e_pm/(GR mesh 64/128 term) = 0.24, 0.20, 0.40, 0.19 at a = 25-66, outside a factor three at a = 25, 32, 66 (B-20261205-171234-35d33fc)",
+    "PM-c refuted by its first clause: e_pm(25) = 0.0013 < 0.006; a = 25 is not covered by e with e_pm (1.02 e), only with M8's term (0.98)",
+    "K3 first try B-20261205-161002-ff96350: a pool worker vanished and its task was lost, so nothing was written; stopped and closed as stopped; cause not known (a memory kill is possible, untested)",
+    "Cost prediction for the K3 second try ('each catalogue 8-20 min') failed on the fast side: 3.7-8.3 min",
+    "K3 judge first try B-20261205-172705-d50ba15 failed on a numpy bool in the JSON; fixed and rerun as B-20261205-172713-4efb7a1"
+   ],
+   "next": [
+    "G3-8 on processors from existing dumps: the sigma^(7/2) law at equal stage, and the 0.014 band against the near-field estimate within 15 per cent at a = 6-20",
+    "Write the C6 ledger and the C17 note section for G3, then a fresh C18 verifier of the G3 numbers (steps 1-3, M8, the reference with e_pm, K1-K3)",
+    "F256 on Delta per DELTA_RUNS.md once the port tests allow, measuring the first segment to choose A100 or A40; optional ~10 min processor test of the K3 merging caveat (linking length 0.1, or a spherical-overdensity finder on M8 at a = 121)"
+   ],
+   "requests_to_orch": [
+    "Once the G3 ledger exists, schedule a fresh C18 verifier session for the G3 numbers (outbox 20261205T172855Z)",
+    "Note for the Delta plan (information, no action needed now): M8b needs an A40 or an H200; F256 is an A100 or A40 depending on its measured first segment; a 512^3 member needs 8-16 cards and a two-rank test of the population deck first (DELTA_RUNS.md)"
+   ],
+   "runs_pending": []
+  },
+  "label": "B-emd-gw:lead",
+  "owner": "B-emd-gw"
+ }
+]

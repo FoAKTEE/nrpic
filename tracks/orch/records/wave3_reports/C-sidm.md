@@ -1124,3 +1124,56 @@
   "q0155 G3M16-52 (0.52 on mesh B, 800 M, priority 5, keep-rst 3 plus list): waiting in the shared queue; output will appear under scratch/C-sidm/<run_id>/ once dispatched; prediction Q52B in JOURNAL 2026-12-02T09:22Z"
  ]
 }
+
+## Batch 77 (2026-12-05), C-sidm:lead
+
+**paused**: False
+
+**summary**: C-sidm lead, batch 77 (2026-12-05, 16:03Z to 16:30Z). Branch track/C-sidm pushed (head a6f4a3345).
+
+What was found:
+- q0155 (0.52 member on mesh B, run to 800 M, C-20261203-024021-8922c3a) is closed: 7.98 card-hours over 11 jobs, 50.3 GB.
+- Prediction Q52B held. None of the 400 horizon searches found a horizon, the lowest lapse was 0.6416, and the 20 M block means of the central lapse stayed within +-0.016. Reader run C-20261205-161012-6da7ff3; I looked at its figure.
+- Offline horizon search at 800 M on 33 and 65 angular points: nothing trapped, so OF52B held. Runs C-20261205-160519-1237419 and -160957-aef541e (figure looked at).
+- Central density (C-20261205-161024-3e2472f): the centre on mesh B settles about 10% denser than on mesh A and stops there.
+- The 0.52 member lies below the binding-energy maximum (0.5404) and is stable on both meshes A and B. So the test "a stable member stays stable" from decision 0082 item 1(a) holds.
+- Scope section 0h now states G3 as decision 0082 redefined it: the collapse time t_c of the 0.56 member against particles per cell on mesh A.
+  - The law L1 (t_c linear in ln N) was written with numbers before the runs. Given N/8 collapsing at 278.61 M and N holding past 600 M, L1 requires t_c(N/4) >= 385.8 M, t_c(N/2) >= 492.9 M, and equal steps within 23 M.
+  - My prediction PPC: N/4 collapses at 295-385 M and N/2 holds to 800 M, which would refute L1.
+- New this session: particle files at N/4 and N/2 (C-20261205-160656-8c51476), decks from make_decks_g3e.py with a new --N option (the old N/8 deck is still reproduced byte for byte), and smoke test C-20261205-161216-39336cb, which loaded both decks.
+- Delta: the peak card memory of every card run of this track since 2026-11-25 is 13.2 to 16.7 GiB (log footers). No run, done or planned, needs more than 38 GB.
+- Delta run list for one 48-hour A100 job: longruns/lists/delta_ppc.list. It runs N/8 to 4N on mesh A to 1200 M in one build. The 36 card-hours and the memory are estimates from measured runs; 45.5 h of wall time is asked.
+
+What failed: no prediction was refuted. Q52B-CD held except for one block (70 M, 1.1% against a stated lower edge of 2%). No run failed. Two deviations are on record: the readers read q0155 before its close had finished, and two journal times were first estimated and then corrected to the clock.
+
+Gates: G0, G1 and G2 are already signed. G3 is not ready for review.
+
+Card-hours: 7.98 closed this session (q0155). G3 has used 36.03 of 80; the two new entries request 6.
+
+Pending runs: q0181 (N/4, run C-20261205-162439-c71aa28, job 6254) and q0182 (N/2, run C-20261205-162440-7a2af1e, job 6255). Both are queued in Slurm on mesh A to 800 M, and their output goes to scratch/C-sidm/<run>/.
+
+Next actions:
+1. Close and read q0181 and q0182, then judge prediction PPC and the L1 clauses of scope 0h.
+2. Act on the orchestrator's answers to requests A and B.
+3. Energy budget B1(c): it waits for the conservative filter and for core's mass record read on large spheres before the gauge passage.
+
+**gates_complete**
+
+**failed**
+- No prediction refuted this session. Q52B-CD held except for one block: at 70 M the excess was +1.1% against a stated lower edge of 2%; the refutation condition was not met.
+- Deviation: the readers read q0155 before its close (nrpic-run finish) had ended.
+- Two journal headers were first written from estimates and then corrected to the commit time (16:05Z) and to date (16:11Z).
+
+**next**
+- Close q0181 and q0182, read them with g3a_read.py and cd_read.py beside the N/8 and N members, and judge prediction PPC and the L1 clauses of scope 0h. If a member collapses, run the offline horizon search at t_H + 100 on 33 and 65 angular points.
+- Act on the orchestrator's answers to request A (whether G3 goes to review after q0181 and q0182 or after the Delta series) and request B (adding longruns/lists/delta_ppc.list to HANDOFF-DELTA section 7 step 4).
+- Energy budget B1(c) of scope item S9: it needs core's conservative filter and core's mass record read on large spheres before the gauge passage, with the windows around t_c left out. Also fix the g3a_read.py legend, which says 'no horizon to 600 M' for every stable member.
+
+**requests_to_orch**
+- A: rule whether G3 of C-sidm can go to review once q0181 and q0182 are read (the table t_c(N) at N/8, N/4 and N/2 with the verdict on L1), or must wait for the Delta series N to 4N to 1200 M (outbox 20261205T162454Z).
+- B: add tracks/C-sidm/longruns/lists/delta_ppc.list (one 48-hour A100 job; card-hours and memory are estimates; no run above 38 GB) to step 4 of HANDOFF-DELTA section 7.
+
+**runs_pending**
+- q0181 G3A-56-N4: run C-20261205-162439-c71aa28, Slurm job 6254 (queued), mesh A to 800 M, 3 card-hours requested, about 36 GB; output in scratch/C-sidm/C-20261205-162439-c71aa28/
+- q0182 G3A-56-N2: run C-20261205-162440-7a2af1e, Slurm job 6255 (queued), mesh A to 800 M, 3 card-hours requested, about 39 GB; output in scratch/C-sidm/C-20261205-162440-7a2af1e/
+
