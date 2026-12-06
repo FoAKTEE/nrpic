@@ -924,3 +924,23 @@ evolution" split and the "13 points of sawtooth" (0089 item 4).
 open: q0183 (P2C-a, waiting in the queue at 08:59; reaches t ~ 16-69 [ESTIMATE from the smoke test], so it may be
 cut before its crossing; the outbox request's "t ~ 20-30" was the middle of that band); its continuation and the
 continuum reference wait for orch; (a) inner leg; (d); the Delta run list after the port tests; STAGE_REPORT of G2.
+
+## 2026-12-06 05:53-06:15 PST (date printed at start 05:53:43) - lead of batch 78 (decision 0090 item 8)
+did: merged main (rulings 0090); closed q0183 (P2C-a, A-20261205-171255-c7546e2: job 6258, 56:03, cut by its wall at
+t = 46.99, 16.08 GB); wrote what the reading judges before the reader (periodic_threshold JOURNAL 2026-12-06 06:00);
+read it with a2_invariant.py --n 128 (A-20261206-140044-af63d85) and a new p2c_compare.py (A-20261206-140412-4eab712:
+P2C-a against P2p at equal code time, P0C against P0K for the 1-ppc sign; figures looked at); wrote the prediction of
+the continuation (06:06) and entered it: q0186, one job from q0183's own restart file at t = 46.99 on the same
+executable, priority 2, restart every 9 code units (~10 GB), submitted 06:07 as A-20261206-140611-8a7d4a7, job 6308;
+STATUS and stage/G2/OPEN.md rewritten with the single continuum reference (1.4763 at the peak; the cell-centre value
+1.4695 named once as such) and item (c)'s shown/not shown; RISKS 85 resolved, 86 realized, 87 new; DISK.md; inbox
+acknowledged (orch rulings after batch 77).
+established: at 8 particles per root cell the cubic cloud LAGS the linear one (P2C-a behind P2p by 2.0, 4.3, 6.2, 7.7,
+8.5 code units at equal min J at t = 10-45; min J 20-252 per cent above), while at 1 ppc it LEADS (P0C ahead of P0K by
+0.8-5.1) [VERIFIED, one member each]: the cloud's effect on the timing changes sign with the particle count. No J <= 0
+in P2C-a to t = 45. Latenesses against 1.4763: P0L 46.7-57.1, P0K 51.4-55.4, P0C 51.9-56.1, P0S 37.0-41.3, P2p
+4.8-11.9 per cent (A-20261205-161711-036e9f1).
+failed: PC2 (predicted 0-35 per cent BELOW P2p; measured 20-252 per cent ABOVE: refuted at t = 10, 20, 30, 40; I
+carried the sign of the 1-ppc cloud effect to 8 ppc). Cosmetic: fig_p2c_compare.png's right title cut at the edge.
+open: q0186 (P2C-a to its crossing; PC1 as written expected to fail as a split, PC1' (62.5, 75.0]); the cause of the
+sign change (not named); the deposit_ppc = 16 variant after q0186; (a) inner leg; (d); STAGE_REPORT of G2.

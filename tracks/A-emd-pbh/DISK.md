@@ -122,3 +122,9 @@ the estimate "under 2 GB" made before it ended was wrong). P2C-a (one card job) 
 snapshots of 151 MB and restart files every 15). NOTHING deleted. Thinning candidates (the user's word first): the
 whole of A-20261204-041718-91b75c0 (6.6 GB, q0175's preempted attempt, read by nothing); P0K's intermediate restart
 files once P2C-a has been read.
+
+Batch 78 (2026-12-06, lead; clock times from date): q0183 (P2C-a, A-20261205-171255-c7546e2) closed at 05:54 PST with
+231 files, 16.08 GB (19 snapshots of 151 MB and 11 restart files of 1.19 GB; the entry's "about 8 GB" and batch 77's
+"about 15 GB" were both short: restart files every 5 code units). Readers A-20261206-140044-af63d85 and
+A-20261206-140412-4eab712: 0.1 MB each. q0186 (continuation, A-20261206-140611-8a7d4a7) will write ~10 GB (restart every
+9 code units: 6 x 1.19 GB; 19 snapshots x 151 MB). /data had 3044 GiB free at 06:05 PST. NOTHING deleted.

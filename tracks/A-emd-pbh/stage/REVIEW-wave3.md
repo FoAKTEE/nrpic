@@ -880,3 +880,23 @@ Own work of this batch, checked by its own predictions (periodic_threshold JOURN
   (panel (c)'s legend overlaps the P0L bars slightly; readable).
 - P2C-a: smoke test A-20261205-162138-0300b77 (SC1 holds; SC2 holds at 8 ppc, its card clause failed: the processor
   ratio pcs/cic 1.07 at 1 ppc against the card's 1.7) and one card job, q0183 (reaches t ~ 16-69 [ESTIMATE]).
+
+## 29. Batch 78 (2026-12-06 05:53-~06:15 PST, lead; P2C-a read to t = 45; its continuation entered; one continuum reference)
+
+No helper ran in this batch; the lead's own work was checked against its predictions written before each run.
+- q0183 (A-20261205-171255-c7546e2) CLOSED: job 6258 COMPLETED after 56:03, "Terminating on wall clock limit" at
+  t = 46.993 (cycle 5067), peak card memory 10781 MiB; card cost 0.63 s per cycle from t ~ 20 (athena.log), inside the
+  smoke test's band 0.46-1.8. 231 files, 16.08 GB.
+- Reader A-20261206-140044-af63d85 (a2_invariant --n 128, P2p's lattice): lattice one-to-one; min J 0.0153 at t = 45;
+  no J <= 0. fig_a2x.png looked at (forward and centred J fall smoothly, no crossing; probe clock equals coordinate
+  time to t = 45).
+- Comparison A-20261206-140412-4eab712 (p2c_compare.py, new; inputs the four registered a2x.json files): checked
+  against its own json at t = 10 and 40 (min J P2C-a 0.3606 and 0.0292, P2p 0.2997 and 0.0083: +20.3 and +252 per
+  cent, as printed) and against the reader's rows (P2C-a's 0.0292 at t = 40 is the reader's printed +0.0292).
+  PC2 REFUTED at every time (+20 to +252 per cent). fig_p2c_compare.png looked at: left panel shows P2C-a above P2p
+  and between P2p and the 1-ppc pair; right panel the opposite signs of the two leads. Its right title is cut at the
+  edge (recorded, not rerun).
+- NOT CONFIRMED / not done: P2C-a's crossing (q0186); whether v0.10 (P2p) and tracks-acf agree on the cic deck (only
+  v0.6 = v0.13 is shown); the cause of the sign change; a second member of either pair.
+- What the track does: OPEN.md (c) and STATUS.md carry the reading with its limits; RISKS 87 asks that no 8+-ppc
+  member picks its cloud before q0186 is read; the deposit_ppc = 16 variant waits for q0186.
