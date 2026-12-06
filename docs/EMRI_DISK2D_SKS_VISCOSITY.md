@@ -136,5 +136,10 @@ During `agndisk_sks_lr200` Segment 1, `S05_Q200_a010_r20_M16` ($Q=200, \alpha_{\
   - `shock_strong_cap` (1D, `f_cap=0.1`, FOFC): `max|GPU - CPU| = 4.661e-12`
   - `taylor_green_2d` (2D periodic): `max|GPU - CPU| = 2.487e-14`
   - `ks_disk_curved` (2D Kerr–Schild excision + cooling): `max|GPU - CPU| = 3.164e-14`
-- **`S05` Recovery**: Cleanly rolled `S05_Q200_a010_r20_M16` back to its uncontaminated `orb = 40.00` checkpoint (`emri_disk.00004.rst`, contaminated post-40.0 outputs archived to `pre_fix_blowup_backup/`) and resumed on GPU 4 with the hardened binary.
+- **Post-Hardening CPU+MPI Verification (`verify_sks_visc_cpu.py`, `V1`–`V3`)**:
+  - `V1`: 4D trace rel `1.546e-15`, `r=[6,10]M` `tau_rphi/sigma_GR = 0.95440` (`4.56%`), `Jdot_visc = -4.8178e-2`, `Jdot_adv = +5.1686e-2`, `Jdot_cool = +1.9036e-2`.
+  - `V1b`: differential viscous heating `Q_num / Q_GR = 1.0073` (`Q_num / Q_Newt = 1.1051`).
+  - `V2a` / `V2b`: `circ_err = 1.447e-13` / `1.866e-14`, `Mdot_grav / Mdot_bar = 1.0067` / `1.0014`, zero comoving offset `7.84e-3` / `3.94e-3`.
+  - `V3`: `.rst` restart continuity `user.hst = 0.000e+00`, `sink_diag.hst = 0.000e+00`, `mhd_w_prim = 0.000e+00`, `mhd_w_visc_Tij = 0.000e+00` (exact bit-for-bit continuity).
+- **`S05` Recovery**: Cleanly rolled `S05_Q200_a010_r20_M16` back to its uncontaminated `orb = 40.00` checkpoint (`emri_disk.00004.rst`, contaminated post-40.0 outputs archived to `pre_fix_blowup_backup/`) and resumed on GPU 4 with the hardened binary; verified cleanly past the former `orb = 40.88` blowup to `orb > 44.6` with `0` C2P/Picard/NaN/floor errors and `W_max = 2.14`.
 
