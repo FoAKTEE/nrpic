@@ -87,31 +87,59 @@
     "nodes": 1,
     "gpus": 1,
     "cores": 1,
-    "walltime_s": null,
+    "walltime_s": 33111.0,
     "wall_limit": null,
     "segments_max": 12,
     "keep_rst": 3,
     "gpu_hours_requested": 11.8,
-    "gpu_hours": null,
-    "particles": null
+    "gpu_hours": 9.2006,
+    "particles": null,
+    "gpu_hours_basis": "sum over 12 jobs of the chain: sacct ElapsedRaw for 12",
+    "gpu_seconds_by_job": {
+      "6202": 3008.0,
+      "6208": 3006.0,
+      "6213": 3006.0,
+      "6218": 3007.0,
+      "6223": 3008.0,
+      "6227": 3008.0,
+      "6231": 3008.0,
+      "6238": 3009.0,
+      "6244": 3008.0,
+      "6249": 3009.0,
+      "6256": 3008.0,
+      "6263": 37.0
+    }
   },
   "slurm": {
     "partition": "preempt",
     "job_name": "F-20261204-133539-46cbefe",
-    "job_ids": []
+    "job_ids": [
+      "6202",
+      "6208",
+      "6213",
+      "6218",
+      "6223",
+      "6227",
+      "6231",
+      "6238",
+      "6244",
+      "6249",
+      "6256",
+      "6263"
+    ]
   },
   "outputs": {
     "dir": "scratch/F-hills/F-20261204-133539-46cbefe",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": null,
-    "bytes": null,
-    "files": null
+    "sha256sums_sha256": "fe1a501ba25b205e36784f59af7f05cd22c085c923e9495e1ed9bf01299b3880",
+    "bytes": 14498696483,
+    "files": 120
   },
-  "status": "submitted",
-  "exit_code": null,
+  "status": "completed",
+  "exit_code": 0,
   "registered": "2026-12-04T13:35:39Z",
-  "started": null,
-  "ended": null,
+  "started": "2026-12-04T07:37:42-08:00",
+  "ended": "2026-12-05T12:56:29-08:00",
   "parents": [
     "F-20261202-152136-83588e1"
   ],
@@ -125,5 +153,6 @@
     "cores_busy": 0,
     "runs": 317,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + 0088-rulings-after-batch-75.md"
-  }
+  },
+  "finished": "2026-12-06T14:02:00Z"
 }
