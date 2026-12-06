@@ -63,7 +63,7 @@ tracks/core/JOURNAL-vacuum-slice.md.
      -6.0e-6 at 64 cells of the F6 form (fourth power of the cut-off: the zero-point energy of
      the lattice modes). Every deck states the shift the log prints (decision 0090 item 5).
      The lockstep background does not follow it: the expansion rates differ by
-     |dK_0/K_0| at t* (1.3e-7 at 32 cells), the difference falls by 1e-2 within one e-fold
+     |dK_0/K_0| at t* (1.3e-7 at 32 cells), the difference falls to 1e-2 of it within one e-fold
      and leaves the mesh's e-fold clock ahead of the lockstep's by 0.168 |dK_0/K_0|
      (2.1e-8 at 32 cells; run core-20261206-135811-725b0d7); extrapolated, not run: 1.4e-3
      e-folds at 512 cells (interface text section 13).
