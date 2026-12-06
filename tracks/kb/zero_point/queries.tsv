@@ -1,0 +1,11 @@
+# qid	family	query (INSPIRE literature search syntax; --size 25; sort mostrecent as the tool sets it)
+z1	z	fulltext "zero-point energy" and fulltext "lattice" and fulltext "Friedmann" and fulltext "inflation"
+z2	z	fulltext "vacuum energy" and fulltext "lattice simulation" and fulltext "renormalization" and fulltext "preheating"
+z3	z	fulltext "classical lattice" and fulltext "vacuum fluctuations" and fulltext "Friedmann equation" and fulltext "ultraviolet"
+z4	z	fulltext "subtract" and fulltext "vacuum contribution" and fulltext "lattice" and fulltext "preheating" and fulltext "energy density"
+z5	z	fulltext "zero-point" and fulltext "classical-statistical" and fulltext "expanding universe"
+z6	z	t "lattice simulations of inflation"
+n1	n	fulltext "numerical relativity" and fulltext "inflation" and fulltext "quantum fluctuations" and fulltext "Hamiltonian constraint" and fulltext "zero-point"
+n2	n	fulltext "numerical relativity" and fulltext "Bunch-Davies" and fulltext "Hamiltonian constraint"
+n3	n	t "numerical relativity" and t "inflation" and t "initial conditions"
+n4	n	fulltext "Hubble constraint" and fulltext "lattice" and fulltext "initial fluctuations"

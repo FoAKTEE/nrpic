@@ -1875,3 +1875,46 @@ Entry b74-4 (2026-12-03T22:43Z): outcomes C, S, D; close of the search.
   5009 -> 5010 MB; /data 3.7 T free (97 per cent). Nothing deleted.
 - Failed predictions of this session: P-F1b in part, P-Q in part (NOVELTY.md section 6); the claim-count baseline
   of S. No failed run. 0 card-hours; no queue entry; no local run left going.
+
+## Session kb lead batch 78 (2026-12-06, from 13:53Z; decision 0090 item 5: the zero-point energy in the lattice literature)
+
+Entry b78-1 (2026-12-06T13:58Z): state, and predictions BEFORE any source line is read or any query sent.
+- State: kb/main merged with main (979681b8a); no helper package has finished since the lead session of batch 74
+  (kb/main log: the b74 commits are the last of kb); worktree clean; no kb run, queue entry or card job going;
+  inbox 6 (decisions 0086 to 0090, release core-v0.14). Fetch tool: neither service stopped.
+- Question (decision 0090 item 5): what do lattice simulations of inflation or preheating, which put every lattice
+  mode in its vacuum state, do with the ZERO-POINT ENERGY of those modes in the expansion rate. Our number to place:
+  core's solved slice moves K_0 (= -3) by -3.766e-7 at 32 cells and -6.0125e-6 at 64 cells (run
+  core-20261205-165118-6b78e30; ratio 15.97, fourth power of the cut-off); 0.8 per cent at 512 by extrapolation.
+- Package: tracks/kb/zero_point/ (ZERO_POINT.md, queries.tsv committed with this entry, scripts, plans, results,
+  figures). Sources named by the task: 2412.19731, 2410.23942, 2506.11795, 2604.03628, 2506.11797; 2006.15122,
+  2102.01031, 0809.4904 (PDF only, read as text in scratch), LATTICEEASY = hep-ph/0011159 (in the store); then at most
+  six further ids found by the queries of queries.tsv (fetched one id per call).
+- Predictions [JUDGEMENT, from background, to be tested at source lines]:
+  P-ZP1 (preheating codes: LATTICEEASY, DEFROST, CosmoLattice and its review): the scale factor follows the
+   volume AVERAGE of the lattice energy and pressure, so the fluctuations enter the Friedmann equations; the vacuum
+   part is LEFT IN, not subtracted, and argued small at the start (energy of the fluctuations against the inflaton
+   condensate); the initial Hubble rate is set from the homogeneous field alone, so the Hubble constraint is
+   violated at t = 0 by the fluctuation energy; at least one of them states that violation or the size of the
+   fluctuation energy. Refuted for a paper by: a(t) from the homogeneous field alone (fluctuations not in Friedmann),
+   or an explicit subtraction of the vacuum energy in the expansion law.
+  P-ZP2 (lattice inflation papers 2410.23942, 2506.11795, 2604.03628 and the code 2506.11797): fluctuations enter
+   the expansion through the lattice average (self-consistent a); the vacuum modes are LEFT IN; their effect is
+   kept small by a band of populated modes not far above the Hubble scale (k_max/aH of order tens to a few hundred)
+   and by H/M_p small; no counter-term in the potential; at most a sentence that the energy of the fluctuations is
+   negligible, probably without its number. Refuted by: a counter-term, a renormalised (vacuum-subtracted) energy
+   density in the expansion, or a stated number for the zero-point share.
+  P-ZP3 (numerical relativity with vacuum fluctuations: 2412.19731 named; from the store also 2502.06783,
+   2512.14649, 2401.08530): the Hamiltonian constraint is solved with the fluctuation energy included (through K or
+   the conformal factor); nothing subtracted; at most one of them names the zero-point energy as such. Refuted by
+   a subtraction or a counter-term in any of them.
+  P-ZP4 (overall): published practice = "left in, argued or shown small, kept small by the band"; a counter-term in
+   the potential is used by NONE of the named papers; a restricted band (a cut-off on the populated modes chosen
+   against the Hubble scale) is what most inflation papers use; our ruling "state the printed shift" is in line
+   with the practice and stricter than it (the papers do not print the shift). Refuted by: a named paper with a
+   counter-term or subtraction in the expansion, or a majority that populates every lattice mode to Nyquist without
+   any statement.
+  P-ZPQ (queries): z1, z3, n1 return under 25 hits each; z6 returns the lattice-inflation papers of Caravano et
+   al. (2102.06378 among them, not in the store); at least one returned paper, not yet in the store, states the
+   treatment of the vacuum energy in the expansion of a lattice code; I fetch at most six. Refuted by: no such paper
+   among the first 25 hits of all queries.
