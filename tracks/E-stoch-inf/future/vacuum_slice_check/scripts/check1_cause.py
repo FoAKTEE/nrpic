@@ -66,7 +66,8 @@ def main():
             so = float(sum(np.sum(x**2) for x in odd))
             se = float(sum(np.sum(x**2) for x in even))
             nb = n//2 + 2
-            Po, _, _ = shell_power(odd, nb)
+            Po, Pfull, n2f = shell_power(odd, nb)
+            frac_strict = float(Pfull[n2f > 64].sum()/Pfull.sum())
             Pt, _, _ = shell_power(Todd, nb)
             Pe, _, _ = shell_power(even, nb)
             frac_hi = float(Po[9:].sum()/Po.sum())
@@ -76,13 +77,13 @@ def main():
                              rms_Todd=float(np.sqrt(sum(np.sum(x**2) for x in Todd)/(3*odd[0].size))),
                              max_odd=float(max(np.abs(x).max() for x in odd)),
                              max_Todd=float(max(np.abs(x).max() for x in Todd)),
-                             frac_odd_above8=frac_hi, shell_odd=Po.tolist(), shell_even=Pe.tolist(),
+                             frac_odd_above8=frac_hi, frac_odd_n2_gt64=frac_strict, shell_odd=Po.tolist(), shell_even=Pe.tolist(),
                              shell_Todd=Pt.tolist(), r_shell=r.tolist(),
                              r_max_le6=float(np.max(r[1:7])), r_max_le4=float(np.max(r[1:5])),
                              r_min_ge12=float(np.min(r[12:16]))))
             print(amp, f"t={D1['time']:.3f} share_odd={so/(so+se):.5f} rms_odd={rows[-1]['rms_odd']:.3e} "
                   f"rms_even={rows[-1]['rms_even']:.3e} odd/Todd={rows[-1]['rms_odd']/rows[-1]['rms_Todd']:.3e} "
-                  f"frac>8={frac_hi:.5f} r(<=6)max={rows[-1]['r_max_le6']:.3e} r(>=12)min={rows[-1]['r_min_ge12']:.3e}",
+                  f"frac>8={frac_hi:.5f} (n2>64: {frac_strict:.5f}) r(<=6)max={rows[-1]['r_max_le6']:.3e} r(>=12)min={rows[-1]['r_min_ge12']:.3e}",
                   flush=True)
         res[amp] = rows
     scal = []
