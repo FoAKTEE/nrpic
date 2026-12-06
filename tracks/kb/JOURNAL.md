@@ -1918,3 +1918,28 @@ Entry b78-1 (2026-12-06T13:58Z): state, and predictions BEFORE any source line i
    al. (2102.06378 among them, not in the store); at least one returned paper, not yet in the store, states the
    treatment of the vacuum energy in the expansion of a lattice code; I fetch at most six. Refuted by: no such paper
    among the first 25 hits of all queries.
+
+Entry b78-2 (2026-12-06T14:05Z): what was queried and fetched; predictions of runs A, B, C (before each runs).
+- Ten INSPIRE queries sent 13:55-13:58Z (queries.tsv, one call each, --size 25; answers in
+  kb-data/meta/inspire/query/). Scratch test of the table script (scratch/kb/tmp/b78/pre, not a result): hits
+  z1 130, z2 42, z3 12, z4 25, z5 39, z6 1, n1 11, n2 28, n3 0, n4 5. P-ZPQ: z1 is NOT under 25 (130, a full-text
+  match anywhere; the first 25 are quantum-cosmology papers, none a lattice code): that clause FAILED as written;
+  z3 (12) and n1 (11) held; z6 returned 2102.06378, which IS in the store (my "not in the store" was wrong).
+- Six ids fetched one per call (cap six), all e-prints "ok": 2204.11867 (mass renormalisation in lattice false
+  vacuum decay), 2404.17654 (Ricci reheating on the lattice), 2209.13616 (Caravano thesis, cited by 2506.11797 bib
+  key Caravano:2022yyv), 2512.15627 (art of simulating II), 2406.17468 (classical lattice against 2PI Hartree),
+  2112.08388 (non-minimally coupled scalars on the lattice, Jordan frame). Raw: 2.1, 8.4, 35, 8.6, 1.8, 17 MB.
+  Six manifest rows (kb/manifests/arxiv_additions.tsv, G20) and the counts of kb/tests/test_meta_papers.py
+  (110 rows, 794 papers; test passes).
+- Run A (zp_table.py: table and figure; kb ingest of the six with claim remap, equation tags, vectors, vector
+  check). Predictions: Q: the table equals the scratch test in every column (refuted by any difference); the
+  figure has the same two panels. I: six TeX sources ingest "ok" (scores >= 0.85; the thesis, many files, the one
+  most likely lower), corpus 787 -> 793 papers, remap touches no claim row, vector check clean (missing 0, stale
+  0). Refuted by a source not "ok", a count other than 793, or a claim row changed.
+- Run B (apply.py on plans/plan_claims.json, claims added and verified at their source lines; a dry run in scratch
+  first). Prediction: every added claim gets 1/1 locator row resolved, others.json agree. Refuted by any
+  unresolved locator or any other row changed.
+- Run C (verify-downloads, QA, snapshot, status, disk). Predictions: parse >= 95 per cent over the manifest (794
+  rows; 0809.4904 not parsed); golden hybrid 27 to 29 of 32 papers; every claim locator row resolved;
+  verify-downloads exit 1 for the known gr-qc/9412071 and 0809.4904; kb-data grows by 0.07 GB raw and about 1.1 GB
+  in db (one snapshot); /data free about 3.0 T. Refuted by a figure outside these.
