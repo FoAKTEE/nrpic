@@ -367,3 +367,60 @@ Radial profiles (`sink_study_radprof.png`) confirmed exact conservation across $
 | 6 | 2 (post `r=40M`) | `HR06_Q1e4_r025_g05_M32` | $10^4$ | 0.25 (0.0805) | 2.57 | 0.5 | `M/32` / `64^2` | 1000 $T_{\rm orb}$ |
 | 3 | 3 (8-GPU cont.) | `HR07_Q1e4_r025_g1_M32` | $10^4$ | 0.25 (0.0805) | 2.57 | 1.0 | `M/32` / `64^2` | 1000 $T_{\rm orb}$ |
 | 7 | 3 (8-GPU cont.) | `HR08_Q1e4_r025_g5_M32` | $10^4$ | 0.25 (0.0805) | 2.57 | 5.0 | `M/32` / `64^2` | 1000 $T_{\rm orb}$ |
+
+---
+
+## 6. Resolution of `M/32` (`dx = 0.03125 M`) Viscous Energy-Work Instability & Clean Relaunch
+
+### 6.1 Discovery & Exact GR Thermodynamic Root Cause (`emri_disk_2d.cpp`)
+During Checkpoint 2 of the initial `sink_hr1000_r025_mb64` run (`HR01..HR06` at `128–146 T_orb`), visual inspection of `sink_study_waves_2d.png` and `sink_study_radprof.png` revealed severe short-wavelength ($\lambda \approx 5\text{–}6\,\Delta x$) purely radial ($\mathbf{k}\parallel\hat{r}$) ripples in the `bh2_level = 6` ($\Delta x = M/32 = 0.03125\,M$) patch, accompanied by an unphysical $+27\text{ to }+36\,\Gamma_0$ torque excursion in `HR05..HR06` ($Q=10^4$) and elevated inner-disk $\dot{M}(r)/\dot{M}_0 \sim 2.9$. Continuation job `2550438` was immediately held (`JobHeldUser`) while a controlled 4-GPU A/B matrix (`diag_mb64_ab`) and 6-GPU one-factor ablation (`diag_l6_ablation`) isolated the exact culprit.
+
+In the pre-fix `EmriDisk2DSrcTerms` explicit shear-viscosity block (`athenak/src/pgen/dyn_grmhd/emri_disk_2d.cpp`), conserved Valencia momenta $\sqrt{\gamma} S_i$ were updated by $\delta(\sqrt{\gamma} S_i) = \Delta t\,\partial_j\Pi_{ij}$ while conserved energy $\sqrt{\gamma}\tau$ was updated by $\Delta t\,\partial_j(v^i \Pi_{ij})$ using the **coordinate 3-velocity** $v^i = \alpha\tilde{u}^i/W - \beta^i$. However, for Valencia GRMHD conserved variables ($D = \rho W$, $S_i = \rho h W u_i$, $\tau = \rho h W^2 - P - D$) at fixed $(D, g_{\mu\nu})$, the exact relativistic thermodynamic identity is:
+$$
+\rho T\,\delta s = \delta\tau - \tilde{v}^i\,\delta S_i, \qquad \tilde{v}^i \equiv \frac{\tilde{u}^i}{W} = \frac{v^i + \beta^i}{\alpha} \neq v^i.
+$$
+Because $v^i - \tilde{v}^i = (\alpha - 1)\tilde{v}^i - \beta^i \neq 0$, using $v^i$ in $\partial_j(v^i\Pi_{ij})$ leaves a spurious non-positive-definite entropy source:
+$$
+\sqrt{\gamma}\,\rho T\,\delta s_{\rm bug} = \Delta t\,(v^i - \tilde{v}^i)\,\partial_j\Pi_{ij} \approx -\Delta t\,\frac{\beta^r}{\alpha}\,\partial_r\Pi_{rr}.
+$$
+In Kerr–Schild coordinates ($\beta^r = \frac{2M/r}{1+2M/r} > 0$), for a purely radial acoustic perturbation $\delta v_r \propto e^{i(kr-\omega t)}$, this term flips viscous damping into an explosive short-wavelength instability:
+$$
+\omega = \pm c_s k \pm i\,\frac{2}{3}\nu k^2 \left[(\gamma - 1)\frac{\beta^r}{\alpha c_s} - 1\right].
+$$
+At $r = 10\,M$, $h/r = 0.07$, $\gamma = 5/3$, we have $(\gamma - 1)\beta^r/(\alpha c_s) = 5.50 \gg 1$, quantitatively explaining every diagnostic signature:
+- Purely radial ($\mathbf{k}\parallel\hat{r}$) $\lambda \approx 5\text{–}6\,\Delta x$ temperature waves slamming between $T_{\rm floor} = 10^{-7}$ and $\sim 8\,T_{\rm eq}$, growing $4\times$ faster at `M/32` than `M/16` ($\sigma \propto \nu/\Delta x^2$).
+- Complete invariance to `fofc=false`, `cfl=0.2`, and static mesh refinement (`A3`, `A4`, `A6`), and saturation of uncooled `A5_nocool` precisely near $T/T_{\rm eq} \approx 5.50^2 \approx 30\text{–}45$ where $(\gamma-1)\beta^r/(\alpha c_s) \to 1$.
+- Direct viscosity scaling across Wave 1/2 (`M/16`, `dx = 0.0625`): `cold` ($T < 0.05\,T_{\rm eq}$) drops from `3.34%` (`W1_Q1000_nu01`, $\alpha_{\rm eff}=0.10$) $\to$ `0.04%` (`W2_Q1000_nu003`, $\alpha_{\rm eff}=0.03$) $\to$ **`0.00000`** (`W2_Q1000_nu001`, $\alpha_{\rm eff}=0.01$).
+- **Zero contamination of the completed `M/4` separation sweep** (`sep_sweep_Q1e3_Q1e4_M4`, `dx = 0.25 M`): numerical dissipation completely suppresses the mode (`0.00000` cold-floor cells across `S_Q1000_r15_M4` and `S_Q1e4_r60_M4` at `300 T_orb`).
+
+### 6.2 Exact Relativistic Fix (`emri_disk_2d.cpp`)
+The viscous momentum flux divergence $\delta(\sqrt{\gamma} S_x), \delta(\sqrt{\gamma} S_y)$ is preserved identically, while the conserved energy update is replaced by the exact normal-frame mechanical work plus strictly non-negative face-averaged shear dissipation $Q_{\rm visc} \ge 0$ (`EvalViscDiss2D`):
+$$
+\delta(\sqrt{\gamma}\tau) = \frac{\tilde{u}^x}{W}\,\delta(\sqrt{\gamma} S_x) + \frac{\tilde{u}^y}{W}\,\delta(\sqrt{\gamma} S_y) + \Delta t\,Q_{\rm visc},
+$$
+$$
+Q_{\rm visc} = \frac{1}{4}\sum_{f\in\{x\pm,y\pm\}} \eta_f \left[\frac{2}{3}\left((\partial_x v_x)^2 + (\partial_y v_y)^2 + (\partial_x v_x - \partial_y v_y)^2\right) + (\partial_x v_y + \partial_y v_x)^2\right]_f \ge 0,
+$$
+guaranteeing $\sqrt{\gamma}\,\rho T\,\delta s = \Delta t\,Q_{\rm visc} \ge 0$ identically to machine precision and restoring pure viscous damping $\omega = \pm c_s k - i\,\frac{2}{3}\nu k^2$ at all resolutions.
+
+### 6.3 6-GPU Ablation (`diag_l6_ablation`) & 4-GPU Fix Verification (`diag_visc_fix_verify`)
+
+| Run (`dx = M/32 = 0.03125` metrics) | Config / Status | `cold` ($T<0.05T_{\rm eq}$) | `hot` ($T>2.5T_{\rm eq}$) | `med_d2y` | `max_p95_lap` | $W_{\max}$ | $T_{\rm grav,cut}/\Gamma_0$ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `T2_mb32_L6` (`t=250 M`) | Pre-fix baseline (`ppmx`) | `0.2399` | `0.3873` | `1.264e-1` | `0.1434` | 2.1614 | `+23.74` |
+| `A1_plm` (`t=250 M`) | Pre-fix, `reconstruct=plm` | `0.1872` | `0.1558` | `2.611e-2` | `0.1012` | 2.1244 | `+10.31` |
+| `A2_wenoz` (`t=250 M`) | Pre-fix, `reconstruct=wenoz` | `0.2010` | `0.3804` | `8.729e-2` | `0.1189` | 2.1538 | `+10.71` |
+| `A3_nofofc` (`t=250 M`) | Pre-fix, `fofc=false` | `0.2395` | `0.3856` | `1.260e-1` | `0.1473` | 2.1725 | `+32.76` |
+| `A4_cfl02` (`t=250 M`) | Pre-fix, `cfl=0.2` | `0.2423` | `0.3851` | `1.225e-1` | `0.1421` | 2.1702 | `+11.12` |
+| `A6_static_l6` (`t=250 M`) | Pre-fix, static `L6` | `0.2335` | `0.1318` | `4.825e-2`* | `0.1250` | 2.1358 | `-11.10` |
+| **`V1_T2_mb32_L6` (`t=250 M`)** | **Post-fix (`ppmx`)** | **`0.00000`** | **`0.00000`** | **`1.675e-3`** | **`0.0060`** | **2.1200** | **`-1.39`** |
+| **`V3_HR05_mb64_L6` (`t=500 M`)** | **Post-fix `HR05` ($Q=10^4$, `64^2`)** | **`0.00000`** | **`0.00000`** | **`4.938e-4`** | **`0.0029`** | **2.1313** | **`-1.39`** (was `+31.01`) |
+| **`V4_HR01_mb64_L6` (`t=500 M`)** | **Post-fix `HR01` ($Q=10^3$, `64^2`)** | **`0.00000`** | **`0.00137`** | **`9.919e-4`** | **`0.0367`** | **2.1681** | **`+0.15`** |
+
+*\*In `A6_static_l6`, the static `L6` patch sits on the $x$-axis (`[8.75, 11.25]×[-1.25, 1.25]`), so the radial second difference is `med_d2x = 4.825e-2`.*
+- Post-fix `V1_T2_mb32_L6` (`alpha=0.10`) vs. `W2_Q1000_nu001` (`alpha=0.01`) confirms exact $\frac{9}{4}\nu\Sigma\Omega^2$ physical viscous heating (`T/T_eq = 1.031` vs `1.020` at $r=50\,M$, difference `+0.011` vs analytical `+0.010`), and post-fix `V2_A5_nocool` drops `T/T_eq` at $r=10\,M$ from `68.57` (spurious `L6` spike) to a smooth, radially monotonic `21.65` (`max_lap = 0.0041`, `cold = 0.00000`) driven solely by outward expansion from the uncooled inner plunge torus.
+- CPU regression (`verify_sink_cpu.py`) re-passed cleanly (`ALL_CPU_CHECKS_PASSED`, `flr = 0`, `SPIN_CHECK tf_ratio = 1.161e-19`).
+
+### 6.4 Clean Post-Fix 8-GPU Relaunch
+- Pre-fix corrupted outputs were archived intact to `runs/emri_disk2d/sink_hr1000_r025_mb64_prefix_bug_20261205` (never resumed).
+- Fresh `HR01..HR08` inputs (`0` `.rst` / `0` `.done`) were regenerated in `runs/emri_disk2d/sink_hr1000_r025_mb64` and launched across all 8 B200 GPUs on `gb211` via released Slurm job `2550438` (Segment 1, `24 h`) chained to `2550439` (`afterany:2550438`, Segment 2, `24 h`).

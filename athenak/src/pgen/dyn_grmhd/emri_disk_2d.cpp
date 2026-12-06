@@ -832,6 +832,17 @@ void EvalGRGravForce2(const EmriDiskParams &ed, const OrbitDualState &st,
 }
 
 //----------------------------------------------------------------------------------------
+//----------------------------------------------------------------------------------------
+//! Strictly non-negative 2D shear-viscous dissipation rate Pi_{ij} d_j v_i >= 0.
+KOKKOS_INLINE_FUNCTION
+Real EvalViscDiss2D(const Real eta_f, const Real ux_x, const Real uy_x,
+                    const Real ux_y, const Real uy_y) {
+  const Real d_xy = uy_x + ux_y;
+  const Real d_diff = ux_x - uy_y;
+  return eta_f * ((2.0 / 3.0) * (ux_x * ux_x + uy_y * uy_y + d_diff * d_diff) + d_xy * d_xy);
+}
+
+//----------------------------------------------------------------------------------------
 //! User source terms: covariant beta-cooling, outer wave-damping sponge, optional sink_2.
 void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
   if (bdt <= 0.0) return;
@@ -1030,8 +1041,6 @@ void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
 
       // Face i+1/2 (between [1][1] and [1][2])
       const Real eta_xp = 0.5 * (eta_s[1][1] + eta_s[1][2]);
-      const Real vx_xp  = 0.5 * (vx_s[1][1] + vx_s[1][2]);
-      const Real vy_xp  = 0.5 * (vy_s[1][1] + vy_s[1][2]);
       const Real dvx_dx_p = (vx_s[1][2] - vx_s[1][1]) * idx1;
       const Real dvy_dx_p = (vy_s[1][2] - vy_s[1][1]) * idx1;
       const Real dvx_dy_xp = 0.25 * ((vx_s[2][1] - vx_s[0][1]) + (vx_s[2][2] - vx_s[0][2])) * idx2;
@@ -1039,12 +1048,9 @@ void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
       const Real div_xp = dvx_dx_p + dvy_dy_xp;
       const Real Pixx_p = eta_xp * (2.0 * dvx_dx_p - (2.0 / 3.0) * div_xp);
       const Real Pixy_p = eta_xp * (dvy_dx_p + dvx_dy_xp);
-      const Real Qx_p   = vx_xp * Pixx_p + vy_xp * Pixy_p;
 
       // Face i-1/2 (between [1][0] and [1][1])
       const Real eta_xm = 0.5 * (eta_s[1][0] + eta_s[1][1]);
-      const Real vx_xm  = 0.5 * (vx_s[1][0] + vx_s[1][1]);
-      const Real vy_xm  = 0.5 * (vy_s[1][0] + vy_s[1][1]);
       const Real dvx_dx_m = (vx_s[1][1] - vx_s[1][0]) * idx1;
       const Real dvy_dx_m = (vy_s[1][1] - vy_s[1][0]) * idx1;
       const Real dvx_dy_xm = 0.25 * ((vx_s[2][0] - vx_s[0][0]) + (vx_s[2][1] - vx_s[0][1])) * idx2;
@@ -1052,12 +1058,9 @@ void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
       const Real div_xm = dvx_dx_m + dvy_dy_xm;
       const Real Pixx_m = eta_xm * (2.0 * dvx_dx_m - (2.0 / 3.0) * div_xm);
       const Real Pixy_m = eta_xm * (dvy_dx_m + dvx_dy_xm);
-      const Real Qx_m   = vx_xm * Pixx_m + vy_xm * Pixy_m;
 
       // Face j+1/2 (between [1][1] and [2][1])
       const Real eta_yp = 0.5 * (eta_s[1][1] + eta_s[2][1]);
-      const Real vx_yp  = 0.5 * (vx_s[1][1] + vx_s[2][1]);
-      const Real vy_yp  = 0.5 * (vy_s[1][1] + vy_s[2][1]);
       const Real dvx_dy_p = (vx_s[2][1] - vx_s[1][1]) * idx2;
       const Real dvy_dy_p = (vy_s[2][1] - vy_s[1][1]) * idx2;
       const Real dvx_dx_yp = 0.25 * ((vx_s[1][2] - vx_s[1][0]) + (vx_s[2][2] - vx_s[2][0])) * idx1;
@@ -1065,12 +1068,9 @@ void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
       const Real div_yp = dvx_dx_yp + dvy_dy_p;
       const Real Piyx_p = eta_yp * (dvx_dy_p + dvy_dx_yp);
       const Real Piyy_p = eta_yp * (2.0 * dvy_dy_p - (2.0 / 3.0) * div_yp);
-      const Real Qy_p   = vx_yp * Piyx_p + vy_yp * Piyy_p;
 
       // Face j-1/2 (between [0][1] and [1][1])
       const Real eta_ym = 0.5 * (eta_s[0][1] + eta_s[1][1]);
-      const Real vx_ym  = 0.5 * (vx_s[0][1] + vx_s[1][1]);
-      const Real vy_ym  = 0.5 * (vy_s[0][1] + vy_s[1][1]);
       const Real dvx_dy_m = (vx_s[1][1] - vx_s[0][1]) * idx2;
       const Real dvy_dy_m = (vy_s[1][1] - vy_s[0][1]) * idx2;
       const Real dvx_dx_ym = 0.25 * ((vx_s[0][2] - vx_s[0][0]) + (vx_s[1][2] - vx_s[1][0])) * idx1;
@@ -1078,11 +1078,24 @@ void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
       const Real div_ym = dvx_dx_ym + dvy_dy_m;
       const Real Piyx_m = eta_ym * (dvx_dy_m + dvy_dx_ym);
       const Real Piyy_m = eta_ym * (2.0 * dvy_dy_m - (2.0 / 3.0) * div_ym);
-      const Real Qy_m   = vx_ym * Piyx_m + vy_ym * Piyy_m;
 
-      u0(m, IM1, k, j, i) += bdt * ((Pixx_p - Pixx_m) * idx1 + (Piyx_p - Piyx_m) * idx2);
-      u0(m, IM2, k, j, i) += bdt * ((Pixy_p - Pixy_m) * idx1 + (Piyy_p - Piyy_m) * idx2);
-      u0(m, IEN, k, j, i) += bdt * ((Qx_p   - Qx_m)   * idx1 + (Qy_p   - Qy_m)   * idx2);
+      const Real dSx_visc = bdt * ((Pixx_p - Pixx_m) * idx1 + (Piyx_p - Piyx_m) * idx2);
+      const Real dSy_visc = bdt * ((Pixy_p - Pixy_m) * idx1 + (Piyy_p - Piyy_m) * idx2);
+
+      // Exact GR thermodynamic viscous energy update:
+      //   d(tau) - (u_tilde^i / W) * d(S_i) = rho * T * ds.
+      //   Evaluating mechanical work with the normal-frame velocity u_tilde^i / W
+      //   and adding the strictly non-negative face-averaged dissipation Q_visc >= 0
+      //   eliminates the Kerr-Schild shift -(beta^r/alpha) d_r Pi_{rr} instability.
+      const Real Q_visc = 0.25 * (
+          EvalViscDiss2D(eta_xp, dvx_dx_p, dvy_dx_p, dvx_dy_xp, dvy_dy_xp) +
+          EvalViscDiss2D(eta_xm, dvx_dx_m, dvy_dx_m, dvx_dy_xm, dvy_dy_xm) +
+          EvalViscDiss2D(eta_yp, dvx_dx_yp, dvy_dx_yp, dvx_dy_p, dvy_dy_p) +
+          EvalViscDiss2D(eta_ym, dvx_dx_ym, dvy_dx_ym, dvx_dy_m, dvy_dy_m));
+
+      u0(m, IM1, k, j, i) += dSx_visc;
+      u0(m, IM2, k, j, i) += dSy_visc;
+      u0(m, IEN, k, j, i) += (ux / W) * dSx_visc + (uy / W) * dSy_visc + bdt * Q_visc;
     }
   });
 }
