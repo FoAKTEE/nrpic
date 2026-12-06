@@ -2890,3 +2890,47 @@ F-20261204-114833-4a5537b. Expect: every number equal, max |difference| exactly 
 same files; the trackers of the 30-M run are not changed by the new run, which writes into its own
 directory). Refuted by any difference above 1e-12; a difference of 0 < x <= 1e-12 would mean a change of
 reading order and is recorded, not a failure.
+
+### Outcome R78-0 (reader test F-20261206-135735-cd775d3)
+
+169 numbers compared with b75_pair12.json of F-20261204-114833-4a5537b: max |difference| 0.0 exactly.
+**R78-0 MET.** The difference code of b76_pair80.py reproduces the batch-75 reading on the 30-M data.
+
+### Outcome P76-3 (q0178 F-clump-alone-m2, run F-20261204-135740-5868ebb, closed; readings F-20261206-135821-3a00e1e and F-20261206-140026-c8fccae; fig_clump.png and fig_b78_clump.png read)
+
+Run: one segment, tlim 1600 reached at cycle 12800 (job 6203), 0.7272 card-hours by sacct.
+- P76-3b, as written, **FAILED** in one of its four sub-clauses. Held: 10000 particles at every row to
+  1600 M, none excised or escaped; every value of both histories finite; H-norm2 0.0353 at t = 0, at most
+  0.0116 after 10 M, 1.74e-3 at 50 M, never above that after 50 M, 9.6e-4 at 1600 M. Failed: the central
+  lapse leaves 0.80-0.82 in 1264 of 3201 rows, first at 277 M; range 0.7824 (790.5 M) to 0.8281. Its
+  half-swing per 100-M window grows 0.003, 0.005, 0.007, 0.010 (0-400 M) to 0.018-0.023 (400-1000 M) and
+  falls to 0.009 (1300-1600 M).
+- P76-3c **FAILED**: r50 and r90 leave the 3-per-cent band at 320 M and 140 M; at 1600 M r50 is 0.877 and
+  r90 1.095 of their t = 0 values (5.886, 8.027 M); max deviations 15.4 and 15.8 per cent (oscillation
+  included). Secular slopes over 200-1600 M: r50 -9.98e-5 +- 0.61e-5 per M, r90 +7.02e-5 +- 0.96e-5 per M.
+- P76-3d, the C8 rule fixed before the run: r10 slope over 200-1600 M -7.94e-5 +- 2.28e-5 per M (141
+  snapshots; reproduced exactly from read_clump.py's numbers), t_relax 1259 M, 2-sigma range 800-2954 M.
+  The upper bound is below 16000 M: **C8 FAILED by the rule**, on this member. My expectation (t_relax in
+  5e3-1e5 M, UNDECIDED or MET) is **refuted**. Context only (not the rule): from 500 M on the slope gives
+  1021 M (2-sigma 597-3528, still FAILED); from 800 M on 1275 M (560 M to unbounded: UNDECIDED, the r10
+  swing of +-20 per cent dominates the residuals).
+- P76-3e **HELD**: 0.7272 card-hours (band 0.5-0.9; cap 2); 400 MeshBlocks throughout; three restart files of
+  0.973 GB kept; 3.27 GB in all (< 0.01 TB). Note, not a criterion: peak card memory 12281 MiB, outside the
+  20-30 GB I wrote from the pair decks' 24-26 MiB per slot; the slot rate does not carry to this deck
+  (1024 slots, 12.0 MiB per slot).
+
+What the figure shows: r10 swings by +-20 per cent with a period of about 60-70 M from 400 M on, r50 falls
+and r90 rises steadily, the central lapse oscillates with the same period, its amplitude saturating after
+500 M. This is the core oscillation of this model that docs/TESTLOG.md already records for the original
+build [BACKGROUND]: "Stable cluster to 1200 M: the oscillation saturates" (half-swing of the central lapse
+0.015-0.022 from 500 M on, the mean 0.006-0.008 below equilibrium; same for every seed, sampler, particle
+number 1e3 and 1e4, time step, constraint damping and cell size, cause not determined), and the least
+compact model y_c = 0.900 has an oscillation three to four times smaller that grows ten times more slowly
+("Least compact cluster model"). I wrote P76-3b and P76-3d without reading that record: a failure of my
+prediction, not of the run. No cause is named here: no run of this track could have failed a cause yet.
+
+Consequence (the rule as written): C8 FAILS on the first member. The rule sends to the 1e5-particle member
+only when C8 is UNDECIDED, so that member is NOT entered. What the record suggests [JUDGEMENT]: more particles
+would not lengthen the drift by ten if it is the N-independent core oscillation; a less compact clump
+(y_c 0.900) or the y_c 0.819 clump at 1e5 would separate model from particle noise. Proposed to the
+orchestrator (outbox), not entered.
