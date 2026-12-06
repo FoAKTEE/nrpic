@@ -2802,3 +2802,27 @@ Seen before writing: chain/events.log of both runs only (no history, status or p
   STATUS other than DONE after segment 4, or a found search after 783 M. PPC.2 stands as written
   (2026-12-05T16:13Z) and is judged on the whole run once it has ended; what is read before is labelled PARTIAL.
 - q0181 (G3A-56-N4, N/4): ended (queue: done). Its close comes next, then the readers and PPC.1, PPC.L1, PPC.H.
+
+## 2026-12-06T14:03Z  batch 78: q0181 ended; seen before writing; predictions OF56N4, CD4, FL4 (PPC stands as written 2026-12-05T16:13Z)
+
+q0181 (G3A-56-N4, run C-20261205-162439-c71aa28, N/4 = 250000) ended: chain DONE (tlim) at 800 M, cycle 25600, in
+three jobs (6254, 6261, 6266; events.log 2026-12-05 14:03:24 PST). Being closed now (nrpic-run finish started
+13:57Z). Seen before writing: the finder status file, columns 2 and 3 only (awk): 400 searches 0 to 798 M, 245
+found, the first found at t = 310.0 M (245 = all searches from 310 to 798 M); restart file times (rst_times.py):
+cc.00042.rst is 410.000 M = t_H + 100 if t_H = 310. Nothing else seen (no lapse, probe, filter or mass column).
+So the N/4 member collapses; PPC.2 (N/2 stable) is not touched by this. PPC.1, PPC.L1 and PPC.H are judged by
+g3a_read.py as written. Added now, before the readers:
+- OF56N4 (offline_grid.sh on cc.00042.rst at 410 M, grids "32 32n65", 32 cycles per M, threaded core-v0.10
+  processor build, 2 threads x 2 cases at a time): OF56N4.1 case a reproduces the in-run row at 410 M to 1e-8.
+  OF56N4.2 g32 (ntheta 33, lmax 32, scan, trapped_tol 0.05) found, reason 0, column 16 below 0.05, area mass
+  within 1e-3 of case a [JUDGEMENT, 70 per cent; N/8 at t_H + 102: 0.0457]. OF56N4.3 g32n65 not trapped to
+  0.05 (reason 7) with area mass 4e-3 to 8e-3 above g32 [JUDGEMENT, 65 per cent; N/8 +6.31e-3, q0135 +6.28e-3].
+  Refuted: case a off by more than 1e-8; g32 not found or more than 1e-3 off; g32n65 trapped with |dm| < 2e-3.
+- CD4 (cd_read.py, reference A-56-s1 = C-20261128-140309-671b7ff, members N/4, N/8, seed 2): CD4.1 the scatter
+  of single central probe samples about their 20 M block means, median before 200 M, is 1.4 to 2.8 times A-56-s1's
+  (noise per cell sqrt(4) = 2; N/8 read 2.42 for sqrt 8) [JUDGEMENT, 65 per cent]. Refuted: below 1.4 or above 3.
+  CD4.2 the N/4 block means stay within 3 per cent of A-56-s1 to 110 M, then rise, and do not exceed N/8's by more
+  than 3 per cent in any block before N/8's t_c - 20 M [JUDGEMENT, 55 per cent]. Refuted: above N/8 by more than 3
+  per cent in three or more blocks before 250 M, or within 3 per cent of A-56-s1 to t_c - 20 M.
+- FL4: |int E_filtered / int E - 1| up to t_c - 10 M lies between A-56-s1's maximum (1.74e-4) and N/8's
+  (4.56e-4) [JUDGEMENT, 55 per cent]. Refuted: above 1e-3 before t_c - 10 M.
