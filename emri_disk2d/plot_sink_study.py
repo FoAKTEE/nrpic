@@ -691,8 +691,8 @@ def main():
             grp1 = [(c, s) for c, s in snapped if int(round(float(c["Q"]))) == q_lo]
             grp2 = [(c, s) for c, s in snapped if int(round(float(c["Q"]))) == q_hi] if q_hi != q_lo else []
             ncol = max(len(grp1), len(grp2), 1)
-            fig3, axes3 = plt.subplots(4, ncol, figsize=(2.85 * ncol + 1.15, 12.0), squeeze=False)
-            fig3.subplots_adjust(left=0.055, right=0.90, top=0.94, bottom=0.06, wspace=0.14, hspace=0.30)
+            fig3, axes3 = plt.subplots(4, ncol, figsize=(2.85 * ncol + 1.15, 12.6), squeeze=False)
+            fig3.subplots_adjust(left=0.055, right=0.90, top=0.94, bottom=0.055, wspace=0.14, hspace=0.42)
             for row_base, group in [(0, grp1), (2, grp2)]:
                 for j in range(ncol):
                     if j < len(group):
