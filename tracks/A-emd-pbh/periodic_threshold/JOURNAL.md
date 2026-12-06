@@ -2795,8 +2795,9 @@ What this reading judges, unchanged from 2026-12-05 08:21 (PC2) and 08:59 (PC1 o
   lattice noise (the sawtooth) lowers the central density it deposits.
 - Defect of the figure (cosmetic, not rerun): the right panel's title is cut at the right edge.
 - Consequence for item (c): the lateness against particles per root cell cannot be read from P2p alone; at 8 ppc it
-  depends on the cloud by about 8.5 code units at t = 45 already, more than P2p's whole lead over P0K at the crossing
-  (P2p first J <= 0 in (55, 60], P0K in (85, 87.5]: 25-32.5 units) is not, but a fifth to a third of it is.
+  depends on the cloud by about 8.5 code units at t = 45 already; P2p's lead over P0K at the crossing is 25-32.5 units
+  (P2p first J <= 0 in (55, 60], P0K in (85, 87.5]), so the cloud is a quarter to a third of the particle-count effect
+  at 8 ppc, and of the opposite sign to the cloud effect at 1 ppc. (Sentence corrected at 06:07: first written garbled.)
 
 ## 2026-12-06 06:06 PST (lead of batch 78): prediction before the continuation of P2C-a (decision 0090 item 8)
 What: P2C-a continued from its own newest restart file (A-20261205-171255-c7546e2/P2C/rst/peak.00010.rst, t = 46.99,
