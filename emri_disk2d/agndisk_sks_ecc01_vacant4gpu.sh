@@ -16,10 +16,10 @@ run_case_1gpu() {
   latest_rst=$(ls -1 "${rdir}/rst/"*.rst 2>/dev/null | sort | tail -n 1 || true)
   if [[ -n "${latest_rst}" ]]; then
     echo "[GPU ${gid}] Resuming ${rdir} from ${latest_rst}"
-    SINGLE_GPU_ID="${gid}" "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/wt_emri_disk2d/scripts/mpirun_b200.sh" 1 "${rdir}" "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_b200/src/athena.ecc01" -r "${latest_rst}" -t 11:00:00
+    SINGLE_GPU_ID="${gid}" "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/wt_emri_disk2d/scripts/mpirun_b200.sh" 1 "${rdir}" "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_b200/src/athena.ecc01" -r "${latest_rst}" -t "${SOFT_WALL:-11:00:00}"
   else
     echo "[GPU ${gid}] Starting ${rdir} fresh"
-    SINGLE_GPU_ID="${gid}" "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/wt_emri_disk2d/scripts/mpirun_b200.sh" 1 "${rdir}" "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_b200/src/athena.ecc01" -i "${inp}" -t 11:00:00
+    SINGLE_GPU_ID="${gid}" "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/wt_emri_disk2d/scripts/mpirun_b200.sh" 1 "${rdir}" "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_b200/src/athena.ecc01" -i "${inp}" -t "${SOFT_WALL:-11:00:00}"
   fi
   if grep -q "Terminating on time limit" "${rdir}/stdout.log" 2>/dev/null && grep -q "Eccentric Kerr geodesic: p=" "${rdir}/stdout.log" 2>/dev/null; then
     touch "${rdir}/.done"
