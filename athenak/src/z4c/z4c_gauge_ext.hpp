@@ -59,9 +59,13 @@ struct GaugeExtOptions {
   Real lapse_leak = 0.0;         // rate 1/T of the relaxation of the excess lapse
   Real lapse_leak_alpha = 1.0;   // reference lapse alpha_0
   bool eta_profile = false;      // damping coefficient that follows the trackers
+  bool eta_gaussian = false;     // use Gaussian exp(-r^2/w^2) instead of Lorentzian 1/(1+r^2/w^2)
   Real eta_mref = 1.0;           // reference mass M_ref
   Real eta_width = 2.0;          // width of the profile in units of the mass
   bool eta_width_local = false;  // width from m_A instead of the smallest mass
+  Real eta_ring_r = 0.0;         // optional orbital-ring suppression radius around tracker 0
+  Real eta_ring_w = 0.0;         // width of orbital-ring suppression (0 = off)
+  Real eta_ring_depth = 0.0;     // suppression depth in [0, 1] at r = eta_ring_r
 
   //! read the parameters that are present; absent ones keep their defaults and are
   //! not added to the parameter list
@@ -75,6 +79,9 @@ struct GaugeExtOptions {
     if (pin->DoesParameterExist("z4c", "shift_eta_profile")) {
       eta_profile = pin->GetBoolean("z4c", "shift_eta_profile");
     }
+    if (pin->DoesParameterExist("z4c", "shift_eta_gaussian")) {
+      eta_gaussian = pin->GetBoolean("z4c", "shift_eta_gaussian");
+    }
     if (pin->DoesParameterExist("z4c", "shift_eta_mref")) {
       eta_mref = pin->GetReal("z4c", "shift_eta_mref");
     }
@@ -83,6 +90,15 @@ struct GaugeExtOptions {
     }
     if (pin->DoesParameterExist("z4c", "shift_eta_width_local")) {
       eta_width_local = pin->GetBoolean("z4c", "shift_eta_width_local");
+    }
+    if (pin->DoesParameterExist("z4c", "shift_eta_ring_r")) {
+      eta_ring_r = pin->GetReal("z4c", "shift_eta_ring_r");
+    }
+    if (pin->DoesParameterExist("z4c", "shift_eta_ring_w")) {
+      eta_ring_w = pin->GetReal("z4c", "shift_eta_ring_w");
+    }
+    if (pin->DoesParameterExist("z4c", "shift_eta_ring_depth")) {
+      eta_ring_depth = pin->GetReal("z4c", "shift_eta_ring_depth");
     }
     if (lapse_leak < 0.0 || lapse_leak_alpha <= 0.0 || eta_mref <= 0.0
         || eta_width <= 0.0) {
@@ -99,7 +115,9 @@ struct GaugeExtOptions {
                   << " relaxes at the rate " << lapse_leak << ";";
       }
       if (eta_profile) {
-        std::cout << " shift damping follows the trackers (M_ref = " << eta_mref
+        std::cout << " shift damping follows the trackers ("
+                  << (eta_gaussian ? "gaussian, " : "lorentzian, ")
+                  << "M_ref = " << eta_mref
                   << ", width " << eta_width << " times "
                   << (eta_width_local ? "each mass" : "the smallest mass") << ")";
       }
@@ -117,6 +135,10 @@ struct GaugeExt {
   Real leak_rate;                 // 1/T; zero switches the term off
   Real leak_log0;                 // ln(alpha_0)
   int npunc;                      // number of black holes in the profile; zero: constant
+  bool eta_gaussian;              // Gaussian vs Lorentzian spatial falloff
+  Real eta_ring_r;                // optional orbital-ring suppression radius around tracker 0
+  Real eta_ring_iw2;              // 1/w_ring^2 (0 = off)
+  Real eta_ring_depth;            // suppression depth in [0, 1]
   Real px[kGaugeExtMaxPunc];      // tracker positions
   Real py[kGaugeExtMaxPunc];
   Real pz[kGaugeExtMaxPunc];
@@ -136,7 +158,16 @@ struct GaugeExt {
     Real f = 1.0;
     for (int n = 0; n < npunc; ++n) {
       const Real r2 = SQR(x1 - px[n]) + SQR(x2 - py[n]) + SQR(x3 - pz[n]);
-      f += amp[n]/(1.0 + r2*iw2[n]);
+      if (eta_gaussian) {
+        f += amp[n]*exp(-r2*iw2[n]);
+      } else {
+        f += amp[n]/(1.0 + r2*iw2[n]);
+      }
+    }
+    if (eta_ring_iw2 > 0.0 && npunc > 0) {
+      const Real r0 = sqrt(SQR(x1 - px[0]) + SQR(x2 - py[0]) + SQR(x3 - pz[0]));
+      const Real dr = r0 - eta_ring_r;
+      f *= (1.0 - eta_ring_depth * exp(-dr*dr*eta_ring_iw2));
     }
     return fmax(f, 0.0);
   }
@@ -154,6 +185,10 @@ GaugeExt MakeGaugeExt(const GaugeExtOptions &go, const TrackerList &trackers) {
   gx.leak_rate = go.lapse_leak;
   gx.leak_log0 = std::log(go.lapse_leak_alpha);
   gx.npunc = 0;
+  gx.eta_gaussian = go.eta_gaussian;
+  gx.eta_ring_r = go.eta_ring_r;
+  gx.eta_ring_iw2 = (go.eta_ring_w > 0.0) ? (1.0 / (go.eta_ring_w * go.eta_ring_w)) : 0.0;
+  gx.eta_ring_depth = go.eta_ring_depth;
   for (int n = 0; n < kGaugeExtMaxPunc; ++n) {
     gx.px[n] = 0.0; gx.py[n] = 0.0; gx.pz[n] = 0.0;
     gx.amp[n] = 0.0; gx.iw2[n] = 0.0;
