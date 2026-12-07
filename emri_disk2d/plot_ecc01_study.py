@@ -675,6 +675,7 @@ def main():
         ax_pt = fig2.add_subplot(gs_top[1, col_idx], sharex=ax_pm)
         ax_rp = fig2.add_subplot(gs_bot[0, col_idx])
         q_cases = [c for c in cases if int(round(float(c["Q"]))) == q_val]
+        n_starts, n_rads = [], []
 
         for c in q_cases:
             cname = c["name"]
@@ -691,6 +692,8 @@ def main():
 
             n_rad = int(t[-1] / t_rad)
             n_start = max(5, n_rad // 2)
+            n_starts.append(n_start)
+            n_rads.append(n_rad)
             mask = (t >= n_start * t_rad) & (t <= n_rad * t_rad)
             if np.count_nonzero(mask) < 36:
                 mask = t >= 0.5 * t[-1]
@@ -747,7 +750,8 @@ def main():
             ax_p.set_xlim(0.0, 2.0)
             ax_p.set_xticks([0.0, 0.5, 1.0, 1.5, 2.0])
         plt.setp(ax_pm.get_xticklabels(), visible=False)
-        ax_pm.set_title(rf"$Q = {q_tex}$ — Radial-phase-folded ($[18, 37]\,T_r$, $e=0.1$)", fontsize=10.3, pad=5)
+        rad_lbl = rf"[{min(n_starts)}, {max(n_rads)}]\,T_r" if n_rads else r"T_r"
+        ax_pm.set_title(rf"$Q = {q_tex}$ — Radial-phase-folded (${rad_lbl}$, $e=0.1$)", fontsize=10.3, pad=5)
         ym0, ym1 = ax_pm.get_ylim()
         ax_pm.set_ylim(max(0.0, ym0 * 0.85), ym1 * 1.24)
         ax_pm.legend(loc="upper right", ncol=2, fontsize=7.4, frameon=False)
