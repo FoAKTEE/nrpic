@@ -1,0 +1,108 @@
+\section{Testbed configurations and quantitative ledgers}\label{app:params}
+
+Table~\ref{tab:configs} lists domain extents, mesh refinement hierarchies, time steps, evolution durations, and particle counts across every stationary Kerr, dynamical vacuum, collapse, and black-hole back-reaction benchmark. All adaptive refinement runs set L\"ohner filter parameters $\epsilon_0 = 0.01$ and $\delta_0 = 10^{-99}$, refining blocks above $\max_i \varepsilon_i = 0.2$ and derefining below $0.02$.
+
+\begin{table*}[tbp]
+\caption{\label{tab:configs}%
+Configuration summary across Kerr geodesics, null light rings, static-mesh clusters, dynamical puncture mergers, gravitational collapse suites, and massive-particle black-hole back-reaction (cluster sequence $y_c \in \{0.900, 0.819, 0.756, 0.605, 0.500, 0.283\}$).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Testbed & Domain & Mesh & $\Delta t$ & Final $t$ & $N$ \\
+\colrule
+Kerr $e=0.99$ \& $6$-lvl SMR cluster ($a=0.90\,M$) & $[-64,64]^3\,M^3$ & $6$-lvl ($\Delta x_{\min}=0.25M$) & $0.01\text{--}0.05\,M$ & $200\text{--}600\,M$ & $1$ / $10^4\text{--}10^5$ \\
+Near-extremal Kerr ($a=0.999\,M$) & analytic / $[-64,64]^3\,M^3$ & analytic / $6$-lvl SMR & $0.02\text{--}0.10\,M$ & $220\text{--}500\,M$ & $1$ \\
+Kerr light-ring separatrix ($a=0.90\,M$) & analytic ($\varepsilon = 0$) & analytic & $0.02\text{--}0.10\,M$ & $200\,M$ & $39$ \\
+Dynamic head-on puncture merger & $[-64,64]^3\,M^3$ & AMR Z4c & $0.25\,\Delta x$ & $100\text{--}250\,M$ & $6$ tracers \\
+Oppenheimer--Snyder ($R_0=5\,M$) & $[-155,155]^3\,M^3$ & $7\text{--}8$-lvl AMR & $0.25\text{--}0.45\,\Delta x$ & $25\,M$ & $9328\text{--}10^5$ \\
+Prolate spindle ($e=0.9, b=10\,M$) & $[-128,128]^3\,M^3$ & $7$-lvl AMR ($\Delta x_{\min}=M/16$) & $0.25\,\Delta x$ & $45\,M$ & $10^4\text{--}10^5$ \\
+Shapiro--Teukolsky star clusters & $[-160,160]^3\,M^3$ & $7\text{--}9$-lvl AMR & $0.25\text{--}0.40\,\Delta x$ & $90\text{--}300\,M$ & $10^4\text{--}10^5$ \\
+Binary cluster ($y_c=0.907$) & $[-80,80]^3\,M^3$ & $8$-lvl AMR ($\Delta x_{\min}=M/64$) & $0.25\,\Delta x$ & $20\text{--}58\,M$ & $10^4\text{--}10^5$ \\
+Spinning BH + particle ($q \le 0.10$) & $[-64,64]^3\,M^3$ & $6$-lvl ($m_c=0.65M, S_z=0.7M^2$) & $0.25\text{--}0.45\,\Delta x$ & $80\,M$ & $1$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Tables~\ref{tab:bench_kerr_orbits}--\ref{tab:bench_speed_memory} compile verified quantitative invariant drifts, dynamical back-reaction diagnostics, filter conservation bounds, normalized memory ratios, and dimensionless speedup ratios across all benchmark suites.
+
+\begin{table*}[tbp]
+\caption{\label{tab:bench_kerr_orbits}%
+Verified strong-field Kerr orbit, near-extremal zoom-whirl, null light-ring, and static-mesh invariant error ledger comparing implicit midpoint and canonical \texttt{GL4} alongside cubic Hermite, global cubic B-spline, and $C^2$ quintic Hermite spatial metric interpolation.}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{ruledtabular}
+\begin{tabular}{llcccc}
+Scenario & Scheme & $\Delta t$ [$M$] & $\max|\Delta\Egeo/\Egeo|$ & $\max|\Delta Q/Q_0|$ & End error / cluster median \\
+\colrule
+$a=0.90\,M, e=0.99$ CKS & Implicit Midpoint & $0.01$ & $6.2 \times 10^{-7}$ & $1.2 \times 10^{-6}$ & $|\Delta\bm{x}_{\rm end}| = 0.32\,M$ \\
+$a=0.90\,M, e=0.99$ CKS & Symplectic \texttt{GL4} & $0.01$ & $1.0 \times 10^{-13}$ & $3.0 \times 10^{-13}$ & $|\Delta\bm{x}_{\rm end}| = 4.6 \times 10^{-8}\,M$ \\
+$a=0.999\,M, e=0.999$ CKS & Implicit Midpoint & $0.02$ & $5.23 \times 10^{-6}$ & $3.63 \times 10^{-5}$ & $|\Delta\bm{x}_{\rm end}| = 5.76 \times 10^{-2}\,M$ \\
+$a=0.999\,M, e=0.999$ CKS & Symplectic \texttt{GL4} & $0.02$ & $5.94 \times 10^{-12}$ & $6.29 \times 10^{-11}$ & $|\Delta\bm{x}_{\rm end}| = 5.00 \times 10^{-8}\,M$ \\
+$a=0.999\,M$ $3$D rosette & Symplectic \texttt{GL4} & $0.02$ & $4.48 \times 10^{-12}$ & $2.17 \times 10^{-11}$ & $t_{\rm end} = 450\,M$ \\
+$a=0.999\,M$ mesh torus & Cubic Hermite + \texttt{GL4} & $0.05$ & $7.97 \times 10^{-6}$ & $9.64 \times 10^{-4}$ & $\Delta x = 0.25\,M, t = 500\,M$ \\
+$a=0.999\,M$ mesh torus & $C^2$ Quintic + \texttt{GL4} & $0.05$ & $1.65 \times 10^{-7}$ & $8.53 \times 10^{-6}$ & $48\times$ smaller $|\Delta\Egeo/\Egeo|$ \\
+$a=0.90\,M$ light ring ($\varepsilon=0$) & Midpoint / \texttt{GL4} & $0.02$ & --- & --- & $N_{\rm hold} = 3.40$ / $8.95$ \\
+$a=0.90\,M$ light ring ($\varepsilon=0$) & Midpoint / \texttt{GL4} & $0.05$ & --- & --- & $N_{\rm hold} = 2.65$ / $7.44$ \\
+$a=0.90\,M$ $6$-lvl SMR ($10^4$) & Cubic Hermite + \texttt{GL4} & $0.05$ & $1.05 \times 10^{-7}$ & $5.26 \times 10^{-7}$ & $|\Delta L_z/L_{z,0}|_{\rm med} = 3.31 \times 10^{-6}$ \\
+$a=0.90\,M$ $6$-lvl SMR ($10^4$) & Cubic B-spline + \texttt{GL4} & $0.05$ & $1.65 \times 10^{-9}$ & $2.01 \times 10^{-8}$ & mem.\ ratio $1.20\times$ \\
+$a=0.90\,M$ $6$-lvl SMR ($10^4$) & $C^2$ Quintic + \texttt{GL4} & $0.05$ & $3.38 \times 10^{-10}$ & $2.36 \times 10^{-9}$ & mem.\ ratio $1.00\times$ ($311\times$ vs Hermite) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{table*}[tbp]
+\caption{\label{tab:bench_backreaction_compare}%
+Full three-plus-one dynamical back-reaction ledger comparing baseline second-order NRPIC against the high-order metric-conservative solver across spinning Bowen--York punctures ($m_c = 0.65\,M$, $S_z = 0.70\,M^2$, initial particle at $(3.5,0,0)\,M$ with $u_y = 0.68$), binary cluster formation, and relativistic star-cluster collapse.}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{ruledtabular}
+\begin{tabular}{llccccccc}
+Suite & Variant & Speedup & $|\Delta E_{\rm filt}/E|_{\max}$ & Plunge / $t_{\rm AH}$ & $M_{\rm AH}$ [$M$] & $\chi_{\rm AH}$ & Recoil / Mom. & $r|\Psi_4^{22}|_{\rm peak}$ / $\alpha_{c,\rm AH}$ \\
+\colrule
+Spinning BH $q=0.00$ & High-order & --- & $8.93 \times 10^{-16}$ & unbound & $0.959$ & $0.763$ & $r_{\rm BH} = 0$ & $3.48 \times 10^{-6}$ \\
+Spinning BH $q=0.02$ & Baseline & $1.00\times$ & $2.35 \times 10^{-1}$ & $48.75\,M$ & $0.974$ & $0.772$ & $0.115\,M$ & $4.57 \times 10^{-3}$ \\
+Spinning BH $q=0.02$ & High-order & $1.77\times$ & $4.91 \times 10^{-16}$ & $33.60\,M$ & $0.972$ & $0.760$ & $0.120\,M$ & $1.96 \times 10^{-3}$ \\
+Spinning BH $q=0.05$ & Baseline & $1.00\times$ & $2.74 \times 10^{-1}$ & $38.63\,M$ & $0.988$ & $0.757$ & $0.481\,M$ & $7.28 \times 10^{-3}$ \\
+Spinning BH $q=0.05$ & High-order & $1.77\times$ & $4.08 \times 10^{-16}$ & $29.20\,M$ & $0.985$ & $0.734$ & $0.634\,M$ & $4.32 \times 10^{-3}$ \\
+Spinning BH $q=0.05$ & Multi-rate $s_{\rm m}=2$ & $2.07\times$ & $4.08 \times 10^{-16}$ & $28.74\,M$ & $0.985$ & --- & --- & $4.24 \times 10^{-3}$ \\
+Spinning BH $q=0.10$ & Baseline & $1.00\times$ & $3.23 \times 10^{-1}$ & $37.88\,M$ & $1.007$ & $0.731$ & $0.861\,M$ & $8.31 \times 10^{-3}$ \\
+Spinning BH $q=0.10$ & High-order & $1.77\times$ & $1.08 \times 10^{-15}$ & $29.60\,M$ & $1.001$ & $0.685$ & $1.764\,M$ & $1.79 \times 10^{-2}$ \\
+Binary $10^4$ ($t \le 20\,M$) & Baseline & --- & $1.74 \times 10^{-1}$ & $d_{AB}=6.03\,M$ & --- & --- & $0.181$ & $|z_0|_{\max} = 0.289\,M$ \\
+Binary $10^4$ ($t \le 20\,M$) & High-order & --- & $1.04 \times 10^{-15}$ & $d_{AB}=5.45\,M$ & --- & --- & $2.58 \times 10^{-2}$ & $|z_0|_{\max} = 0.070\,M$ \\
+Binary $10^5$ ($t \le 20\,M$) & Baseline & --- & $1.66 \times 10^{-1}$ & $d_{AB}=6.65\,M$ & --- & --- & $0.195$ & $|z_0|_{\max} = 0.133\,M$ \\
+Binary $10^5$ ($t \le 20\,M$) & High-order & --- & $1.04 \times 10^{-15}$ & $d_{AB}=6.03\,M$ & --- & --- & $5.49 \times 10^{-3}$ & $|z_0|_{\max} = 0.055\,M$ \\
+Cluster $y_c = 0.605$ & Baseline & $1.00\times$ & --- & $191.00\,M$ & $0.999$ & --- & $0.229$ & $\alpha_{c,\rm AH} = 0.133$ \\
+Cluster $y_c = 0.605$ & High-order & $0.98\times$ & --- & $118.44\,M$ & $1.000$ & --- & $1.69 \times 10^{-14}$ & $\alpha_{c,\rm AH} = 0.144$ \\
+Cluster $y_c = 0.500$ & Baseline & $1.00\times$ & --- & $104.31\,M$ & $1.000$ & --- & $0.123$ & $\alpha_{c,\rm AH} = 0.106$ \\
+Cluster $y_c = 0.500$ & High-order & $3.88\times$ & $9.25 \times 10^{-16}$ & $76.70\,M$ & $1.001$ & --- & $3.93 \times 10^{-15}$ & $\alpha_{c,\rm AH} = 0.130$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{table*}[tbp]
+\caption{\label{tab:bench_speed_memory}%
+Dimensionless speedup ratios, filter stencil comparisons, Courant scaling, and normalized memory ratios across six-level Kerr static meshes ($10^4$), Oppenheimer--Snyder collapse ($R_0 = 5\,M$), and critical cluster collapse ($y_c = 0.500$).}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{ruledtabular}
+\begin{tabular}{llcccc}
+Benchmark & Configuration & Speedup ratio & Mem.\ ratio & $t_{\rm AH}$ [$M$] & Outcome / metric \\
+\colrule
+Kerr SMR ($10^4$) & Dir.\ $n_{\rm f}=2$, Cubic & $1.00\times$ & $1.00\times$ & --- & $|\Delta\Egeo/\Egeo|_{\rm med}=1.05\times 10^{-7}$ \\
+Kerr SMR ($10^4$) & Dir.\ $n_{\rm f}=2$, Quintic & $0.98\times$ & $1.00\times$ & --- & $3.38\times 10^{-10}$ \\
+Kerr SMR ($10^4$) & Unsplit $n_{\rm f}=2$, Quintic & $2.12\times$ & $1.00\times$ & --- & $3.38\times 10^{-10}$ \\
+Kerr SMR ($10^4$) & Unsplit $n_{\rm f}=1$, Quintic & $3.19\times$ & $1.00\times$ & --- & $3.38\times 10^{-10}$ \\
+\colrule
+OS ($10^4$) & RK4 ($\nu=0.25$), dir.\ $n_{\rm f}=1$ & $1.00\times$ & $1.00\times$ & $16.20$ & $M_{\rm AH}=1.0008\,M$ \\
+OS ($10^4$) & SSP-RK3 ($\nu=0.40, s_{\rm m}=2$), dir. & $2.49\times$ & $1.00\times$ & $16.35$ & $0.9913\,M$ \\
+OS ($10^4$) & SSP-RK3 ($\nu=0.45, s_{\rm m}=2$), uns. & $2.95\times$ & $1.00\times$ & $16.22$ & $0.9973\,M$ \\
+OS ($10^5$) & RK4 ($\nu=0.25$), dir.\ $n_{\rm f}=1$ & $1.00\times$ & $1.00\times$ & $16.35$ & $1.0010\,M$ \\
+OS ($10^5$) & SSP-RK3 ($\nu=0.40, s_{\rm m}=2$), uns.\ $n_{\rm f}=3$ & $2.24\times$ & $1.00\times$ & $16.17$ & $1.0008\,M$ \\
+\colrule
+$y_c = 0.500$ ($10^4$) & RK4 ($\nu=0.25$), comp.\ $n_{\rm f}=4$ & $1.00\times$ & $1.00\times$ & $76.06$ & $1.0006\,M$ \\
+$y_c = 0.500$ ($10^4$) & SSP-RK3 ($\nu=0.40, s_{\rm m}=2$), comp. & $2.40\times$ & $1.00\times$ & $76.70$ & $1.0005\,M$ \\
+$y_c = 0.500$ ($10^4$) & SSP-RK3 ($\nu=0.40, s_{\rm m}=2$), uncomp. & --- & $1.00\times$ & no AH & Disperses ($H_{\max}=0.141$) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}

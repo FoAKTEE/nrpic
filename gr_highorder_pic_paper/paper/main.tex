@@ -1,0 +1,45 @@
+\documentclass[aps,prx,twocolumn,10pt,superscriptaddress,nofootinbib,longbibliography,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\graphicspath{{figures/}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\aexc}{\alpha_{\rm exc}}
+\newcommand{\Ham}{\mathcal{H}}
+\newcommand{\Mom}{\mathcal{M}}
+\newcommand{\Egeo}{\mathcal{E}_{\rm geo}}
+\newcommand{\KC}{K_{\rm C}}
+\newcommand{\Nppc}{N_{\rm ppc}}
+\newcommand{\lcap}{\ell_{\rm cap}}
+\newcommand{\rbar}{\bar{r}}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.55}
+\renewcommand{\dblfloatpagefraction}{0.55}
+
+\begin{document}
+
+\input{sections/title}
+\input{sections/introduction}
+\input{sections/system}
+\input{sections/method}
+\input{sections/results_kerr}
+\input{sections/results_collapse}
+\input{sections/conclusions}
+
+\appendix
+\input{sections/appendix_sampling}
+\input{sections/appendix_parameters}
+
+\bibliography{references}
+
+\end{document}

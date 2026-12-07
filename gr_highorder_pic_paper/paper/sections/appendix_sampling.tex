@@ -1,0 +1,47 @@
+\section{Initial data and spherical-shell sampling}\label{app:sampling}
+
+Time-symmetric self-gravitating initial data ($K_{ij} = 0$, $\beta^i = 0$) on a conformally flat slice $\gamma_{ij} = \psi^4\delta_{ij}$ superpose flat-space Poisson potentials $u_c(\bm{x})$ around centers $\bm{x}_c$ at isotropic distance $\rbar_c = |\bm{x} - \bm{x}_c|$~\cite{Wu:2026nrpic}:
+\begin{align}\label{eq:app_superposition}
+\psi(\bm{x}) &= 1 + \sum_c u_c(\bm{x}), \nonumber\\
+\nabla_{\rm flat}^2 u_c &= -2\pi\tilde{\rho}_c, \nonumber\\
+E &= \psi^{-5}\sum_c \tilde{\rho}_c.
+\end{align}
+Four component families enter this superposition: tabulated spherical equilibrium clusters matching onto exterior potentials $u_c = m_c/(2\rbar_c)$, vacuum Bowen--York punctures of bare mass $m_c$ using $u_c = m_c/(2\rbar_c)$, spherical Gaussian overdensities of mass $m_c$ and width $\sigma_c$,
+\begin{align}\label{eq:app_gaussian}
+\tilde{\rho}_c(\rbar_c) &= \frac{m_c}{(2\pi\sigma_c^2)^{3/2}}e^{-\rbar_c^2/(2\sigma_c^2)}, \nonumber\\
+u_c(\rbar_c) &= \frac{m_c}{2\rbar_c}\operatorname{erf}\!\left(\frac{\rbar_c}{\sqrt{2}\,\sigma_c}\right),
+\end{align}
+and homogeneous prolate spheroids of ADM mass $M$, polar semi-axis $b$ along $z$, eccentricity $e$, equatorial semi-axis $a_{\rm eq} = b\sqrt{1-e^2}$, and focal half-distance $d_{\rm f} = eb$~\cite{Shapiro:1991zza,Yoo:2016kzu}:
+\begin{align}\label{eq:app_spheroid}
+\tilde{\rho}_c &= \frac{3M}{4\pi a_{\rm eq}^2 b}, \nonumber\\
+u_c &= \frac{3M}{8}\Bigl[I_0 - (x^2+y^2)J_{\rm eq} - z^2 J_z\Bigr], \nonumber\\
+I_0(\lambda) &= \frac{2}{d_{\rm f}}\operatorname{arctanh}\!\left(\frac{d_{\rm f}}{\sqrt{b^2+\lambda}}\right), \nonumber\\
+J_{\rm eq}(\lambda) &= \frac{\sqrt{b^2+\lambda}}{d_{\rm f}^2(a_{\rm eq}^2+\lambda)} - \frac{I_0}{2d_{\rm f}^2},
+\end{align}
+with $J_z(\lambda) = [I_0(\lambda) - 2(b^2+\lambda)^{-1/2}]/d_{\rm f}^2$, where $\lambda = 0$ inside the spheroid and solves $(x^2+y^2)/(a_{\rm eq}^2+\lambda) + z^2/(b^2+\lambda) = 1$ outside. Cold Oppenheimer--Snyder dust of areal radius $R_0$ and mass $M$ initializes isotropic radius $\rbar_0 = \frac{R_0}{2}(1 - M/R_0 + \sqrt{1 - 2M/R_0})$ with interior profile $\psi(\rbar) = \sqrt{(1 + \sqrt{1-2M/R_0})\rbar_0 R_0^2/(2\rbar_0^3 + M\rbar^2)}$~\cite{Staley:2011ss}, rescaling boundary-shell masses so $\sum_p m_p$ matches continuum rest mass $M_0$.
+
+Monoenergetic relativistic star clusters~\cite{1985ApJ...298...34S} occupy a single Killing energy $\Egeo = \alpha_{\rm s} = \sqrt{1 - 2M/R}$ integrated from radial structure equations parameterized by central redshift $y_c$, $\zeta = (1-y_c)/3$, and $g_y(y) = (y^{-1}-1)/(y_c^{-1}-1)$:
+\begin{align}\label{eq:app_structure}
+\frac{\dd y}{\dd\tilde{r}} &= \frac{2\zeta y}{\tilde{r}^2}\frac{\tilde{m} + \zeta\tilde{r}^3(y/y_c)^{-1/2}g_y^{3/2}}{1 - 2\zeta\tilde{m}/\tilde{r}}, \nonumber\\
+\frac{\dd\tilde{m}}{\dd\tilde{r}} &= \tilde{r}^2\left(\frac{y}{y_c}\right)^{\!-3/2}g_y^{1/2}, \nonumber\\
+\frac{\dd\tilde{m}_0}{\dd\tilde{r}} &= \frac{\tilde{r}^2 y_c^{1/2}(y/y_c)^{-1}g_y^{1/2}}{\sqrt{1 - 2\zeta\tilde{m}/\tilde{r}}}, \nonumber\\
+\frac{\dd\ln\rbar}{\dd\ln\tilde{r}} &= \frac{1}{\sqrt{1 - 2\zeta\tilde{m}/\tilde{r}}},
+\end{align}
+yielding equilibrium momentum $u_{\rm eq}(\rbar) = \sqrt{\alpha_{\rm s}^2/\alpha_{\rm eq}(\rbar)^2 - 1}$ and $u_{i,p} = \psi_{\rm eq}(\rbar_p)^2 u_{\rm eq}(\rbar_p)\hat{u}_{i,p}$. Composite binary-formation models superpose two Gaussian overdensities on circular orbital speed $v_{\rm orb}^2 = m_{\rm g}(d_{\rm orb})/d_{\rm orb} + m_c/(4d_{\rm orb})$ inside a $y_c = 0.907$ envelope~\cite{Wu:2026nrpic}. Table~\ref{tab:lebedev} lists the spherical-shell Lebedev quadrature weights~\cite{Lebedev:1976} used for isotropic velocity initialization.
+
+\begin{table}[ht]
+\caption{\label{tab:lebedev}%
+Spherical-shell quadrature weights on the unit sphere $S^2$ used in symmetry-exact isotropic velocity initialization.}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Shell rule & Nodes & Weights & Exact degree \\
+\colrule
+Octahedral & $6$ & $1/6$ & $\ell = 3$ \\
+Icosahedral & $12$ & $1/12$ & $\ell = 5$ \\
+Lebedev-$14$ & $6{+}8$ & $1/15,\,3/40$ & $\ell = 5$ \\
+Lebedev-$26$ & $6{+}12{+}8$ & $1/21,\,4/105,\,9/280$ & $\ell = 7$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

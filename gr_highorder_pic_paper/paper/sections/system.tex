@@ -1,0 +1,101 @@
+\section{Collisionless Einstein--Vlasov system in 3+1 form}\label{sec:system}
+
+Collisionless star clusters, dark-matter halos, and photon radiation fields evolve in curved spacetime as phase-space ensembles coupled to Einstein gravity~\cite{Andreasson:2011ng,Sarbach:2013fya,Acuna-Cardenas:2021nkj}. Throughout this work we set Newton's constant and the speed of light to unity ($G = c = 1$) and adopt spacetime signature $(-,+,+,+)$. Greek indices run over spacetime coordinates and Latin indices run over spatial coordinates.
+
+\subsection{Spacetime foliation, constraints, and Z4c evolution}\label{sec:system_z4c}
+
+On a curved four-dimensional manifold with metric $g_{\mu\nu}$ and inverse $g^{\mu\nu}$, constituent particles or light rays carry covariant four-momentum per unit scale $u_\mu$ on the unified future mass shell,
+\begin{equation}\label{eq:mass_shell}
+g^{\mu\nu} u_\mu u_\nu = -\varepsilon,
+\end{equation}
+where the mass-shell indicator $\varepsilon = 1$ selects massive particles and $\varepsilon = 0$ selects massless null rays parameterized by an affine coordinate. Letting $\mathcal{F}(x^\mu, u_\nu)$ denote the scalar invariant phase-space distribution function, collisionless transport and gravity obey the Einstein--Vlasov system,
+\begin{align}\label{eq:einstein_vlasov}
+u^\mu \partial_\mu \mathcal{F} - \Gamma^\mu_{\nu\rho} u^\nu u^\rho \frac{\partial \mathcal{F}}{\partial u^\mu} &= 0, \nonumber\\
+G_{\mu\nu} &= 8\pi T_{\mu\nu},
+\end{align}
+where $\Gamma^\mu_{\nu\rho}$ are the four-dimensional Christoffel symbols and $T_{\mu\nu}$ is the stress-energy tensor formed from the second momentum moment of $\mathcal{F}$.
+
+Time integration foliates spacetime into spacelike hypersurfaces $\Sigma_t$ of constant coordinate time $t$ carrying spatial coordinates $x^i$, induced three-metric $\gamma_{ij}$, inverse $\gamma^{ij}$, and determinant $\gamma \equiv \det(\gamma_{ij})$~\cite{Arnowitt:1962hi}. Normal Eulerian observers cross $\Sigma_t$ orthogonally with unit four-velocity $n^\mu$ and covector $n_\mu$ defined by the lapse function $\alpha$ (local clock rate) and shift vector $\beta^i$ (coordinate drift):
+\begin{align}\label{eq:adm_metric}
+\dd s^2 &= -\alpha^2\,\dd t^2 + \gamma_{ij}\bigl(\dd x^i + \beta^i\,\dd t\bigr)\bigl(\dd x^j + \beta^j\,\dd t\bigr), \nonumber\\
+n^\mu &= \bigl(\alpha^{-1},\, -\alpha^{-1}\beta^i\bigr), \nonumber\\
+n_\mu &= \bigl(-\alpha,\, 0,\, 0,\, 0\bigr).
+\end{align}
+The symmetric extrinsic curvature $K_{ij}$ gives the time rate of the three-metric,
+\begin{equation}\label{eq:extrinsic_curvature}
+\partial_t \gamma_{ij} = -2\alpha K_{ij} + D_i \beta_j + D_j \beta_i,
+\end{equation}
+where $D_i$ is the spatial covariant derivative compatible with $\gamma_{ij}$. Normal observers decompose $T^{\mu\nu}$ into energy density $E$, covariant momentum density $S_i$, and symmetric spatial stress tensor $S_{ij}$:
+\begin{align}\label{eq:source_projections}
+E &\equiv n_\mu n_\nu T^{\mu\nu}, \nonumber\\
+S_i &\equiv -g_{i\mu} n_\nu T^{\mu\nu}, \nonumber\\
+S_{ij} &\equiv g_{i\mu} g_{j\nu} T^{\mu\nu}.
+\end{align}
+
+Physical initial data and exact time slices obey the elliptic ADM constraints,
+\begin{align}\label{eq:adm_constraints}
+\Ham &\equiv {}^{(3)}R + K^2 - K_{ij} K^{ij} - 16\pi E = 0, \nonumber\\
+\Mom_i &\equiv D_j K^j{}_i - D_i K - 8\pi S_i = 0,
+\end{align}
+with trace $K \equiv \gamma^{ij} K_{ij}$ and spatial Ricci scalar ${}^{(3)}R$. To evolve moving black holes on adaptive Cartesian meshes without coordinate excision~\cite{Bona:2003fj,Gundlach:2005eh,Hilditch:2012fp,Zhu:2024utz}, we adopt the Z4c conformal variables
+\begin{align}\label{eq:z4c_vars}
+\chi &= \gamma^{-1/3}, \nonumber\\
+\tilde{\gamma}_{ij} &= \chi\gamma_{ij}, \nonumber\\
+\tilde{A}_{ij} &= \chi\!\left(K_{ij} - \frac{1}{3}\gamma_{ij}K\right), \nonumber\\
+\hat{K} &= K - 2\Theta,
+\end{align}
+paired with the contracted conformal connection $\tilde{\Gamma}^i = -\partial_j\tilde{\gamma}^{ij}$ (with unit determinant $\det\tilde{\gamma}_{ij} = 1$) and constraint-propagation scalar $\Theta$. Under the shift Lie derivative $\mathcal{L}_\beta$ acting on tensor densities of weight $-2/3$, the Z4c evolution system reads
+\begin{align}\label{eq:z4c_eom}
+\partial_t \chi &= \frac{2}{3}\chi\bigl(\alpha K - \partial_k\beta^k\bigr) + \beta^k\partial_k\chi + \frac{c_H}{2}\chi^{-1/4}\Ham, \nonumber\\
+\partial_t \tilde{\gamma}_{ij} &= -2\alpha \tilde{A}_{ij} + \mathcal{L}_\beta \tilde{\gamma}_{ij}, \nonumber\\
+\partial_t \tilde{A}_{ij} &= \chi\Bigl[-D_i D_j \alpha + \alpha\bigl({}^{(3)}R_{ij} - 8\pi S_{ij}\bigr)\Bigr]^{\rm TF} \nonumber\\
+&\quad + \alpha\bigl(K \tilde{A}_{ij} - 2\tilde{A}_{ik}\tilde{A}^k{}_j\bigr) + \mathcal{L}_\beta \tilde{A}_{ij}, \nonumber\\
+\partial_t \hat{K} &= -D^i D_i \alpha + \alpha\bigl[\tilde{A}_{ij}\tilde{A}^{ij} + \frac{1}{3}K^2 + 4\pi(E + S)\bigr] \nonumber\\
+&\quad + \alpha\kappa_1(1 - \kappa_2)\Theta + \beta^k\partial_k \hat{K}, \nonumber\\
+\partial_t \Theta &= \frac{\alpha}{2}\bigl[{}^{(3)}R + \frac{2}{3}K^2 - \tilde{A}_{ij}\tilde{A}^{ij} - 16\pi E \nonumber\\
+&\quad - 2\kappa_1(2+\kappa_2)\Theta\bigr] + \beta^k\partial_k\Theta, \nonumber\\
+\partial_t \tilde{\Gamma}^i &= -2\tilde{A}^{ij}\partial_j\alpha + 2\alpha\Bigl[\tilde{\Gamma}^i{}_{jk}\tilde{A}^{jk} - \frac{3}{2}\tilde{A}^{ij}\frac{\partial_j\chi}{\chi} \nonumber\\
+&\quad - \frac{1}{3}\tilde{\gamma}^{ij}\bigl(2\partial_j\hat{K} + \partial_j\Theta\bigr) - 8\pi\tilde{\gamma}^{ij} S_j \nonumber\\
+&\quad - \kappa_1(\tilde{\Gamma}^i - \tilde{\Gamma}^i_{\rm met})\Bigr] + \tilde{\mathcal{L}}_\beta \tilde{\Gamma}^i.
+\end{align}
+Here $S = \gamma^{ij} S_{ij}$ is the spatial stress trace, superscript $\mathrm{TF}$ denotes the trace-free part, $\tilde{\Gamma}^i_{\rm met}$ is computed directly from derivatives of $\tilde{\gamma}_{ij}$, $(\kappa_1, \kappa_2)$ set covariant constraint damping~\cite{Gundlach:2005eh}, non-negative $c_H$ activates optional parabolic Hamiltonian relaxation~\cite{Duez:2002bn,Etienne:2024ncu}, and $\tilde{\mathcal{L}}_\beta\tilde{\Gamma}^i$ carries the standard gauge-advection terms~\cite{Hilditch:2012fp,Zhu:2024utz}. Coordinate freedom closes under the moving-puncture gauge—combining $1+\log$ lapse slicing with the integrated Gamma-driver shift condition~\cite{Bona:1994dr,Alcubierre:2002kk,Campanelli:2005dd,Baker:2005vv,vanMeter:2006vi}—with shift speed $\mu_S$ (typically $3/4$) and damping rate $\eta$:
+\begin{align}\label{eq:puncture_gauge}
+\partial_t \alpha &= \beta^i \partial_i \alpha - 2\alpha \hat{K}, \nonumber\\
+\partial_t \beta^i &= \mu_S \tilde{\Gamma}^i - \eta \beta^i + \beta^j \partial_j \beta^i.
+\end{align}
+
+\subsection{Unified Darboux kinetic theory and stress-energy moments}\label{sec:system_darboux}
+
+Working in canonical Darboux phase-space coordinates $(x^i, u_i)$ over $\mathbb{R}^3 \times \mathbb{R}^3$ with raised spatial momentum $u^i = \gamma^{ij}u_j$, solving the mass-shell constraint yields the normal-observer energy factor $W$ and the single-particle canonical Hamiltonian $H$:
+\begin{align}\label{eq:darboux_H}
+W &\equiv \alpha u^0 = -n^\mu u_\mu = \sqrt{\varepsilon + \gamma^{ij} u_i u_j}, \nonumber\\
+H(t, \bm{x}, \bm{u}) &\equiv -u_0 = \alpha W - \beta^i u_i.
+\end{align}
+For massive particles ($\varepsilon = 1$), $W$ equals the Eulerian Lorentz factor; in the massless null limit ($\varepsilon = 0$), $W$ gives the normal-observer photon frequency measured in units of $u_i$. Applying Hamilton's equations yields the unified characteristic equations,
+\begin{align}\label{eq:characteristics}
+\frac{\dd x^i}{\dd t} &= \frac{\partial H}{\partial u_i} = \frac{\alpha \gamma^{ij} u_j}{W} - \beta^i, \nonumber\\
+\frac{\dd u_i}{\dd t} &= -\frac{\partial H}{\partial x^i} = -W \partial_i \alpha + u_j \partial_i \beta^j + \frac{\alpha}{2W} u^l u^m \partial_i \gamma_{lm},
+\end{align}
+with $u^l u^m \partial_i \gamma_{lm} = -u_j u_k \partial_i \gamma^{jk}$. Because spatial covector momenta range freely over $\mathbb{R}^3$ without upper bound, massive particles stay strictly subluminal and massless rays cross apparent horizons smoothly without coordinate singularities or local frame transformations.
+
+On the mass shell, the invariant momentum element $\dd\Pi_u = \dd^3 u / (\sqrt{\gamma}\,W)$ multiplies the proper spatial volume $\sqrt{\gamma}\,\dd^3 x$ to recover the flat canonical Liouville volume form $\dd^3 x\,\dd^3 u$. Defining the Darboux phase-space density $f(t, \bm{x}, \bm{u}) \equiv \sqrt{\gamma}\,W\,\mathcal{F}$ absorbs every metric determinant and Lorentz factor~\cite{Acuna-Cardenas:2021nkj}. Because canonical Hamiltonian flow is identically incompressible in six-dimensional phase space, collisionless transport obeys the strictly flux-conservative Darboux Vlasov law,
+\begin{equation}\label{eq:darboux_vlasov}
+\frac{\partial f}{\partial t} + \frac{\partial}{\partial x^i}\!\left(\frac{\dd x^i}{\dd t} f\right) + \frac{\partial}{\partial u_i}\!\left(\frac{\dd u_i}{\dd t} f\right) = 0.
+\end{equation}
+Evaluating velocity moments yields the densitized rest-mass density $D = \sqrt{\gamma}\,\rho_0$ and normal-observer stress-energy projections,
+\begin{equation}\label{eq:adm_sources}
+\sqrt{\gamma}\begin{pmatrix} \rho_0 \\ E \\ S_i \\ S_{ij} \end{pmatrix}
+= \int_{\mathbb{R}^3} \begin{pmatrix} \varepsilon \\ W \\ u_i \\ u_i u_j / W \end{pmatrix} f(t, \bm{x}, \bm{u})\,\dd^3 u.
+\end{equation}
+Sampling $f$ by $N$ Lagrangian macroparticles carrying fixed weights $m_p$ at $(x_p^i(t), u_{i,p}(t))$ produces the discrete particle sources,
+\begin{multline}\label{eq:particle_sources}
+\bigl(E, S_i, S_{ij}\bigr)(t,\bm{x}) \\
+= \sum_{p=1}^{N} \frac{m_p}{\sqrt{\gamma}}\!\left(W_p,\, u_{i,p},\, \frac{u_{i,p} u_{j,p}}{W_p}\right)\delta^3(\bm{x} - \bm{x}_p).
+\end{multline}
+Integrating over $\Sigma_t$ verifies rest-mass conservation $M_0 = \int_{\Sigma_t} D\,\dd^3 x$ and the proper-volume ADM energy identity $\int_{\Sigma_t} E\sqrt{\gamma}\,\dd^3 x = \sum_p m_p W_p$.
+
+Along any spacetime Killing vector $\xi^\mu$, geodesic motion preserves $\xi^\mu u_\mu$. In a stationary axisymmetric Kerr spacetime of mass $M$ and spin $a$, time translation and axial rotation conserve orbital energy $\Egeo = -u_t$ and axial angular momentum $L_z = u_\phi$. Separability of the Hamilton--Jacobi equation additionally conserves the Carter constant $Q$ and total Carter invariant $\KC$ for both massive particles and null rays:
+\begin{align}\label{eq:carter_invariants}
+Q &= u_\theta^2 + \cos^2\!\theta\left[a^2(\varepsilon - \Egeo^2) + \frac{L_z^2}{\sin^2\!\theta}\right], \nonumber\\
+\KC &= Q + (L_z - a\Egeo)^2.
+\end{align}

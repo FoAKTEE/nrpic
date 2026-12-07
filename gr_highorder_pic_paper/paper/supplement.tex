@@ -1,0 +1,88 @@
+\documentclass[twocolumn,prx,aps,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+
+\begin{document}
+
+\title{Supplemental Material: High-order symplectic integration and metric-conservative deposition for general-relativistic kinetic theory}
+
+\author{Hai-Yang Wang\,\orcidlink{0000-0001-7167-6110}}
+\email{hw609@cantab.ac.uk}
+\affiliation{TAPIR and Institute for Quantum Information and Matter, California Institute of Technology, Pasadena, California 91125, USA}
+\date{\today}
+
+\maketitle
+
+\section{Convergence records for time interpolation, spatial stencils, and causal coupling}
+
+Table~\ref{tab:supp_conv} records the measured convergence orders and error ratios supporting the three-level quadratic Lagrange time interpolation, the $C^2$ six-node quintic Hermite spatial metric reconstruction, the harmonic flux-conservative filter, and causal $(d_0, d_1)$ stage source reconstruction. All ratios compare matched configurations of the current \texttt{AthenaK} code.
+
+\begin{table*}[t]
+\caption{\label{tab:supp_conv}%
+Convergence and conservation audit across temporal metric blending, spatial stencil order, filter variants, and Runge--Kutta stage coupling.}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Component / Test & Baseline metric & High-order metric & Measured gain / order & Notes \\
+\colrule
+3-level time weights (nonuniform $r$) & linear $\mathcal{O}(\Delta t^2)$ & quadratic $\mathcal{O}(\Delta t^3)$ & $p \approx 3.00$ & matches \texttt{GL4} stages \\
+$C^2$ quintic vs cubic ($a=0.90\,M$ $6$-lvl) & $|\Delta\mathcal{E}_{\rm geo}/\mathcal{E}_0|_{\rm med} = 1.05\times 10^{-7}$ & $3.38\times 10^{-10}$ & $311\times$ reduction & $1.00\times$ memory vs $1.20\times$ B-spline \\
+$C^2$ quintic vs cubic ($a=0.999\,M$ torus) & $|\Delta Q/Q_0|_{\max} = 9.64\times 10^{-4}$ & $8.53\times 10^{-6}$ & $113\times$ reduction & $t = 500\,M$, $\Delta x = 0.25\,M$ \\
+Harmonic filter vs pre-$\sqrt{\gamma}$ (OS interior) & $|\rho_c/\rho_{\rm OS} - 1|$ (pre-$\sqrt{\gamma}$) & harmonic flux & $8.0\times$ cleaner & exact constant-state fixed point \\
+Harmonic filter vs plain (7-lvl OS AMR) & $|I_E^{\rm filt}/I_E - 1|_{\max} = 2.4\times 10^{-2}$ & $\le 8.8\times 10^{-16}$ & $2.7\times 10^{13}\times$ & boundary-only coarse-fine reflux \\
+Causal $(d_0, d_1)$ vs frozen (OS $\nu_{\rm CFL}=0.25$) & $|\alpha_c/\alpha_c^{\rm ref}-1|$ ($p = 0.87$) & causal ($p = 1.47$) & $15\times$ smaller & restores high-Courant SSP-RK3 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Null light-ring separatrix and static-mesh percentiles}
+
+Table~\ref{tab:supp_lightring} compiles quantitative escape/plunge outcomes and perched prograde photon dwell orbit counts at the prograde light ring $r_{\rm ph}^+$ of an $a = 0.90\,M$ Kerr black hole ($\varepsilon = 0$), alongside $99$th-percentile invariant drifts across the $10^4$-particle six-level static-mesh Kerr cluster at $t = 200\,M$.
+
+\begin{table*}[t]
+\caption{\label{tab:supp_lightring}%
+Kerr ($a = 0.90\,M$) null light-ring separatrix outcomes ($\delta\xi/\xi_{c,+} = +10^{-6}$ critical ray and perched prograde photon dwell $N_{\rm hold}$) and $99$th-percentile invariant drifts on the six-level static-mesh cluster.}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Benchmark & Scheme & Step $\Delta t\,[M]$ & Primary metric & Outcome / $p_{99}$ drift \\
+\colrule
+Critical ray ($\delta\xi/\xi_{c,+} = +10^{-6}$) & Implicit Midpoint & $0.05$ & $3.70$ whirls & false plunge into $r_+$ \\
+Critical ray ($\delta\xi/\xi_{c,+} = +10^{-6}$) & Symplectic \texttt{GL4} & $0.05$ & $5.84$ whirls & exact escape ($r_{\min} = 1.635\,M$) \\
+Spherical photon shell ($r_{\rm sph} = 2.20\,M$) & Implicit Midpoint & $0.05$ & $t_{\rm crash} = 60.0\,M$ & destabilizes and plunges \\
+Spherical photon shell ($r_{\rm sph} = 2.20\,M$) & Symplectic \texttt{GL4} & $0.05$ & $t_{\rm hold} = 134.8\,M$ & maintains 3D spherical shell \\
+Perched light ring ($r_{\rm ph}^+$) & Midpoint / \texttt{GL4} & $0.02$ & $N_{\rm hold} = 3.40$ / $8.95$ & $2.63\times$ longer dwell \\
+Perched light ring ($r_{\rm ph}^+$) & Midpoint / \texttt{GL4} & $0.05$ & $N_{\rm hold} = 2.65$ / $7.44$ & $2.81\times$ longer dwell \\
+$6$-lvl SMR ($10^4$) & Cubic Hermite + \texttt{GL4} & $0.05$ & $|\Delta\mathcal{E}_{\rm geo}/\mathcal{E}_0|_{p99} = 7.21\times 10^{-7}$ & $|\Delta L_z/L_{z,0}|_{p99} = 1.66\times 10^{-5}$ \\
+$6$-lvl SMR ($10^4$) & Cubic B-spline + \texttt{GL4} & $0.05$ & $|\Delta\mathcal{E}_{\rm geo}/\mathcal{E}_0|_{p99} = 1.98\times 10^{-8}$ & $|\Delta L_z/L_{z,0}|_{p99} = 4.21\times 10^{-7}$ \\
+$6$-lvl SMR ($10^4$) & $C^2$ Quintic + \texttt{GL4} & $0.05$ & $|\Delta\mathcal{E}_{\rm geo}/\mathcal{E}_0|_{p99} = 4.65\times 10^{-9}$ & $|\Delta L_z/L_{z,0}|_{p99} = 1.12\times 10^{-7}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Multi-suite speedup and dynamical conservation summary}
+
+Table~\ref{tab:supp_speed} collects the dimensionless speedup ratios and filter conservation maxima across every three-plus-one dynamical benchmark plotted in Fig.~13 of the main text, verifying that unsplit harmonic active-block filtering paired with causal $(d_0, d_1)$ SSP-RK3 and multi-rate subcycling accelerates end-to-end evolutions while preserving proper-volume ADM energy invariance to rounding precision.
+
+\begin{table*}[t]
+\caption{\label{tab:supp_speed}%
+Summary of dimensionless speedup ratios $T_{\rm base}/T$ and peak filter proper-volume energy drift across all six stationary and dynamical three-plus-one benchmark suites.}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Benchmark suite & Baseline configuration & High-order configuration & $T_{\rm base}/T$ & $|\Delta I_E^{\rm filt}/I_E|_{\max}$ \\
+\colrule
+Spinning BH $q = 0.05$ ($s_{\rm m}=1$) & RK4 ($\nu=0.25$), plain filter & SSP-RK3 ($\nu=0.40$), unsplit harmonic & $1.77\times$ & $4.08\times 10^{-16}$ \\
+Spinning BH $q = 0.05$ ($s_{\rm m}=2$) & RK4 ($\nu=0.25$), plain filter & SSP-RK3 ($\nu=0.40, s_{\rm m}=2$), unsplit & $2.07\times$ & $4.08\times 10^{-16}$ \\
+OS collapse $10^4$ ($7$-lvl AMR) & RK4 ($\nu=0.25$), dir.\ $n_{\rm f}=1$ & SSP-RK3 ($\nu=0.45, s_{\rm m}=2$), unsplit & $2.95\times$ & $\le 8.8\times 10^{-16}$ \\
+OS collapse $10^5$ ($7$-lvl AMR) & RK4 ($\nu=0.25$), dir.\ $n_{\rm f}=1$ & SSP-RK3 ($\nu=0.40, s_{\rm m}=2$), unsplit & $2.24\times$ & $\le 8.8\times 10^{-16}$ \\
+ST cluster $y_c=0.500$ ($9$-lvl AMR) & RK4 ($\nu=0.25$), comp.\ $n_{\rm f}=4$ & SSP-RK3 ($\nu=0.40, s_{\rm m}=2$), comp. & $2.36\times$ & $9.25\times 10^{-16}$ \\
+Kerr $6$-lvl SMR ($10^4$) & Dir.\ $n_{\rm f}=2$, cubic Hermite & Unsplit $n_{\rm f}=1$, $C^2$ quintic & $3.13\times$ & $< 10^{-15}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}
