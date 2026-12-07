@@ -7,33 +7,30 @@ Solver formulation, verification, and eccentric geodesic formalism are documente
 
 ## Slurm Allocation & Continuation Scripts (`gb211`, 8 × NVIDIA B200)
 
-- **Segment 1**: Slurm job `2579827` (`emri_sks_lr`, `21h 39m` elapsed, `2h 21m` remaining, ends `2026-12-07 09:55:56 EST`).
-- **Segment 2 (Restart-Proof Combined Handoff)**: Slurm job `2620401` (`emri_comb8`, `--dependency=afterany:2579827`, `24:00:00`), executing [agndisk_sks_combined_8gpu.sbatch](../emri_disk2d/agndisk_sks_combined_8gpu.sbatch) with exact binary `.rst` log/snapshot trimming via [trim_to_latest_rst.py](../emri_disk2d/trim_to_latest_rst.py):
-  - GPUs `0–3`: `E01..E04` (`athena.ecc01`)
-  - GPU `4`: `S05` (`athena`, `mhd/visc_stress_cap=0.01`)
-  - GPUs `5–7`: `S06..S08` (`athena`)
+- **Active Job**: Slurm job `2620401` (`emri_comb8`, `8h 19m` elapsed, `15h 41m` remaining on `gb211`), executing [agndisk_sks_combined_8gpu.sbatch](../emri_disk2d/agndisk_sks_combined_8gpu.sbatch) with exact binary `.rst` trimming via [trim_to_latest_rst.py](../emri_disk2d/trim_to_latest_rst.py).
+- **Status (`2026-12-07 17:45 EST`)**: **`11/12` runs DONE at `200.00` orbits with `0/0/0/0` errors** (`4/4` eccentric `E01..E04` + `7/8` circular `S01..S04, S06..S08`). GPUs `0–3` and `5–7` are free; GPU `4` is running `S05` (`149.9` orbits, late thermal/floor flare flagged).
 - **Audit & Dashboard Scripts**: [audit_agndisk_sks.py](../emri_disk2d/audit_agndisk_sks.py), [plot_sink_study.py](../emri_disk2d/plot_sink_study.py), [plot_ecc01_study.py](../emri_disk2d/plot_ecc01_study.py).
 
 ---
 
-## Checkpoint (`2026-12-07 07:35 EST`) — `8/8` GPUs Active & Spotless (`0/0/0/0` Errors)
+## Milestone (`2026-12-07 17:45 EST`) — `4/4` Eccentric & `7/8` Circular DONE (`200.00` Orbits)
 
 ### Part 1: Circular Campaign (`agndisk_sks_lr200`, $e = 0$, $M/16$, $64^2$ MB, $h/r = 0.07$, $\beta_{\rm cool} = 0.1$)
 
 #### Table 1: Health, Progress & Thermal Cleanliness (`S01..S08`)
 
-| GPU | Case | State | Orb / 200 | Rate (`orb/h`) | ETA (`h`) | `bin`/`rst`/`rp` | Live GPU | `c2p`/`pic`/`nan`/`flr` | `W_max` | `max\|T_ij\|` | `cold_disk` | `circ_err` |
-|---:|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
-| 0 | `S01_Q200_a010_r10_M16` | **DONE** | **200.00** | 21.66 | **0.00** | 101/21/501 | — | **0/0/0/0** | 2.230 | `1.11e+01` | 0 (0.000%) | `4.50e-12` |
-| 1 | `S02_Q200_a003_r10_M16` | **DONE** | **200.00** | 22.29 | **0.00** | 101/21/501 | — | **0/0/0/0** | 2.244 | `1.41e+02` | 0 (0.000%) | `6.44e-12` |
-| 2 | `S03_Q1000_a010_r10_M16` | **DONE** | **200.00** | 22.11 | **0.00** | 101/21/501 | — | **0/0/0/0** | 2.190 | `6.15e+00` | 0 (0.000%) | `1.52e-14` |
-| 3 | `S04_Q1000_a003_r10_M16` | **DONE** | **200.00** | 22.69 | **0.00** | 101/21/501 | — | **0/0/0/0** | 2.217 | `6.63e+00` | 0 (0.000%) | `5.62e-15` |
-| 4 | `S05_Q200_a010_r20_M16` | **RUN (`cap=0.01`)** | **85.72** | ~6.8 | ~16.8 | 42/9/216 | `94% / 8616` | **0/0/0/0** | 2.153 | `5.87e+00` | 0 (0.000%) | `1.35e-12` |
-| 5 | `S06_Q200_a003_r20_M16` | **RUN** | **155.28** | 7.17 | 6.23 | 78/16/389 | `93% / 8616` | **0/0/0/0** | 2.177 | `5.99e+00` | 0 (0.000%) | `4.29e-12` |
-| 6 | `S07_Q1000_a010_r20_M16` | **RUN** | **160.35** | 7.41 | 5.35 | 81/17/401 | `93% / 8616` | **0/0/0/0** | 2.137 | `5.76e+00` | 0 (0.000%) | `1.28e-14` |
-| 7 | `S08_Q1000_a003_r20_M16` | **RUN** | **164.82** | 7.62 | 4.62 | 83/17/413 | `93% / 8616` | **0/0/0/0** | 2.166 | `5.87e+00` | 0 (0.000%) | `6.83e-15` |
+| GPU | Case | State | Orb / 200 | `bin`/`rst`/`rp` | Live GPU | `c2p`/`pic`/`nan`/`flr` | `W_max` | `max\|T_ij\|` | `cold_disk` | `hot_disk` | `circ_err` |
+|---:|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| 0 | `S01_Q200_a010_r10_M16` | **DONE** | **200.00** | 101/21/501 | `0% / free` | **0/0/0/0** | 2.230 | `1.11e+01` | 0 (0.000%) | 0.000% | `4.50e-12` |
+| 1 | `S02_Q200_a003_r10_M16` | **DONE** | **200.00** | 101/21/501 | `0% / free` | **0/0/0/0** | 2.244 | `1.41e+02` | 0 (0.000%) | 0.025% | `6.44e-12` |
+| 2 | `S03_Q1000_a010_r10_M16` | **DONE** | **200.00** | 101/21/501 | `0% / free` | **0/0/0/0** | 2.190 | `6.15e+00` | 0 (0.000%) | 0.000% | `1.52e-14` |
+| 3 | `S04_Q1000_a003_r10_M16` | **DONE** | **200.00** | 101/21/501 | `0% / free` | **0/0/0/0** | 2.217 | `6.63e+00` | 0 (0.000%) | 0.000% | `5.62e-15` |
+| 4 | `S05_Q200_a010_r20_M16` | **RUN (flare)** | 149.87 | 75/16/377 | `97% / 8616` | `0/0/0/974` | 20.011 | `1.72e+02` | 60478 (10.985%) | 45.559% | `1.35e-12` |
+| 5 | `S06_Q200_a003_r20_M16` | **DONE** | **199.98** | 103/23/501 | `0% / free` | **0/0/0/0** | 2.177 | `5.96e+00` | 0 (0.000%) | 0.000% | `4.81e-12` |
+| 6 | `S07_Q1000_a010_r20_M16` | **DONE** | **199.98** | 103/22/501 | `0% / free` | **0/0/0/0** | 2.137 | `5.65e+00` | 0 (0.000%) | 0.000% | `1.33e-14` |
+| 7 | `S08_Q1000_a003_r20_M16` | **DONE** | **199.98** | 103/22/501 | `0% / free` | **0/0/0/0** | 2.167 | `5.88e+00` | 0 (0.000%) | 0.000% | `6.83e-15` |
 
-#### Table 2: Circular Second-Half Medians — Accretion, Torques, Migration & Killing Balance
+#### Table 2: Circular Final Second-Half Medians — Accretion, Torques, Migration & Killing Balance
 
 | Case | $\dot{M}_1/\dot{M}_0$ | $\dot{M}_2/\dot{M}_0$ | $f_2$ | $\dot{M}_{2,\rm grav}/\dot{M}_2$ | $T_{\rm grav,cut}/\Gamma_0$ `[p10, p90]` | $T_{\rm newt,cut}/\Gamma_0$ | $\delta T_{\rm acc,exc,GR}/\Gamma_0$ | $\dot{r}_{\rm GR}/\dot{r}_0$ (`Newt`) | $\dot{J}_{\rm net}[0.4\text{–}1.3\,r_{\rm orb}]$ | $-\dot{J}_{\rm cool}(3r_{\rm orb})$ | $\Delta\dot{M}/\dot{M}_0$ vs $\dot{M}_2/\dot{M}_0$ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -41,10 +38,10 @@ Solver formulation, verification, and eccentric geodesic formalism are documente
 | `S02_Q200_a003_r10_M16` (**DONE**) | 1.43 | 2.49 | 0.639 | 1.0020 | `-0.068` `[-0.090, -0.044]` | `-0.070` | `+0.0092` | `-0.088` (`-0.065`) | `+1.456 ± 0.167` | `-0.666` | `2.49` vs `2.49` |
 | `S03_Q1000_a010_r10_M16` (**DONE**) | 2.45 | 0.38 | 0.133 | 1.0008 | `+0.284` `[+0.261, +0.309]` | `+0.191` | `+0.0185` | `+0.444` (`+0.211`) | `+2.617 ± 0.055` | `-0.261` | `0.23` vs `0.38` |
 | `S04_Q1000_a003_r10_M16` (**DONE**) | 3.77 | 0.74 | 0.164 | 1.0009 | `+0.540` `[+0.480, +0.607]` | `+0.413` | `-0.0007` | `+0.792` (`+0.418`) | `+4.024 ± 0.101` | `-0.666` | `0.24` vs `0.74` |
-| `S05_Q200_a010_r20_M16` (`85.7 orb`) | 1.46 | 1.53 | 0.511 | 1.0007 | `+0.059` `[+0.017, +0.100]` | `+0.050` | `+0.0029` | `+0.069` (`+0.052`) | `+1.077 ± 0.105` | `-0.160` | `1.26` vs `1.53` |
-| `S06_Q200_a003_r20_M16` (`155.3 orb`) | 1.26 | 2.31 | 0.647 | 1.0008 | `-0.049` `[-0.074, -0.024]` | `-0.049` | `+0.0044` | `-0.051` (`-0.046`) | `+0.953 ± 0.160` | `-0.286` | `2.20` vs `2.31` |
-| `S07_Q1000_a010_r20_M16` (`160.4 orb`) | 1.61 | 0.74 | 0.315 | 1.0004 | `+0.366` `[+0.334, +0.400]` | `+0.312` | `+0.0129` | `+0.424` (`+0.324`) | `+1.191 ± 0.055` | `-0.172` | `0.55` vs `0.74` |
-| `S08_Q1000_a003_r20_M16` (`164.8 orb`) | 2.43 | 1.22 | 0.334 | 1.0004 | `+0.487` `[+0.452, +0.528]` | `+0.428` | `-0.0080` | `+0.536` (`+0.422`) | `+1.773 ± 0.149` | `-0.397` | `0.41` vs `1.22` |
+| `S05_Q200_a010_r20_M16` (`149.9 orb`) | 1.26 | 1.33 | 0.514 | 1.0007 | `+0.052` `[+0.014, +0.092]` | `+0.044` | `+0.0028` | `+0.061` (`+0.046`) | `+1.030 ± 0.255` | `-2.042` | `2.80` vs `1.33` |
+| `S06_Q200_a003_r20_M16` (**DONE**) | 1.16 | 2.16 | 0.651 | 1.0008 | `-0.046` `[-0.070, -0.023]` | `-0.046` | `+0.0041` | `-0.048` (`-0.043`) | `+0.883 ± 0.148` | `-0.273` | `2.10` vs `2.16` |
+| `S07_Q1000_a010_r20_M16` (**DONE**) | 1.54 | 0.71 | 0.315 | 1.0004 | `+0.353` `[+0.321, +0.386]` | `+0.301` | `+0.0124` | `+0.408` (`+0.312`) | `+1.140 ± 0.048` | `-0.166` | `0.57` vs `0.71` |
+| `S08_Q1000_a003_r20_M16` (**DONE**) | 2.27 | 1.15 | 0.336 | 1.0004 | `+0.472` `[+0.436, +0.513]` | `+0.415` | `-0.0076` | `+0.520` (`+0.409`) | `+1.667 ± 0.113` | `-0.381` | `0.56` vs `1.15` |
 
 ![Circular Accretion Rates and Torques](../figures/live_sink_study/sink_study_torques.png)
 
@@ -54,20 +51,20 @@ Solver formulation, verification, and eccentric geodesic formalism are documente
 
 ---
 
-### Part 2: Eccentric $e = 0.1$ Geodesic Wave (`agndisk_sks_ecc01_lr200`, $p = 10\,M$, $r_p = 9.09\,M$, $r_a = 11.11\,M$)
+### Part 2: Eccentric $e = 0.1$ Geodesic Wave (`agndisk_sks_ecc01_lr200`, $p = 10\,M$ — **`4/4 DONE`**)
 
-- **Gap-opening eccentricity pumping (`E02`, $Q=200, \alpha=0.03$)**: Steady inward migration ($\langle\dot{a}\rangle/\dot{r}_0 = -0.061$) paired with sustained **eccentricity growth** ($a\langle\dot{e}\rangle/\dot{r}_0 = +0.060$ GR / $+0.056$ Newt; Killing-gas $+0.046$).
-- **Type-I eccentricity damping (`E03`/`E04`, $Q=1000$)**: Steady outward migration ($\langle\dot{a}\rangle/\dot{r}_0 = +0.531, +0.743$) paired with strong **eccentricity damping** ($a\langle\dot{e}\rangle/\dot{r}_0 = -0.156, -0.375$; GR damps `~17–27%` faster than Newtonian).
-- **Crossover (`E01`, $Q=200, \alpha=0.10$)**: Neutral $a\langle\dot{e}\rangle/\dot{r}_0 = +0.00001$ (GR) / $-0.0002$ (Newt).
+- **Gap-opening eccentricity pumping (`E02`, $Q=200, \alpha=0.03$)**: Steady inward migration ($\langle\dot{a}\rangle/\dot{r}_0 = -0.056$) paired with confirmed **eccentricity growth** ($a\langle\dot{e}\rangle/\dot{r}_0 = +0.054$ GR / $+0.051$ Newt; Killing-gas $+0.042$).
+- **Type-I eccentricity damping (`E03`/`E04`, $Q=1000$)**: Steady outward migration ($\langle\dot{a}\rangle/\dot{r}_0 = +0.481, +0.677$) paired with strong **eccentricity damping** ($a\langle\dot{e}\rangle/\dot{r}_0 = -0.141, -0.340$; GR damps `+27%` / `+17%` faster than Newtonian).
+- **Crossover (`E01`, $Q=200, \alpha=0.10$)**: Neutral $a\langle\dot{e}\rangle/\dot{r}_0 = -0.0004$ (GR) / $-0.0006$ (Newt).
 
-#### Table 3: Eccentric $e = 0.1$ Health, Killing Torque/Power & Relativistic Secular Evolution (`E01..E04`)
+#### Table 3: Eccentric $e = 0.1$ Final `200.00 T_phi` Results (`E01..E04` — All **DONE**)
 
-| GPU | Case | $T_\phi$ ($T_r$) | `bin`/`rst`/`rp` | `c2p`/`pic`/`nan`/`flr` | `W_max` | $\dot{M}_2/\dot{M}_0$ ($f_2$) | $T_{\rm grav,cut}/\Gamma_0$ (`Newt`) | $P_{\rm grav,cut}/(\Omega_\phi\Gamma_0)$ | $\langle\dot{a}\rangle/\dot{r}_0$ (`Newt`) | $a\langle\dot{e}\rangle/\dot{r}_0$ (`Newt`) | $a\langle\dot{e}\rangle_{\rm gas}/\dot{r}_0$ |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | `E01_Q200_a010_p10_e01_M16` | **130.0** (82.2) | 65/13/326 | **0/0/0/0** | 2.247 | 1.33 (0.425) | `+0.035` (`+0.023`) | `+0.036` | `+0.065` (`+0.043`) | **`+0.000`** (`-0.000`) | `-0.006` |
-| 1 | `E02_Q200_a003_p10_e01_M16` | **132.5** (83.8) | 67/14/333 | **0/0/0/0** | 2.257 | 2.86 (0.633) | `-0.056` (`-0.058`) | `-0.049` | `-0.061` (`-0.068`) | **`+0.060`** (`+0.056`) | `+0.046` |
-| 2 | `E03_Q1000_a010_p10_e01_M16` | **131.8** (83.3) | 66/14/331 | **0/0/0/0** | 2.193 | 0.48 (0.152) | `+0.345` (`+0.237`) | `+0.331` | `+0.531` (`+0.374`) | **`-0.156`** (`-0.123`) | `-0.179` |
-| 3 | `E04_Q1000_a003_p10_e01_M16` | **144.2** (91.1) | 73/15/362 | **0/0/0/0** | 2.211 | 0.89 (0.178) | `+0.522` (`+0.402`) | `+0.484` | `+0.743` (`+0.574`) | **`-0.375`** (`-0.320`) | `-0.399` |
+| GPU | Case | State | $T_\phi$ ($T_r$) | `bin`/`rst`/`rp` | `c2p`/`pic`/`nan`/`flr` | `W_max` | $\dot{M}_2/\dot{M}_0$ ($f_2$) | $T_{\rm grav,cut}/\Gamma_0$ (`Newt`) | $P_{\rm grav,cut}/(\Omega_\phi\Gamma_0)$ | $\langle\dot{a}\rangle/\dot{r}_0$ (`Newt`) | $a\langle\dot{e}\rangle/\dot{r}_0$ (`Newt`) | $a\langle\dot{e}\rangle_{\rm gas}/\dot{r}_0$ |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | `E01_Q200_a010_p10_e01_M16` | **DONE** | **200.0** (126.4) | 102/22/502 | **0/0/0/0** | 2.247 | 1.21 (0.425) | `+0.032` (`+0.020`) | `+0.033` | `+0.059` (`+0.038`) | **`-0.0004`** (`-0.0006`) | `-0.005` |
+| 1 | `E02_Q200_a003_p10_e01_M16` | **DONE** | **200.0** (126.4) | 102/22/502 | **0/0/0/0** | 2.257 | 2.57 (0.634) | `-0.051` (`-0.053`) | `-0.044` | `-0.056` (`-0.062`) | **`+0.054`** (`+0.051`) | `+0.042` |
+| 2 | `E03_Q1000_a010_p10_e01_M16` | **DONE** | **200.0** (126.4) | 102/22/502 | **0/0/0/0** | 2.193 | 0.43 (0.152) | `+0.312` (`+0.214`) | `+0.300` | `+0.481` (`+0.337`) | **`-0.141`** (`-0.111`) | `-0.161` |
+| 3 | `E04_Q1000_a003_p10_e01_M16` | **DONE** | **200.0** (126.4) | 102/23/502 | **0/0/0/0** | 2.211 | 0.80 (0.178) | `+0.475` (`+0.366`) | `+0.441` | `+0.677` (`+0.522`) | **`-0.340`** (`-0.290`) | `-0.362` |
 
 ![Eccentric Accretion, Killing Torque/Power, and Secular Migration/Eccentricity Evolution](../figures/live_ecc01_study/ecc01_torques_migration.png)
 
