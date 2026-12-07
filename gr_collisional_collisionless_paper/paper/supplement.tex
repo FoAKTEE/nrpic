@@ -1,0 +1,91 @@
+\documentclass[twocolumn,prx,aps,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+
+\begin{document}
+
+\title{Supplemental Material: General-relativistic Lagrangian-basis kinetic theory from collisional shocks to collisionless transport}
+
+\author{Hai-Yang Wang\,\orcidlink{0000-0001-7167-6110}}
+\email{hw609@cantab.ac.uk}
+\affiliation{TAPIR and Institute for Quantum Information and Matter, California Institute of Technology, Pasadena, California 91125, USA}
+\date{\today}
+
+\maketitle
+
+\section{Colliding-beam resolution and parity ledger}
+
+Table~\ref{tab:supp_sr} compiles full quantitative conservation, profile accuracy, and normalized compute ratios for the three-dimensional flat-spacetime colliding-beam benchmarks at $t = 0.55$ across continuum AP-MFM~\cite{Hopkins:2026lbv} and persistent Stroud cubature packets~\cite{Stroud:1971}. Compute ratios $T_{\rm comp}/T_{15}$ normalize against the $2400$-element $\sigma/\mu_p = 15$ AP-MFM compute time. In the collisionless limit ($\sigma/\mu_p = 0$), expanding $2400$ two-basis elements into $33600$ deterministic cubature packets cuts the relative $L_1$ density error against a $512$-node exact characteristic solution nearly fivefold while holding total normal-observer energy invariant to rounding precision. Across positive cross sections, the hybrid branch dispatches directly to continuum AP-MFM with machine-level parity.
+
+\begin{table*}[t]
+\caption{\label{tab:supp_sr}%
+Special-relativistic colliding-beam benchmark summary at $t = 0.55$ on $2400$ initial two-basis elements ($N_{\rm eff} = 33600$ packets in collisionless Stroud mode). Relative $L_1$ error at $\sigma/\mu_p = 0$ references a $512$-node exact characteristic solution; Taub plateau error at $\sigma/\mu_p = 10^4$ measures $|\langle D \rangle_{\rm plat} - D_2|/D_2$ ($D_2 = 4.1006$).}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Branch & $\sigma / \mu_p$ & $N_{\rm eff}$ & $T_{\rm comp}/T_{15}$ & $|\Delta M/M_0|$ & $|\Delta E/E_0|$ & Accuracy metric \\
+\colrule
+AP-MFM & $0$ & $2400$ & $0.73$ & $3.20\times 10^{-16}$ & $3.09\times 10^{-5}$ & $L_1 = 0.2878$ (vs exact) \\
+AP-MFM & $2$ & $2400$ & $0.87$ & $3.20\times 10^{-16}$ & $2.12\times 10^{-4}$ & Kinetic-fluid transition \\
+AP-MFM & $15$ & $2400$ & $1.00$ & $3.20\times 10^{-16}$ & $2.48\times 10^{-10}$ & Smooth collisional plateau \\
+AP-MFM & $10^4$ & $2400$ & $0.65$ & $0.00$ & $6.04\times 10^{-13}$ & $|\Delta D/D_2| = 0.0096$ \\
+Stroud / AP-MFM & $0$ & $33600$ & $0.50$ & $0.00$ & $0.00$ & $L_1 = 0.0615$ (vs exact) \\
+Stroud / AP-MFM & $2$ & $2400$ & $0.76$ & $3.20\times 10^{-16}$ & $2.35\times 10^{-10}$ & AP-MFM parity \\
+Stroud / AP-MFM & $15$ & $2400$ & $0.99$ & $3.20\times 10^{-16}$ & $2.45\times 10^{-10}$ & AP-MFM parity \\
+Stroud / AP-MFM & $10^4$ & $2400$ & $0.66$ & $0.00$ & $5.80\times 10^{-13}$ & $|\Delta D/D_2| = 0.0117$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Kerr tidal-cloud resolution matrix and strong scaling}
+
+Table~\ref{tab:supp_kerr} details the complete matrix of Kerr ($a = 0.9\,M$) warm tidal-cloud evolutions through $t = 30\,M$, spanning three continuum MFM lattice resolutions, Monte Carlo particle-in-cell runs ($10^4$ and $10^5$ reference), rotated and unrotated Stroud cubature packets, and horizon excision at $r_{\rm BL} = 0.98\,r_+$. Normalized azimuthal density errors $L_1^{\rm hist}$ and $L_2^{\rm hist}$ evaluate $24$ uniform bins across $\Delta\phi \in [-0.20, 0.20]$ relative to the $10^5$-particle reference alongside second-difference roughness $R_{\rm hist}$ and center-of-mass error $\|\Delta\bm{x}_{\rm cm}\|_2$. Enabling horizon excision at $0.98\,r_+$ preserves $|\Delta\mathcal{E}_{\rm geo}/\mathcal{E}_0| \le 3.04 \times 10^{-8}$ and $|\Delta L_z/L_{z0}| \le 9.88 \times 10^{-14}$ through $t = 25\,M$, before eight innermost tail packets cross below $0.98\,r_+$ ($\Delta M/M_0 = 1.08\times 10^{-4}$).
+
+\begin{table*}[t]
+\caption{\label{tab:supp_kerr}%
+Kerr ($a = 0.9\,M$) warm tidal cloud at $t = 30\,M$. All $L_1$, $L_2$, and $\bm{x}_{\rm cm}$ errors reference the $10^5$-particle Monte Carlo ensemble; cost ratios $T_{\rm MFM}(18^3)/T_{\rm comp}$ normalize against the $18^3$ continuum MFM compute time.}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{ruledtabular}
+\begin{tabular}{lcccccccc}
+Configuration & $N_{\rm init}$ & $T_{\rm MFM}(18^3)/T_{\rm comp}$ & $\max|\Delta\mathcal{E}_{\rm geo}/\mathcal{E}_0|$ & $\max|\Delta L_z/L_{z0}|$ & $R_{\rm hist}$ & $L_1^{\rm hist}$ & $L_2^{\rm hist}$ & $\|\Delta\bm{x}_{\rm cm}\|_2$ \\
+\colrule
+AP-MFM ($10^3$) & $552$ & $2.38\times$ & $5.26\times 10^{-5}$ & $2.25\times 10^{-4}$ & $0.5504$ & $0.2010$ & $0.3867$ & $2.53\times 10^{-2}$ \\
+AP-MFM ($14^3$) & $1472$ & $1.39\times$ & $5.47\times 10^{-5}$ & $2.00\times 10^{-4}$ & $0.6057$ & $0.1931$ & $0.4137$ & $1.65\times 10^{-2}$ \\
+AP-MFM ($18^3$) & $3112$ & $1.00\times$ & $5.82\times 10^{-5}$ & $1.56\times 10^{-4}$ & $0.3616$ & $0.1158$ & $0.2619$ & $1.11\times 10^{-2}$ \\
+MC PIC ($10^4$) & $10000$ & $35.2\times$ & $3.42\times 10^{-8}$ & $1.34\times 10^{-13}$ & $0.2236$ & $0.0695$ & $0.1402$ & $1.33\times 10^{-2}$ \\
+MC Reference ($10^5$) & $100000$ & $19.0\times$ & $3.28\times 10^{-8}$ & $1.31\times 10^{-13}$ & $0.0809$ & $0.0000$ & $0.0000$ & $0.00$ \\
+Stroud ($10^3, Q=14$) & $7728$ & $16.3\times$ & $3.03\times 10^{-8}$ & $1.36\times 10^{-13}$ & $0.2941$ & $0.0927$ & $0.1771$ & $1.07\times 10^{-3}$ \\
+Stroud ($14^3, Q=14$) & $20608$ & $16.9\times$ & $3.04\times 10^{-8}$ & $1.34\times 10^{-13}$ & $0.1498$ & $0.0548$ & $0.1012$ & $3.07\times 10^{-3}$ \\
+Stroud ($18^3, Q=8$) & $24896$ & $14.3\times$ & $4.19\times 10^{-8}$ & $1.40\times 10^{-13}$ & $0.1331$ & $0.0450$ & $0.0935$ & $9.52\times 10^{-3}$ \\
+Stroud ($18^3, Q=14$) & $43568$ & $16.9\times$ & $3.04\times 10^{-8}$ & $1.28\times 10^{-13}$ & $0.0846$ & $0.0418$ & $0.0844$ & $3.56\times 10^{-3}$ \\
+Stroud (unrot.) & $43568$ & $18.3\times$ & $4.23\times 10^{-8}$ & $1.32\times 10^{-13}$ & $0.0551$ & $0.0316$ & $0.0608$ & $3.19\times 10^{-3}$ \\
+Stroud ($0.98\,r_+$ exc.) & $43568$ & $19.9\times$ & $6.87\times 10^{-6}$ & $3.70\times 10^{-5}$ & $0.0846$ & $0.0418$ & $0.0844$ & $4.22\times 10^{-3}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:supp_scaling} records the fifty-cycle Kerr strong-scaling ratios across five initialization lattices $N_{\rm lat} \in \{10, 14, 18, 24, 30\}$ normalized to the smallest $10^3$ continuum MFM compute time.
+
+\begin{table*}[t]
+\caption{\label{tab:supp_scaling}%
+Fifty-cycle Kerr strong scaling across five initialization lattices comparing normalized compute cost $T_{50}/T_{\rm MFM}(10)$ for continuum AP-MFM, Stroud cubature packets ($Q = 14$), and matched-budget Monte Carlo PIC.}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+Lattice $N_{\rm lat}$ & $N_{\rm MFM}$ & $T_{\rm MFM}/T_{\rm MFM}(10)$ & $N_{\rm Stroud}$ & $T_{\rm Stroud}/T_{\rm MFM}(10)$ & $T_{\rm MC}/T_{\rm MFM}(10)$ & $T_{\rm MFM}/T_{\rm Stroud}$ \\
+\colrule
+$10$ & $552$ & $1.00$ & $7728$ & $0.0605$ & $0.0733$ & $16.5\times$ \\
+$14$ & $1472$ & $2.10$ & $20608$ & $0.0567$ & $0.0705$ & $37.0\times$ \\
+$18$ & $3112$ & $3.38$ & $43568$ & $0.0663$ & $0.0775$ & $51.0\times$ \\
+$24$ & $7208$ & $4.32$ & $100912$ & $0.0816$ & $0.0947$ & $53.0\times$ \\
+$30$ & $14328$ & $8.44$ & $200592$ & $0.1202$ & $0.1329$ & $70.2\times$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

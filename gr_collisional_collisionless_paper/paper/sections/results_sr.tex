@@ -1,0 +1,33 @@
+\section{Special-relativistic verification and four-decade optical-depth crossover}\label{sec:results_sr}
+
+Flat Minkowski benchmarks ($\alpha = 1$, $\beta^i = 0$, $\gamma_{ij} = \delta_{ij}$) isolate spatial convergence, relativistic stream pairing, shock capturing, and collisional-to-collisionless scaling cleanly before spacetime curvature enters. All flat-space configurations live on periodic three-dimensional Cartesian domains specified in Appendix~\ref{app:params}.
+
+\subsection{Warm waves, ultrarelativistic pairing, and shock limits}\label{sec:results_sr_verify}
+
+Smooth warm sound-like perturbations test the continuum AP-MFM spatial operator away from discontinuities. Initializing a single relativistic top-hat velocity basis with mild bulk boost, small uniform density modulation, and isotropic momentum spread across refined element lattices produces monotonic second-order $L_1$ density error reduction against a fine continuum reference (Fig.~\ref{fig:sr_validation}, top left). Across both mild and ultrarelativistic wave boosts, safeguarded analytical Newton solves of the face-velocity condition agree closely with bracketed root finding while conserving rest mass to rounding precision.
+
+Oblique two-stream interpenetration across a vacuum slab boundary tests whether empty velocity slots align cleanly under strong Lorentz contraction. As bulk stream boost increases into the ultrarelativistic regime (Fig.~\ref{fig:sr_validation}, top right), pairing bases by unboosted coordinate velocity smears the streams and depresses stream separation steadily below unity. Boosting reconstructed momenta into the face rest frame via the covariant pairing cost holds stream separation near unity and preserves momentum dispersion cleanly across the entire boost sweep. Standalone empty-slot injection tests likewise populate every target slot smoothly while keeping every basis covariance positive definite and conserving total momentum to rounding precision (Appendix~\ref{app:params}).
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_sr_validation.pdf}
+\caption{\label{fig:sr_validation}%
+Flat-spacetime verification of the continuum AP-MFM and Stroud packet solvers (parameters in Appendix~\ref{app:params}). Top: Warm-wave spatial convergence and oblique two-stream separation under covariant versus unboosted pairing. Bottom: Collisionless colliding-beam density profiles against the exact characteristic solution, and optically thick relativistic shock recovery against the exact Taub jump.}
+\end{figure*}
+
+Head-on three-dimensional colliding beams test both extremes of the collisional spectrum directly. In the collisionless limit ($\sigma/\mu_p = 0$, Fig.~\ref{fig:sr_validation}, bottom left), continuum AP-MFM captures the central overlapping plateau yet exhibits element-scale density oscillations across the counter-streaming region. Expanding the initialized bases into fifth-degree Stroud cubature packets eliminates those oscillations, holds total energy invariant to rounding precision, and cuts the relative density error against the exact characteristic solution nearly fivefold at lower compute cost. In the opposite optically thick limit (Fig.~\ref{fig:sr_validation}, bottom right), pairing exact Valencia Synge inversion with contact-matched HLLC fluxes and conservative harmonic thermal conduction removes the post-shock wall-heating density dip cleanly, matching the analytical relativistic Rankine--Hugoniot Taub plateau~\cite{Synge:1957,Mignone:2005ns} closely with machine-precision rest-mass conservation.
+
+\subsection{Bridging four decades of optical depth}\label{sec:results_sr_crossover}
+
+To test continuous asymptotic preservation across intermediate mean free paths where neither collisionless Vlasov transport nor ideal hydrodynamics applies alone, we evolve warm colliding beams across four decades of reduced cross section ($\sigma/\mu_p \in \{0, 2, 15, 10^4\}$), comparing conservative Cell-BGK packets against continuum AP-MFM and subcycled Monte Carlo binary collisions (Fig.~\ref{fig:optical_depth_crossover}).
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_optical_depth_crossover.pdf}
+\caption{\label{fig:optical_depth_crossover}%
+Four-decade relativistic optical-depth crossover in colliding beams (Appendix~\ref{app:params}). Top: Lab rest-mass density $D(x)$ and energy density $e(x)$ transitioning from free streaming to the analytical relativistic Taub shock. Bottom: Normalized step cost relative to collisionless Monte Carlo PIC and global energy conservation error across all four cross sections.}
+\end{figure*}
+
+Across both rest-mass density and lab energy density (Fig.~\ref{fig:optical_depth_crossover}, top panels), Cell-BGK packets trace the complete physical transition seamlessly: free interpenetration at vanishing cross section, broad collisional heating and partial compression at intermediate couplings, and sharp relativistic shocks matching the exact Taub density and energy plateaus in the thick limit. Continuum AP-MFM matches both extreme limits cleanly and eliminates intermediate mass clumping via unconditional contact-speed HLLC evaluation, while incurring moderate global energy drift across the intermediate blend where kinetic and fluid fluxes overlap.
+
+The lower panels of Fig.~\ref{fig:optical_depth_crossover} expose the decisive computational advantage of asymptotic-preserving relaxation. Subcycled Monte Carlo binary collisions scale linearly with optical depth and stall in dense shocks, exceeding Cell-BGK step cost by more than a factor of sixty at high cross section. Both AP-MFM and Cell-BGK maintain constant $\mathcal{O}(1)$ step cost across every optical depth. Because the convex momentum projection restores four-momentum inside every subcell after Gamma-mixture sampling, Cell-BGK simultaneously holds global energy conservation near the floating-point rounding floor across all four decades of coupling (full metrics appear in Appendix~\ref{app:params} and the Supplemental Material).

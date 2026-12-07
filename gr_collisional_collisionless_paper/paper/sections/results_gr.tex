@@ -1,0 +1,33 @@
+\section{Strong-field Kerr shearing and dynamical 3+1 collapse}\label{sec:results_gr}
+
+Curved black-hole backgrounds and coupled dynamical three-plus-one spacetimes test the relativistic Lagrangian-basis formulation under extreme differential shear, strong metric gradients, adaptive mesh refinement, and apparent-horizon formation. Configuration details and quantitative ledgers reside in Appendix~\ref{app:params} and the Supplemental Material.
+
+\subsection{Strong-field Kerr tidal shearing and Pareto scaling}\label{sec:results_gr_kerr}
+
+A warm spherical kinetic cloud placed on an inclined prograde grazing orbit around a Kerr black hole ($a = 0.9\,M$) sweeps deep inside the ergosphere without crossing the outer horizon, testing curved geodesic kicks and differential tidal shearing against a hundred-thousand-particle Monte Carlo reference (Fig.~\ref{fig:kerr_cloud_pareto}).
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_kerr_cloud_pareto.pdf}
+\caption{\label{fig:kerr_cloud_pareto}%
+Strong-field tidal shearing of a warm kinetic cloud around a Kerr black hole ($a = 0.9\,M$, Appendix~\ref{app:params}). Top: Equatorial tidal arc outside the black hole horizon and normalized azimuthal density profile. Bottom: Relative Killing energy and angular-momentum drift histories, and accuracy-versus-cost Pareto frontier normalized to continuum MFM.}
+\end{figure*}
+
+Differential frame dragging and radial tidal gradients rapidly stretch the spherical cloud into a long curved arc (Fig.~\ref{fig:kerr_cloud_pareto}, top left). In this strongly sheared collisionless regime, continuum AP-MFM reproduces the bulk trajectory yet develops visible azimuthal roughness in the binned density profile and secular drift in conserved Kerr energy $\Egeo$ (Fig.~\ref{fig:kerr_cloud_pareto}, top right and bottom left) because neighboring elements separate along diverging orbits and meshless gradient stencils diffuse shear across distorted faces.
+
+Promoting the initialized velocity bases into persistent fifth-degree Stroud cubature packets eliminates inter-element shear diffusion altogether. The persistent packet ensemble tracks the fine Monte Carlo azimuthal profile smoothly—cutting profile roughness well below an equal-cost random Monte Carlo sample—holds conserved Kerr energy and axial angular momentum many orders of magnitude tighter than continuum MFM, and occupies the dominant lower-left corner of the accuracy-versus-cost Pareto frontier (Fig.~\ref{fig:kerr_cloud_pareto}, bottom right). Activating analytic horizon excision slightly inside $r_+$ removes plunging tail packets smoothly without disturbing conserved invariants prior to horizon entry (Supplemental Material).
+
+\subsection{Dynamical 3+1 Oppenheimer--Snyder collapse and strong scaling}\label{sec:results_gr_os}
+
+To verify self-consistent coupling to evolving Z4c curvature and octree adaptive mesh refinement, we simulate the spherical collapse of a cold homogeneous Oppenheimer--Snyder dust ball ($R_0 = 5\,M$, unit ADM mass)~\cite{Oppenheimer:1939ue,Staley:2011ss,Wu:2026nrpic} across a seven-level adaptive hierarchy with L\"ohner refinement tracking and lapse excision ($\aexc = 0.1$). Because the dust begins cold, Stroud packet expansion collapses automatically to a single packet per element, enabling a direct head-to-head test of continuum AP-MFM against persistent packets and Monte Carlo particle-in-cell evolution inside identical spacetime updates.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_os_dynamical_collapse.pdf}
+\caption{\label{fig:os_dynamical_collapse}%
+Self-gravitating Oppenheimer--Snyder dust collapse ($R_0 = 5\,M$, seven-level AMR) and strong scaling (Appendix~\ref{app:params}). Top: Central lapse against the analytical Staley moving-puncture lower bound, and apparent-horizon irreducible mass alongside excised rest-mass fraction. Bottom: Z4c Hamiltonian and momentum constraint norms, and fifty-cycle Kerr strong scaling across initialization lattices.}
+\end{figure*}
+
+Figure~\ref{fig:os_dynamical_collapse} confirms clean physical agreement across all three discretizations. Central lapse $\alpha_c(\tau_c)$ tracks the analytical Staley moving-puncture $1+\log$ lower bound~\cite{Staley:2011ss} closely prior to horizon formation before bending onto the late-time trumpet trajectory (top left). All three schemes form an apparent horizon at identical coordinate time with unit irreducible mass while lapse excision removes trapped interior mass smoothly as the dust sphere falls inside the horizon (top right). Hamiltonian and momentum Z4c constraint norms remain tightly bounded and practically indistinguishable between continuum AP-MFM and persistent packets across mesh regridding and horizon formation (bottom left).
+
+Fifty-cycle Kerr strong-scaling benchmarks across five initialization lattices up to more than two hundred thousand packets (Fig.~\ref{fig:os_dynamical_collapse}, bottom right) quantify the relative compute scaling of both branches. Continuum AP-MFM runtime grows with element count because each step rebuilds neighbor lists, moment tensors, and face fluxes, whereas persistent Stroud packets avoid neighbor graphs completely and execute nearly seventy times faster than continuum AP-MFM at the largest lattice while carrying fourteen times more phase-space carriers (full timing tables appear in Appendix~\ref{app:params} and the Supplemental Material).

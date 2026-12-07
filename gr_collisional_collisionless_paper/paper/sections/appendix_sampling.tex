@@ -1,0 +1,32 @@
+\section{Initial data and cubature rules}\label{app:sampling}
+
+Self-gravitating spherical dust collapse initializes a time-symmetric ($K_{ij} = 0$, $\beta^i = 0$) conformally flat three-metric $\gamma_{ij} = \psi^4\delta_{ij}$ with isotropic dust radius $\bar{r}_0$ and interior conformal factor $\psi(\bar{r})$ matching the analytical Oppenheimer--Snyder profile~\cite{Oppenheimer:1939ue,Staley:2011ss}:
+\begin{align}\label{eq:app_os_id}
+\bar{r}_0 &= \frac{R_0}{2}\!\left(1 - \frac{M}{R_0} + \sqrt{1 - \frac{2M}{R_0}}\right), \nonumber\\
+\psi(\bar{r}) &= \sqrt{\frac{\bigl(1 + \sqrt{1 - 2M/R_0}\bigr)\bar{r}_0 R_0^2}{2\bar{r}_0^3 + M\bar{r}^2}},
+\end{align}
+joining smoothly onto the exterior isotropic Schwarzschild profile $\psi(\bar{r}) = 1 + M/(2\bar{r})$. Boundary-shell mass rescaling ensures the discrete packet sum equals the analytical continuum rest mass $M_0$ to rounding precision.
+
+For persistent cubature expansion, each populated velocity basis $(a, \nu)$ rotates its symmetric fifth-degree Stroud rule~\cite{Stroud:1971} by a uniform orthogonal matrix $\bm{R}_{a,\nu} \in \mathrm{SO}(3)$ formed from base-$2,3,5$ Halton triplets $(h_2, h_3, h_5)$~\cite{Halton:1960} via Shoemake's unit quaternion:
+\begin{multline}\label{eq:app_shoemake}
+\bm{q} = \Bigl(\sqrt{1 - h_2}\sin 2\pi h_3,\; \sqrt{1 - h_2}\cos 2\pi h_3, \\
+\sqrt{h_2}\sin 2\pi h_5,\; \sqrt{h_2}\cos 2\pi h_5\Bigr).
+\end{multline}
+Table~\ref{tab:stroud_rules} lists the fifth-degree symmetric Stroud node offsets and weights for unit-covariance top-hat and Gaussian velocity bases, alongside the spherical-shell Lebedev cubature rules~\cite{Lebedev:1976} used to initialize isotropic momentum shells in colliding-beam Cell-BGK benchmarks.
+
+\begin{table}[ht]
+\caption{\label{tab:stroud_rules}%
+Fifth-degree symmetric Stroud cubature parameters for unit-covariance velocity bases and Lebedev spherical-shell weights.}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Rule / Basis & Nodes & $a, b$ & Weights & Deg. \\
+\colrule
+Stroud top-hat & $6{+}8$ & $\sqrt{19/10},\,\sqrt{19/11}$ & $40/361,\,121/2888$ & $5$ \\
+Stroud Gaussian & $6{+}8$ & $\sqrt{5/2},\,\sqrt{5}$ & $4/25,\,1/200$ & $5$ \\
+Lebedev-$14$ & $6{+}8$ & unit $S^2$ & $1/15,\,3/40$ & $\ell=5$ \\
+Lebedev-$26$ & $6{+}12{+}8$ & unit $S^2$ & $1/21,\,4/105,\,9/280$ & $\ell=7$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
