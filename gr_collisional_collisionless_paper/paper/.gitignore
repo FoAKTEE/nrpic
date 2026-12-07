@@ -1,0 +1,14 @@
+# Whitelist .gitignore for manuscript repository (Rule 7.1)
+*
+!/.gitignore
+!/main.tex
+!/supplement.tex
+!/references.bib
+!/sections/
+!/sections/*.tex
+!/figures/
+!/figures/*.pdf
+!/scripts/
+!/scripts/*.py
+!/data/
+!/data/*.npz
