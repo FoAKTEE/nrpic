@@ -4,11 +4,91 @@ We work in geometric units with gravitational constant and speed of light set to
 
 \subsection{Superposed Binary Metric and Kinematics}\label{sec:metric}
 
-The binary consists of a primary supermassive black hole of mass $M_1$ and dimensionless spin $a_1$ aligned with the orbital angular momentum, paired with a secondary black hole of mass $M_2$ at mass ratio $q = M_2 / M_1$ and total mass $M = M_1 + M_2$. Both objects move on an equatorial circular orbit of coordinate separation $r_{\mathrm{orb}}$ around the center of mass, with Kerr equatorial angular frequency
+The binary consists of a primary supermassive black hole of mass $M_1$ and dimensionless spin $a_1$ aligned or antialigned with the orbital angular momentum, paired with a secondary black hole of mass $M_2$, mass ratio $q = M_2 / M_1$, total mass $M = M_1 + M_2$, and reduced mass $\mu = M_1 M_2 / M$.
+
+In the extreme-mass-ratio regime, the relative motion follows a bound equatorial Kerr geodesic parameterized by dimensionless semi-latus rectum $p$ and eccentricity $e$, with physical semi-latus rectum $p_{\mathrm{orb}} = p M$ and dimensional spin $a = a_1 M$~\cite{Darwin_1959,Cutler_1994,Glampedakis_2002}. Introducing the relativistic Darwin anomaly $\chi$ removes turning-point square-root singularities in the dimensionless Boyer--Lindquist radius $\tilde{r} = r / M$,
+\begin{equation}
+  \tilde{r}(\chi) = \frac{p}{1 + e\cos\chi},
+\end{equation}
+with pericenter $r_p$, apocenter $r_a$, and semi-major axis $a_{\mathrm{orb}}$ given by
+\begin{align}
+  r_p &= \frac{p_{\mathrm{orb}}}{1 + e}, \\
+  r_a &= \frac{p_{\mathrm{orb}}}{1 - e}, \\
+  a_{\mathrm{orb}} &= \frac{p_{\mathrm{orb}}}{1 - e^2}.
+\end{align}
+
+In the circular limit, the orbit reduces to constant separation $r_{\mathrm{orb}} = p_{\mathrm{orb}}$, angular frequency
 \begin{equation}
   \Omega_{\mathrm{orb}} = \frac{M^{1/2}}{r_{\mathrm{orb}}^{3/2} + a_1 M^{3/2}},
 \end{equation}
-and orbital period $T_{\mathrm{orb}} = 2\pi / \Omega_{\mathrm{orb}}$. To suppress initial acoustic transients at startup, the secondary mass ratio grows smoothly from zero to its target value over a brief ramp interval through a fourth-order continuously differentiable polynomial while keeping the total mass fixed.
+and orbital period $T_{\mathrm{orb}} = 2\pi / \Omega_{\mathrm{orb}}$.
+
+Along an equatorial bound Kerr geodesic, the specific Killing energy $\mathcal{E}$ and dimensionless specific angular momentum $\tilde{L}$ follow from the shifted constant $x_{\mathrm{kerr}} = \tilde{L} - a_1\mathcal{E}$, whose square $X = x_{\mathrm{kerr}}^2$ solves the quadratic relation~\cite{Glampedakis_2002}
+\begin{equation}
+  A_X X^2 - 2 B_X X + C_X = 0,
+\end{equation}
+with coefficients
+\begin{align}
+  A_X &= \frac{p\left(p - 3 - e^2\right)^2 - 4 a_1^2 \left(1 - e^2\right)^2}{p^3}, \\
+  B_X &= \frac{p\left(p - 3 - e^2\right) + a_1^2\left(p + 1 + 3e^2\right)}{p}, \\
+  C_X &= \left(p - a_1^2\right)^2.
+\end{align}
+Selecting the disk-prograde root with positive angular momentum fixes $\mathcal{E}$ and $\tilde{L}$ algebraically:
+\begin{align}
+  X &= \begin{cases}
+    \dfrac{C_X}{B_X + \sqrt{B_X^2 - A_X C_X}}, & a_1 \ge 0, \\[8pt]
+    \dfrac{B_X + \sqrt{B_X^2 - A_X C_X}}{A_X}, & a_1 < 0,
+  \end{cases} \\
+  \mathcal{E} &= \left[1 - \frac{1 - e^2}{p}\left(1 - \frac{1 - e^2}{p^2} X\right)\right]^{1/2}, \\
+  \tilde{L} &= \sqrt{X} + a_1 \mathcal{E}.
+\end{align}
+In the nonrotating limit, these constants simplify to
+\begin{align}
+  \tilde{L}^2 &= \frac{p^2}{p - 3 - e^2}, \\
+  \mathcal{E}^2 &= \frac{(p - 2)^2 - 4 e^2}{p\left(p - 3 - e^2\right)}.
+\end{align}
+Orbital stability outside the Kerr plunge separatrix requires the radial turning-point factor
+\begin{equation}
+  \mathcal{J}(\chi) = p - \frac{X}{p}\left(3 - e^2 + 2e\cos\chi\right)
+\end{equation}
+to remain strictly positive at pericenter, which reduces to $p$ exceeding $6 + 2e$ in the nonrotating limit.
+
+Because the primary metric perturbation uses ingoing Cartesian Kerr--Schild coordinates, the geodesic coordinate time $t_{\mathrm{KS}}$ and azimuthal angle $\phi_{\mathrm{KS}}$ differ instantaneously from Boyer--Lindquist coordinates $(t_{\mathrm{BL}}, \phi_{\mathrm{BL}})$ whenever the radial velocity is nonzero. Using the equatorial Kerr--Schild transformation with $\tilde{\Delta} = \tilde{r}^2 - 2\tilde{r} + a_1^2$ and dimensionless proper time $\hat{\tau} = \tau / M$, the eccentric Kerr geodesic equations in Darwin anomaly read
+\begin{align}
+  \frac{\dd\chi}{\dd\hat{\tau}} &= \frac{(1 + e\cos\chi)^2}{p^2}\sqrt{\mathcal{J}(\chi)}, \\
+  \frac{\dd\tilde{t}_{\mathrm{BL}}}{\dd\hat{\tau}} &= \frac{1}{\tilde{\Delta}}\left[\left(\tilde{r}^2 + a_1^2 + \frac{2 a_1^2}{\tilde{r}}\right)\mathcal{E} - \frac{2 a_1}{\tilde{r}}\tilde{L}\right], \\
+  \frac{\dd\phi_{\mathrm{BL}}}{\dd\hat{\tau}} &= \frac{1}{\tilde{\Delta}}\left[\left(1 - \frac{2}{\tilde{r}}\right)\tilde{L} + \frac{2 a_1}{\tilde{r}}\mathcal{E}\right],
+\end{align}
+mapped to ingoing Kerr--Schild coordinates by
+\begin{align}
+  \frac{\dd t_{\mathrm{KS}}}{\dd\chi} &= M\left(\frac{\dd\tilde{t}_{\mathrm{BL}}/\dd\hat{\tau}}{\dd\chi/\dd\hat{\tau}} + \frac{2\tilde{r}}{\tilde{\Delta}}\frac{\dd\tilde{r}}{\dd\chi}\right), \\
+  \frac{\dd\phi_{\mathrm{KS}}}{\dd\chi} &= \frac{\dd\phi_{\mathrm{BL}}/\dd\hat{\tau}}{\dd\chi/\dd\hat{\tau}} + \frac{a_1}{\tilde{\Delta}}\frac{\dd\tilde{r}}{\dd\chi}.
+\end{align}
+Because $\dd t_{\mathrm{KS}} / \dd\chi$ stays strictly positive and both derivatives are smooth periodic functions of $\chi$, integrating over one Darwin cycle gives the gauge-invariant radial libration period $T_r$ and azimuthal advance $\Delta\Phi_r$:
+\begin{align}
+  T_r &= \int_0^{2\pi} \frac{\dd t_{\mathrm{KS}}}{\dd\chi}\,\dd\chi, \\
+  \Delta\Phi_r &= \int_0^{2\pi} \frac{\dd\phi_{\mathrm{KS}}}{\dd\chi}\,\dd\chi.
+\end{align}
+These integrals fix the radial frequency $\Omega_r$, mean azimuthal frequency $\Omega_\phi$, azimuthal period $T_\phi$, and pericenter precession frequency $\Omega_{\mathrm{prec}}$ of the relativistic rosette motion:
+\begin{align}
+  \Omega_r &= \frac{2\pi}{T_r}, \\
+  \Omega_\phi &= \frac{\Delta\Phi_r}{T_r}, \\
+  T_\phi &= \frac{2\pi}{\Omega_\phi}, \\
+  \Omega_{\mathrm{prec}} &= \Omega_\phi - \Omega_r.
+\end{align}
+In the circular limit, $T_\phi$ joins smoothly onto $T_{\mathrm{orb}}$. Expanding the periodic remainders of $t_{\mathrm{KS}}(\chi)$ and $\phi_{\mathrm{KS}}(\chi)$ in spectral Fourier series and inverting $t_{\mathrm{KS}}(\chi)$ by safeguarded Newton--Raphson iteration yields deterministic coordinates at any evolution time without secular phase drift, while chain-rule differentiation supplies analytical first and second time derivatives.
+
+The relative equatorial Kerr--Schild position vector $\mathbf{x}_{\mathrm{rel}} = (x_{\mathrm{rel}}, y_{\mathrm{rel}}, 0)$ maps directly from $(r, \phi_{\mathrm{KS}})$ as
+\begin{align}
+  x_{\mathrm{rel}} &= r\cos\phi_{\mathrm{KS}} - a\sin\phi_{\mathrm{KS}}, \\
+  y_{\mathrm{rel}} &= r\sin\phi_{\mathrm{KS}} + a\cos\phi_{\mathrm{KS}},
+\end{align}
+which preserves the exact equatorial Kerr--Schild radial relation $x_{\mathrm{rel}}^2 + y_{\mathrm{rel}}^2 = r^2 + a^2$. Placing both bodies in the barycentric center-of-mass frame gives
+\begin{align}
+  \mathbf{x}_1(t) &= -\frac{q(t)}{1 + q(t)}\,\mathbf{x}_{\mathrm{rel}}(t), \\
+  \mathbf{x}_2(t) &= +\frac{1}{1 + q(t)}\,\mathbf{x}_{\mathrm{rel}}(t),
+\end{align}
+which recovers the exact Kerr--Schild geodesic in the test-body limit while retaining the primary reflex wobble at finite mass ratio. To suppress initial acoustic transients at startup, the mass ratio $q(t)$ grows smoothly from zero to its target value over a brief ramp interval through a fourth-order continuously differentiable polynomial while keeping the total mass fixed.
 
 The four-dimensional spacetime metric is constructed by linear superposition of two Lorentz-boosted black-hole perturbations on flat Minkowski spacetime $\eta_{\mu\nu}$,
 \begin{equation}
@@ -17,10 +97,10 @@ The four-dimensional spacetime metric is constructed by linear superposition of 
 The primary metric perturbation $h^{(1)}_{\mu\nu}$ takes the boosted horizon-penetrating Kerr--Schild form, allowing gas to flow smoothly across the event horizon without coordinate singularities. The secondary perturbation $h^{(2)}_{\mu\nu}$ takes the Lorentz-boosted Plummer-softened isotropic Schwarzschild form,
 \begin{align}
   h^{(2)}_{\mu\nu} &= (A + B) \bar{U}_{2\mu} \bar{U}_{2\nu} + B \eta_{\mu\nu}, \\
-  A &= \frac{4\phi}{(1 + \phi)^2}, \\
-  B &= (1 + \phi)^4 - 1,
+  A &= \frac{4\phi_{\mathrm{iso}}}{(1 + \phi_{\mathrm{iso}})^2}, \\
+  B &= (1 + \phi_{\mathrm{iso}})^4 - 1,
 \end{align}
-where $\bar{U}_{2\mu} = \gamma_2(-1, v_2^x, v_2^y, 0)$ is the Minkowski-normalized boost covector of the secondary ($\eta^{\mu\nu}\bar{U}_{2\mu}\bar{U}_{2\nu} = -1$ with boost Lorentz factor $\gamma_2$), $\phi = M_2 / (2 r_{\mathrm{iso}})$, and $r_{\mathrm{iso}}$ is the softened rest-frame distance regularized by a Plummer core length $\epsilon_2$ scaled to the local disk scale height. Choosing isotropic coordinates for the secondary eliminates the rest-frame mixed time-space component $g_{0i}$ present in Kerr--Schild coordinates, avoiding artificial clock-tilt asymmetries in gravitational torque integrals around an orbiting perturber while approaching the boosted post-Newtonian and strong-field Schwarzschild geometry outside the softening core up to quadratic core-radius corrections.
+where $\bar{U}_{2\mu} = \gamma_2(-1, v_2^x, v_2^y, 0)$ is the Minkowski-normalized boost covector of the secondary ($\eta^{\mu\nu}\bar{U}_{2\mu}\bar{U}_{2\nu} = -1$ with boost Lorentz factor $\gamma_2$), $\phi_{\mathrm{iso}} = M_2 / (2 r_{\mathrm{iso}})$, and $r_{\mathrm{iso}}$ is the softened rest-frame distance regularized by a constant Plummer core length $\epsilon_2$ set from the disk scale height at the semi-latus rectum $p_{\mathrm{orb}}$. Choosing isotropic coordinates for the secondary eliminates the rest-frame mixed time-space component $g_{0i}$ present in Kerr--Schild coordinates, avoiding artificial clock-tilt asymmetries in gravitational torque integrals around an orbiting perturber while approaching the boosted post-Newtonian and strong-field Schwarzschild geometry outside the softening core up to quadratic core-radius corrections.
 
 We decompose the superposed binary metric into standard Arnowitt--Deser--Misner three-plus-one variables: lapse $\alpha$, shift vector $\beta^i$, induced spatial three-metric $\gamma_{ij}$ with determinant $\gamma = \det\gamma_{ij}$, and extrinsic curvature $K_{ij}$. Evaluating all first spacetime derivatives of the analytical metric through exact four-dimensional dual-number automatic differentiation yields exact spatial Christoffel symbols and exact extrinsic curvature,
 \begin{equation}

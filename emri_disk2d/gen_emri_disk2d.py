@@ -9,26 +9,62 @@ import argparse
 import json
 import math
 import os
+import subprocess
 from pathlib import Path
+from kerr_ecc_geodesic import KerrEccGeodesic
 
 WT_ROOT = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/wt_emri_disk2d")
 RUN_ROOT = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/runs/emri_disk2d")
 CPU_EXE = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_cpu/src/athena")
 B200_EXE = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_b200/src/athena")
+ECC_CPU_EXE = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_cpu/src/athena.ecc01")
+ECC_B200_EXE = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_b200/src/athena.ecc01")
 MPIRUN_B200 = WT_ROOT / "scripts" / "mpirun_b200.sh"
 
 
 def orbit_constants(mass_ratio: float, m_tot: float = 1.0, a1: float = 0.0,
-                    r_orb: float = 10.0, h_over_r: float = 0.07):
+                    r_orb: float = 10.0, h_over_r: float = 0.07,
+                    ecc: float = 0.0, phi0: float = 0.0, chi0: float = 0.0):
     q = (1.0 / mass_ratio) if (mass_ratio > 0.0) else 0.0
-    omega_orb = math.sqrt(m_tot) / (r_orb ** 1.5 + a1 * (m_tot ** 1.5))
-    t_orb = 2.0 * math.pi / omega_orb
     r_hill = r_orb * ((q / 3.0) ** (1.0 / 3.0)) if q > 0.0 else 0.0
     soft_2 = 0.5 * h_over_r * r_orb
+    if ecc > 0.0:
+        geo = KerrEccGeodesic(p=r_orb / m_tot, ecc=ecc, a1=a1, m_geo=m_tot,
+                              phi0=phi0, chi0=chi0)
+        st0 = geo.state_at_time(0.0)
+        return {
+            "q": q,
+            "omega_orb": geo.omega_phi,
+            "t_orb": geo.t_phi,
+            "t_rad": geo.t_rad,
+            "dphi_rad": geo.dphi_rad,
+            "omega_rad": geo.omega_rad,
+            "omega_prec": geo.omega_prec,
+            "r_peri": geo.r_peri,
+            "r_apo": geo.r_apo,
+            "a_semi": geo.a_semi,
+            "geo_E": geo.geo_E,
+            "geo_L": geo.geo_L,
+            "x_rel_0": st0["x_rel"],
+            "y_rel_0": st0["y_rel"],
+            "r_hill": r_hill,
+            "soft_2": soft_2,
+        }
+    omega_orb = math.sqrt(m_tot) / (r_orb ** 1.5 + a1 * (m_tot ** 1.5))
+    t_orb = 2.0 * math.pi / omega_orb
     return {
         "q": q,
         "omega_orb": omega_orb,
         "t_orb": t_orb,
+        "t_rad": t_orb,
+        "dphi_rad": 2.0 * math.pi,
+        "omega_rad": omega_orb,
+        "omega_prec": 0.0,
+        "r_peri": r_orb,
+        "r_apo": r_orb,
+        "a_semi": r_orb,
+        "x_rel_0": r_orb * math.cos(phi0),
+        "y_rel_0": r_orb * math.sin(phi0),
         "r_hill": r_hill,
         "soft_2": soft_2,
     }
@@ -42,6 +78,9 @@ def make_athinput(
     m_tot: float = 1.0,
     a1: float = 0.0,
     r_orb: float = 10.0,
+    ecc: float = 0.0,
+    phi0: float = 0.0,
+    chi0: float = 0.0,
     t_ramp_orbits: float = 1.0,
     h_over_r: float = 0.07,
     r_edge: float = 0.0,
@@ -93,7 +132,8 @@ def make_athinput(
     max_nmb_per_rank: int = 1024,
     ndiag: int = 200,
 ) -> str:
-    cst = orbit_constants(mass_ratio, m_tot=m_tot, a1=a1, r_orb=r_orb, h_over_r=h_over_r)
+    cst = orbit_constants(mass_ratio, m_tot=m_tot, a1=a1, r_orb=r_orb,
+                          h_over_r=h_over_r, ecc=ecc, phi0=phi0, chi0=chi0)
     q = cst["q"]
     t_orb = cst["t_orb"]
     r_hill = cst["r_hill"]
@@ -110,13 +150,15 @@ def make_athinput(
 
     num_levels = max(8, bh1_level + 2, bh2_level + 2)
 
-    # Initial BH positions at t=0 (phi0=0)
+    # Initial BH positions at t=0 (eccentric starts at r(chi0), phi_KS=phi0)
+    x_rel_0 = cst["x_rel_0"]
+    y_rel_0 = cst["y_rel_0"]
     if t_ramp_orbits > 0.0 or q <= 0.0:
-        x1_0 = 0.0
-        x2_0 = r_orb
+        x1_0, y1_0 = 0.0, 0.0
+        x2_0, y2_0 = x_rel_0, y_rel_0
     else:
-        x1_0 = -r_orb * q / (1.0 + q)
-        x2_0 = r_orb / (1.0 + q)
+        x1_0, y1_0 = -x_rel_0 * q / (1.0 + q), -y_rel_0 * q / (1.0 + q)
+        x2_0, y2_0 = x_rel_0 / (1.0 + q), y_rel_0 / (1.0 + q)
 
     cap = domain_half - 1.0
     regions = []
@@ -150,17 +192,17 @@ def make_athinput(
         add_box(0.0, 0.0, r_lev4, 4)
 
     if bh1_level >= 1:
-        add_box(x1_0, 0.0, r_track1, min(bh1_level, 5))
+        add_box(x1_0, y1_0, r_track1, min(bh1_level, 5))
     if bh1_level >= 6:
-        add_box(x1_0, 0.0, 2.0 * r_track1_l6, 5)
-        add_box(x1_0, 0.0, r_track1_l6, 6)
+        add_box(x1_0, y1_0, 2.0 * r_track1_l6, 5)
+        add_box(x1_0, y1_0, r_track1_l6, 6)
 
     if q > 0.0:
         if bh2_level >= 1:
-            add_box(x2_0, 0.0, r_trk2_eff, min(bh2_level, 5))
+            add_box(x2_0, y2_0, r_trk2_eff, min(bh2_level, 5))
         if bh2_level >= 6:
-            add_box(x2_0, 0.0, 2.0 * r_trk2_l6_eff, 5)
-            add_box(x2_0, 0.0, r_trk2_l6_eff, 6)
+            add_box(x2_0, y2_0, 2.0 * r_trk2_l6_eff, 5)
+            add_box(x2_0, y2_0, r_trk2_l6_eff, 6)
 
     regions_str = "\n".join(regions)
     dx0 = (2.0 * domain_half) / base_nx
@@ -207,8 +249,12 @@ def make_athinput(
         prob_visc_alpha = 0.0
         prob_visc_nu0 = 0.0
 
+    ecc_block = ""
+    if ecc > 0.0:
+        ecc_block = f"\necc           = {ecc:.12g}\nchi0          = {chi0:.12g}"
+
     return f"""<comment>
-problem = 2D EMRI-disk interaction ({name}) Q {mass_ratio} r_orb {r_orb} dx1 M/{1.0/dx_bh1:.0f} dx2 M/{1.0/dx_bh2:.0f} mb {mb_nx}^2
+problem = 2D EMRI-disk interaction ({name}) Q {mass_ratio} r_orb {r_orb} ecc {ecc} dx1 M/{1.0/dx_bh1:.0f} dx2 M/{1.0/dx_bh2:.0f} mb {mb_nx}^2
 
 <job>
 basename = emri_disk
@@ -292,7 +338,7 @@ mass_ratio    = {mass_ratio:.12g}
 m_tot         = {m_tot:.12g}
 a1            = {a1:.12g}
 r_orb         = {r_orb:.12g}
-phi0          = 0.0
+phi0          = {phi0:.12g}{ecc_block}
 t_ramp_orbits = {t_ramp_orbits:.6f}
 soft_1        = {1.0e-4 * m_tot:.8e}
 soft_2        = {cst['soft_2']:.12g}
@@ -1776,6 +1822,259 @@ def write_agndisk_sks_lr200(norbits: float = 200.0):
     return sbatch_path
 
 
+def write_agndisk_sks_ecc01_lr200(norbits: float = 200.0, ecc: float = 0.1):
+    """4-GPU matched eccentric (e=0.1, p=10 M) low-resolution (M/16, 64^2 MB)
+    200-azimuthal-orbit (~126.5 radial-period) AGN-disk EMRI wave on idle GPUs 0-3,
+    directly matched to circular S01..S04 (Q in {200, 1000}, alpha in {0.10, 0.03},
+    SKS-2017 trace-free viscosity, beta_cool=0.1, Gamma=5/3, covariant sink mode=0).
+    """
+    study_name = "agndisk_sks_ecc01_lr200"
+    out_dir = RUN_ROOT / study_name
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    p_orb = 10.0
+    h_over_r = 0.07
+    beta_cool = 0.1
+    rs_frac = 0.25
+    gamma_s = 1.0
+    bh1_lev = 5
+    bh2_lev = 5
+    mb_nx = 64
+    base_nx = 128
+    domain_half = 128.0
+    dx0 = (2.0 * domain_half) / base_nx
+    dx_bh1 = dx0 / (2 ** bh1_lev)
+    dx_bh2 = dx0 / (2 ** bh2_lev)
+
+    # (gpu_id, name, Q, alpha_eff)
+    cases_spec = [
+        (0, "E01_Q200_a010_p10_e01_M16",  200.0,  0.10),
+        (1, "E02_Q200_a003_p10_e01_M16",  200.0,  0.03),
+        (2, "E03_Q1000_a010_p10_e01_M16", 1000.0, 0.10),
+        (3, "E04_Q1000_a003_p10_e01_M16", 1000.0, 0.03),
+    ]
+
+    manifest_cases = []
+    for gpu_id, cname, q_val, alpha_eff in cases_spec:
+        cst = orbit_constants(q_val, r_orb=p_orb, h_over_r=h_over_r, ecc=ecc)
+        t_phi = cst["t_orb"]
+        t_rad = cst["t_rad"]
+        r_hill = cst["r_hill"]
+        tlim = norbits * t_phi
+        visc_nu0 = alpha_eff * (h_over_r ** 2) * math.sqrt(p_orb)
+        r_sink = rs_frac * r_hill
+        mdot0_target = 3.0 * math.pi * visc_nu0
+
+        cdir = out_dir / cname
+        cdir.mkdir(parents=True, exist_ok=True)
+        inp_text = make_athinput(
+            cname,
+            q_val,
+            tlim,
+            r_orb=p_orb,
+            ecc=ecc,
+            phi0=0.0,
+            chi0=0.0,
+            t_ramp_orbits=1.0,
+            h_over_r=h_over_r,
+            sigma_slope=0.0,
+            visc_alpha=0.0,
+            visc_nu0=visc_nu0,
+            gr_visc_is=True,
+            visc_zeta_fac=5.0,
+            visc_stress_cap=0.1,
+            visc_r_hor_cut=2.0,
+            visc_w_hor_cut=0.8,
+            beta_cool=beta_cool,
+            const_mdot_feed=True,
+            sink_2_enable=True,
+            sink_2_radius=r_sink,
+            sink_2_rate=gamma_s,
+            sink_2_mode=0,
+            sink_diag_enable=True,
+            radprof_enable=True,
+            radprof_nbin=160,
+            radprof_rmin=2.05,
+            radprof_rmax=80.0,
+            radprof_stride=20,
+            bh1_level=bh1_lev,
+            bh2_level=bh2_lev,
+            r_lev1=64.0,
+            r_lev2=36.0,
+            r_lev3=22.0,
+            r_lev4=14.5,
+            domain_half=domain_half,
+            base_nx=base_nx,
+            mb_nx=mb_nx,
+            cfl=0.40,
+            hst_dt=0.02 * t_phi,
+            bin_dt=2.0 * t_phi,
+            adm_dt=20.0 * t_phi,
+            rst_dt=10.0 * t_phi,
+            ncycle_check=32,
+            max_nmb_per_rank=1024,
+            ndiag=500,
+        )
+        inp_path = cdir / "input.athinput"
+        inp_path.write_text(inp_text)
+
+        manifest_cases.append({
+            "gpu_id": gpu_id,
+            "name": cname,
+            "Q": q_val,
+            "q": 1.0 / q_val,
+            "p_orb": p_orb,
+            "ecc": ecc,
+            "r_peri": cst["r_peri"],
+            "r_apo": cst["r_apo"],
+            "a_semi": cst["a_semi"],
+            "geo_E": cst["geo_E"],
+            "geo_L": cst["geo_L"],
+            "omega_phi": cst["omega_orb"],
+            "t_phi": t_phi,
+            "t_rad": t_rad,
+            "dphi_rad": cst["dphi_rad"],
+            "omega_prec": cst["omega_prec"],
+            "norbits_phi": norbits,
+            "norbits_rad": tlim / t_rad,
+            "tlim": tlim,
+            "soft_2": cst["soft_2"],
+            "r_hill": r_hill,
+            "mb_nx": mb_nx,
+            "bh1_level": bh1_lev,
+            "bh2_level": bh2_lev,
+            "dx_bh1": dx_bh1,
+            "dx_bh2": dx_bh2,
+            "visc_mode": "sks2017_const_nu",
+            "alpha_eff": alpha_eff,
+            "visc_nu0": visc_nu0,
+            "visc_zeta_fac": 5.0,
+            "visc_stress_cap": 0.1,
+            "mdot0_target": mdot0_target,
+            "sink_2_enable": True,
+            "sink_2_mode": 0,
+            "sink_2_mode_label": "covariant_isentropic",
+            "rs_over_rhill": rs_frac,
+            "sink_2_radius": r_sink,
+            "sink_2_rate": gamma_s,
+            "dir": str(cdir),
+            "athinput": str(inp_path),
+        })
+
+    try:
+        git_commit = subprocess.check_output(
+            ["git", "-C", str(WT_ROOT), "rev-parse", "--short", "HEAD"],
+            text=True,
+        ).strip()
+    except Exception:
+        git_commit = "unknown"
+
+    manifest = {
+        "wave": study_name,
+        "executable": str(ECC_B200_EXE),
+        "git_commit": git_commit,
+        "p_orb": p_orb,
+        "ecc": ecc,
+        "norbits_phi": norbits,
+        "mb_nx": mb_nx,
+        "bh1_level": bh1_lev,
+        "bh2_level": bh2_lev,
+        "rs_over_rhill": rs_frac,
+        "gamma_s": gamma_s,
+        "const_mdot_feed": True,
+        "h_over_r": h_over_r,
+        "sigma_slope": 0.0,
+        "beta_cool": beta_cool,
+        "visc_scheme": "sks2017_trace_free_is",
+        "cases": manifest_cases,
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+    def build_body(soft_wall: str, banner: str) -> list[str]:
+        body = [
+            "set -euo pipefail",
+            f'echo "=== {banner} started on $(hostname -s) job=${{SLURM_JOB_ID:-none}} ==="',
+            f'if [[ ! -x "{ECC_B200_EXE}" ]] || ! grep -qa "Eccentric Kerr geodesic: p=" "{ECC_B200_EXE}"; then',
+            f'  echo "ERROR: {ECC_B200_EXE} is missing or lacks eccentric Kerr geodesic support" >&2',
+            "  exit 1",
+            "fi",
+            "",
+            "run_case_1gpu() {",
+            '  local gid="$1"',
+            '  local rdir="$2"',
+            '  local inp="$3"',
+            '  if [[ -f "${rdir}/.done" ]]; then echo "[GPU ${gid}] Already done: ${rdir}"; return 0; fi',
+            "  local latest_rst",
+            '  latest_rst=$(ls -1 "${rdir}/rst/"*.rst 2>/dev/null | sort | tail -n 1 || true)',
+            '  if [[ -n "${latest_rst}" ]]; then',
+            '    echo "[GPU ${gid}] Resuming ${rdir} from ${latest_rst}"',
+            f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{ECC_B200_EXE}" -r "${{latest_rst}}" -t {soft_wall}',
+            "  else",
+            '    echo "[GPU ${gid}] Starting ${rdir} fresh"',
+            f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{ECC_B200_EXE}" -i "${{inp}}" -t {soft_wall}',
+            "  fi",
+            '  if grep -q "Terminating on time limit" "${rdir}/stdout.log" 2>/dev/null && grep -q "Eccentric Kerr geodesic: p=" "${rdir}/stdout.log" 2>/dev/null; then',
+            '    touch "${rdir}/.done"',
+            '    echo "[GPU ${gid}] Completed ${rdir}"',
+            "  fi",
+            "}",
+            "",
+            "pids=()",
+        ]
+        for c in manifest_cases:
+            body.append(f'run_case_1gpu {c["gpu_id"]} "{c["dir"]}" "{c["athinput"]}" & pids+=("$!")')
+        body.extend([
+            "fail=0",
+            'for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done',
+            'if [[ "${fail}" -ne 0 ]]; then echo "One or more eccentric runs exited non-zero" >&2; exit 1; fi',
+            f'echo "=== {banner} segment finished cleanly ==="',
+        ])
+        return body
+
+    runner4 = WT_ROOT / "emri_disk2d" / "agndisk_sks_ecc01_vacant4gpu.sh"
+    runner4.write_text(
+        "\n".join([
+            "#!/usr/bin/env bash",
+            "",
+            *build_body(
+                "11:00:00",
+                f"{study_name} (4-GPU vacant lanes 0-3; p=10M e={ecc} M/16 {norbits:.0f} T_phi)",
+            ),
+        ]) + "\n"
+    )
+    runner4.chmod(0o755)
+
+    sbatch_path = WT_ROOT / "emri_disk2d" / f"{study_name}.sbatch"
+    log_pattern = out_dir / f"slurm_{study_name}_%j.log"
+    sbatch_hdr = [
+        "#!/usr/bin/env bash",
+        "#SBATCH --job-name=emri_ecc01",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=4",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=256G",
+        "#SBATCH --gres=gpu:4",
+        "#SBATCH --time=24:00:00",
+        f"#SBATCH --output={log_pattern}",
+        f"#SBATCH --error={log_pattern}",
+        "",
+    ]
+    sbatch_path.write_text(
+        "\n".join([
+            *sbatch_hdr,
+            *build_body(
+                "23:30:00",
+                f"{study_name} (4-GPU standalone; p=10M e={ecc} M/16 {norbits:.0f} T_phi)",
+            ),
+        ]) + "\n"
+    )
+    sbatch_path.chmod(0o755)
+    return runner4, sbatch_path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-checks", action="store_true")
@@ -1793,6 +2092,9 @@ def main():
     ap.add_argument("--hr-orbits", type=float, default=1000.0)
     ap.add_argument("--agndisk-lr200", action="store_true")
     ap.add_argument("--lr200-orbits", type=float, default=200.0)
+    ap.add_argument("--agndisk-ecc01", action="store_true")
+    ap.add_argument("--ecc01-orbits", type=float, default=200.0)
+    ap.add_argument("--ecc-val", type=float, default=0.1)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--scale-orbits", type=float, default=1.0)
     ap.add_argument("--diag-orbits", type=float, default=20.0)
@@ -1828,6 +2130,9 @@ def main():
     if args.agndisk_lr200:
         sb = write_agndisk_sks_lr200(args.lr200_orbits)
         print(f"Wrote 8-GPU SKS-2017 low-res 200-orbit sbatch: {sb}")
+    if args.agndisk_ecc01:
+        r4, sb = write_agndisk_sks_ecc01_lr200(args.ecc01_orbits, ecc=args.ecc_val)
+        print(f"Wrote 4-GPU eccentric (e={args.ecc_val}) runner: {r4} and sbatch: {sb}")
 
 
 if __name__ == "__main__":

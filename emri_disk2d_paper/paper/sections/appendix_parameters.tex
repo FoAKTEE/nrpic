@@ -11,7 +11,8 @@ Parameter & Symbol & Value \\
 \hline
 Primary--secondary mass ratio & $Q = M_1 / M_2$ & $200,\, 1000$ \\
 Primary spin & $a_1$ & $0$ \\
-Orbital separation & $r_{\mathrm{orb}}$ & $10\,M,\, 20\,M$ \\
+Semi-latus rectum & $p_{\mathrm{orb}}$ & $10\,M,\, 20\,M$ \\
+Orbital eccentricity & $e$ & $0$ ($10,\, 20\,M$); $0.1$ ($10\,M$) \\
 Disk aspect ratio & $h / r$ & $0.07$ \\
 Surface-density slope & $\sigma_\Sigma$ & $0$ \\
 Adiabatic index & $\Gamma$ & $5/3$ \\
@@ -19,17 +20,17 @@ Effective viscosity parameter & $\alpha_{\mathrm{v}}$ & $0.10,\, 0.03$ \\
 Relaxation ratio & $\zeta_0 = \zeta / \Omega_{\mathrm{eff}}$ & $5.0$ \\
 Stress-ratio cap & $f_{\mathrm{cap}}$ & $0.1$ \\
 Cooling parameter & $\beta_{\mathrm{cool}}$ & $0.1$ \\
-Secondary softening & $\epsilon_2$ & $0.5(h/r)r_{\mathrm{orb}}$ \\
-Secondary sink radius & $r_s$ & $0.25\,r_{\mathrm{H}}$ \\
+Secondary softening & $\epsilon_2$ & $0.5(h/r)p_{\mathrm{orb}}$ \\
+Secondary sink radius & $r_s$ & $0.25\,r_{\mathrm{H}}(p_{\mathrm{orb}})$ \\
 Sink rate & $\gamma_s$ & $1.0$ \\
 Outer damping / feed radii & $r_{\mathrm{damp}},\, r_{\mathrm{feed}}$ & $96\,M,\, 116\,M$ \\
-Collar damping rate & $\gamma_{\mathrm{damp}}$ & $1.0\,\Omega_{\mathrm{orb}}$ \\
+Collar damping rate & $\gamma_{\mathrm{damp}}$ & $1.0\,\Omega_\phi$ \\
 Domain half-width & $L / 2$ & $128\,M$ \\
 Root grid / MeshBlock & $N_{\mathrm{root}},\, N_{\mathrm{MB}}$ & $128^2,\, 64^2$ \\
 Static AMR boxes ($\ell=1$--$5$) & $L_\ell / 2$ & $128$--$8\,M$ \\
 Courant number & $\mathrm{CFL}$ & $0.40$ \\
 Finest grid spacing ($\ell = 5$) & $\Delta x_{\min}$ & $M / 16$ \\
-Integration duration & $t_{\mathrm{lim}}$ & $200\,T_{\mathrm{orb}}$ \\
+Integration duration & $t_{\mathrm{lim}}$ & $200\,T_\phi$ \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}

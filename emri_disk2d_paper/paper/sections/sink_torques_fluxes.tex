@@ -59,7 +59,12 @@ giving the direct lever-arm orbital gravitational torque acting on the secondary
 \begin{equation}
   T_{\mathrm{grav,tot}} = -\int \left(x_2 f^{\mathrm{GR}}_{\mathrm{gas},y} - y_2 f^{\mathrm{GR}}_{\mathrm{gas},x}\right)\dd A.
 \end{equation}
-To isolate torques generated outside the unresolved circumsecondary core, we also evaluate a Hill-cut gravitational torque $T_{\mathrm{grav,cut}}$ weighted by a smooth Gaussian taper $w_{\mathrm{cut}}(r_2) = 1 - \exp(-r_2^2 / r_{\mathrm{cut,H}}^2)$, where $r_2 = |\mathbf{x} - \mathbf{x}_2|$ is the coordinate distance from the secondary and $r_{\mathrm{cut,H}}$ is the core cutoff radius, alongside the softened Newtonian benchmark torque $T_{\mathrm{newt}}$ evaluated on the same fluid density.
+To isolate torques generated outside the unresolved circumsecondary core, we evaluate a Hill-cut gravitational torque $T_{\mathrm{grav,cut}}$ weighted by a smooth Gaussian taper,
+\begin{align}
+  w_{\mathrm{cut}}(r_2) &= 1 - \exp\!\left(-\frac{r_2^2}{r_{\mathrm{cut,H}}^2}\right), \\
+  r_{\mathrm{cut,H}} &= \max\!\left[\frac{1}{2} r_{\mathrm{H}},\, \frac{1}{4}\left(\frac{h}{r}\right)p_{\mathrm{orb}}\right],
+\end{align}
+where $r_2 = |\mathbf{x} - \mathbf{x}_2|$ is the coordinate distance from the secondary and $r_{\mathrm{H}}$ is evaluated at $p_{\mathrm{orb}}$, alongside the softened Newtonian benchmark torque $T_{\mathrm{newt}}$ on the same fluid density.
 
 For the exact angular momentum budget of the disk, let $\xi^\mu = (0, -y, x, 0)$ be the azimuthal Killing vector about the binary center of mass. Because $\Lie_\xi \eta_{\mu\nu}$ vanishes identically, the exact Killing gravitational torque density extracted from the gas by the binary metric perturbations is
 \begin{equation}
@@ -70,7 +75,17 @@ where the Lie derivative of each metric perturbation $h_{\mu\nu}$ includes both 
   \Lie_\xi h_{\mu\nu} &= \left(x\partial_y - y\partial_x\right)h_{\mu\nu} \nonumber\\
   &\quad + h_{\lambda\nu}\partial_\mu\xi^\lambda + h_{\mu\lambda}\partial_\nu\xi^\lambda.
 \end{align}
-For a centered primary black hole $\Lie_\xi h^{(1)}_{\mu\nu}$ vanishes identically, whereas for a barycentric binary orbit it provides the exact relativistic indirect reflex torque alongside the gravitomagnetic spin-orbit coupling encoded by the tensor-rotation terms. Integrating this density over the disk defines the conservation-consistent Killing gravitational torque $T^{\mathrm{GR}}_{\mathrm{grav}} = \int (\dd T^{\mathrm{GR}}_{\mathrm{grav,gas}}/\dd A)\,\dd A$, which agrees with the direct lever-arm torque $T_{\mathrm{grav,tot}}$ up to relativistic velocity-squared corrections.
+For a centered primary black hole $\Lie_\xi h^{(1)}_{\mu\nu}$ vanishes identically, whereas for a barycentric binary orbit it provides the relativistic indirect reflex torque alongside the tensor-rotation terms in $\Lie_\xi h_{\mu\nu}$. Integrating this density over the disk defines the conservation-consistent Killing gravitational torque $T^{\mathrm{GR}}_{\mathrm{grav}} = \int (\dd T^{\mathrm{GR}}_{\mathrm{grav,gas}}/\dd A)\,\dd A$, which differs from the direct lever-arm torque $T_{\mathrm{grav,tot}}$ by the indirect reflex torque on the primary and relativistic velocity-squared corrections.
+
+Eccentric orbits exchange both angular momentum and energy with the disk. Contracting stress-energy conservation with the asymptotic timelike Killing vector $k^\mu = (1, 0, 0, 0)$ yields the Killing gravitational power density extracted from the gas and delivered to the binary spacetime:
+\begin{equation}
+  \frac{\dd P^{\mathrm{GR}}_{\mathrm{grav,gas}}}{\dd A} = \frac{1}{2}\alpha\sqrt{\gamma}\, T^{\mu\nu}\partial_t\!\left(h^{(1)}_{\mu\nu} + h^{(2)}_{\mu\nu}\right).
+\end{equation}
+Because this Killing gravitational power density uses analytical metric time derivatives, it automatically captures secondary boost acceleration, primary reflex work, and viscous-stress coupling. On a circular orbit after the startup mass-ratio ramp completes, the helical Killing symmetry enforces $\partial_t g_{\mu\nu} = -\Omega_{\mathrm{orb}}\Lie_\xi g_{\mu\nu}$, so the Killing gravitational power $P^{\mathrm{GR}}_{\mathrm{grav}} = \int (\dd P^{\mathrm{GR}}_{\mathrm{grav,gas}}/\dd A)\,\dd A$ satisfies the identity
+\begin{equation}
+  P^{\mathrm{GR}}_{\mathrm{grav}} = \Omega_{\mathrm{orb}}\, T^{\mathrm{GR}}_{\mathrm{grav}}.
+\end{equation}
+To exclude unresolved core fluid consistently from both direct and indirect binary interactions, we apply the same Gaussian cutoff $w_{\mathrm{cut}}(r_2)$ to the combined perturbation densities, exclude the startup mass-ratio ramp interval from orbital power averages, and hold the softening length $\epsilon_2$ constant in time so no spurious softening-rate work enters $\partial_t h^{(2)}_{\mu\nu}$.
 
 Accretion onto the secondary transfers both mass-energy and four-momentum. To eliminate local metric-perturbation mismatch inside the sink core, we normalize the secondary reference four-velocity in the full local metric $g_{\mu\nu}(\mathbf{x})$ at each sink cell:
 \begin{align}
@@ -100,6 +115,12 @@ while the remaining lever arm $\Delta x_2^i$ gives the relativistic spin accreti
   T^{\mathrm{GR}}_{\mathrm{acc,spin}} &= \int \Big[\Delta x_2\left(\dot{S}_{y,s} - \dot{m}_{2,s} \hat{U}_{2y}\right) \nonumber\\
   &\quad\quad - \Delta y_2\left(\dot{S}_{x,s} - \dot{m}_{2,s} \hat{U}_{2x}\right)\Big]\dd A.
 \end{align}
+By the same four-momentum balance applied to the time component $u_t = -\alpha W + \beta^i u_i$, the total orbital accretion power $P^{\mathrm{GR}}_{\mathrm{acc,orb}}$ and zero-offset excess accretion power $\delta P^{\mathrm{GR}}_{\mathrm{acc}}$ are
+\begin{align}
+  P^{\mathrm{GR}}_{\mathrm{acc,orb}} &= \int \left(-\dot{D}_s h u_t\right)\dd A, \\
+  \delta P^{\mathrm{GR}}_{\mathrm{acc}} &= \int \left(-\dot{D}_s h u_t + \dot{m}_{2,s}\hat{U}_{2t}\right)\dd A.
+\end{align}
+For gas strictly comoving with the local secondary frame, $\Gamma_{\mathrm{rel}}$ equals unity and $u_t$ equals $\hat{U}_{2t}$, so $\delta P^{\mathrm{GR}}_{\mathrm{acc}}$ vanishes identically alongside $\delta T^{\mathrm{GR}}_{\mathrm{acc}}$ and $T^{\mathrm{GR}}_{\mathrm{acc,spin}}$. In the Newtonian limit, inelastic relative kinetic energy enters the secondary rest mass $\delta M_2$, leaving $\delta P^{\mathrm{GR}}_{\mathrm{acc}}$ equal to the work of the excess momentum flux $\int \dot{D}_s\,\mathbf{v}_2\cdot(\mathbf{v} - \mathbf{v}_2)\,\dd A$.
 The total angular momentum extracted by the sink decomposes identically as
 \begin{align}
   \int \left(x \dot{S}_{y,s} - y \dot{S}_{x,s}\right)\dd A
@@ -110,15 +131,43 @@ where the final integral splits into the comoving orbital term evaluated at $\ma
 
 \subsection{Relativistic Inspiral Law and Radial Killing Flux Balance}\label{sec:inspiral_balance}
 
-For a circular equatorial extreme-mass-ratio binary in the primary Kerr spacetime, the secondary evolves along quasi-circular geodesics whose specific orbital angular momentum $\ell_2(r_{\mathrm{orb}}; a_1)$ follows the exact Kerr circular relation~\cite{Bardeen_1972,Novikov_1973}:
+Along an eccentric equatorial Kerr geodesic, secular hydrodynamic evolution shifts both specific energy and specific angular momentum of the relative binary orbit, whose energy and angular momentum scale with the reduced mass $\mu = M_1 M_2 / M$ and total mass $M$ as $E_{\mathrm{rel}} = \mu\mathcal{E}$ and $J_{\mathrm{rel}} = \mu M \tilde{L}$. Neglecting the subdominant $\mathcal{O}(q)$ linear momentum flux crossing the primary event horizon, averaging the conservation-consistent Killing gravitational and zero-offset excess accretion rates over an integer number of radial libration periods $T_r$ gives
+\begin{align}
+  \langle\dot{\mathcal{E}}\rangle &= \frac{\langle P^{\mathrm{GR}}_{\mathrm{grav}} + \delta P^{\mathrm{GR}}_{\mathrm{acc}}\rangle}{\mu}, \\
+  \langle\dot{\tilde{L}}\rangle &= \frac{\langle T^{\mathrm{GR}}_{\mathrm{grav}} + \delta T^{\mathrm{GR}}_{\mathrm{acc}}\rangle}{\mu M}.
+\end{align}
+Defining the geodesic Jacobian determinant
 \begin{equation}
-  \ell_2 = \frac{M_1^{1/2}\left(r_{\mathrm{orb}}^2 - 2 a_1 M_1^{3/2} r_{\mathrm{orb}}^{1/2} + a_1^2 M_1^2\right)}{r_{\mathrm{orb}}^{3/4}\left(r_{\mathrm{orb}}^{3/2} - 3 M_1 r_{\mathrm{orb}}^{1/2} + 2 a_1 M_1^{3/2}\right)^{1/2}}.
+  J_{\mathrm{geo}} = \frac{\partial\mathcal{E}}{\partial p}\frac{\partial\tilde{L}}{\partial e} - \frac{\partial\mathcal{E}}{\partial e}\frac{\partial\tilde{L}}{\partial p},
 \end{equation}
-Combining the conservation-consistent Killing gravitational torque and zero-offset excess accretion torque gives the relativistic circular inspiral law,
+and inverting the smooth map $(p, e) \mapsto (\mathcal{E}, \tilde{L})$ yields the relativistic eccentric inspiral law,
+\begin{align}
+  \langle\dot{p}\rangle &= \frac{1}{J_{\mathrm{geo}}}\left(\frac{\partial\tilde{L}}{\partial e}\langle\dot{\mathcal{E}}\rangle - \frac{\partial\mathcal{E}}{\partial e}\langle\dot{\tilde{L}}\rangle\right), \\
+  \langle\dot{e}\rangle &= \frac{1}{J_{\mathrm{geo}}}\left(-\frac{\partial\tilde{L}}{\partial p}\langle\dot{\mathcal{E}}\rangle + \frac{\partial\mathcal{E}}{\partial p}\langle\dot{\tilde{L}}\rangle\right),
+\end{align}
+with semi-major-axis drift
 \begin{equation}
-  \dot{r}_{\mathrm{orb}} = \frac{T^{\mathrm{GR}}_{\mathrm{grav}} + \delta T^{\mathrm{GR}}_{\mathrm{acc}}}{M_2 \left(\dd \ell_2 / \dd r_{\mathrm{orb}}\right)}.
+  \langle\dot{a}_{\mathrm{orb}}\rangle = M\left[\frac{\langle\dot{p}\rangle}{1 - e^2} + \frac{2 p e\,\langle\dot{e}\rangle}{(1 - e^2)^2}\right].
 \end{equation}
-In the weak-field Newtonian limit $\dd\ell_2/\dd r_{\mathrm{orb}}$ reduces to $\frac{1}{2} r_{\mathrm{orb}} \Omega_{\mathrm{orb}}$, recovering the standard migration rate of thin-disk perturbation theory. As the secondary approaches the innermost stable circular orbit, $\dd\ell_2/\dd r_{\mathrm{orb}}$ vanishes, amplifying the radial inspiral speed for a fixed hydrodynamic torque and accelerating the environmental phase shift accumulated in the millihertz gravitational-wave band.
+In the nonrotating limit, the geodesic Jacobian factors in closed form as
+\begin{equation}
+  J_{\mathrm{geo}} = -\frac{e\left(p - 6 - 2e\right)\left(p - 6 + 2e\right)}{2\,\mathcal{E}\,p\left(p - 3 - e^2\right)^{5/2}}.
+\end{equation}
+The factor $p - 6 - 2e$ vanishes at the Schwarzschild eccentric plunge separatrix, amplifying both radial migration and eccentricity evolution for fixed hydrodynamic power and torque as the orbit approaches plunge. In the weak-field Newtonian limit, the relativistic eccentric inspiral law reduces smoothly to
+\begin{align}
+  \langle\dot{p}\rangle_{\mathrm{Newt}} &= 2\sqrt{p}\,\langle\dot{\tilde{L}}\rangle, \\
+  \langle\dot{e}\rangle_{\mathrm{Newt}} &= \frac{p}{e}\langle\dot{\mathcal{E}}\rangle - \frac{1 - e^2}{e\sqrt{p}}\langle\dot{\tilde{L}}\rangle.
+\end{align}
+
+In the circular limit, energy and angular momentum changes obey the helical identity, and the specific orbital angular momentum $\ell_2(r_{\mathrm{orb}}; a_1) = M\tilde{L}$ follows the Kerr circular relation~\cite{Bardeen_1972,Novikov_1973}:
+\begin{equation}
+  \ell_2 = \frac{M^{1/2}\left(r_{\mathrm{orb}}^2 - 2 a_1 M^{3/2} r_{\mathrm{orb}}^{1/2} + a_1^2 M^2\right)}{r_{\mathrm{orb}}^{3/4}\left(r_{\mathrm{orb}}^{3/2} - 3 M r_{\mathrm{orb}}^{1/2} + 2 a_1 M^{3/2}\right)^{1/2}}.
+\end{equation}
+The eccentricity factor cancels from the semi-latus-rectum evolution equation, leaving the relativistic circular inspiral law,
+\begin{equation}
+  \dot{r}_{\mathrm{orb}} = \frac{T^{\mathrm{GR}}_{\mathrm{grav}} + \delta T^{\mathrm{GR}}_{\mathrm{acc}}}{\mu \left(\dd \ell_2 / \dd r_{\mathrm{orb}}\right)}.
+\end{equation}
+In the weak-field Newtonian limit, $\dd\ell_2/\dd r_{\mathrm{orb}}$ reduces to $\frac{1}{2} r_{\mathrm{orb}} \Omega_{\mathrm{orb}}$, recovering the standard migration rate of thin-disk perturbation theory. Near the innermost stable circular orbit, $\dd\ell_2/\dd r_{\mathrm{orb}}$ vanishes, amplifying radial migration and accelerating the environmental phase shift in the millihertz gravitational-wave band.
 
 To verify steady-state angular momentum transport across the entire disk, we contract the total stress-energy conservation equation with the azimuthal Killing vector $\xi^\mu$, yielding the exact divergence law
 \begin{align}

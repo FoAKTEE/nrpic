@@ -13,8 +13,17 @@
 
 ## Spacetime and Binary Symbols
 - $M_1, a_1$: primary supermassive black hole mass and dimensionless Kerr spin.
-- $M_2$: secondary compact-object mass; mass ratio $q = M_2/M_1 = 1/Q$; total mass $M = M_1 + M_2$.
-- $r_{\mathrm{orb}}, \Omega_{\mathrm{orb}}, T_{\mathrm{orb}}$: orbital separation, Kerr equatorial orbital frequency, and orbital period.
+- $M_2$: secondary compact-object mass; mass ratio $q = M_2/M_1 = 1/Q$; total mass $M = M_1 + M_2$; reduced mass $\mu = M_1 M_2 / M$.
+- $r_{\mathrm{orb}}, \Omega_{\mathrm{orb}}, T_{\mathrm{orb}}$: reference circular orbital separation, Kerr equatorial orbital frequency, and orbital period.
+- $p, p_{\mathrm{orb}}, e, a_{\mathrm{orb}}$: dimensionless semi-latus rectum $p = p_{\mathrm{orb}}/M$, physical semi-latus rectum, orbital eccentricity, and semi-major axis $p_{\mathrm{orb}}/(1 - e^2)$.
+- $r_p, r_a, \chi, \hat{\tau}$: pericenter radius $p_{\mathrm{orb}}/(1 + e)$, apocenter radius $p_{\mathrm{orb}}/(1 - e)$, relativistic Darwin anomaly, and dimensionless geodesic proper time $\tau/M$.
+- $\mathcal{E}, \tilde{L}, x_{\mathrm{kerr}}, X, A_X, B_X, C_X, \mathcal{J}$: geodesic specific Killing energy $-U_{2t}$, dimensionless specific angular momentum $\ell_2/M$, shifted Kerr constant $\tilde{L} - a_1\mathcal{E}$, $X = x_{\mathrm{kerr}}^2$, quadratic coefficients, and radial turning-point stability factor.
+- $\tilde{\Delta}, t_{\mathrm{KS}}, \phi_{\mathrm{KS}}, \mathbf{x}_{\mathrm{rel}}, \phi_{\mathrm{iso}}$: dimensionless Kerr horizon function $\tilde{r}^2 - 2\tilde{r} + a_1^2$, ingoing Kerr–Schild coordinate time and azimuth, relative equatorial position vector, and secondary isotropic potential $M_2/(2 r_{\mathrm{iso}})$.
+- $T_r, \Delta\Phi_r, \Omega_r, \Omega_\phi, T_\phi, \Omega_{\mathrm{prec}}$: radial libration period, azimuthal advance per radial period, radial frequency $2\pi/T_r$, mean azimuthal frequency $\Delta\Phi_r/T_r$, azimuthal period $2\pi/\Omega_\phi$, and pericenter precession frequency $\Omega_\phi - \Omega_r$.
+- $J_{\mathrm{geo}}$: determinant of the geodesic constant Jacobian $\partial(\mathcal{E}, \tilde{L})/\partial(p, e)$.
+- $k^\mu = (1, 0, 0, 0)$: asymptotic timelike Killing vector.
+- $w_{\mathrm{cut}}(r_2), r_{\mathrm{cut,H}}$: Gaussian core-cutoff mask and cutoff radius $\max[0.5\,r_{\mathrm{H}}, 0.25(h/r)p_{\mathrm{orb}}]$.
+- $\hat{U}_{2t}$: time component of locally normalized secondary reference covector $g_{t\mu}(\mathbf{x})\hat{U}_2^\mu$.
 - $r_{\mathrm{H}}$: Hill radius $r_{\mathrm{orb}}(q/3)^{1/3}$.
 - $\epsilon_2$: secondary Plummer gravitational softening length.
 - $g_{\mu\nu} = \eta_{\mu\nu} + h^{(1)}_{\mu\nu} + h^{(2)}_{\mu\nu}$: superposed binary spacetime metric.
@@ -49,8 +58,10 @@
 - $\dot{M}_1, \dot{M}_{2,\mathrm{bar}}, \dot{M}_2$: primary horizon accretion rate, secondary baryon accretion rate, and secondary gravitational mass-energy accretion rate.
 - $\Gamma_{\mathrm{rel}} = -\hat{U}_2^\mu u_\mu$: exact local relative Lorentz factor between fluid and secondary.
 - $T_{\mathrm{grav}}^{\mathrm{GR}}$: conservation-consistent Killing gravitational torque $\int (\dd T^{\mathrm{GR}}_{\mathrm{grav,gas}}/\dd A)\,\dd A$.
+- $P_{\mathrm{grav}}^{\mathrm{GR}}$: conservation-consistent Killing gravitational power $\int (\dd P^{\mathrm{GR}}_{\mathrm{grav,gas}}/\dd A)\,\dd A$.
 - $T_{\mathrm{grav,tot}}, T_{\mathrm{grav,cut}}, T_{\mathrm{newt}}$: total relativistic, Hill-cut relativistic, and Newtonian gravitational torques on the secondary.
 - $T_{\mathrm{acc,orb}}^{\mathrm{GR}}, \delta T_{\mathrm{acc}}^{\mathrm{GR}}, T_{\mathrm{acc,spin}}^{\mathrm{GR}}$: relativistic orbital, zero-offset excess, and spin accretion torques.
+- $P_{\mathrm{acc,orb}}^{\mathrm{GR}}, \delta P_{\mathrm{acc}}^{\mathrm{GR}}$: relativistic orbital and zero-offset excess accretion power.
 - $\dot{M}_{\mathrm{in}}(r), \dot{J}_{\mathrm{adv}}(r), \dot{J}_{\mathrm{visc}}(r), \dot{J}^{\mathrm{cum}}_{\mathrm{grav}}(r), \dot{J}^{\mathrm{cum}}_{\mathrm{sink}}(r), \dot{J}^{\mathrm{cum}}_{\mathrm{cool}}(r)$: radial mass flux, advective angular momentum flux, viscous angular momentum flux, and cumulative interior gravitational, sink, and radiative cooling torque integrals inside radius $r$.
 
 ## Named Equations (Replacing Equation Numbers)
@@ -67,7 +78,11 @@
 - *stress-ratio limiter*
 - *semi-implicit relaxation update*
 - *covariant isentropic sink law*
+- *eccentric Kerr geodesic equations*
 - *Killing gravitational torque density*
+- *Killing gravitational power density*
 - *zero-offset excess accretion torque*
+- *zero-offset excess accretion power*
 - *relativistic circular inspiral law*
+- *relativistic eccentric inspiral law*
 - *radial Killing angular momentum balance*
