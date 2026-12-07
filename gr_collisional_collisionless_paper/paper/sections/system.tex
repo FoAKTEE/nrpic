@@ -44,12 +44,15 @@ with trace $K \equiv \gamma^{ij}K_{ij}$ and spatial Ricci scalar ${}^{(3)}R$. To
 \tilde{A}_{ij} &= \chi\!\left(K_{ij} - \frac{1}{3}\gamma_{ij}K\right), \nonumber\\
 \hat{K} &= K - 2\Theta.
 \end{align}
-Here $\Theta$ is the Z4c constraint-propagation scalar, paired with the contracted conformal connection $\tilde{\Gamma}^i = -\partial_j\tilde{\gamma}^{ij}$. Treating $\tilde{\gamma}_{ij}$ and $\tilde{A}_{ij}$ as tensor densities of weight $-2/3$ under the shift Lie derivative $\mathcal{L}_\beta$, the Z4c evolution equations take the form
-\begin{align}\label{eq:z4c_eom}
+Here $\Theta$ is the Z4c constraint-propagation scalar, paired with the contracted conformal connection $\tilde{\Gamma}^i = -\partial_j\tilde{\gamma}^{ij}$. Treating $\tilde{\gamma}_{ij}$ and $\tilde{A}_{ij}$ as tensor densities of weight $-2/3$ under the shift Lie derivative $\mathcal{L}_\beta$, the metric and trace-free curvature components evolve according to
+\begin{align}\label{eq:z4c_eom_metric}
 \partial_t \chi &= \frac{2}{3}\chi\bigl(\alpha K - \partial_k\beta^k\bigr) + \beta^k\partial_k\chi, \nonumber\\
 \partial_t \tilde{\gamma}_{ij} &= -2\alpha \tilde{A}_{ij} + \mathcal{L}_\beta \tilde{\gamma}_{ij}, \nonumber\\
 \partial_t \tilde{A}_{ij} &= \chi\Bigl[-D_i D_j \alpha + \alpha\bigl({}^{(3)}R_{ij} - 8\pi S_{ij}\bigr)\Bigr]^{\rm TF} \nonumber\\
-&\quad + \alpha\bigl(K \tilde{A}_{ij} - 2\tilde{A}_{ik}\tilde{A}^k{}_j\bigr) + \mathcal{L}_\beta \tilde{A}_{ij}, \nonumber\\
+&\quad + \alpha\bigl(K \tilde{A}_{ij} - 2\tilde{A}_{ik}\tilde{A}^k{}_j\bigr) + \mathcal{L}_\beta \tilde{A}_{ij},
+\end{align}
+while the shifted trace, constraint scalar, and contracted conformal connection obey
+\begin{align}\label{eq:z4c_eom_aux}
 \partial_t \hat{K} &= -D^i D_i \alpha + \alpha\bigl[\tilde{A}_{ij}\tilde{A}^{ij} + \frac{1}{3}K^2 + 4\pi(E + S)\bigr] \nonumber\\
 &\quad + \alpha\kappa_1(1 - \kappa_2)\Theta + \beta^k\partial_k \hat{K}, \nonumber\\
 \partial_t \Theta &= \frac{\alpha}{2}\bigl[{}^{(3)}R + \frac{2}{3}K^2 - \tilde{A}_{ij}\tilde{A}^{ij} - 16\pi E \nonumber\\
@@ -63,7 +66,7 @@ In these equations $S = \gamma^{ij}S_{ij}$ is the spatial stress trace, superscr
 \partial_t \alpha &= \beta^i \partial_i \alpha - 2\alpha \hat{K}, \nonumber\\
 \partial_t \beta^i &= \mu_S \tilde{\Gamma}^i - \eta \beta^i + \beta^j \partial_j \beta^i.
 \end{align}
-Setting the lapse to unity, the shift to zero, and the spatial three-metric to the Kronecker delta recovers flat Minkowski special relativity directly.
+Setting the lapse to unity, the shift to zero, and the spatial three-metric to the Kronecker delta recovers Minkowski special relativity directly.
 
 \subsection{Canonical Darboux Boltzmann law and stress-energy moments}\label{sec:system_darboux}
 
@@ -77,7 +80,7 @@ Hamilton's equations supply the geodesic characteristic equations,
 \frac{\dd x^i}{\dd t} &= \frac{\partial H}{\partial u_i} = \frac{\alpha \gamma^{ij} u_j}{W} - \beta^i, \nonumber\\
 \frac{\dd u_i}{\dd t} &= -\frac{\partial H}{\partial x^i} = -W \partial_i \alpha + u_j \partial_i \beta^j + \frac{\alpha}{2W} u^l u^m \partial_i \gamma_{lm}.
 \end{align}
-Because $u_i$ ranges over all of $\mathbb{R}^3$ without upper bound, every finite momentum maps automatically to a strictly subluminal physical speed measured by normal observers. Reconstruction in covector momentum never requires velocity-horizon clamping.
+Because $u_i$ ranges over all of $\mathbb{R}^3$ without upper bound, every finite momentum maps automatically to a strictly subluminal physical speed measured by normal observers. Reconstructing covector momentum never requires velocity-horizon clamping.
 
 On the mass shell, the invariant momentum element $\dd\Pi_u = \dd^3 u / (\sqrt{\gamma}\,W)$ multiplies the spatial proper volume $\sqrt{\gamma}\,\dd^3 x$ to cancel every metric determinant and Lorentz factor, leaving the flat canonical volume form $\dd^3 x\,\dd^3 u$ just as in Newtonian phase space. Defining the Darboux rest-mass density $f(t,\bm{x},\bm{u}) \equiv \sqrt{\gamma}\,W\,\mathcal{F}$ absorbs every geometric weight~\cite{Acuna-Cardenas:2021nkj}. Canonical Hamiltonian flow is identically incompressible in six-dimensional phase space,
 \begin{equation}\label{eq:liouville_incomp}
@@ -92,7 +95,8 @@ No factor of $\sqrt{\gamma}$ enters either divergence operator. Taking velocity 
 \sqrt{\gamma}\begin{pmatrix} \rho_0 \\ E \\ S_i \\ S_{ij} \end{pmatrix}
 = \int_{\mathbb{R}^3} \begin{pmatrix} 1 \\ W \\ u_i \\ u_i u_j / W \end{pmatrix} f(t, \bm{x}, \bm{u})\,\dd^3 u.
 \end{equation}
-Whenever $f$ is non-negative, the resulting stress-energy moments automatically satisfy the weak, dominant, and strong energy conditions. Along any spacetime Killing vector $\xi^\mu$, collisionless trajectories preserve $\xi^\mu u_\mu$; in a stationary axisymmetric Kerr spacetime of mass $M$ and spin $a$, geodesic trajectories conserve orbital energy $\Egeo = -u_t$ and axial angular momentum $L_z = u_\phi$.
+
+Whenever $f$ is non-negative, the stress-energy moments automatically satisfy the weak, dominant, and strong energy conditions. Along any spacetime Killing vector $\xi^\mu$, collisionless trajectories preserve $\xi^\mu u_\mu$; in a stationary axisymmetric Kerr spacetime of mass $M$ and spin $a$, geodesics conserve orbital energy $\Egeo = -u_t$ and axial angular momentum $L_z = u_\phi$.
 
 \subsection{Collisional relaxation and Synge gas thermodynamics}\label{sec:system_synge}
 

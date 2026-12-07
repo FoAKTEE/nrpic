@@ -1,6 +1,6 @@
 \section{Initial data and cubature rules}\label{app:sampling}
 
-Self-gravitating spherical dust collapse initializes a time-symmetric ($K_{ij} = 0$, $\beta^i = 0$) conformally flat three-metric $\gamma_{ij} = \psi^4\delta_{ij}$ with isotropic dust radius $\bar{r}_0$ and interior conformal factor $\psi(\bar{r})$ matching the analytical Oppenheimer--Snyder profile~\cite{Oppenheimer:1939ue,Staley:2011ss}:
+Self-gravitating spherical dust collapse initializes a time-symmetric slice (zero extrinsic curvature and shift) with conformally flat three-metric $\gamma_{ij} = \psi^4\delta_{ij}$, isotropic dust radius $\bar{r}_0$, and interior conformal factor $\psi(\bar{r})$ matching the analytical Oppenheimer--Snyder profile~\cite{Oppenheimer:1939ue,Staley:2011ss}:
 \begin{align}\label{eq:app_os_id}
 \bar{r}_0 &= \frac{R_0}{2}\!\left(1 - \frac{M}{R_0} + \sqrt{1 - \frac{2M}{R_0}}\right), \nonumber\\
 \psi(\bar{r}) &= \sqrt{\frac{\bigl(1 + \sqrt{1 - 2M/R_0}\bigr)\bar{r}_0 R_0^2}{2\bar{r}_0^3 + M\bar{r}^2}},
@@ -18,7 +18,7 @@ Table~\ref{tab:stroud_rules} lists the fifth-degree symmetric Stroud node offset
 \caption{\label{tab:stroud_rules}%
 Fifth-degree symmetric Stroud cubature parameters for unit-covariance velocity bases and Lebedev spherical-shell weights.}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{1.0pt}
 \begin{ruledtabular}
 \begin{tabular}{lcccc}
 Rule / Basis & Nodes & $a, b$ & Weights & Deg. \\

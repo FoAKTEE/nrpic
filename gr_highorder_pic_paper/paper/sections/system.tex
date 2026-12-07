@@ -8,14 +8,14 @@ On a curved four-dimensional manifold with metric $g_{\mu\nu}$ and inverse $g^{\
 \begin{equation}\label{eq:mass_shell}
 g^{\mu\nu} u_\mu u_\nu = -\varepsilon,
 \end{equation}
-where the mass-shell indicator $\varepsilon = 1$ selects massive particles and $\varepsilon = 0$ selects massless null rays parameterized by an affine coordinate. Letting $\mathcal{F}(x^\mu, u_\nu)$ denote the scalar invariant phase-space distribution function, collisionless transport and gravity obey the Einstein--Vlasov system,
+where the mass-shell indicator $\varepsilon = 1$ selects massive particles and $\varepsilon = 0$ selects null rays parameterized by an affine coordinate. Letting $\mathcal{F}(x^\mu, u_\nu)$ denote the scalar invariant phase-space distribution function, collisionless transport and gravity obey the Einstein--Vlasov system,
 \begin{align}\label{eq:einstein_vlasov}
 u^\mu \partial_\mu \mathcal{F} - \Gamma^\mu_{\nu\rho} u^\nu u^\rho \frac{\partial \mathcal{F}}{\partial u^\mu} &= 0, \nonumber\\
 G_{\mu\nu} &= 8\pi T_{\mu\nu},
 \end{align}
 where $\Gamma^\mu_{\nu\rho}$ are the four-dimensional Christoffel symbols and $T_{\mu\nu}$ is the stress-energy tensor formed from the second momentum moment of $\mathcal{F}$.
 
-Time integration foliates spacetime into spacelike hypersurfaces $\Sigma_t$ of constant coordinate time $t$ carrying spatial coordinates $x^i$, induced three-metric $\gamma_{ij}$, inverse $\gamma^{ij}$, and determinant $\gamma \equiv \det(\gamma_{ij})$~\cite{Arnowitt:1962hi}. Normal Eulerian observers cross $\Sigma_t$ orthogonally with unit four-velocity $n^\mu$ and covector $n_\mu$ defined by the lapse function $\alpha$ (local clock rate) and shift vector $\beta^i$ (coordinate drift):
+Spacelike hypersurfaces $\Sigma_t$ of constant coordinate time $t$ foliate spacetime with spatial coordinates $x^i$, induced three-metric $\gamma_{ij}$, inverse $\gamma^{ij}$, and determinant $\gamma \equiv \det(\gamma_{ij})$~\cite{Arnowitt:1962hi}. Normal Eulerian observers cross $\Sigma_t$ orthogonally with unit four-velocity $n^\mu$ and covector $n_\mu$ defined by the lapse function $\alpha$ (local clock rate) and shift vector $\beta^i$ (coordinate drift):
 \begin{align}\label{eq:adm_metric}
 \dd s^2 &= -\alpha^2\,\dd t^2 + \gamma_{ij}\bigl(\dd x^i + \beta^i\,\dd t\bigr)\bigl(\dd x^j + \beta^j\,\dd t\bigr), \nonumber\\
 n^\mu &= \bigl(\alpha^{-1},\, -\alpha^{-1}\beta^i\bigr), \nonumber\\
@@ -44,12 +44,15 @@ with trace $K \equiv \gamma^{ij} K_{ij}$ and spatial Ricci scalar ${}^{(3)}R$. T
 \tilde{A}_{ij} &= \chi\!\left(K_{ij} - \frac{1}{3}\gamma_{ij}K\right), \nonumber\\
 \hat{K} &= K - 2\Theta,
 \end{align}
-paired with the contracted conformal connection $\tilde{\Gamma}^i = -\partial_j\tilde{\gamma}^{ij}$ (with unit determinant $\det\tilde{\gamma}_{ij} = 1$) and constraint-propagation scalar $\Theta$. Under the shift Lie derivative $\mathcal{L}_\beta$ acting on tensor densities of weight $-2/3$, the Z4c evolution system reads
-\begin{align}\label{eq:z4c_eom}
+paired with the unit-determinant conformal metric, contracted conformal connection $\tilde{\Gamma}^i = -\partial_j\tilde{\gamma}^{ij}$, and constraint-propagation scalar $\Theta$. Under the shift Lie derivative $\mathcal{L}_\beta$ acting on tensor densities of weight $-2/3$, the conformal metric and trace-free curvature evolve via
+\begin{align}\label{eq:z4c_eom_metric}
 \partial_t \chi &= \frac{2}{3}\chi\bigl(\alpha K - \partial_k\beta^k\bigr) + \beta^k\partial_k\chi + \frac{c_H}{2}\chi^{-1/4}\Ham, \nonumber\\
 \partial_t \tilde{\gamma}_{ij} &= -2\alpha \tilde{A}_{ij} + \mathcal{L}_\beta \tilde{\gamma}_{ij}, \nonumber\\
 \partial_t \tilde{A}_{ij} &= \chi\Bigl[-D_i D_j \alpha + \alpha\bigl({}^{(3)}R_{ij} - 8\pi S_{ij}\bigr)\Bigr]^{\rm TF} \nonumber\\
-&\quad + \alpha\bigl(K \tilde{A}_{ij} - 2\tilde{A}_{ik}\tilde{A}^k{}_j\bigr) + \mathcal{L}_\beta \tilde{A}_{ij}, \nonumber\\
+&\quad + \alpha\bigl(K \tilde{A}_{ij} - 2\tilde{A}_{ik}\tilde{A}^k{}_j\bigr) + \mathcal{L}_\beta \tilde{A}_{ij},
+\end{align}
+while the shifted trace, constraint scalar, and contracted connection obey
+\begin{align}\label{eq:z4c_eom_aux}
 \partial_t \hat{K} &= -D^i D_i \alpha + \alpha\bigl[\tilde{A}_{ij}\tilde{A}^{ij} + \frac{1}{3}K^2 + 4\pi(E + S)\bigr] \nonumber\\
 &\quad + \alpha\kappa_1(1 - \kappa_2)\Theta + \beta^k\partial_k \hat{K}, \nonumber\\
 \partial_t \Theta &= \frac{\alpha}{2}\bigl[{}^{(3)}R + \frac{2}{3}K^2 - \tilde{A}_{ij}\tilde{A}^{ij} - 16\pi E \nonumber\\
@@ -71,17 +74,18 @@ Working in canonical Darboux phase-space coordinates $(x^i, u_i)$ over $\mathbb{
 W &\equiv \alpha u^0 = -n^\mu u_\mu = \sqrt{\varepsilon + \gamma^{ij} u_i u_j}, \nonumber\\
 H(t, \bm{x}, \bm{u}) &\equiv -u_0 = \alpha W - \beta^i u_i.
 \end{align}
-For massive particles ($\varepsilon = 1$), $W$ equals the Eulerian Lorentz factor; in the massless null limit ($\varepsilon = 0$), $W$ gives the normal-observer photon frequency measured in units of $u_i$. Applying Hamilton's equations yields the unified characteristic equations,
+For massive particles, $W$ equals the Eulerian Lorentz factor; in the null limit, $W$ gives the normal-observer photon frequency measured in units of $u_i$. Applying Hamilton's equations yields the unified characteristic equations,
 \begin{align}\label{eq:characteristics}
 \frac{\dd x^i}{\dd t} &= \frac{\partial H}{\partial u_i} = \frac{\alpha \gamma^{ij} u_j}{W} - \beta^i, \nonumber\\
 \frac{\dd u_i}{\dd t} &= -\frac{\partial H}{\partial x^i} = -W \partial_i \alpha + u_j \partial_i \beta^j + \frac{\alpha}{2W} u^l u^m \partial_i \gamma_{lm},
 \end{align}
-with $u^l u^m \partial_i \gamma_{lm} = -u_j u_k \partial_i \gamma^{jk}$. Because spatial covector momenta range freely over $\mathbb{R}^3$ without upper bound, massive particles stay strictly subluminal and massless rays cross apparent horizons smoothly without coordinate singularities or local frame transformations.
+with $u^l u^m \partial_i \gamma_{lm} = -u_j u_k \partial_i \gamma^{jk}$. Because spatial covector momenta range freely over $\mathbb{R}^3$ without upper bound, massive particles stay strictly subluminal and null rays cross apparent horizons smoothly without coordinate singularities or local frame transformations.
 
 On the mass shell, the invariant momentum element $\dd\Pi_u = \dd^3 u / (\sqrt{\gamma}\,W)$ multiplies the proper spatial volume $\sqrt{\gamma}\,\dd^3 x$ to recover the flat canonical Liouville volume form $\dd^3 x\,\dd^3 u$. Defining the Darboux phase-space density $f(t, \bm{x}, \bm{u}) \equiv \sqrt{\gamma}\,W\,\mathcal{F}$ absorbs every metric determinant and Lorentz factor~\cite{Acuna-Cardenas:2021nkj}. Because canonical Hamiltonian flow is identically incompressible in six-dimensional phase space, collisionless transport obeys the strictly flux-conservative Darboux Vlasov law,
 \begin{equation}\label{eq:darboux_vlasov}
 \frac{\partial f}{\partial t} + \frac{\partial}{\partial x^i}\!\left(\frac{\dd x^i}{\dd t} f\right) + \frac{\partial}{\partial u_i}\!\left(\frac{\dd u_i}{\dd t} f\right) = 0.
 \end{equation}
+
 Evaluating velocity moments yields the densitized rest-mass density $D = \sqrt{\gamma}\,\rho_0$ and normal-observer stress-energy projections,
 \begin{equation}\label{eq:adm_sources}
 \sqrt{\gamma}\begin{pmatrix} \rho_0 \\ E \\ S_i \\ S_{ij} \end{pmatrix}
@@ -94,7 +98,7 @@ Sampling $f$ by $N$ Lagrangian macroparticles carrying fixed weights $m_p$ at $(
 \end{multline}
 Integrating over $\Sigma_t$ verifies rest-mass conservation $M_0 = \int_{\Sigma_t} D\,\dd^3 x$ and the proper-volume ADM energy identity $\int_{\Sigma_t} E\sqrt{\gamma}\,\dd^3 x = \sum_p m_p W_p$.
 
-Along any spacetime Killing vector $\xi^\mu$, geodesic motion preserves $\xi^\mu u_\mu$. In a stationary axisymmetric Kerr spacetime of mass $M$ and spin $a$, time translation and axial rotation conserve orbital energy $\Egeo = -u_t$ and axial angular momentum $L_z = u_\phi$. Separability of the Hamilton--Jacobi equation additionally conserves the Carter constant $Q$ and total Carter invariant $\KC$ for both massive particles and null rays:
+Along any spacetime Killing vector $\xi^\mu$, geodesic motion preserves $\xi^\mu u_\mu$. In a stationary axisymmetric Kerr spacetime of mass $M$ and spin $a$, time translation and axial rotation conserve orbital energy $\Egeo = -u_t$ and axial angular momentum $L_z = u_\phi$. Because the Hamilton--Jacobi equation separates, Kerr geodesics also conserve the Carter constant $Q$ and total Carter invariant $\KC$ for both massive particles and null rays:
 \begin{align}\label{eq:carter_invariants}
 Q &= u_\theta^2 + \cos^2\!\theta\left[a^2(\varepsilon - \Egeo^2) + \frac{L_z^2}{\sin^2\!\theta}\right], \nonumber\\
 \KC &= Q + (L_z - a\Egeo)^2.

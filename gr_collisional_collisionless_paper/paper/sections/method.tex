@@ -27,7 +27,7 @@ where $\bm{x}_{ca} = \bm{x}_c - \bm{x}_a$. Near free vacuum boundaries or interi
 A_{ab,i} &= V_a\bigl(\bm{E}_a^{-1}\bm{x}_{ba}\bigr)_i W_{\rm ker}(\bm{x}_{ba}, h_a) \nonumber\\
 &\quad + V_b\bigl(\bm{E}_b^{-1}\bm{x}_{ba}\bigr)_i W_{\rm ker}(\bm{x}_{ba}, h_b),
 \end{align}
-which satisfies $A_{ab,i} = -A_{ba,i}$ identically for every neighbor pair.
+which is strictly antisymmetric under swapping element indices for every neighbor pair.
 
 Inside each element $\Omega_a$, the domain-averaged Darboux density expands into a mixture of $N_{\rm basis}$ normalized momentum-space basis functions $\tilde{g}_{a,\nu}(\bm{u})$ (compact top-hat or Gaussian) weighted by mass fractions $\varpi_{a,\nu}$ summing to unity:
 \begin{equation}\label{eq:basis_mixture}
@@ -59,7 +59,7 @@ u_{(1)}^\star(\bm{u}_\perp) &= \Gamma_F \beta_F m_\perp, \nonumber\\
 m_\perp &= \sqrt{1 + u_{(2)}^2 + u_{(3)}^2}.
 \end{align}
 
-Rotating the reconstructed state $(D^*_{a,\nu}, \bar{\bm{u}}^*_{a,\nu}, \bm{\Sigma}^*_{a,\nu})$ into the face triad and conditioning parallel momentum $u \equiv u_{(1)}$ on transverse momentum $\bm{u}_\perp = (u_{(2)}, u_{(3)})$ via two-dimensional Cholesky factorization reduces the three-dimensional outgoing flux to transverse Gauss--Legendre slices of exact one-dimensional parallel integrals. For a compact top-hat basis with conditional parallel interval $[a_r, b_r]$ on slice $r$ and lower cutoff $u_{\rm lo} = \max(a_r, u_{(1)}^\star)$, the outgoing moments follow from
+Rotating the reconstructed state $(D^*_{a,\nu}, \bar{\bm{u}}^*_{a,\nu}, \bm{\Sigma}^*_{a,\nu})$ into the face triad and conditioning parallel momentum $u \equiv u_{(1)}$ on transverse momentum $\bm{u}_\perp$ via two-dimensional Cholesky factorization reduces the three-dimensional outgoing flux to transverse Gauss--Legendre slices of one-dimensional parallel integrals. For a compact top-hat basis with conditional parallel interval $[a_r, b_r]$ on slice $r$ and lower cutoff $u_{\rm lo} = \max(a_r, u_{(1)}^\star)$, the outgoing moments follow from
 \begin{equation}\label{eq:onesided_integral}
 I_k(u_{\rm lo}, b_r) \equiv \frac{1}{2\sqrt{3}\,s_\parallel}\int_{u_{\rm lo}}^{b_r} u^k \left(\frac{u}{W(u)} - \beta_F\right)\dd u,
 \end{equation}
@@ -69,20 +69,21 @@ for degree $k$ spanning zero through two, where $W(u) = \sqrt{m_\perp^2 + u^2}$ 
 \int \frac{u^2}{W}\,\dd u &= \frac{1}{2}\!\left[u W - m_\perp^2 \operatorname{arsinh}\!\left(\frac{u}{m_\perp}\right)\right], \nonumber\\
 \int \frac{u^3}{W}\,\dd u &= \frac{1}{3} W\bigl(u^2 - 2 m_\perp^2\bigr).
 \end{align}
-In the cold or near-cutoff limit where difference-of-antiderivatives risks catastrophic cancellation, the kernel switches smoothly to four-point Gauss--Legendre quadrature over $[u_{\rm lo}, b_r]$; in an infinitely cold sheet ($s_\parallel = 0$) the slice collapses directly to point evaluation. Summing the transverse slices produces the one-sided kinetic flux,
+
+In the cold or near-cutoff limit where difference-of-antiderivatives risks catastrophic cancellation, the kernel switches smoothly to four-point Gauss--Legendre quadrature over $[u_{\rm lo}, b_r]$; in an infinitely cold sheet of zero parallel spread, the slice collapses directly to point evaluation. Summing the transverse slices produces the one-sided kinetic flux,
 \begin{multline}\label{eq:onesided_flux}
 \bm{F}_{a,\nu\to b}^{\rm kin} = \alpha_f \|A_{ab}\|_f \!\int_{u_{(1)} > u_{(1)}^\star}\!\left(\frac{u_{(1)}}{W} - \beta_F\right) \\
 \times \begin{pmatrix} 1 & u_{(m)} & u_{(m)}u_{(n)} & W \end{pmatrix}^{\!T} f_{a,\nu}^*\,\dd^3 u,
 \end{multline}
 which rotates back to coordinate components through the coframe $e^{(m)}_i = \gamma_{f,ij}\hat{e}_{(m)}^j$.
 
-In the weak-field nonrelativistic limit—unit lapse, zero shift, flat three-metric, and small momenta—the transverse mass approaches unity, the cutoff becomes the Newtonian normal face velocity $v_{F,n}$, and the exact antiderivatives simplify directly to quadratic polynomials in $u - v_{F,n}$, recovering the Newtonian Lagrangian-basis flux~\cite{Hopkins:2026lbv} identically.
+In the weak-field nonrelativistic limit—unit lapse, zero shift, flat three-metric, and small momenta—the transverse mass approaches unity, the cutoff becomes the Newtonian normal face velocity $v_{F,n}$, and the exact antiderivatives simplify directly to quadratic polynomials in $u - v_{F,n}$. They recover the Newtonian Lagrangian-basis flux~\cite{Hopkins:2026lbv} identically.
 
 To conserve each element's total rest mass $m_a$ in the meshless finite-mass formulation, the Lagrangian face speed solves the face-velocity condition of zero net mass transfer across the interface:
 \begin{equation}\label{eq:face_velocity_cond}
 \Phi(\beta_F) \equiv \sum_\nu F_{m,a,\nu\to b}^{\rm kin}(\beta_F) - \sum_\lambda F_{m,b,\lambda\to a}^{\rm kin}(-\beta_F) = 0.
 \end{equation}
-Because outgoing mass flux decreases monotonically with increasing $\beta_F$ on side $a$ while incoming mass flux from side $b$ increases monotonically, $\Phi(\beta_F)$ is strictly decreasing whenever matter populates either side, guaranteeing a unique subluminal root found to high precision by safeguarded analytical Newton iterations using the exact derivative $\dd\Phi/\dd\beta_F$.
+Because outgoing mass flux decreases monotonically with increasing $\beta_F$ on side $a$ while incoming mass flux from side $b$ increases monotonically, $\Phi(\beta_F)$ is strictly decreasing whenever matter populates either side. Safeguarded analytical Newton iterations using the exact derivative $\dd\Phi/\dd\beta_F$ isolate the unique subluminal root to high precision.
 
 \subsection{Covariant face-rest-frame pairing and realizability repair}\label{sec:method_pairing}
 
@@ -108,7 +109,7 @@ When elastic scattering shortens the local mean free path $\lambda_{\rm mfp}$ be
 w_c &= \exp\!\left(-\frac{\Delta x_{\rm prop} D_f}{\sqrt{\gamma_f}}\frac{\sigma}{\mu_p}\right).
 \end{align}
 
-Accurate shock capturing inside the fluid channel rests on three exact ingredients. First, converting cell-summed conserved normal-observer moments $(D, E, \bm{P})$ into primitive fluid velocity, pressure $p = \rho_0 \theta$, and sound speed requires the exact Valencia Synge inversion—solving
+Fluid-channel shock capturing requires exact Valencia Synge inversion—converting cell-summed conserved normal-observer moments $(D, E, \bm{P})$ into primitive fluid velocity, pressure $p = \rho_0 \theta$, and sound speed by solving
 \begin{align}\label{eq:valencia_c2p}
 E(\theta) &= D h_{\rm rel}(\theta) U^0(\theta) - \frac{D}{U^0(\theta)}\,\theta, \nonumber\\
 U^0(\theta) &= \sqrt{1 + \frac{|\bm{P}|^2}{\bigl[D h_{\rm rel}(\theta)\bigr]^2}},
@@ -116,7 +117,8 @@ U^0(\theta) &= \sqrt{1 + \frac{|\bm{P}|^2}{\bigl[D h_{\rm rel}(\theta)\bigr]^2}}
 by safeguarded Newton iterations using the analytical Synge derivative. Second, evaluating the HLLC flux unconditionally at the fluid contact wave speed $S_\star$ whenever the collisional channel is active ensures that both $\bm{F}_{ab}^{\rm kin}(\beta_F)$ and $\bm{F}_{ab}^{\rm HLLC}(S_\star)$ carry zero net rest-mass flux—eliminating secular mass clumping across intermediate optical depths—while symmetrizing second-moment contact fluxes preserves exact left-right shock parity and disabling velocity-crossing limiter bypasses in collisional shocks enforces monotone total-variation-diminishing profiles. Third, strictly Lagrangian zero-mass-flux shocks trap excess thermal energy at the collision interface, carving a spurious central density dip~\cite{Noh:1987}. Adding a shock-localized harmonic conduction flux weighted by $1 - w_c$ inside the collisional channel removes wall heating while conserving total energy identically:
 \begin{align}\label{eq:noh_conduction}
 F^{(E)}_{\rm cond} &= \kappa_{\rm Noh}\,\frac{D_L + D_R}{2}\,v_{\rm sig}\,\bigl(w_{m,L} - w_{m,R}\bigr), \nonumber\\
-v_{\rm sig} &= \min\!\left(\frac{2 c_{s,L} c_{s,R}}{c_{s,L} + c_{s,R}},\; \sqrt{\frac{|p_L - p_R|}{\bar{\rho}_0}} + \max\bigl(v_{x,L} - v_{x,R}, 0\bigr)\right),
+v_{\rm sig} &= \min\!\Biggl(\frac{2 c_{s,L} c_{s,R}}{c_{s,L} + c_{s,R}}, \nonumber\\
+&\quad \sqrt{\frac{|p_L - p_R|}{\bar{\rho}_0}} + \max\bigl(v_{x,L} - v_{x,R}, 0\bigr)\Biggr),
 \end{align}
 where $w_m$ is specific internal energy. By construction, the harmonic conduction flux is antisymmetric across faces, vanishes identically in collisionless regimes, vanishes ahead of cold shocks where $c_s$ vanishes, and vanishes across balanced contact discontinuities.
 
@@ -131,15 +133,17 @@ m_{a,\nu,q} &= m_{a,\nu} w_q,
 \end{align}
 using fifth-degree symmetric $14$-point top-hat or Gaussian rules $(\bm{\xi}_q, w_q)$ rotated locally by uniform unit-quaternion matrices $\bm{R}_{a,\nu}$ drawn from base-$2,3,5$ Halton sequences~\cite{Halton:1960} (and collapsing automatically to one packet per element when a basis is cold). Between collisions, persistent packets stream independently along curved geodesics via implicit midpoint integration with zero neighbor-mesh overhead.
 
-To preserve the full collisional-to-collisionless bridge inside the persistent packet representation at constant $\mathcal{O}(1)$ cost per step regardless of optical depth, our conservative Cell-BGK operator hashes packets into local subcells of proper volume $\sqrt{\gamma}_c V_c$. Summing packet rest mass $M_c = \sum_{p \in c} m_p$, normal-observer energy $E_c$, and triad momentum $\bm{P}_c$ gives the cell invariant mass $M_{\rm inv}$, bulk Lorentz factor $U_0 = E_c / M_{\rm inv}$, and exact Synge temperature $\theta$ from $\bar{W}_{\rm com} = M_{\rm inv} / M_c$. Each packet relaxes independently into local thermal equilibrium with probability $p_{\rm coll} = 1 - \exp(-\tau_{\rm coll})$, where the local collision optical depth reads
-\begin{equation}\label{eq:cellbgk_tau}
-\tau_{\rm coll} = \frac{M_c (\sigma/\mu_p) v_{\rm mol}(\theta)\,\alpha\Delta t}{\sqrt{\gamma}_c V_c U_0^2}.
-\end{equation}
+To preserve the full collisional-to-collisionless bridge inside the persistent packet representation at constant $\mathcal{O}(1)$ cost per step regardless of optical depth, our conservative Cell-BGK operator hashes packets into local subcells of proper volume $\sqrt{\gamma}_c V_c$. Summing packet rest mass $M_c = \sum_{p \in c} m_p$, normal-observer energy $E_c$, and triad momentum $\bm{P}_c$ gives the cell invariant mass $M_{\rm inv}$, bulk Lorentz factor $U_0 = E_c / M_{\rm inv}$, and exact Synge temperature $\theta$ from $\bar{W}_{\rm com} = M_{\rm inv} / M_c$. Each packet relaxes independently into local thermal equilibrium with probability $p_{\rm coll}$ set by the local collision optical depth $\tau_{\rm coll}$:
+\begin{align}\label{eq:cellbgk_tau}
+p_{\rm coll} &= 1 - \exp(-\tau_{\rm coll}), \nonumber\\
+\tau_{\rm coll} &= \frac{M_c (\sigma/\mu_p) v_{\rm mol}(\theta)\,\alpha\Delta t}{\sqrt{\gamma}_c V_c U_0^2}.
+\end{align}
 
-Relaxing packets sample isotropic comoving kinetic energies $x = W - 1$ from the exact Maxwell--J\"uttner distribution $f_{\rm MJ}(x) \propto x^{1/2}(1+x)\sqrt{2+x}\,e^{-x/\theta}$ by rejection sampling under a globally dominating three-component Gamma-mixture envelope—the Maxwell--J\"uttner majorant,
-\begin{equation}\label{eq:mj_majorant}
-h_{\rm maj}(x) = \left(\sqrt{2}\,x^{1/2} + 2 x^{3/2} + x^2\right)e^{-x/\theta}.
-\end{equation}
+Relaxing packets sample isotropic comoving kinetic energies $x = W - 1$ from the exact Maxwell--J\"uttner distribution $f_{\rm MJ}(x)$ by rejection sampling under a globally dominating three-component Gamma-mixture envelope—the Maxwell--J\"uttner majorant:
+\begin{align}\label{eq:mj_majorant}
+f_{\rm MJ}(x) &\propto x^{1/2}(1+x)\sqrt{2+x}\,e^{-x/\theta}, \nonumber\\
+h_{\rm maj}(x) &= \left(\sqrt{2}\,x^{1/2} + 2 x^{3/2} + x^2\right)e^{-x/\theta}.
+\end{align}
 Setting $t = \sqrt{x}$ proves $h_{\rm maj}(x)$ bounds the unnormalized Maxwell--J\"uttner density at every positive temperature and energy by direct polynomial subtraction:
 \begin{multline}\label{eq:mj_proof}
 \left(\sqrt{2} + 2t^2 + t^3\right)^2 - (1 + t^2)^2(2 + t^2) \\
@@ -155,4 +159,4 @@ which solves cleanly from $F(0) = M_c$ by safeguarded Newton--bisection. Third, 
 
 \subsection{Adaptive curvature coupling and diagnostics}\label{sec:method_amr}
 
-In dynamical three-plus-one simulations, both continuum elements and persistent packets deposit normal-observer stress-energy $(E, S_i, S_{ij})$ onto \texttt{AthenaK}'s block-structured octree mesh through conservative B-spline cloud assignment mapped onto adaptive leaf cells~\cite{Myers:2021gfn,Wu:2026nrpic}. Dynamic mesh refinement tracks the scalar curvature monitor $q_{\rm AMR} = \alpha\chi^{-7/4}$ through the L\"ohner normalized second-difference indicator~\cite{1987CMAME..61..323L,Wu:2026nrpic}. Elements or packets falling inside trapped interiors are excised when local lapse drops below a cutoff $\aexc$~\cite{Rosswog:2023nnl,Wu:2026nrpic}, or inside an analytic Kerr excision sphere slightly within the outer event horizon $r_+$. Pseudospectral FastFlow searches~\cite{Gundlach:1997us,Zhu:2024utz} locate apparent horizons and extract irreducible mass $M_{\rm AH}$, while central proper time $\tau_c(t) = \int_0^t \alpha_c(t')\,\dd t'$ and Z4c constraint norms $\|\Ham\|_2$ and $\|\Mom\|_2$ monitor dynamical accuracy. All flux, gradient, relaxation, and packet kernels execute portably across multicore processors and graphics accelerators via Kokkos~\cite{2022ITPDS..33..805T,2026ApJS..283...27S} using compact device pointer descriptors and compile-time metric specialization.
+In dynamical three-plus-one simulations, both continuum elements and persistent packets deposit normal-observer stress-energy $(E, S_i, S_{ij})$ onto \texttt{AthenaK}'s block-structured octree mesh through conservative B-spline cloud assignment mapped onto adaptive leaf cells~\cite{Myers:2021gfn,Wu:2026nrpic}. Dynamic mesh refinement tracks the scalar curvature monitor $q_{\rm AMR} = \alpha\chi^{-7/4}$ through the L\"ohner normalized second-difference indicator~\cite{1987CMAME..61..323L,Wu:2026nrpic}. Elements or packets falling inside trapped interiors are excised when local lapse drops below a cutoff $\aexc$~\cite{Rosswog:2023nnl,Wu:2026nrpic}, or inside an analytic Kerr excision sphere slightly within the outer event horizon $r_+$. Pseudospectral FastFlow searches~\cite{Gundlach:1997us,Zhu:2024utz} locate apparent horizons and extract irreducible mass $M_{\rm AH}$. Central proper time $\tau_c(t) = \int_0^t \alpha_c(t')\,\dd t'$ and Z4c constraint norms $\|\Ham\|_2$ and $\|\Mom\|_2$ monitor dynamical accuracy. All flux, gradient, relaxation, and packet kernels execute portably across multicore processors and graphics accelerators via Kokkos~\cite{2022ITPDS..33..805T,2026ApJS..283...27S} using compact device pointer descriptors and compile-time metric specialization.

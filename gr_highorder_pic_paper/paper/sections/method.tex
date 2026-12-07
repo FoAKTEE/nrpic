@@ -4,7 +4,7 @@ Coupled general-relativistic particle-in-cell evolution advances smooth curvatur
 \begin{enumerate}
 \item \emph{Spacetime advance}: \texttt{AthenaK} evolves the constraint-damped Z4c system and moving-puncture gauge through SSP-RK3 or RK4 stages using causal density-slope matter sources $(d_0, d_1)$ divided by each stage's live spatial volume element.
 \item \emph{Metric reconstruction}: zero-copy buffer swaps retain three time levels $(t^{n-1}, t^n, t^{n+1})$ of $(\alpha, \beta^i, \gamma_{ij})$, from which cubic-order temporal Lagrange weights and a zero-overhead $C^2$ six-node quintic Hermite spatial stencil evaluate metric fields and first spatial derivatives at arbitrary stage coordinates.
-\item \emph{Geodesic pusher}: massive particles and massless photons advance through canonical fourth-order two-stage Gauss--Legendre symplectic integration directly in Darboux coordinates.
+\item \emph{Geodesic pusher}: massive particles and photons advance through canonical fourth-order two-stage Gauss--Legendre symplectic integration directly in Darboux coordinates.
 \item \emph{Excision and block assignment}: lapse thresholds and found apparent horizons excise trapped interior particles, nonfinite states are removed, and surviving particles reassign to their enclosing mesh blocks.
 \item \emph{Deposition, filtering, and causal assembly}: surviving sources deposit onto leaf cells via conservative adaptive B-spline clouds, pass through self-adjoint harmonic metric-weighted flux-conservative filtering with boundary-only refluxing, and assemble the updated causal $(d_0, d_1)$ stage representations.
 \end{enumerate}
@@ -14,12 +14,12 @@ Whenever the L\"ohner refinement monitor triggers a mesh update, metric arrays, 
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_cycle.pdf}
 \caption{\label{fig:cycle}%
-One coupled multi-rate cycle of the high-order general-relativistic particle-in-cell algorithm. Blue stages act on the Eulerian Z4c curvature mesh, red stages advance and excise canonical particles, and the green stage deposits and filters ADM sources across adaptive boundaries with harmonic refluxing.}
+One coupled multi-rate cycle of the high-order GR-PIC algorithm. Blue stages evolve and reconstruct the Z4c metric, red stages push and excise canonical particles, and green handles conservative adaptive deposition and harmonic refluxing.}
 \end{figure}
 
 \subsection{Canonical fourth-order symplectic pusher and metric time interpolation}\label{sec:method_gl4}
 
-Long-term relativistic star clusters, near-extremal Kerr zoom-whirl orbits, and critical photon-sphere separatrices require geodesic integrators free of secular phase and invariant drift. Second-order pushers accumulate phase lag during ultrarelativistic pericenter passages because their modified Hamiltonian departs from the true Hamiltonian at quadratic order in step size. We eliminate temporal dephasing directly in canonical Darboux phase space $\bm{z} = (x^i, u_i)^T$ using the two-stage fourth-order Gauss--Legendre implicit Runge--Kutta scheme (\texttt{GL4})~\cite{SanzSerna:1988}. Letting $\bm{f}(t, \bm{z}) = (\dd x^i/\dd t,\, \dd u_i/\dd t)^T$ denote the right-hand side of the characteristic equations over step $[t^n, t^n + \Delta t_n]$, the Gauss--Legendre tableau advances $\bm{z}^n$ to $\bm{z}^{n+1}$ through coupled internal stages $\bm{Z}_1$ and $\bm{Z}_2$:
+Long-term relativistic star clusters, near-extremal Kerr zoom-whirl orbits, and critical light-ring separatrices require geodesic integrators free of secular phase and invariant drift. Second-order pushers accumulate phase lag during ultrarelativistic pericenter passages because their modified Hamiltonian departs from the true Hamiltonian at quadratic order in step size. We eliminate temporal dephasing directly in canonical Darboux phase space $\bm{z} = (x^i, u_i)^T$ using the two-stage fourth-order Gauss--Legendre implicit Runge--Kutta scheme (\texttt{GL4})~\cite{SanzSerna:1988}. Letting $\bm{f}(t, \bm{z}) = (\dd x^i/\dd t,\, \dd u_i/\dd t)^T$ denote the right-hand side of the characteristic equations over step $[t^n, t^n + \Delta t_n]$, the Gauss--Legendre tableau advances $\bm{z}^n$ to $\bm{z}^{n+1}$ through coupled internal stages $\bm{Z}_1$ and $\bm{Z}_2$:
 \begin{align}\label{eq:gl4_tableau}
 \bm{Z}_s &= \bm{z}^n + \Delta t_n \sum_{r=1}^{2} a_{sr}\,\bm{f}\bigl(t^n + c_r \Delta t_n,\, \bm{Z}_r\bigr), \nonumber\\
 \bm{z}^{n+1} &= \bm{z}^n + \Delta t_n \sum_{s=1}^{2} b_s\,\bm{f}\bigl(t^n + c_s \Delta t_n,\, \bm{Z}_s\bigr).
@@ -30,15 +30,19 @@ c_{1,2} &= \frac{1}{2} \mp \frac{\sqrt{3}}{6}, \nonumber\\
 b_1 &= b_2 = \frac{1}{2}, \nonumber\\
 A &= \begin{pmatrix} \frac{1}{4} & \frac{1}{4} - \frac{\sqrt{3}}{6} \\[4pt] \frac{1}{4} + \frac{\sqrt{3}}{6} & \frac{1}{4} \end{pmatrix}.
 \end{align}
-Proper time (for massive particles) or affine parameter (for null rays) accumulates to matched fourth order across the same Gaussian weights as $\Delta\tau = \frac{1}{2}\Delta t_n(\alpha_1/W_1 + \alpha_2/W_2)$ evaluated at the two internal stages. Fixed-point iteration starts from the explicit predictor $\bm{Z}_s^{(0)} = \bm{z}^n + c_s\Delta t_n\bm{f}(t^n, \bm{z}^n)$ and converges until the largest phase-space increment across both stages drops below a tight tolerance.
+Proper time (for massive particles) or affine parameter (for null rays) accumulates to matched fourth order across the same Gaussian stage weights,
+\begin{equation}\label{eq:gl4_tau}
+\Delta\tau = \frac{\Delta t_n}{2}\!\left(\frac{\alpha_1}{W_1} + \frac{\alpha_2}{W_2}\right),
+\end{equation}
+evaluated at the two internal stages. Fixed-point iteration starts from the explicit predictor $\bm{Z}_s^{(0)} = \bm{z}^n + c_s\Delta t_n\bm{f}(t^n, \bm{z}^n)$ and converges until the largest phase-space increment across both stages drops below a tight tolerance.
 
-Direct matrix evaluation proves three structural properties of the Gauss--Legendre tableau. First, evaluating the symplectic condition
+The Gauss--Legendre tableau has three structural properties. First, evaluating the symplectic condition
 \begin{equation}\label{eq:symplectic_cond}
 M_{rs} \equiv b_r a_{rs} + b_s a_{sr} - b_r b_s = 0
 \end{equation}
-across every pair of stages gives vanishing entries identically: both diagonal entries equal $1/4 - 1/4$, and both off-diagonal entries cancel the $\sqrt{3}/6$ terms exactly. The discrete flow therefore preserves the canonical phase-space two-form $\dd x^i \wedge \dd u_i$, eliminates secular drift in bounded modified Hamiltonians to fourth order in $\Delta t_n$, and remains $A$-stable and time-reversible. Second, whenever $x^k$ is cyclic ($\partial_k H = 0$), the canonical force vanishes at every stage, holding $u_k^{n+1} = u_k^n$ to floating-point rounding. Third, because only the radicand $\varepsilon + \gamma^{ij}u_i u_j$ distinguishes timelike and null trajectories, identical Jacobian-free fixed-point loops advance both massive macroparticles and massless photons smoothly across ergospheres and apparent horizons.
+across every pair of stages gives vanishing entries identically: both diagonal entries equal $1/4 - 1/4$, and both off-diagonal entries cancel the $\sqrt{3}/6$ terms exactly. The discrete flow therefore preserves the canonical phase-space two-form $\dd x^i \wedge \dd u_i$, eliminates secular drift in bounded modified Hamiltonians to fourth order in $\Delta t_n$, and remains $A$-stable and time-reversible. Second, whenever $x^k$ is cyclic ($\partial_k H = 0$), the canonical force vanishes at every stage, holding $u_k^{n+1} = u_k^n$ to floating-point rounding. Third, because only the radicand $\varepsilon + \gamma^{ij}u_i u_j$ distinguishes timelike and null trajectories, identical Jacobian-free fixed-point loops advance both massive macroparticles and photons smoothly across ergospheres and apparent horizons.
 
-For direct benchmarking against baseline second-order NRPIC~\cite{Bacchini:2020cze,Wu:2026nrpic}, we compare \texttt{GL4} against the one-stage second-order implicit midpoint pusher evaluated at $\bar{\bm{z}} = (\bm{z}^n + \bm{z}^{n+1})/2$ on time-averaged metric slices:
+For direct benchmarking against baseline second-order NRPIC~\cite{Wu:2026nrpic}, we compare \texttt{GL4} against the one-stage second-order implicit midpoint pusher evaluated at $\bar{\bm{z}} = (\bm{z}^n + \bm{z}^{n+1})/2$ on time-averaged metric slices:
 \begin{align}\label{eq:midpoint_update}
 \frac{x^{i,n+1} - x^{i,n}}{\Delta t_n} &= \frac{\bar{\alpha}\bar{\gamma}^{ij}\bar{u}_j}{\bar{W}} - \bar{\beta}^i, \nonumber\\
 \frac{u_i^{n+1} - u_i^n}{\Delta t_n} &= -\bar{W}\partial_i\bar{\alpha} + \bar{u}_j\partial_i\bar{\beta}^j + \frac{\bar{\alpha}}{2\bar{W}}\bar{u}^l\bar{u}^m\partial_i\bar{\gamma}_{lm}.
@@ -66,12 +70,15 @@ w_{2}(s) &= \frac{-s^2 + s^3}{2}.
 \end{align}
 Although continuous in value and first derivative ($C^1$), cubic Hermite sets nodal slopes from second-order central differences whose second derivatives jump discontinuously across every cell face. Because the geodesic force depends on first metric gradients, a second-derivative face jump produces a discontinuous Hamiltonian Hessian—kicking the gradient of the geodesic force at every grid plane and creating an $\mathcal{O}(h^3)$ spatial error floor that no temporal pusher can overcome. Global cubic B-splines remove face jumps only by running a global pre-sharpening solve and storing a second persistent ten-component metric array per time slice.
 
-Because sixth-order Z4c finite differences already maintain four ghost cells per mesh block, a six-node stencil $\{i_0-2, i_0-1, i_0, i_0+1, i_0+2, i_0+3\}$ fits everywhere inside active and ghost storage with zero extra memory allocation. On the unit subcell interval, the unique degree-five quintic Hermite polynomial matching endpoint values, first derivatives, and second derivatives uses the six basis polynomials
-\begin{align}\label{eq:quintic_basis}
+Because sixth-order Z4c finite differences already maintain four ghost cells per mesh block, a six-node stencil $\{i_0-2, i_0-1, i_0, i_0+1, i_0+2, i_0+3\}$ fits everywhere inside active and ghost storage with zero extra memory allocation. On the unit subcell interval, the unique degree-five quintic Hermite polynomial matching endpoint values and first derivatives uses the four lower-order basis polynomials
+\begin{align}\label{eq:quintic_basis_01}
 H_{00}(s) &= 1 - 10s^3 + 15s^4 - 6s^5, \nonumber\\
 H_{01}(s) &= 1 - H_{00}(s), \nonumber\\
 H_{10}(s) &= s - 6s^3 + 8s^4 - 3s^5, \nonumber\\
-H_{11}(s) &= -4s^3 + 7s^4 - 3s^5, \nonumber\\
+H_{11}(s) &= -4s^3 + 7s^4 - 3s^5,
+\end{align}
+completed by the two endpoint-curvature basis polynomials
+\begin{align}\label{eq:quintic_basis_2}
 H_{20}(s) &= \frac{s^2 - 3s^3 + 3s^4 - s^5}{2}, \nonumber\\
 H_{21}(s) &= \frac{s^3 - 2s^4 + s^5}{2}.
 \end{align}
@@ -80,16 +87,19 @@ Substituting fourth-order centered five-point finite differences for both endpoi
 h f'_{k} &= \frac{1}{12}\bigl(f_{k-2} - 8f_{k-1} + 8f_{k+1} - f_{k+2}\bigr), \nonumber\\
 h^2 f''_{k} &= \frac{1}{12}\bigl(-f_{k-2} + 16f_{k-1} - 30f_k + 16f_{k+1} - f_{k+2}\bigr),
 \end{align}
-and collecting nodal coefficients yields the closed-form quintic Hermite basis weights:
-\begin{align}\label{eq:quintic_weights}
+and collecting nodal coefficients yields the closed-form quintic Hermite basis weights on the left half of the six-node stencil,
+\begin{align}\label{eq:quintic_weights_left}
 w_{-2}(s) &= \frac{H_{10} - H_{20}}{12}, \nonumber\\
 w_{-1}(s) &= \frac{-8H_{10} + H_{11} + 16H_{20} - H_{21}}{12}, \nonumber\\
-w_{0}(s) &= H_{00} + \frac{-8H_{11} - 30H_{20} + 16H_{21}}{12}, \nonumber\\
+w_{0}(s) &= H_{00} + \frac{-8H_{11} - 30H_{20} + 16H_{21}}{12},
+\end{align}
+and on the symmetric right half of the stencil,
+\begin{align}\label{eq:quintic_weights_right}
 w_{1}(s) &= H_{01} + \frac{8H_{10} + 16H_{20} - 30H_{21}}{12}, \nonumber\\
 w_{2}(s) &= \frac{-H_{10} + 8H_{11} - H_{20} + 16H_{21}}{12}, \nonumber\\
 w_{3}(s) &= \frac{-H_{11} - H_{21}}{12}.
 \end{align}
-Direct differentiation confirms three structural gains. Across every cell face, adjacent intervals evaluate identical five-point finite-difference endpoint data $(f_1, h f'_1, h^2 f''_1)$, guaranteeing global $C^2$ continuity of fields, first gradients, and Hessians in three dimensions through separable tensor products $w_a(s_1) w_b(s_2) w_c(s_3)$ (Fig.~\ref{fig:method_pusher_interp}, bottom right). Because fourth-order differences are exact for every polynomial through degree four and the Hermite basis reproduces degree-five data, the reconstruction achieves $\mathcal{O}(h^5)$ field error and $\mathcal{O}(h^4)$ gradient error. Near block boundaries, index $i_0$ clamps inside the four-cell ghost layer so all stencil reads stay local to one mesh block with zero auxiliary arrays (Fig.~\ref{fig:method_pusher_interp}, bottom left).
+Across every cell face, adjacent intervals evaluate identical five-point finite-difference endpoint data $(f_1, h f'_1, h^2 f''_1)$. The separable tensor product $w_a(s_1) w_b(s_2) w_c(s_3)$ therefore keeps fields, first gradients, and Hessians globally $C^2$ across all three dimensions (Fig.~\ref{fig:method_pusher_interp}, bottom right). Because fourth-order differences are exact for every polynomial through degree four and the Hermite basis reproduces degree-five data, the reconstruction achieves $\mathcal{O}(h^5)$ field error and $\mathcal{O}(h^4)$ gradient error. Near block boundaries, index $i_0$ clamps inside the four-cell ghost layer so all stencil reads stay local to one mesh block with zero auxiliary arrays (Fig.~\ref{fig:method_pusher_interp}, bottom left).
 
 \begin{figure*}[tbp]
 \centering
@@ -147,7 +157,7 @@ alternating $(x, y, z)$ and $(z, y, x)$ axis sweeps across successive passes and
 \begin{equation}\label{eq:comp_response}
 \widehat{F}(k) = (1 - s)^{n_{\rm f}}\,(1 + n_{\rm f} s) = 1 - \mathcal{O}\bigl((k\Delta x)^4\bigr),
 \end{equation}
-where $s = \sin^2(k\Delta x/2)$, cancelling the quadratic cloud broadening that otherwise softens self-gravitating potential wells.
+where $s = \sin^2(k\Delta x/2)$. The compensation pass cancels the quadratic cloud broadening that otherwise softens self-gravitating potential wells.
 
 Directional sweeps exchange ghost zones and coarse-fine fluxes three times per pass. To triple communication efficiency and skip exterior vacuum blocks, we also construct an unsplit seven-point harmonic conservative filter advancing all three axes in one communication round,
 \begin{equation}\label{eq:mcons_unsplit}
@@ -169,14 +179,19 @@ Replacing each coarse face flux by the area-summed fine face fluxes before updat
 \langle u,\, L_\kappa v\rangle_\gamma &= \kappa \sum_{\rm faces} \sigma_{\rm face}\,\Delta V_{\rm face}\,(u_+ - u_-)(v_+ - v_-) \nonumber\\
 &= \langle L_\kappa u,\, v\rangle_\gamma.
 \end{align}
-Thus $L_\kappa$ is self-adjoint and positive semidefinite for non-negative $\kappa$, guaranteeing monotonic proper-volume energy smoothing.
-\item \emph{Unconditional pointwise positivity}: for arbitrary positive $\sqrt{\gamma}_c$ and $\sqrt{\gamma}_n$, the harmonic mean obeys the sharp bound $\sigma_{c\pm 1/2} < 2\sqrt{\gamma}_c$ regardless of how steeply $\sqrt{\gamma}$ spikes at a black-hole puncture, whereas arithmetic averaging grows unbounded relative to $\sqrt{\gamma}_c$. Every off-diagonal update weight is therefore non-negative while the diagonal cell weight is bounded below by $1 - 4\kappa$ per one-dimensional sweep and $1 - 12\kappa$ for the unsplit seven-point stencil, ensuring pointwise positivity unconditionally up to $\kappa = 1/4$ (directional) and $\kappa = 1/12$ (unsplit).
+Thus $L_\kappa$ is self-adjoint and positive semidefinite for non-negative $\kappa$, so every smoothing pass contracts proper-volume $L^2$ energy monotonically.
+\item \emph{Unconditional pointwise positivity}: for arbitrary positive cell volume elements $\sqrt{\gamma}_c$ and $\sqrt{\gamma}_n$, the harmonic mean obeys the sharp bound
+\begin{equation}\label{eq:harmonic_bound}
+\sigma_{c\pm 1/2} < 2\sqrt{\gamma}_c,
+\end{equation}
+regardless of how steeply $\sqrt{\gamma}$ spikes at a black-hole puncture, whereas arithmetic averaging grows unbounded relative to $\sqrt{\gamma}_c$. Every off-diagonal update weight is non-negative while the diagonal cell weight is bounded below by $1 - 4\kappa$ per one-dimensional sweep and $1 - 12\kappa$ for the unsplit seven-point stencil. Pointwise positivity therefore holds unconditionally up to one quarter in directional sweeps and one twelfth in the unsplit stencil.
 \end{enumerate}
-At the unconditional positivity limit $\kappa = 1/12$, the unsplit filter leaves axis-aligned Nyquist modes damped by $2/3$ in one pass (matching directional Nyquist annihilation across two passes or in one pass at matched second moment $\kappa = 1/6$) at one-third the inter-block communication cost (Fig.~\ref{fig:method_backreaction}, left).
+
+At the unconditional positivity limit of one twelfth, the unsplit filter leaves axis-aligned Nyquist modes damped by $2/3$ in one pass (matching directional Nyquist annihilation across two passes or in one pass at matched second moment $\kappa = 1/6$) at one-third the inter-block communication cost (Fig.~\ref{fig:method_backreaction}, left).
 
 \subsection{Causal stage-accurate spacetime coupling and multi-rate subcycling}\label{sec:method_coupling}
 
-Standard staggered particle-mesh coupling holds deposited sources $(E, S_i, S_{ij})$ frozen at $t^n$ across every Runge--Kutta stage advancing Z4c to $t^{n+1}$. Rescaling frozen physical fields by $1/\sqrt{\gamma^{(s)}}$ tracks only volume-element expansion while missing real matter transport across stages, injecting an $\mathcal{O}(\Delta t)$ coupling lag into dynamical collapses.
+Standard staggered particle-mesh coupling holds deposited sources $(E, S_i, S_{ij})$ frozen at $t^n$ across every Runge--Kutta stage advancing Z4c to $t^{n+1}$. Rescaling frozen physical fields by $1/\sqrt{\gamma^{(s)}}$ tracks only volume-element expansion while missing real matter transport across stages. That omission injects an $\mathcal{O}(\Delta t)$ coupling lag into dynamical collapses.
 
 We remove this lag through causal stage-accurate source reconstruction on active interior cells. From the two most recent conservative deposits converted into coordinate densities $U_{\rm den} \equiv \sqrt{\gamma}(E, S_i, S_{ij})$, the matter step records interior base $d_0 = U_{\rm den}^n$ and increment or coordinate-time rate $d_1$:
 \begin{equation}\label{eq:stagea_slope}
@@ -195,20 +210,23 @@ c_s, & s_{\rm m} = 1, \\
 \tau + c_s \Delta t, & s_{\rm m} > 1,
 \end{cases}
 \end{align}
-before dividing by the live stage volume element $\sqrt{\gamma^{(s)}}$. The pointwise causal stage limiter $\theta_{\rm lim}$ starts at unity, clamps first to enforce non-negative energy density $D_E^{(s)}$, and halves up to five times whenever extrapolated momentum exceeds the normal-observer light-cone bound $\gamma^{(s),ij} D_{S_i}^{(s)} D_{S_j}^{(s)} \le (D_E^{(s)})^2$.
+before dividing by the live stage volume element $\sqrt{\gamma^{(s)}}$. The pointwise causal stage limiter $\theta_{\rm lim}$ starts at unity, clamps first to enforce non-negative energy density $D_E^{(s)}$, and halves up to five times whenever extrapolated momentum violates the normal-observer light-cone bound:
+\begin{equation}\label{eq:lightcone_bound}
+\gamma^{(s),ij} D_{S_i}^{(s)} D_{S_j}^{(s)} \le \bigl(D_E^{(s)}\bigr)^2.
+\end{equation}
 
-Removing first-order frozen-matter lag restores clean second-order coupled convergence and enables replacing four-stage RK4 with three-stage SSP-RK3 at higher Courant factors. Under multi-rate subcycling ($s_{\rm m} > 1$, Fig.~\ref{fig:method_backreaction}, top right), Z4c takes multiple fine steps per particle push—the opposite subcycling direction of typical electromagnetic plasma codes, because gravitational metric waves cross the finest black-hole puncture cells at the speed of light while self-gravitating cluster trajectories evolve on slower orbital timescales. Automatic synchronization aligns subcycles with output dumps and regridding checks while \texttt{GL4} reconstructs stage metrics across the full macro-step via the three-level time weights.
+Removing first-order frozen-matter lag restores clean second-order coupled convergence and enables replacing four-stage RK4 with three-stage SSP-RK3 at higher Courant factors. Under multi-rate subcycling with stride exceeding unity (Fig.~\ref{fig:method_backreaction}, top right), Z4c takes multiple fine steps per particle push—the opposite subcycling direction of typical electromagnetic plasma codes, because gravitational metric waves cross the finest black-hole puncture cells at the speed of light while self-gravitating cluster trajectories evolve on slower orbital timescales. Automatic synchronization aligns subcycles with output dumps and regridding checks while \texttt{GL4} reconstructs stage metrics across the full macro-step via the three-level time weights.
 
 \begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_method_backreaction.pdf}
 \caption{\label{fig:method_backreaction}%
-Adaptive conservation, causal coupling, and back-reaction architecture. Left: Virtual-lattice B-spline deposition, unsplit seven-point harmonic filtering with vacuum-block skipping, and boundary-only coarse-fine refluxing. Top right: Causal $(d_0, d_1)$ linear stage reconstruction across multi-rate SSP-RK3 subcycles. Bottom right: Puncture-split constraint initialization coupled to Z4c, \texttt{GL4}, horizon, and waveform extraction.}
+Adaptive conservation, causal coupling, and back-reaction layout. Left: Virtual-lattice B-spline deposition, unsplit harmonic filter with skipped vacuum blocks, and boundary refluxing. Top right: Causal $(d_0, d_1)$ SSP-RK3 multi-rate timeline. Bottom right: Puncture-split constraint and Z4c--\texttt{GL4} feedback loop.}
 \end{figure*}
 
 \subsection{Symmetry-exact quasi-Monte Carlo sampling}\label{sec:method_qmc}
 
-Random Monte Carlo sampling at moderate particle budgets seeds $\Nppc^{-1/2}$ initial linear momentum and quadrupole asymmetries that drift cluster centers, delay collapse, and contaminate remnant black-hole spins. To eliminate low-order sampling bias algebraically, self-gravitating initial distributions draw coordinates from randomized low-discrepancy Sobol sequences~\cite{Sobol:1967} combined with radial rank stratification and exact discrete symmetry groups:
+Random Monte Carlo sampling at moderate particle budgets seeds $\Nppc^{-1/2}$ initial linear momentum and quadrupole asymmetries that drift cluster centers, delay collapse, and contaminate remnant black-hole spins. To eliminate low-order sampling bias algebraically, we draw initial particle coordinates from randomized low-discrepancy Sobol sequences~\cite{Sobol:1967} combined with radial rank stratification and exact discrete symmetry groups:
 \begin{enumerate}
 \item \emph{Antipodal four-tuple pairing}: placing $\{(\pm\bm{x}, \pm\bm{u})\}$ at every stratified draw zeroes center-of-mass offset, total linear momentum, total angular momentum, and local momentum density algebraically to rounding precision while preserving isotropic velocity moments.
 \item \emph{Spherical Lebedev and platonic shells}: octahedral ($6$-node), regular icosahedral ($12$-node), and Lebedev--Laikov $O_h$ shells ($14$-node exact through spherical degree five; $26$-node exact through degree seven)~\cite{Lebedev:1976} eliminate local stress-tensor anisotropy to machine precision at each spatial site.
@@ -217,7 +235,14 @@ Random Monte Carlo sampling at moderate particle budgets seeds $\Nppc^{-1/2}$ in
 
 \subsection{Elliptic initial-data solver, adaptive mesh, and diagnostics}\label{sec:method_numerical}
 
-General initial slices combining spinning or boosted Bowen--York black-hole punctures~\cite{Bowen:1980yu} with moving massive particles require self-consistent solutions of both ADM constraints on a conformally flat trial slice $\gamma_{ij} = \psi^4\delta_{ij}$ and $K_{ij} = \psi^{-2}\bar{A}_{ij} + \frac{1}{3}\psi^4\delta_{ij}K$ (Fig.~\ref{fig:method_backreaction}, bottom right). Splitting the conformal factor into an analytic Brill--Lindquist singular piece $\psi_s(\bm{x}) = 1 + \sum_c m_c/(2|\bm{x}-\bm{x}_c|)$ plus regular potential $u$ ($\psi = \psi_s + u$) and decomposing conformal extrinsic curvature as $\bar{A}_{ij} = \bar{A}_{ij}^{\rm BY} + \bar{A}_{ij}^{(t)} + (\mathbb{L}W)_{ij}$ with divergence-free Bowen--York curvature $\bar{A}_{ij}^{\rm BY}$ and longitudinal operator $(\mathbb{L}W)_{ij} \equiv \partial_i W_j + \partial_j W_i - \frac{2}{3}\delta_{ij}\partial_k W^k$ produces the coupled puncture-split constraint system:
+General initial slices combining spinning or boosted Bowen--York black-hole punctures~\cite{Bowen:1980yu} with moving massive particles require self-consistent solutions of both ADM constraints on a conformally flat trial slice (Fig.~\ref{fig:method_backreaction}, bottom right):
+\begin{align}\label{eq:idsolve_ansatz}
+\gamma_{ij} &= \psi^4\delta_{ij}, \nonumber\\
+K_{ij} &= \psi^{-2}\bar{A}_{ij} + \frac{1}{3}\psi^4\delta_{ij}K, \nonumber\\
+\psi &= \psi_s + u, \nonumber\\
+\bar{A}_{ij} &= \bar{A}_{ij}^{\rm BY} + \bar{A}_{ij}^{(t)} + (\mathbb{L}W)_{ij}.
+\end{align}
+Here $\psi_s(\bm{x}) = 1 + \sum_c m_c/(2|\bm{x}-\bm{x}_c|)$ is the analytic Brill--Lindquist puncture potential, $\bar{A}_{ij}^{\rm BY}$ is the divergence-free Bowen--York curvature, and $(\mathbb{L}W)_{ij} \equiv \partial_i W_j + \partial_j W_i - \frac{2}{3}\delta_{ij}\partial_k W^k$ is the conformal longitudinal operator. Substituting this decomposition into the ADM constraints yields the coupled puncture-split constraint system:
 \begin{align}\label{eq:idsolve_system}
 \nabla_{\rm flat}^2 u &= -\frac{1}{8}\psi^{-7}\bar{A}_{ij}\bar{A}^{ij} + \frac{1}{12}\psi^5 K^2 \nonumber\\
 &\quad - 2\pi\psi^5 E[\psi, \bm{W}], \nonumber\\

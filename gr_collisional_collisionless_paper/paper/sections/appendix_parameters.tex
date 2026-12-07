@@ -1,6 +1,8 @@
 \section{Testbed configurations and quantitative ledgers}\label{app:params}
 
-Continuum AP-MFM runs adopt cubic-spline smoothing closure $h_a^3 \bar{n}_a = 1$ (target $32$ three-dimensional neighbors), Courant factor $\nu_{\rm CFL} = 0.3$, velocity-crossing slope threshold $\epsilon_v = 0.1$ in collisionless flows (disabled whenever $\sigma/\mu_p > 0$), pairing density weight $\lambda_D = 0.25$, empty-basis parameters $(\epsilon_\tau, \epsilon_{\rm eb}) = (0.04, 0.01)$, and harmonic thermal conduction coefficient $\kappa_{\rm Noh} = 0.5$~\cite{Noh:1987}. Table~\ref{tab:configs} summarizes domain extents, grids, time steps, and carrier counts across all flat-space, Kerr, and dynamical three-plus-one testbeds.
+Continuum AP-MFM runs adopt cubic-spline smoothing closure $h_a^3 \bar{n}_a = 1$ (target $32$ three-dimensional neighbors) with Courant factor $\nu_{\rm CFL} = 0.3$ and harmonic thermal conduction coefficient $\kappa_{\rm Noh} = 0.5$~\cite{Noh:1987}.
+
+Velocity-crossing slope limiting uses threshold $\epsilon_v = 0.1$ in collisionless flows and switches off for positive cross sections, while covariant empty-basis pairing sets $\lambda_D = 0.25$ and $(\epsilon_\tau, \epsilon_{\rm eb}) = (0.04, 0.01)$. Table~\ref{tab:configs} summarizes domain extents, grids, time steps, and carrier counts across all flat-space, Kerr, and dynamical three-plus-one testbeds.
 
 \begin{table*}[tbp]
 \caption{\label{tab:configs}%
@@ -29,14 +31,14 @@ Tables~\ref{tab:bench_sr_crossover} and~\ref{tab:bench_gr_summary} compile quant
 \caption{\label{tab:bench_sr_crossover}%
 Quantitative flat-spacetime verification and four-decade optical-depth crossover ledger ($t = 0.65$ warm beams, $N = 49152$ packets for Cell-BGK and MC PIC, $N = 2400$ elements for AP-MFM; analytical warm Taub density $D_2 = 4.0754$, energy density $e_2 = 4.7590$). Step costs are normalized to collisionless MC PIC ($T_{\rm MC}(0)$).}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{1.8pt}
 \begin{ruledtabular}
 \begin{tabular}{lcccccc}
 Test / Method & $\sigma/\mu_p$ & $N_{\rm eff}$ & $T_{\rm step}/T_{\rm MC}(0)$ & $|\Delta M/M_0|$ & $|\Delta E/E_0|$ & Accuracy metric \\
 \colrule
-Warm wave ($8^3 \to 16^3$ vs $24^3$) & $0$ & $512\text{--}4096$ & --- & $0$ & --- & slope $p = 1.64$, Newton vs Brent $5.5\times 10^{-4}$ \\
-Two-stream $|\bar{\bm{u}}|=3.0$ ($C^{\rm eb}$ / $v$-only) & $0$ & $1000$ & --- & $0$ & $1.83\times 10^{-5}$ & sep.\ $1.004$ / $0.889$ \\
-Empty-slot injection ($t=0.30$) & $0$ & $1728$ & --- & $0$ & $|\Delta P|=1.01\times 10^{-15}$ & $6912/6912$ slots, $\lambda_{\min}(\Sigma)=9.6\times 10^{-15}$ \\
+Warm wave ($8^3{\to}16^3$) & $0$ & $512\text{--}4096$ & --- & $0$ & --- & slope $1.64$, Newton diff $5.5{\times}10^{-4}$ \\
+Two-stream ($|\bar{\bm{u}}|=3$) & $0$ & $1000$ & --- & $0$ & $1.83{\times}10^{-5}$ & sep.\ $1.004$ ($C^{\rm eb}$) / $0.889$ ($v$) \\
+Empty-slot inj.\ ($t=0.30$) & $0$ & $1728$ & --- & $0$ & $|\Delta P|=1.0{\times}10^{-15}$ & $6912/6912$, $\lambda_{\min}=9.6{\times}10^{-15}$ \\
 \colrule
 Cell-BGK & $0$ & $49152$ & $1.34$ & $0$ & $1.0\times 10^{-16}$ & exact free streaming \\
 Cell-BGK & $2$ & $49152$ & $1.55$ & $0$ & $3.1\times 10^{-15}$ & transitional compression \\
@@ -58,19 +60,19 @@ MC PIC (projected) & $10^4$ & $49152$ & $158.9$ & --- & --- & subcycling stall \
 \caption{\label{tab:bench_gr_summary}%
 Curved-spacetime benchmark summary for Kerr ($a = 0.9\,M$, $t = 30\,M$) tidal shearing against the $10^5$-particle reference and dynamical three-plus-one Oppenheimer--Snyder dust collapse ($R_0 = 5\,M$, $t \in [0, 25\,M]$).}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{1.8pt}
 \begin{ruledtabular}
 \begin{tabular}{lccccccc}
-Scenario / Method & $N_{\rm eff}$ & Cost ratio & $\max|\Delta\Egeo/\Egeo|$ & $\max|\Delta L_z/L_{z0}|$ & $R_{\rm hist}$ / $t_{\rm AH}\,[M]$ & $L_1^{\rm hist}$ / $M_{\rm AH}\,[M]$ & Key metric \\
+Scenario / Method & $N_{\rm eff}$ & Cost & $\max|\Delta\Egeo/\Egeo|$ & $\max|\Delta L_z/L_{z0}|$ & $R_{\rm hist}$ / $t_{\rm AH}$ & $L_1^{\rm hist}$ / $M_{\rm AH}$ & Key metric \\
 \colrule
-Kerr MFM ($18^3$) & $3112$ & $1.00$ & $5.82\times 10^{-5}$ & $1.56\times 10^{-4}$ & $0.3616$ & $0.1158$ & $\|\Delta\bm{x}_{\rm cm}\|_2 = 1.11\times 10^{-2}$ \\
-Kerr MC PIC ($10^4$) & $10000$ & $0.028$ & $3.42\times 10^{-8}$ & $1.34\times 10^{-13}$ & $0.2236$ & $0.0695$ & $\|\Delta\bm{x}_{\rm cm}\|_2 = 1.33\times 10^{-2}$ \\
-Kerr Stroud ($18^3, Q=14$) & $43568$ & $0.059$ & $3.04\times 10^{-8}$ & $1.28\times 10^{-13}$ & $0.0846$ & $0.0418$ & $\|\Delta\bm{x}_{\rm cm}\|_2 = 3.56\times 10^{-3}$ \\
-Kerr MC Reference & $100000$ & $0.053$ & $3.28\times 10^{-8}$ & $1.31\times 10^{-13}$ & $0.0809$ & $0.0000$ & ground truth \\
+Kerr MFM ($18^3$) & $3112$ & $1.00$ & $5.82{\times}10^{-5}$ & $1.56{\times}10^{-4}$ & $0.3616$ & $0.1158$ & $\|\Delta\bm{x}_{\rm cm}\|_2 = 1.11{\times}10^{-2}$ \\
+Kerr MC PIC ($10^4$) & $10^4$ & $0.028$ & $3.42{\times}10^{-8}$ & $1.34{\times}10^{-13}$ & $0.2236$ & $0.0695$ & $\|\Delta\bm{x}_{\rm cm}\|_2 = 1.33{\times}10^{-2}$ \\
+Kerr Stroud ($18^3, Q{=}14$) & $43568$ & $0.059$ & $3.04{\times}10^{-8}$ & $1.28{\times}10^{-13}$ & $0.0846$ & $0.0418$ & $\|\Delta\bm{x}_{\rm cm}\|_2 = 3.56{\times}10^{-3}$ \\
+Kerr MC Ref. & $10^5$ & $0.053$ & $3.28{\times}10^{-8}$ & $1.31{\times}10^{-13}$ & $0.0809$ & $0.0000$ & ground truth \\
 \colrule
-OS AP-MFM ($N=9328$) & $9328$ & $1.11$ & --- & --- & $16.3894$ & $0.99969$ & $t_{\rm exc} = 19.701\,M$, $\max\|\Ham\|_2 = 3.57$ \\
-OS Cold packets ($Q=1$) & $9328$ & $1.01$ & --- & --- & $16.3894$ & $0.99969$ & $t_{\rm exc} = 19.711\,M$, $\max\|\Ham\|_2 = 3.59$ \\
-OS MC PIC ($N=9328$) & $9328$ & $1.00$ & --- & --- & $16.3894$ & $0.99969$ & $t_{\rm exc} = 19.711\,M$, $\max\|\Ham\|_2 = 3.59$ \\
+OS AP-MFM & $9328$ & $1.11$ & --- & --- & $16.389\,M$ & $0.9997\,M$ & $t_{\rm exc}=19.70\,M$, $\|\Ham\|_{\max}=3.57$ \\
+OS Cold packets & $9328$ & $1.01$ & --- & --- & $16.389\,M$ & $0.9997\,M$ & $t_{\rm exc}=19.71\,M$, $\|\Ham\|_{\max}=3.59$ \\
+OS MC PIC & $9328$ & $1.00$ & --- & --- & $16.389\,M$ & $0.9997\,M$ & $t_{\rm exc}=19.71\,M$, $\|\Ham\|_{\max}=3.59$ \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
