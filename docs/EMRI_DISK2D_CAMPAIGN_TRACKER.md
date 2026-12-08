@@ -7,13 +7,13 @@ Solver formulation, verification, and eccentric geodesic formalism are documente
 
 ## Slurm Allocation & Continuation Scripts (`gb211`, 8 × NVIDIA B200)
 
-- **Active Job**: Slurm job `2620401` (`emri_comb8`, `8h 19m` elapsed, `15h 41m` remaining on `gb211`), executing [agndisk_sks_combined_8gpu.sbatch](../emri_disk2d/agndisk_sks_combined_8gpu.sbatch) with exact binary `.rst` trimming via [trim_to_latest_rst.py](../emri_disk2d/trim_to_latest_rst.py).
-- **Status (`2026-12-07 17:45 EST`)**: **`11/12` runs DONE at `200.00` orbits with `0/0/0/0` errors** (`4/4` eccentric `E01..E04` + `7/8` circular `S01..S04, S06..S08`). GPUs `0–3` and `5–7` are free; GPU `4` is running `S05` (`149.9` orbits, late thermal/floor flare flagged).
+- **Active Job**: Slurm job `2620401` (`emri_comb8`, `10h 49m` elapsed, `13h 11m` remaining on `gb211`), executing [agndisk_sks_combined_8gpu.sbatch](../emri_disk2d/agndisk_sks_combined_8gpu.sbatch) with exact binary `.rst` trimming via [trim_to_latest_rst.py](../emri_disk2d/trim_to_latest_rst.py).
+- **Status (`2026-12-07 20:16 EST`)**: **`11/12` runs DONE at `200.00` orbits with `0/0/0/0` errors** (`4/4` eccentric `E01..E04` + `7/8` circular `S01..S04, S06..S08`). GPUs `0–3` and `5–7` are free; GPU `4` is running `S05` (`157.08` orbits — confirmed full-domain grid-scale viscous noise post `orb ~ 146`, `W_max = 20.015`, `J_cool = -7.480`; clean steady window through `~145` orbits).
 - **Audit & Dashboard Scripts**: [audit_agndisk_sks.py](../emri_disk2d/audit_agndisk_sks.py), [plot_sink_study.py](../emri_disk2d/plot_sink_study.py), [plot_ecc01_study.py](../emri_disk2d/plot_ecc01_study.py).
 
 ---
 
-## Milestone (`2026-12-07 17:45 EST`) — `4/4` Eccentric & `7/8` Circular DONE (`200.00` Orbits)
+## Milestone (`2026-12-07 20:16 EST`) — `4/4` Eccentric & `7/8` Circular DONE (`200.00` Orbits)
 
 ### Part 1: Circular Campaign (`agndisk_sks_lr200`, $e = 0$, $M/16$, $64^2$ MB, $h/r = 0.07$, $\beta_{\rm cool} = 0.1$)
 
@@ -25,7 +25,7 @@ Solver formulation, verification, and eccentric geodesic formalism are documente
 | 1 | `S02_Q200_a003_r10_M16` | **DONE** | **200.00** | 101/21/501 | `0% / free` | **0/0/0/0** | 2.244 | `1.41e+02` | 0 (0.000%) | 0.025% | `6.44e-12` |
 | 2 | `S03_Q1000_a010_r10_M16` | **DONE** | **200.00** | 101/21/501 | `0% / free` | **0/0/0/0** | 2.190 | `6.15e+00` | 0 (0.000%) | 0.000% | `1.52e-14` |
 | 3 | `S04_Q1000_a003_r10_M16` | **DONE** | **200.00** | 101/21/501 | `0% / free` | **0/0/0/0** | 2.217 | `6.63e+00` | 0 (0.000%) | 0.000% | `5.62e-15` |
-| 4 | `S05_Q200_a010_r20_M16` | **RUN (flare)** | 149.87 | 75/16/377 | `97% / 8616` | `0/0/0/974` | 20.011 | `1.72e+02` | 60478 (10.985%) | 45.559% | `1.35e-12` |
+| 4 | `S05_Q200_a010_r20_M16` | **RUN (grid noise)** | 157.08 | 79/17/395 | `97% / 8618` | `0/0/0/974` | 20.015 | `1.66e+02` | 60785 (11.041%) | 45.515% | `1.35e-12` |
 | 5 | `S06_Q200_a003_r20_M16` | **DONE** | **199.98** | 103/23/501 | `0% / free` | **0/0/0/0** | 2.177 | `5.96e+00` | 0 (0.000%) | 0.000% | `4.81e-12` |
 | 6 | `S07_Q1000_a010_r20_M16` | **DONE** | **199.98** | 103/22/501 | `0% / free` | **0/0/0/0** | 2.137 | `5.65e+00` | 0 (0.000%) | 0.000% | `1.33e-14` |
 | 7 | `S08_Q1000_a003_r20_M16` | **DONE** | **199.98** | 103/22/501 | `0% / free` | **0/0/0/0** | 2.167 | `5.88e+00` | 0 (0.000%) | 0.000% | `6.83e-15` |
@@ -38,7 +38,7 @@ Solver formulation, verification, and eccentric geodesic formalism are documente
 | `S02_Q200_a003_r10_M16` (**DONE**) | 1.43 | 2.49 | 0.639 | 1.0020 | `-0.068` `[-0.090, -0.044]` | `-0.070` | `+0.0092` | `-0.088` (`-0.065`) | `+1.456 ± 0.167` | `-0.666` | `2.49` vs `2.49` |
 | `S03_Q1000_a010_r10_M16` (**DONE**) | 2.45 | 0.38 | 0.133 | 1.0008 | `+0.284` `[+0.261, +0.309]` | `+0.191` | `+0.0185` | `+0.444` (`+0.211`) | `+2.617 ± 0.055` | `-0.261` | `0.23` vs `0.38` |
 | `S04_Q1000_a003_r10_M16` (**DONE**) | 3.77 | 0.74 | 0.164 | 1.0009 | `+0.540` `[+0.480, +0.607]` | `+0.413` | `-0.0007` | `+0.792` (`+0.418`) | `+4.024 ± 0.101` | `-0.666` | `0.24` vs `0.74` |
-| `S05_Q200_a010_r20_M16` (`149.9 orb`) | 1.26 | 1.33 | 0.514 | 1.0007 | `+0.052` `[+0.014, +0.092]` | `+0.044` | `+0.0028` | `+0.061` (`+0.046`) | `+1.030 ± 0.255` | `-2.042` | `2.80` vs `1.33` |
+| `S05_Q200_a010_r20_M16` (`157.1 orb`*) | 1.27 | 1.31 | 0.512 | 1.0007 | `+0.054` `[+0.013, +0.122]` | `+0.046` | `+0.0033` | `+0.065` (`+0.049`) | `+1.077 ± 0.367` | `-7.480` | `4.45` vs `1.31` |
 | `S06_Q200_a003_r20_M16` (**DONE**) | 1.16 | 2.16 | 0.651 | 1.0008 | `-0.046` `[-0.070, -0.023]` | `-0.046` | `+0.0041` | `-0.048` (`-0.043`) | `+0.883 ± 0.148` | `-0.273` | `2.10` vs `2.16` |
 | `S07_Q1000_a010_r20_M16` (**DONE**) | 1.54 | 0.71 | 0.315 | 1.0004 | `+0.353` `[+0.321, +0.386]` | `+0.301` | `+0.0124` | `+0.408` (`+0.312`) | `+1.140 ± 0.048` | `-0.166` | `0.57` vs `0.71` |
 | `S08_Q1000_a003_r20_M16` (**DONE**) | 2.27 | 1.15 | 0.336 | 1.0004 | `+0.472` `[+0.436, +0.513]` | `+0.415` | `-0.0076` | `+0.520` (`+0.409`) | `+1.667 ± 0.113` | `-0.381` | `0.56` vs `1.15` |
