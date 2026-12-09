@@ -23,7 +23,7 @@ experience elsewhere and NOT run on Delta by anyone of this program; [ESTIMATE].
 | Gates | A: G0, G1 passed, G2 not passed. B, C, D: G0 to G2 passed, G3 open. E: G0, G1, G2, G2T, G3 signed, G4 (paper) not started. F: G0, G1 passed, G2 open. core: G2 open. kb: KB-G0 to KB-G3 signed (`coord/GATES.md`) |
 | Per owner | `tracks/<ID>/STATUS.md` and `HANDOFF.md` on the owner's branch (`git show <branch>:tracks/<ID>/HANDOFF.md`; branches in `CLAUDE.md`) |
 | Plan for a larger machine | `coord/PLAN-cluster-stochastic-inflation.md` (findings, programs P1 to P4, source items S1 to S5). Its section 6 is superseded by this file |
-| On `anta` now | card jobs of ours pending or waiting (q0155 C, q0159 and q0161 D, q0175 A, q0177 and q0178 F); everything finished has been read (decisions 0088, 0089). They finish and are read on `anta`. Weekly usage 23 per cent; next reset Thursday 2026-12-10 14:00 PST |
+| On `anta` now (2026-12-09) | nothing of this program is queued or running (173 queue entries done; every worktree clean and pushed). No session has run since 2026-12-06: the system volume `/` is full, the usage guard ended on it, and no round starts until it runs again; the queue's dispatcher is stopped because `/data` is below 3000 GiB free (decision 0092). Not yet done here: release `core-v0.15` (the constraint-solved slice, decision 0091 item 5) and the round of decision 0091 item 11 |
 
 ## 2. What travels by git and what does not
 
