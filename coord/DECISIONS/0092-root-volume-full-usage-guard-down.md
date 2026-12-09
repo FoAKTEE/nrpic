@@ -40,3 +40,13 @@ The allotments stand.
 6. When the volume has room: restart the watcher and the resume timer first
    (`coord/RUNBOOK.md`), then the round of decision 0091 item 11 (release core-v0.15; the
    checks owed to Track D; the second readers; the leads that read q0185 and q0186).
+
+7. What else the full volume blocks on the orchestrator's side, so that a successor knows:
+   its task list and its memory notes live on that volume and cannot be written (this file
+   and `HANDOFF-DELTA.md` carry the state instead); the Drive copy of
+   `coord/PLAN-cluster-stochastic-inflation.md` is the version of 2026-12-05 (the
+   connector's session expired on 2026-12-06), the newer one is on `main`: re-sync it when
+   the connector answers again. The watcher's command line:
+   `python3 -u harness/bin/nrpic-usage watch --threshold 95 --five-hour-threshold 80
+   --interval 600 --near 88 --near-interval 600`; the resume timer (`nrpic-usage resume
+   --near 60`) was still running at 04:57 PST.
