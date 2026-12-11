@@ -938,7 +938,7 @@ expectation from that and from the slope of the map at a high peak (d zeta/d zet
 - **P-CR-24 (the pilot peaks).** Of the 16 first-stage peaks of entry 9, at least 12 are still inside
   X/X_c = 0.85 to 1.15 on the NR field and at least 8 are in the same bin.
 
-## Entry 12 (2026-12-11 17:35 CST): outcome of runs F and G (P-CR-19 to 24); a defect of my peak search found; prediction P-CR-25 before the repeat
+## Entry 12 (2026-12-11 17:32 CST): outcome of runs F and G (P-CR-19 to 24); a defect of my peak search found; prediction P-CR-25 before the repeat
 
 Run F `orch-20261211-232546-3fa6bd9` (16 cores, 231 s; the reader's zeta of dump 7 of all 128 members, dump
 time 7.1609) and run G `orch-20261211-233003-1cbdc95` (`scripts/compare_nr.py`).

@@ -462,15 +462,45 @@ def fmap(zg):
 
 
 # ------------------------------------------------------------------------------------------------ one map
-def study_map(z, r0, ladder=None, extra_mcut=(), start=None):
-    """Locate the global maximum of Cbar_l[z] over (x, r), analyse the profile about it. Returns a flat dict."""
+def study_map(z, r0, ladder=None, extra_mcut=(), start=None, multi=0.0):
+    """Locate the global maximum of Cbar_l[z] over (x, r), analyse the profile about it. Returns a flat dict.
+    `start` is NOT used (kept for the signature). multi = 0: one Newton search from the best cell of the ladder
+    of radii (runs B to F). multi > 0: a search from the best cell of every ladder radius whose grid maximum is
+    within the fraction `multi` of the best one (itmax 80); the largest converged value wins (JOURNAL entry 12)."""
     fld = Field(z - z.mean())
     if ladder is None:
         ladder = r0 * 1.1 ** np.arange(-6, 7)
-    val, idx, j = fld.global_start(ladder)
-    pk = fld.maximise(np.array(idx, float), ladder[j])
+    if multi:
+        grid = []
+        for jj, r in enumerate(ladder):
+            f = fld.cbl_map(r)
+            i = int(np.argmax(f))
+            grid.append((float(f.flat[i]), np.unravel_index(i, f.shape), jj))
+        val, idx, j = max(grid, key=lambda t: t[0])
+        cands = []
+        for v, ix, jj in grid:
+            if v >= (1.0 - multi) * val:
+                c = fld.maximise(np.array(ix, float), ladder[jj], itmax=80)
+                c["j"] = jj
+                cands.append(c)
+        conv = [c for c in cands if c["converged"]]
+        pk = max(conv or cands, key=lambda c: c["value"])
+        first = [c for c in cands if c["j"] == j][0]
+        distinct = []
+        for c in sorted(cands, key=lambda c: -c["value"]):
+            if all(np.linalg.norm((c["x"] - e["x"] + 0.5 * fld.n) % fld.n - 0.5 * fld.n) > 0.5
+                   or abs(np.log(c["r"] / e["r"])) > 0.05 for e in distinct):
+                distinct.append(c)
+        extra = dict(n_starts=len(cands), n_conv=len(conv), n_distinct=len(distinct), X_single=first["value"],
+                     conv_single=bool(first["converged"]),
+                     X_second=float(distinct[1]["value"]) if len(distinct) > 1 else None)
+    else:
+        val, idx, j = fld.global_start(ladder)
+        pk = fld.maximise(np.array(idx, float), ladder[j])
+        extra = {}
     o = dict(X=pk["value"], x=[float(v) for v in pk["x"]], rbar_edge=bool(j == 0 or j == len(ladder) - 1),
              conv=pk["converged"], iters=pk["iters"], start_val=val, start_j=int(j))
+    o.update(extra)
     # L0: maximum over x at the fixed radius r0 (start: the grid maximum of the map at r0)
     f0 = fld.cbl_map(r0)
     i0 = np.unravel_index(int(np.argmax(f0)), f0.shape)

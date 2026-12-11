@@ -55,7 +55,7 @@ def _maps(zc, bands, rungs, lowpass):
             else:
                 z, nb = cl.fmap(zb)
             t0 = time.time()
-            o, fld, (mm, s) = cl.study_map(z, R0, extra_mcut=(64, 256))
+            o, fld, (mm, s) = cl.study_map(z, R0, extra_mcut=(64, 256), multi=_G.get("multi", 0.0))
             o["trapped"] = nb
             o["t"] = time.time() - t0
             res[f"{rung}_b{b}"] = (_clean(o), fld, mm, s, z)
@@ -169,7 +169,7 @@ def w_nr(arg):
                        min_nr=float(zr.min()), min_model=float(zm.min()), trapped_model=int(nb),
                        t_read=time.time() - t0))
     t1 = time.time()
-    o, fld, (mm, s) = cl.study_map(zr, R0, extra_mcut=(64, 256))
+    o, fld, (mm, s) = cl.study_map(zr, R0, extra_mcut=(64, 256), multi=_G.get("multi", 0.0))
     o["trapped"] = 0
     o["t"] = time.time() - t1
     return _finish(rec, {"R3_b32": (_clean(o), fld, mm, s, zr)}, keep, sphere)
@@ -193,6 +193,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--set", required=True, choices=["th2", "grid", "screen", "nr"])
     ap.add_argument("--dump", type=int, default=7)
+    ap.add_argument("--multi", type=float, default=0.0)
     ap.add_argument("--runs-root", default=os.path.join(REPO, "..", "..", "scratch", "orch"))
     ap.add_argument("--n", type=int, default=384)
     ap.add_argument("--lo", type=float, default=5.0)
@@ -213,7 +214,8 @@ def main():
     rungs = a.rungs.split(",")
     rows = np.atleast_2d(np.loadtxt(a.modes))
     t0 = time.time()
-    meta = dict(set=a.set, bands=bands, rungs=rungs, r0=R0, n=N)
+    meta = dict(set=a.set, bands=bands, rungs=rungs, r0=R0, n=N, multi=a.multi)
+    _G["multi"] = a.multi
     if a.set == "th2":
         sys.path.insert(0, os.path.join(PBH, "th2", "scripts"))
         import th2_lat as T
@@ -302,6 +304,15 @@ def main():
         print(f"{key}: X {x.min():.3f}..{x.max():.3f}; A_rbar mean {ab.mean():.4f} sd {ab.std():.4f}; A_rsh mean "
               f"{ash.mean():.4f} sd {ash.std():.4f}; A_rbar >= 0.4: {(ab >= 0.4).sum()} of {len(mem)}; "
               f"not converged {int((~cv).sum())}; mean time {np.mean([m[key]['t'] for m in mem]):.1f} s", flush=True)
+    if a.multi:
+        for key in [f"{r}_b{b}" for b in bands for r in rungs]:
+            o = [m[key] for m in mem]
+            up = np.array([np.log(x["X"] / x["X_single"]) for x in o])
+            print(f"{key} multi-start {a.multi}: starts {np.mean([x['n_starts'] for x in o]):.1f} (mean), distinct maxima "
+                  f"{np.mean([x['n_distinct'] for x in o]):.2f} (mean), members with more than one: "
+                  f"{sum(x['n_distinct'] > 1 for x in o)}; X above the single start by more than 1e-6: "
+                  f"{int((up > 1e-6).sum())} (largest {up.max():.4f}); below by more than 1e-6: {int((up < -1e-6).sum())} "
+                  f"(largest {-up.min():.2e}); single start not converged {sum(not x['conv_single'] for x in o)}", flush=True)
     print(f"wall {meta['wall_s']:.0f} s", flush=True)
 
 
