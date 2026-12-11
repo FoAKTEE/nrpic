@@ -985,7 +985,7 @@ the model fields for at least 15 of the 16 first-stage places; (e) no candidate'
 NR and model for more than 1 member. Refuted, and the centre and rbar declared ill-conditioned (X itself is
 not), if more than 4 members still end on different maxima.
 
-## Entry 13 (2026-12-11 17:55 CST): outcome of P-CR-25; the pilot list on the NR dumps (this one replaces the list of entry 9)
+## Entry 13 (2026-12-11 17:54 CST): outcome of P-CR-25; the pilot list on the NR dumps (this one replaces the list of entry 9)
 
 Run D2 `orch-20261211-233415-887dfa1` (model fields, 414 s), run F2 `orch-20261211-234252-8e66647` (NR dumps,
 496 s), run G2 `orch-20261211-235144-aed259e` (comparison and pilot); all with the multi-start search
@@ -1003,7 +1003,7 @@ Run D2 `orch-20261211-233415-887dfa1` (model fields, 414 s), run F2 `orch-202612
 What the repair changed: 49 (model) and 55 (NR) of the 128 members have more than one maximum of Cbar_l among
 the starts, the runner-up at 0.97 to 1.00 of X. The single start missed the larger one in 3 to 7 per cent
 of the members, by at most 1.2 per cent in X. Runs C and D (single start) carry that error; I have not
-repeated run C (it would be about 40 minutes of 16 cores) because it is well below the 3 per cent scatter
+repeated run C (it would be more than an hour of 16 cores) because it is well below the 3 per cent scatter
 of X_c and cannot move a row of the candidate table by more than its quoted error. The centre and rbar are
 now reproducible to 0.014 cell and 7e-4 under a half-cell shift of the mesh.
 
