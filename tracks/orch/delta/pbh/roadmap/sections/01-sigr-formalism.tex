@@ -1,4 +1,1517 @@
 % Owner: SIGR agent.
 \section{Stochastic inflation in general relativity: the formalism}\label{sec:sigr}
 \owner{SIGR agent}
-\tbd{to be written}
+
+This section derives the formalism of Launay, Rigopoulos and Shellard: the Langevin form of the
+Einstein equations~\cite{Launay:2024qsm}, the criterion for when a mode may be treated
+classically~\cite{Launay:2024trh}, the Bunch--Davies initial data for numerical
+relativity~\cite{Launay:2025kef}, the implementation~\cite{Launay:2025lnc}, and the extension beyond
+general relativity~\cite{Launay:2026vxc}, with the corrections and additions of the
+thesis~\cite{Launay:2026tae}. All six were read from the authors' \TeX{} sources. A step that the
+sources skip and that is supplied here is marked ``(derived here)''. The identities behind
+Secs.~\ref{sigr:cg}--\ref{sigr:sources} were checked independently of the sources by series arithmetic
+for arbitrary backgrounds and slicings (\texttt{roadmap/checks/sigr/cg\_sources.py}). Errors and
+inconsistencies between the papers are collected in Sec.~\ref{sigr:errata}.
+
+\subsection{Conventions of this section and of the sources}\label{sigr:conv}
+The conventions of Sec.~\ref{sec:scope} hold, with three additions that follow the sources so that the
+equations below can be compared with theirs term by term.
+
+\emph{Slow-roll parameters.} All six sources define
+\begin{equation}
+\varepsilon_{n+1}\equiv-\frac{1}{H}\frac{\dd\ln\varepsilon_n}{\dd t},\qquad \varepsilon_0\equiv H,
+\qquad\text{so}\qquad
+\varepsilon_1=-\frac{\dot H}{H^2}=\epsilon_H,\qquad
+\varepsilon_2=-\frac{\dot\varepsilon_1}{H\varepsilon_1}=2(\eta_H-\epsilon_H).
+\label{sigr:eps}
+\end{equation}
+This $\varepsilon_2$ is \emph{minus} the second Hubble-flow parameter of most of the literature. In
+slow roll $|\varepsilon_2|\ll1$; in ultra-slow roll $\dot\phi\propto a^{-3}$, $\eta_H=3$ and
+$\varepsilon_2\to+6$. The background identities used repeatedly are, for $\dot\phi_b>0$,
+\begin{equation}
+\dot\phi_b^2=2\varepsilon_1\Mpl^2H^2,\qquad
+\frac{\ddot\phi_b}{H\dot\phi_b}=-\varepsilon_1-\frac{\varepsilon_2}{2},\qquad
+V_{,\phi}(\phi_b)=\Bigl(-3+\varepsilon_1+\frac{\varepsilon_2}{2}\Bigr)H\dot\phi_b,\qquad
+V(\phi_b)=(3-\varepsilon_1)\Mpl^2H^2 .
+\label{sigr:bgid}
+\end{equation}
+
+\emph{Sign of the curvature perturbation.} The sources perturb the spatial metric as
+$\gamma_{ij}=a^2[(1-2\Phi)\delta_{ij}+2\partial_i\partial_jE]$ and define
+$\mathcal{R}\equiv\Phi+H\delta\phi/\dot\phi_b$ [Eq.~\eqref{sigr:gi} below]. In the comoving gauge the
+metric is then $a^2(1-2\mathcal{R})\delta_{ij}$, and on super-Hubble scales
+$\zeta=-\mathcal{R}$ [Eq.~\eqref{sigr:gi-R}]. The variable called $\mathcal{R}$ in this section, and in
+Refs.~\cite{Launay:2024qsm,Launay:2025kef,Launay:2025lnc}, is therefore \emph{minus} the
+$\mathcal{R}$ of Sec.~\ref{sec:scope}: a region that will expand more has
+$\mathcal{R}_{\rm here}<0$. The sign is immaterial for Gaussian statistics and reverses every odd
+moment, which matters as soon as a tail is compared (Sec.~\ref{sec:sigr-status}). The classicality
+paper~\cite{Launay:2024trh} uses the opposite sign, $g_{ij}=a^2e^{2\mathcal{R}}\delta_{ij}$ (changed to
+$a^2(1+2\mathcal{R})\delta_{ij}$ in the thesis).
+
+\emph{Fourier transforms and random fields.} A real Gaussian random field with mode function
+$f_k(t)$ is written, as in Ref.~\cite{Launay:2024qsm},
+\begin{equation}
+\bm f(t,\mathbf x)=\frac1{\sqrt2}\int\!\frac{\dd^3k}{(2\pi)^3}\Bigl[f_k(t)\,\bm\alpha_{\mathbf k}\,
+e^{i\mathbf k\cdot\mathbf x}+{\rm c.c.}\Bigr]\equiv\mathcal F^{-1}\{f_k\bm\alpha_{\mathbf k}\},\qquad
+\langle\bm\alpha_{\mathbf k}\bm\alpha^*_{\mathbf k'}\rangle=(2\pi)^3\delta^{3}(\mathbf k-\mathbf k'),
+\qquad\langle\bm\alpha_{\mathbf k}\bm\alpha_{\mathbf k'}\rangle=0 ,
+\label{sigr:rf}
+\end{equation}
+for all $\mathbf k,\mathbf k'$: $\bm\alpha_{\mathbf k}$ and $\bm\alpha_{-\mathbf k}$ are independent, two
+complex draws for each pair $\pm\mathbf k$. Bold symbols are random variables. Then (derived here)
+\begin{equation}
+\langle\bm f(t,\mathbf x)\,\bm g(t',\mathbf x')\rangle
+=\int\!\frac{\dd^3k}{(2\pi)^3}\,e^{i\mathbf k\cdot(\mathbf x-\mathbf x')}\,
+{\rm Re}\bigl[f_k(t)\,g_k^*(t')\bigr],
+\label{sigr:rf2}
+\end{equation}
+which is the symmetrised quantum correlator of the operators $\hat f=\int\!\dd^3k\,(2\pi)^{-3}
+(f_k\hat a_{\mathbf k}e^{i\mathbf k\cdot\mathbf x}+{\rm h.c.})$ with
+$[\hat a_{\mathbf k},\hat a^\dagger_{\mathbf k'}]=(2\pi)^3\delta^3(\mathbf k-\mathbf k')$: the classical
+$\bm\alpha_{\mathbf k}$ and $\bm\alpha_{-\mathbf k}^*$ stand for $\hat a_{\mathbf k}$ and
+$\hat a^\dagger_{-\mathbf k}$. References~\cite{Launay:2025kef,Launay:2025lnc} use a different
+prescription, with one draw for each pair; it does not give Eq.~\eqref{sigr:rf2} and is discussed in
+Sec.~\ref{sigr:sync}. The
+dimensionless spectrum of $\bm f$ is $\mathcal P_f(k)=k^3|f_k|^2/(2\pi^2)$.
+
+\subsection{The 3+1 system with a scalar field}\label{sigr:adm}
+\paragraph{Action and foliation.}
+The theory is a minimally coupled scalar field in general relativity,
+\begin{equation}
+S=\int\!\dd^4x\sqrt{-g}\Bigl[\frac{\Mpl^2}{2}R-\frac12 g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi-V(\phi)\Bigr],
+\qquad G_{\mu\nu}=\Mpl^{-2}T_{\mu\nu},\qquad
+T_{\mu\nu}=\partial_\mu\phi\,\partial_\nu\phi-g_{\mu\nu}\Bigl[\frac12(\partial\phi)^2+V\Bigr].
+\label{sigr:action}
+\end{equation}
+Spacetime is foliated by spacelike slices of constant $t$ with unit normal $n^\mu$, lapse $\alpha$,
+shift $\beta^i$ and induced metric $\gamma_{ij}$:
+\begin{equation}
+\dd s^2=-\alpha^2\dd t^2+\gamma_{ij}(\dd x^i+\beta^i\dd t)(\dd x^j+\beta^j\dd t),\qquad
+n^\mu=\alpha^{-1}(1,-\beta^i).
+\label{sigr:3p1}
+\end{equation}
+(Reference~\cite{Launay:2024qsm} writes the ADM line element with $-\beta^i$ and its BSSN appendix with
+$+\beta^i$; the numerical-relativity sign~\eqref{sigr:3p1} is used here throughout.) The extrinsic
+curvature and the field momentum are
+\begin{equation}
+K_{ij}\equiv-\frac{1}{2\alpha}\bigl(\partial_t\gamma_{ij}-D_i\beta_j-D_j\beta_i\bigr),\qquad
+K\equiv\gamma^{ij}K_{ij},\qquad
+\Pi\equiv n^\mu\partial_\mu\phi=\frac{1}{\alpha}\bigl(\partial_t\phi-\beta^i\partial_i\phi\bigr),
+\label{sigr:Kdef}
+\end{equation}
+with $D_i$ the covariant derivative of $\gamma_{ij}$. With this sign an expanding
+Friedmann--Lema\^itre slice has $K=-3H$. The local number of e-folds is defined by
+\begin{equation}
+\partial_t\mathcal N\equiv-\frac13\alpha K+\frac13D_i\beta^i=\frac16\,\partial_t\ln\det\gamma_{ij},
+\qquad \mathcal N(t_0,\mathbf x)=0
+\label{sigr:Ndef}
+\end{equation}
+(the sources write $-\alpha K/3$, which is the same for $\beta^i=0$).
+The projections of the stress tensor are
+\begin{equation}
+\begin{aligned}
+\rho&\equiv n^\mu n^\nu T_{\mu\nu}=\tfrac12\Pi^2+\tfrac12D_i\phi D^i\phi+V, &
+S_i&\equiv-\gamma_i{}^{\mu}n^\nu T_{\mu\nu}=-\Pi\,D_i\phi,\\
+S_{ij}&\equiv\gamma_i{}^\mu\gamma_j{}^\nu T_{\mu\nu}=D_i\phi D_j\phi+\gamma_{ij}\bigl[\tfrac12\Pi^2-\tfrac12D_k\phi D^k\phi-V\bigr], &
+S&\equiv\gamma^{ij}S_{ij}=\tfrac32\Pi^2-\tfrac12D_k\phi D^k\phi-3V .
+\end{aligned}
+\label{sigr:matter}
+\end{equation}
+
+\paragraph{ADM equations.}
+Varying with respect to $\alpha$ and $\beta^i$ gives the Hamiltonian and momentum constraints,
+\begin{equation}
+\mathcal H\equiv{}^{(3)}\!R+K^2-K_{ij}K^{ij}-2\Mpl^{-2}\rho=0,\qquad
+\mathcal M_i\equiv D_jK^j{}_i-D_iK-\Mpl^{-2}S_i=0 ,
+\label{sigr:cons}
+\end{equation}
+and varying with respect to $\gamma_{ij}$ and $\phi$ gives the evolution equations,
+\begin{align}
+\partial_t\gamma_{ij}&=-2\alpha K_{ij}+D_i\beta_j+D_j\beta_i, \label{sigr:adm-g}\\
+\partial_tK_{ij}&=-D_iD_j\alpha+\alpha\bigl({}^{(3)}\!R_{ij}-2K_{ik}K^k{}_j+KK_{ij}\bigr)
+-\frac{\alpha}{\Mpl^2}\Bigl[S_{ij}-\frac12\gamma_{ij}(S-\rho)\Bigr]+\mathcal L_\beta K_{ij}, \label{sigr:adm-K}\\
+\partial_t\phi&=\alpha\Pi+\beta^i\partial_i\phi, \label{sigr:adm-phi}\\
+\partial_t\Pi&=\beta^i\partial_i\Pi+\alpha\bigl(D^iD_i\phi+K\Pi-V_{,\phi}\bigr)+D^i\alpha\,D_i\phi . \label{sigr:adm-Pi}
+\end{align}
+The trace of Eq.~\eqref{sigr:adm-K}, after the Hamiltonian constraint is used once, is
+$\partial_tK=-D^iD_i\alpha+\alpha[K_{ij}K^{ij}+\tfrac12\Mpl^{-2}(\rho+S)]+\beta^i\partial_iK$.
+On a homogeneous background with lapse $\alpha_b$, Eqs.~\eqref{sigr:cons}--\eqref{sigr:adm-Pi} reduce to
+\begin{equation}
+3\Mpl^2H^2=\frac{\dot\phi_b^2}{2\alpha_b^2}+V,\qquad
+\frac{\dot H}{\alpha_b}=-\frac{\dot\phi_b^2}{2\Mpl^2\alpha_b^2},\qquad
+\frac{\ddot\phi_b}{\alpha_b^2}+\Bigl(3H-\frac{\dot\alpha_b}{\alpha_b^2}\Bigr)\frac{\dot\phi_b}{\alpha_b}+V_{,\phi}=0,
+\qquad H\equiv\frac{\dot a}{\alpha_ba}=-\frac{K_b}{3}.
+\label{sigr:bg}
+\end{equation}
+Unless stated, $\alpha_b=1$ below, so that $t$ is cosmic time on the background.
+
+\paragraph{BSSN and Z4c variables.}
+The ADM system is only weakly hyperbolic. The simulations of Refs.~\cite{Launay:2025kef,Launay:2025lnc}
+evolve its BSSN form, and this program's code evolves the Z4c form. Both use the conformal variables
+\begin{equation}
+X\equiv(\det\gamma_{ij})^{-1/3},\qquad\tilde\gamma_{ij}\equiv X\gamma_{ij},\qquad
+\tilde A_{ij}\equiv X\bigl(K_{ij}-\tfrac13\gamma_{ij}K\bigr),\qquad
+\tilde\Gamma^i\equiv\tilde\gamma^{jk}\tilde\Gamma^i_{jk}=-\partial_j\tilde\gamma^{ij},
+\label{sigr:bssnvars}
+\end{equation}
+with $\det\tilde\gamma_{ij}=1$ and $\tilde\gamma^{ij}\tilde A_{ij}=0$. ($X$ is the $\chi$ of the code;
+the letter $\chi$ is kept here for the shear potential of the sources, Eq.~\eqref{sigr:kappa}.) Z4c
+adds the scalar $\Theta$, the projection of the Z4 vector along $n^\mu$, and evolves
+$\hat K\equiv K-2\Theta$; the constraints are $\Theta=0$, $\tilde\Gamma^i=-\partial_j\tilde\gamma^{ij}$,
+$\mathcal H=0$, $\mathcal M_i=0$. The evolution equations are
+\begin{align}
+\partial_tX&=\tfrac23X\bigl[\alpha(\hat K+2\Theta)-\partial_i\beta^i\bigr]+\beta^i\partial_iX, \label{sigr:z4c-X}\\
+\partial_t\tilde\gamma_{ij}&=-2\alpha\tilde A_{ij}+\beta^k\partial_k\tilde\gamma_{ij}
++\tilde\gamma_{ik}\partial_j\beta^k+\tilde\gamma_{jk}\partial_i\beta^k-\tfrac23\tilde\gamma_{ij}\partial_k\beta^k, \label{sigr:z4c-g}\\
+\partial_t\hat K&=-D^iD_i\alpha+\alpha\bigl[\tilde A_{ij}\tilde A^{ij}+\tfrac13(\hat K+2\Theta)^2\bigr]
++\frac{\alpha}{2\Mpl^2}(\rho+S)+\alpha\kappa_1(1-\kappa_2)\Theta+\beta^i\partial_i\hat K, \label{sigr:z4c-K}\\
+\partial_t\tilde A_{ij}&=X\Bigl[-D_iD_j\alpha+\alpha\bigl({}^{(3)}\!R_{ij}-\Mpl^{-2}S_{ij}\bigr)\Bigr]^{\rm TF}
++\alpha\bigl[(\hat K+2\Theta)\tilde A_{ij}-2\tilde A_{ik}\tilde A^k{}_j\bigr] \nonumber\\
+&\quad+\beta^k\partial_k\tilde A_{ij}+\tilde A_{ik}\partial_j\beta^k+\tilde A_{jk}\partial_i\beta^k
+-\tfrac23\tilde A_{ij}\partial_k\beta^k, \label{sigr:z4c-A}\\
+\partial_t\tilde\Gamma^i&=-2\tilde A^{ij}\partial_j\alpha+2\alpha\Bigl[\tilde\Gamma^i_{jk}\tilde A^{jk}
+-\tfrac32\tilde A^{ij}\partial_j\ln X-\tfrac13\tilde\gamma^{ij}\partial_j(2\hat K+\Theta)
+-\Mpl^{-2}\tilde\gamma^{ij}S_j\Bigr] \nonumber\\
+&\quad+\tilde\gamma^{jk}\partial_j\partial_k\beta^i+\tfrac13\tilde\gamma^{ij}\partial_j\partial_k\beta^k
++\beta^j\partial_j\tilde\Gamma^i \nonumber\\
+&\quad-\tilde\Gamma_{\rm d}^j\partial_j\beta^i+\tfrac23\tilde\Gamma_{\rm d}^i\partial_j\beta^j
+-2\alpha\kappa_1\bigl(\tilde\Gamma^i-\tilde\Gamma_{\rm d}^i\bigr), \label{sigr:z4c-Gam}\\
+\partial_t\Theta&=\frac{\alpha}{2}\Bigl[{}^{(3)}\!R-\tilde A_{ij}\tilde A^{ij}+\tfrac23(\hat K+2\Theta)^2-2\Mpl^{-2}\rho\Bigr]
+-\alpha\kappa_1(2+\kappa_2)\Theta+\beta^i\partial_i\Theta, \label{sigr:z4c-Th}
+\end{align}
+with $\tilde\Gamma_{\rm d}^i\equiv\tilde\gamma^{jk}\tilde\Gamma^i_{jk}$ computed from the metric, ``TF''
+the trace-free part with respect to $\gamma_{ij}$, and $\kappa_{1,2}$ the constraint-damping
+parameters~\cite{Bernuzzi:2009ex,Hilditch:2012fp}. Setting $\Theta=0$, dropping
+Eq.~\eqref{sigr:z4c-Th} and the damping terms gives the BSSN system of
+Ref.~\cite{Launay:2024qsm}, App.~C. The bracket of Eq.~\eqref{sigr:z4c-Th} is $\mathcal H$: in Z4c a
+Hamiltonian-constraint violation is a propagating, damped field, where in BSSN it stays where it is
+made. This difference matters for the stochastic system, in which every kick makes a
+second-order violation (Sec.~\ref{sigr:constraints}). The scalar field obeys
+Eqs.~\eqref{sigr:adm-phi}--\eqref{sigr:adm-Pi} in both.
+
+\subsection{Linear scalar perturbations and the master variable}\label{sigr:lin}
+\paragraph{Variables.}
+Scalar perturbations of a flat Friedmann--Lema\^itre background are written, with no gauge chosen,
+\begin{equation}
+\dd s^2=-(1+2\Psi)\dd t^2+2a^2\partial_iB\,\dd t\,\dd x^i
++a^2\bigl[(1-2\Phi)\delta_{ij}+2\partial_i\partial_jE\bigr]\dd x^i\dd x^j,\qquad
+\phi=\phi_b(t)+\delta\phi ,
+\label{sigr:svt}
+\end{equation}
+so that $\alpha=1+\Psi$, $\beta_i=a^2\partial_iB$. The extrinsic curvature is (derived here from
+Eq.~\eqref{sigr:Kdef})
+\begin{equation}
+K^i{}_j=\Bigl(-H+\frac{\kappa}{3}\Bigr)\delta^i{}_j-\frac{1}{a^2}\Bigl(\partial_i\partial_j-\frac13\delta_{ij}\nabla^2\Bigr)\chi,
+\qquad
+\chi\equiv-a^2(B-\dot E),\qquad
+\kappa\equiv3(\dot\Phi+H\Psi)-\frac{\nabla^2}{a^2}\chi ,
+\label{sigr:kappa}
+\end{equation}
+where $\nabla^2=\delta^{ij}\partial_i\partial_j$ is the comoving Laplacian; $\kappa=\delta K$ is the
+perturbation of the trace and $\chi$ the potential of the shear. The matter perturbations are
+$\delta\rho=\dot\phi_b\,\delta\dot\phi+V_{,\phi}\delta\phi-\dot\phi_b^2\Psi$,
+$\delta P=\dot\phi_b\,\delta\dot\phi-V_{,\phi}\delta\phi-\dot\phi_b^2\Psi$,
+$\delta S_i=-\dot\phi_b\,\partial_i\delta\phi$, and the anisotropic stress vanishes at this order. The
+dictionary to the conformal variables is (Ref.~\cite{Launay:2025kef}, App.~A; checked here)
+\begin{equation}
+\begin{aligned}
+X&=a^{-2}\bigl[1+2\Phi-\tfrac23\nabla^2E\bigr], &
+\tilde\gamma_{ij}&=\delta_{ij}+2\bigl(\partial_i\partial_j-\tfrac13\delta_{ij}\nabla^2\bigr)E, &
+K&=-3H+\kappa,\\
+\tilde A_{ij}&=-a^{-2}\bigl(\partial_i\partial_j-\tfrac13\delta_{ij}\nabla^2\bigr)\chi, &
+\tilde\Gamma^i&=\tfrac43\,\partial_i\nabla^2E, &
+{}^{(3)}\!R_{ij}&=\bigl(\delta_{ij}\nabla^2+\partial_i\partial_j\bigr)\Phi .
+\end{aligned}
+\label{sigr:dict}
+\end{equation}
+
+\paragraph{Linear equations.}
+Inserting Eq.~\eqref{sigr:svt} in Eqs.~\eqref{sigr:cons}--\eqref{sigr:adm-Pi} and keeping first order
+gives two constraints and three evolution equations for the four combinations
+$\Phi,\Psi,\chi,\delta\phi$ (in Fourier space $\nabla^2\to-k^2$):
+\begin{align}
+\mathcal E_{\mathcal H}&\equiv-\frac{4k^2}{a^2}\Phi-4H\kappa-\frac{2}{\Mpl^2}\delta\rho=0, \label{sigr:linH}\\
+\mathcal E_{\mathcal M}&\equiv-\frac{k^2}{a^2}\chi+\kappa-\frac{3}{2\Mpl^2}\dot\phi_b\,\delta\phi=0, \label{sigr:linM}\\
+\mathcal E_{K}&\equiv\dot\kappa+2H\kappa+\Bigl(3\dot H-\frac{k^2}{a^2}\Bigr)\Psi-\frac{1}{2\Mpl^2}(\delta\rho+3\delta P)=0, \label{sigr:linK}\\
+\mathcal E_{A}&\equiv\dot\chi+H\chi-\Psi+\Phi=0, \label{sigr:linA}\\
+\mathcal E_{\Pi}&\equiv\delta\ddot\phi+3H\delta\dot\phi+\frac{k^2}{a^2}\delta\phi+V_{,\phi\phi}\delta\phi
+-\dot\phi_b\bigl(\kappa+\dot\Psi-3H\Psi\bigr)+2V_{,\phi}\Psi=0 . \label{sigr:linPi}
+\end{align}
+Equation~\eqref{sigr:linA} is the scalar part of the trace-free evolution equation: the linear part of
+Eq.~\eqref{sigr:adm-K} for $\tilde K_{ij}\equiv K_{ij}-\frac13\gamma_{ij}K
+=-(\partial_i\partial_j-\frac13\delta_{ij}\nabla^2)\chi$ is
+$(\frac13\delta_{ij}\nabla^2-\partial_i\partial_j)\,\mathcal E_A$. Two of the scalar functions are
+fixed by the choice of coordinates and two by the constraints, which leaves one dynamical scalar.
+
+\paragraph{Gauge transformations and invariants.}
+Under $t\to t+\xi^0$, $x^i\to x^i+\partial_i\lambda$,
+\begin{equation}
+\Psi\to\Psi-\dot\xi^0,\quad\Phi\to\Phi+H\xi^0,\quad B\to B+a^{-2}\xi^0-\dot\lambda,\quad
+E\to E-\lambda,\quad\chi\to\chi-\xi^0,\quad\delta\phi\to\delta\phi-\dot\phi_b\xi^0 ,
+\label{sigr:gt}
+\end{equation}
+so only $\xi^0$ enters $(\Phi,\Psi,\chi,\delta\phi)$. The invariant combinations used by the sources are
+\begin{equation}
+\Phi_B\equiv\Phi+H\chi,\qquad\Psi_B\equiv\Psi-\dot\chi,\qquad
+\delta\phi_{\rm gi}\equiv\delta\phi-\dot\phi_b\chi,\qquad
+\zeta\equiv-\Phi+\frac{\delta\rho}{3(\rho_b+P_b)},\qquad
+\mathcal R\equiv\Phi+\frac{H}{\dot\phi_b}\delta\phi .
+\label{sigr:gi}
+\end{equation}
+The master variable is $\mathcal R$. Its Fourier modes obey the Mukhanov--Sasaki equation
+\begin{equation}
+\mathrm{MS}[\mathcal R_k]\equiv\ddot{\mathcal R}_k+(3-\varepsilon_2)H\dot{\mathcal R}_k+\frac{k^2}{a^2}\mathcal R_k=0
+\qquad\Longleftrightarrow\qquad
+\frac{1}{a^3\varepsilon_1}\frac{\dd}{\dd t}\bigl(a^3\varepsilon_1\dot{\mathcal R}_k\bigr)+\frac{k^2}{a^2}\mathcal R_k=0 ,
+\label{sigr:MS}
+\end{equation}
+with no mass term. Quantisation is done on $\mathcal R$: with $z\equiv a\dot\phi_b/H=a\sqrt{2\varepsilon_1}\Mpl$
+and conformal time $\tau$, $v_k\equiv z\mathcal R_k$ obeys $v_k''+(k^2-z''/z)v_k=0$, and the
+Bunch--Davies state is selected by $v_k\to e^{-ik\tau}/\sqrt{2k}$ for $-k\tau\to\infty$. When
+$z''/z=2/\tau^2$, which holds both in slow roll at leading order and in exact ultra-slow roll
+($z\propto a^{-2}$),
+\begin{equation}
+\mathcal R_k(\tau)=\frac{H}{\Mpl\sqrt{4\varepsilon_1(\tau)k^3}}\,(1+ik\tau)\,e^{-ik\tau}
+\label{sigr:modeBD}
+\end{equation}
+up to a constant phase; $\varepsilon_1$ is constant in the first case and $\propto a^{-6}$ in the
+second, in which $\mathcal R_k$ grows as $a^3$ outside the Hubble radius.
+
+\paragraph{All variables from $\mathcal R$ (derived here).}
+The sources state the following relations; the derivation shows which of them use the equation of
+motion, which is the point on which the coarse-graining turns. Take the comoving gauge,
+$\delta\phi=0$ and $E=0$, so that $\Phi=\mathcal R$. The momentum constraint~\eqref{sigr:linM} with
+Eq.~\eqref{sigr:kappa} gives $3(\dot\Phi+H\Psi)=0$, hence $\Psi=-\dot{\mathcal R}/H$. Then
+$\delta\rho=-\dot\phi_b^2\Psi=2\varepsilon_1\Mpl^2H\dot{\mathcal R}$ and $\kappa=k^2\chi/a^2$, and the
+Hamiltonian constraint~\eqref{sigr:linH} gives
+\begin{equation}
+\chi^{\rm co}=-\frac{\mathcal R}{H}-\varepsilon_1\frac{a^2}{k^2}\dot{\mathcal R} .
+\end{equation}
+Only the two constraints were used. Inserting in Eq.~\eqref{sigr:gi}, and using
+$\dd(\varepsilon_1a^2)/\dd t=(2-\varepsilon_2)H\varepsilon_1a^2$ and $\dd(\mathcal R/H)/\dd t=\dot{\mathcal R}/H+\varepsilon_1\mathcal R$,
+\begin{align}
+\Phi_B&=-\varepsilon_1\frac{a^2}{k^2}H\dot{\mathcal R}, \label{sigr:gi-PhiB}\\
+\Psi_B&=\varepsilon_1\mathcal R+\varepsilon_1\frac{a^2}{k^2}\bigl[\ddot{\mathcal R}+(2-\varepsilon_2)H\dot{\mathcal R}\bigr]
+=\Phi_B+\varepsilon_1\frac{a^2}{k^2}\,\mathrm{MS}[\mathcal R], \label{sigr:gi-PsiB}\\
+\delta\phi_{\rm gi}&=\frac{\dot\phi_b}{H}\Bigl[\mathcal R+\varepsilon_1\frac{a^2}{k^2}H\dot{\mathcal R}\Bigr],\qquad
+\zeta=-\mathcal R+\frac{\dot{\mathcal R}}{3H}. \label{sigr:gi-R}
+\end{align}
+These are relations between invariants and hold in every gauge. On a solution
+$\mathrm{MS}[\mathcal R]=0$ and $\Psi_B=\Phi_B$, the familiar absence of slip. Off shell the two
+differ by $\varepsilon_1a^2k^{-2}\mathrm{MS}[\mathcal R]$. In any gauge the four functions follow from
+$\mathcal R$ and one arbitrary function of time, for instance $\delta\phi$:
+\begin{equation}
+\Phi=\mathcal R-\frac{H}{\dot\phi_b}\delta\phi,\qquad
+\chi=\frac{\Phi_B-\Phi}{H},\qquad\Psi=\Psi_B+\dot\chi .
+\label{sigr:agnostic}
+\end{equation}
+The gauges tabulated in Ref.~\cite{Launay:2024qsm}, Sec.~III, are special cases:
+\begin{align}
+&\text{comoving }(\delta\phi=E=0): && \Phi=\mathcal R,\quad\Psi=-\frac{\dot{\mathcal R}}{H},\quad
+B=\frac{\varepsilon_1}{k^2}\dot{\mathcal R}+\frac{\mathcal R}{a^2H}; \nonumber\\
+&\text{spatially flat }(\Phi=E=0): && \delta\phi=\frac{\dot\phi_b}{H}\mathcal R,\quad\Psi=\varepsilon_1\mathcal R,\quad
+B=\frac{\varepsilon_1}{k^2}\dot{\mathcal R}; \nonumber\\
+&\text{Newtonian }(B=E=0): && \Phi=\Phi_B,\quad\Psi=\Psi_B,\quad\delta\phi=\frac{\dot\phi_b}{H}(\mathcal R-\Phi_B); \label{sigr:gauges}\\
+&\text{uniform }\mathcal N\ (\Phi+\tfrac13k^2E=B=0): && \dot E-\frac{k^2}{3a^2H}E=-\frac{\varepsilon_1}{k^2}\dot{\mathcal R},\quad
+\Phi=-\tfrac13k^2E,\quad\delta\phi=\frac{\dot\phi_b}{H}(\mathcal R-\Phi); \nonumber\\
+&\text{synchronous }(\Psi=B=0): && \chi=-\!\int^t\!\Psi_B\,\dd t'+\chi_0,\quad E=\!\int^t\!\frac{\chi}{a^2}\dd t'+E_0,\quad
+\Phi=\Phi_B-H\chi,\quad\delta\phi=\frac{\dot\phi_b}{H}(\mathcal R-\Phi). \nonumber
+\end{align}
+Each family is defined in Ref.~\cite{Launay:2024qsm} with the two fixed functions set to prescribed small
+functions rather than to zero (``generalised'' gauges). The numerical-relativity gauges are of the last
+kind, and there the constraints do not determine the slice algebraically: $\chi$ and $E$ are time
+integrals, with two free functions of position $\chi_0(\mathbf x)$, $E_0(\mathbf x)$
+(Sec.~\ref{sigr:sync}).
+
+\subsection{Coarse-graining in general relativity}\label{sigr:cg}
+\paragraph{The stochastic ansatz.}
+Every field $X$ is split into a long-wavelength part $X^>$, treated as classical and non-linear, and a
+short-wavelength part $X^<$, treated as a free quantum field on the background:
+\begin{equation}
+X=X^>+X^<,\qquad X^>_{\mathbf k}=W_k(t)X_{\mathbf k},\qquad X^<_{\mathbf k}=[1-W_k(t)]X_{\mathbf k},
+\qquad W_k\to1\ (k\to0),\quad W_k\to0\ (k\to\infty).
+\label{sigr:window}
+\end{equation}
+The window changes from 0 to 1 around $k=k_\sigma(t)\equiv\sigma a(t)H(t)$; the usual choice is
+$W_k=\Theta(\sigma aH-k)$ with $\sigma\le1$, and the derivation below holds for any smooth $W_k(t)$.
+The thesis~\cite{Launay:2026tae} gives the short argument for where the noise comes from. Expand the action about the long field,
+$S[X^>+X^<]=S[X^>]+\int\!\dd^4x\,(\delta S/\delta X)|_{X^>}X^<+O[(X^<)^2]$, and vary with respect to
+$X^>$:
+\begin{equation}
+0=\frac{\delta S}{\delta X(x)}\bigg|_{X^>}+\int\!\dd^4y\,\frac{\delta^2S}{\delta X(x)\,\delta X(y)}\bigg|_{X^>}X^<(y)+O[(X^<)^2].
+\label{sigr:ansatz1}
+\end{equation}
+The second functional derivative is the linearised equation-of-motion operator $\mathcal E^{(1)}$. Since
+$\mathcal E^{(1)}[X]=0$ for the full linear field, $\mathcal E^{(1)}[X^<]=-\mathcal E^{(1)}[WX]$, and
+\begin{equation}
+\mathcal E[X^>]=\mathcal F^{-1}\bigl\{\mathcal S_X(k,t)\,\bm\alpha_{\mathbf k}\bigr\},\qquad
+\mathcal S_X\equiv\mathcal E^{(1)}\bigl[W_kX_k\bigr]-W_k\,\mathcal E^{(1)}\bigl[X_k\bigr] ,
+\label{sigr:ansatz}
+\end{equation}
+where $\mathcal E$ is the full non-linear operator and $\mathcal F^{-1}$ the transform of
+Eq.~\eqref{sigr:rf}. The right-hand side contains only terms in which a time derivative has fallen on
+the window, so each mode contributes only while it crosses $k_\sigma$; the quantum operator is replaced
+by a Gaussian random number with the spectrum of the mode at that time. The assumptions are, by name:
+(A1) \emph{classicality} of the long sector (Sec.~\ref{sigr:qcl}); (A2) \emph{linear noise}: the short
+sector is free and Gaussian up to the crossing; (A3) \emph{Starobinsky approximation}: $\mathcal E^{(1)}$
+is the linearisation about the homogeneous background, not about $X^>$, so the amplitude of the noise
+does not feel the long-wavelength field (lifted heuristically in Sec.~\ref{sigr:backreaction});
+(A4) the argument is made at the level of the equations of motion, with no path integral that treats
+the gauge freedom of the metric.
+
+\paragraph{Why general relativity needs more than Eq.~\eqref{sigr:ansatz}.}
+For a test field, $X$ is the field and that is the end. With the metric there are ten components, two
+constraints and a gauge freedom, and windowing each component separately is inconsistent: the windowed
+set does not satisfy the linear constraints, and the result depends on the gauge in which the
+windowing was done. Separate-universe treatments avoid the issue by dropping the shear, the shift and
+the momentum constraint and keeping only $\phi$, $\Pi$ and a local Hubble rate tied to them by the
+Friedmann constraint. Reference~\cite{Launay:2024qsm} keeps everything and windows one object only.
+
+\paragraph{The prescription.}
+(i) Window the master variable,
+\begin{equation}
+\mathcal R^>_k(t)\equiv W_k(t)\,\mathcal R_k(t).
+\label{sigr:Rwin}
+\end{equation}
+(ii) Define every other coarse-grained perturbation as the \emph{same functional} of
+$\mathcal R^>$ that it is of $\mathcal R$ in linear theory,
+$\delta Y^>_k\equiv\delta Y_k[\mathcal R^>_k]$, with time derivatives acting after the window:
+$\dot f^>\equiv\dd(Wf)/\dd t$. (iii) In these functionals the equation of motion must not have been
+used. Concretely the functionals are Eqs.~\eqref{sigr:gi-PhiB}--\eqref{sigr:agnostic}, which were
+obtained from the two constraints and the definitions alone. The windowed variable obeys
+\begin{equation}
+\mathrm{MS}[\mathcal R^>_k]=\mathcal S_{\mathcal R},\qquad
+\mathcal S_{\mathcal R}\equiv\mathcal R_k\ddot W_k+\bigl[2\dot{\mathcal R}_k+(3-\varepsilon_2)H\mathcal R_k\bigr]\dot W_k ,
+\label{sigr:SR}
+\end{equation}
+which follows from Eq.~\eqref{sigr:MS} by the product rule. Equations~\eqref{sigr:gi-PhiB} and
+\eqref{sigr:gi-PsiB} then give
+\begin{equation}
+\Phi_B^>=-\varepsilon_1\frac{a^2}{k^2}H\dot{\mathcal R}^>,\qquad
+\Psi_B^>=-\varepsilon_1\frac{a^2}{k^2}\bigl(H\dot{\mathcal R}^>-\mathcal S_{\mathcal R}\bigr):
+\label{sigr:slip}
+\end{equation}
+the coarse-grained system has a gravitational slip $\Psi_B^>-\Phi_B^>=\varepsilon_1a^2k^{-2}\mathcal S_{\mathcal R}$,
+present only while the mode crosses the window. It is not an anisotropic stress. It is the statement
+that $\Psi_B$ contains $\ddot{\mathcal R}$ and that $\mathcal R^>$ is off shell during the crossing.
+
+\paragraph{Constraints (derived here).}
+With rule (iii) the constraints hold for the coarse-grained variables \emph{identically}, for any
+$W_k(t)$: Eqs.~\eqref{sigr:gi-PhiB}--\eqref{sigr:agnostic} are the general solution of
+$\mathcal E_{\mathcal H}=\mathcal E_{\mathcal M}=0$ for an arbitrary function $\mathcal R(t)$, whether or
+not it solves Eq.~\eqref{sigr:MS}. Hence
+\begin{equation}
+\mathcal S_{\mathcal H}=0,\qquad\mathcal S_{\mathcal M_i}=0 .
+\label{sigr:Scons}
+\end{equation}
+If instead the on-shell identity $\Psi_B^>=\Phi_B^>$ is imposed, both constraints are violated at first
+order; the check script gives
+\begin{equation}
+\mathcal E_{\mathcal H}\big|_{\rm no\ slip}=(12-4\varepsilon_1)H^2\,\varepsilon_1\frac{a^2}{k^2}\mathcal S_{\mathcal R},\qquad
+\mathcal E_{\mathcal M}\big|_{\rm no\ slip}=-3H\,\varepsilon_1\frac{a^2}{k^2}\mathcal S_{\mathcal R},
+\label{sigr:noslip}
+\end{equation}
+which is the quantitative form of the warning in Ref.~\cite{Launay:2024qsm} that the equation of motion must not be used before the window is applied.
+
+\paragraph{Gauge independence (derived here).}
+Reference~\cite{Launay:2024qsm} computed the sources separately in the five gauge families of
+Eq.~\eqref{sigr:gauges} and found the same result in each; the thesis replaces this by the
+gauge-agnostic form~\eqref{sigr:agnostic}. Two remarks explain the result. First, any linear evolution
+equation, after the functionals $\delta Y[\mathcal R]$ are inserted, is a linear differential operator in
+time acting on $\mathcal R_k$ that annihilates both solutions of Eq.~\eqref{sigr:MS}; it is therefore of
+the form
+\begin{equation}
+\mathcal E_Y\bigl[\delta Y[\mathcal R]\bigr]=c_Y(t,k)\,\mathrm{MS}[\mathcal R]
+\quad\Longrightarrow\quad
+\mathcal S_Y=c_Y(t,k)\,\mathcal S_{\mathcal R},
+\label{sigr:lemma}
+\end{equation}
+with $c_Y$ the coefficient of the highest derivative, a function and not an operator whenever
+$\mathcal E_Y$ is of second order in $\mathcal R$. Every source is proportional to the one function
+$\mathcal S_{\mathcal R}$, which is why one random draw per mode serves all sectors. Second, the
+linearised Einstein and field equations are perturbations of tensors that vanish on the background, so
+by the Stewart--Walker lemma their left-hand sides are invariant under a linear gauge
+transformation, for any perturbation and not only for solutions. Two coarse-grained configurations
+built from the same $\mathcal R^>$ in two gauges differ by such a transformation [Eq.~\eqref{sigr:gt}
+with $\xi^0$ a functional of $\mathcal R^>$ and $W$]; they have the same residual. This holds for gauges
+that stay perturbatively close to the homogeneous slicing, since the residual is computed at linear
+order. That is the precise content of the ``small-gauge invariance'' claimed by the sources. The
+check script confirms Eqs.~\eqref{sigr:Scons} and~\eqref{sigr:SPi}--\eqref{sigr:SA} with $\delta\phi^>(t)$
+left as an arbitrary function.
+
+\subsection{The Langevin system}\label{sigr:sources}
+\paragraph{Sources of the scalar sector.}
+By Eq.~\eqref{sigr:lemma} each source is found by counting where $\ddot{\mathcal R}^>$ appears. In the
+spatially flat gauge $\delta\phi^>=(\dot\phi_b/H)\mathcal R^>$, $\Psi^>=\varepsilon_1\mathcal R^>$,
+$\chi^>=-\varepsilon_1a^2k^{-2}\dot{\mathcal R}^>$, so that
+$\kappa^>=3H\varepsilon_1\mathcal R^>-\varepsilon_1\dot{\mathcal R}^>$:
+\begin{align}
+\mathcal E_\Pi:&\ \text{only }\delta\ddot\phi^>\ \text{contains }\ddot{\mathcal R}^>,\ \text{coefficient }\dot\phi_b/H
+&&\Longrightarrow&\mathcal S_\Pi&=\frac{\dot\phi_b}{H}\,\mathcal S_{\mathcal R}=\sqrt{2\varepsilon_1}\,\Mpl\,\mathcal S_{\mathcal R}, \label{sigr:SPi}\\
+\mathcal E_K:&\ \text{only }\dot\kappa^>\ \text{contains it, coefficient }-\varepsilon_1
+&&\Longrightarrow&\mathcal S_K&=-\varepsilon_1\,\mathcal S_{\mathcal R}, \label{sigr:SK}\\
+\mathcal E_A:&\ \text{only }\dot\chi^>\ \text{contains it, coefficient }-\varepsilon_1a^2/k^2
+&&\Longrightarrow&\mathcal S_{\tilde K_{ij}}&=a^2\varepsilon_1\Bigl(\frac{\delta_{ij}}{3}-\frac{k_ik_j}{k^2}\Bigr)\mathcal S_{\mathcal R}, \label{sigr:SA}
+\end{align}
+where the tensor structure of Eq.~\eqref{sigr:SA} is that of
+$(\frac13\delta_{ij}\nabla^2-\partial_i\partial_j)\to(k_ik_j-\frac13\delta_{ij}k^2)$ below
+Eq.~\eqref{sigr:linPi}. These are the sources of Ref.~\cite{Launay:2024qsm}. The equations that
+are definitions [Eq.~\eqref{sigr:adm-g} for $\gamma_{ij}$, Eq.~\eqref{sigr:adm-phi} for $\phi$, and the
+equation for $\tilde\Gamma^i$] contain no second derivative of $\mathcal R^>$ and have no source.
+
+\paragraph{The stochastic ADM, BSSN and Z4c equations.}
+Promoting the linear left-hand sides to the non-linear ones [assumption (A2)] gives the system of
+Ref.~\cite{Launay:2024qsm}: Eqs.~\eqref{sigr:cons}, \eqref{sigr:adm-g} and \eqref{sigr:adm-phi} unchanged,
+and
+\begin{align}
+\partial_tK&=[\text{r.h.s.\ of the trace of Eq.~\eqref{sigr:adm-K}}]+\mathcal F^{-1}\{\bm{\mathcal S}_K\}, \label{sigr:L-K}\\
+\partial_t\tilde A_{ij}&=[\text{r.h.s.\ of Eq.~\eqref{sigr:z4c-A}}]+\mathcal F^{-1}\{a^{-2}\bm{\mathcal S}_{\tilde K_{ij}}\}, \label{sigr:L-A}\\
+\partial_t\Pi&=[\text{r.h.s.\ of Eq.~\eqref{sigr:adm-Pi}}]+\alpha\,\mathcal F^{-1}\{\bm{\mathcal S}_\Pi\}, \label{sigr:L-Pi}
+\end{align}
+with $\bm{\mathcal S}_Y(\mathbf k,t)=c_Y\,\mathcal S_{\mathcal R}(k,t)\,\bm\alpha_{\mathbf k}$ and one
+set $\{\bm\alpha_{\mathbf k}\}$ for the three. In the conformal variables,
+\begin{equation}
+\bm{\mathcal S}_X=0,\quad\bm{\mathcal S}_{\tilde\gamma_{ij}}=0,\quad\bm{\mathcal S}_{\tilde\Gamma^i}=0,\quad\bm{\mathcal S}_\phi=0,\quad
+\bm{\mathcal S}_{\tilde A_{ij}}=\varepsilon_1\Bigl(\frac{\delta_{ij}}{3}-\frac{k_ik_j}{k^2}\Bigr)\bm{\mathcal S}_{\mathcal R},\quad
+\bm{\mathcal S}_K=-\varepsilon_1\bm{\mathcal S}_{\mathcal R},\quad
+\bm{\mathcal S}_\Pi=\frac{\dot\phi_b}{H}\bm{\mathcal S}_{\mathcal R} .
+\label{sigr:bssn-src}
+\end{equation}
+The covariant form is $G_{00}-\Mpl^{-2}T_{00}=0$, $G_{0i}-\Mpl^{-2}T_{0i}=0$,
+$G_{ij}-\Mpl^{-2}T_{ij}=\mathcal F^{-1}\{-a^2\varepsilon_1(\delta_{ij}-k_ik_j/k^2)\bm{\mathcal S}_{\mathcal R}\}$.
+For Z4c (derived here): $\Theta$ vanishes in linear theory, so $\hat K$ takes the source of $K$, and
+Eq.~\eqref{sigr:z4c-Th}, whose right-hand side is the Hamiltonian constraint, takes none,
+$\bm{\mathcal S}_\Theta=0$. With a lapse $\alpha_b\neq1$ on the background the sources of
+Eqs.~\eqref{sigr:L-K}--\eqref{sigr:L-A} are multiplied by $\alpha_b$, as in Eq.~\eqref{sigr:L-Pi}.
+
+\paragraph{Mode functions and one draw.}
+The noise needs $\mathcal R_k(t)$ and $\dot{\mathcal R}_k(t)$ for the modes that are crossing. The
+$\bm\alpha_{\mathbf k}$ are drawn once, which defines a random field
+$\bm{\mathcal R}(t,\mathbf x)=\mathcal F^{-1}\{\mathcal R_k(t)\bm\alpha_{\mathbf k}\}$ evolved alongside
+the simulation by the Mukhanov--Sasaki equation in real space
+\cite{Launay:2025lnc},
+\begin{equation}
+\bm\Pi_{\mathcal R}\equiv\frac{9\dot\phi_b^2}{\alpha_bK_b^2}\bigl(\partial_t\bm{\mathcal R}-\beta_b^i\partial_i\bm{\mathcal R}\bigr),\qquad
+\partial_t\bm\Pi_{\mathcal R}=\alpha_bK_b\bm\Pi_{\mathcal R}+\beta_b^i\partial_i\bm\Pi_{\mathcal R}
++\frac{9\dot\phi_b^2\alpha_b}{K_b^2}\frac{\nabla^2}{a^2}\bm{\mathcal R},
+\label{sigr:MSreal}
+\end{equation}
+which is Eq.~\eqref{sigr:MS} with $9\dot\phi_b^2/K_b^2=2\varepsilon_1\Mpl^2$ (the thesis writes the
+advection terms with the opposite sign of the shift; the form here is that of the 3+1
+convention~\eqref{sigr:3p1}).
+
+\paragraph{Correlators (derived here).}
+From Eq.~\eqref{sigr:rf2}, for two sectors $Y,Y'$,
+\begin{equation}
+\bigl\langle\bm\xi_Y(t,\mathbf x)\,\bm\xi_{Y'}(t',\mathbf x')\bigr\rangle
+=\int\!\frac{\dd^3k}{(2\pi)^3}\,e^{i\mathbf k\cdot(\mathbf x-\mathbf x')}\,c_Y(t,\mathbf k)\,c_{Y'}(t',\mathbf k)\,
+{\rm Re}\bigl[\mathcal S_{\mathcal R}(k,t)\,\mathcal S^*_{\mathcal R}(k,t')\bigr],\qquad
+\bm\xi_Y\equiv\mathcal F^{-1}\{\bm{\mathcal S}_Y\}.
+\label{sigr:corr}
+\end{equation}
+The scalar sources of the three sectors are completely correlated, and this correlation is what keeps
+the constraints. For a smooth window the noise is coloured in time, with a correlation time set by the
+width of $\dot W_k$, and correlated in space over the coarse-graining length $1/k_\sigma$. For a sharp
+window, $\dot W_k=\delta(t-t_k)$ with $k_\sigma(t_k)=k$, a term $g_k\dot W_k$ gives white noise:
+\begin{equation}
+\Bigl\langle\mathcal F^{-1}\{g_k\dot W_k\bm\alpha_{\mathbf k}\}(t,\mathbf x)\;\mathcal F^{-1}\{g_k\dot W_k\bm\alpha_{\mathbf k}\}(t',\mathbf x')\Bigr\rangle
+=\delta(t-t')\,\frac{\dd\ln k_\sigma}{\dd t}\,\frac{k_\sigma^3|g_{k_\sigma}|^2}{2\pi^2}\,
+\frac{\sin k_\sigma r}{k_\sigma r},\qquad r=|\mathbf x-\mathbf x'|,
+\label{sigr:white}
+\end{equation}
+with $\dd\ln k_\sigma/\dd\mathcal N_b=1-\varepsilon_1$. For $g_k=\delta\phi_k$ in slow roll this is the
+textbook $\langle\xi_\phi\xi_\phi\rangle=(H/2\pi)^2\delta(\mathcal N_b-\mathcal N_b')$ per e-fold. The
+term $\mathcal R_k\ddot W_k$ of Eq.~\eqref{sigr:SR} is the time derivative of such a noise and is treated
+next.
+
+\paragraph{Kinetic and phase-space forms of the kick.}\label{sigr:phasespace}
+Equations~\eqref{sigr:L-K}--\eqref{sigr:L-Pi} source only the momenta $(K,\tilde A_{ij},\Pi)$, and the
+sources contain $\ddot W$. The thesis calls this the \emph{kinetic} form: the coarse-grained momentum is
+defined from the coarse-grained field, $\Pi^>=n^\mu\partial_\mu\phi^>$, so its perturbation is
+$\dd(W\delta\phi)/\dd t=W\delta\dot\phi+\dot W\delta\phi$. The standard literature uses the
+\emph{phase-space} form, $\delta\phi^>=W\delta\phi$ and $\delta\pi^>=W\delta\pi$, with a source in both
+equations and no $\ddot W$. The two are related by a shift of the momentum (derived here in general).
+Write the identity
+\begin{equation}
+\mathcal S_{\mathcal R}=\frac{\dd}{\dd t}\bigl(\mathcal R_k\dot W_k\bigr)+\bigl[\dot{\mathcal R}_k+(3-\varepsilon_2)H\mathcal R_k\bigr]\dot W_k
+\label{sigr:SRsplit}
+\end{equation}
+and define $p\equiv\dot{\mathcal R}^>-\mathcal R_k\dot W_k=W_k\dot{\mathcal R}_k$. Then
+Eq.~\eqref{sigr:SR} is equivalent to the pair
+\begin{equation}
+\dot{\mathcal R}^>=p+\mathcal R_k\dot W_k,\qquad
+\dot p+(3-\varepsilon_2)Hp+\frac{k^2}{a^2}\mathcal R^>=\dot{\mathcal R}_k\dot W_k .
+\label{sigr:ps}
+\end{equation}
+For a sharp window the content is plain: when the mode crosses, $\mathcal R^>$ jumps by
+$\mathcal R_k(t_k)$ and its velocity by $\dot{\mathcal R}_k(t_k)$. The same holds for every variable of the simulation:
+integrating $\delta Y^>=W_k\,\delta Y_k$ across $t_k$,
+\begin{equation}
+\bigl[\delta Y^>_{\mathbf k}\bigr]_{t_k^-}^{t_k^+}=\delta Y_k(t_k)\,\bm\alpha_{\mathbf k}\qquad
+\text{for }Y\in\{X,\tilde\gamma_{ij},\hat K,\tilde A_{ij},\tilde\Gamma^i,\phi,\Pi\}\ \text{and, with a dynamical gauge, }\alpha,\beta^i,
+\label{sigr:jump}
+\end{equation}
+with $\delta Y_k$ the linear mode function of $Y$ in the gauge of the simulation, built from
+$\mathcal R_k$, $\dot{\mathcal R}_k$ by Eqs.~\eqref{sigr:dict} and~\eqref{sigr:agnostic}, \emph{with}
+$\mathrm{MS}[\mathcal R_k]=0$ since the unwindowed mode is on shell. In the kinetic form the jumps
+of $X$, $\tilde\gamma_{ij}$, $\phi$ come about through $\delta$-function spikes of $K$,
+$\tilde A_{ij}$, $\Pi$; in the phase-space form every variable receives a finite kick and none a spike.
+The sharp-window Langevin system is thus a deterministic evolution in which, at each $t_k$, the
+linear initial data of the shell $|\mathbf k|=k$ are added to the grid: ``a succession of
+initial-value problems'', each satisfying the linear constraints by Eq.~\eqref{sigr:Scons}. Dropping
+the total derivative in Eq.~\eqref{sigr:SRsplit} is not a harmless integration by parts: it removes the
+jump of the configuration variable, and what it leaves depends on the variable in which the split is
+made [Sec.~\ref{sigr:errata}, item 1].
+
+\paragraph{Limit of the usual stochastic inflation.}
+The equations of the separate-universe literature, in the form quoted by
+Refs.~\cite{Launay:2024qsm,Launay:2025lnc}, are
+\begin{equation}
+\frac{\partial\phi^>}{\partial\mathcal N_b}=\pi^>+\bm\Sigma_\phi,\qquad
+\frac{\partial\pi^>}{\partial\mathcal N_b}=-(3-\varepsilon_1^>)\pi^>-\frac{V_{,\phi}(\phi^>)}{(H^>)^2}+\bm\Sigma_\pi,\qquad
+(H^>)^2=\frac{V(\phi^>)}{\Mpl^2(3-\varepsilon_1^>)},\quad\varepsilon_1^>=\frac{(\pi^>)^2}{2\Mpl^2},
+\label{sigr:SIusual}
+\end{equation}
+with $\bm\Sigma_\phi=\mathcal F^{-1}\{\partial_{\mathcal N_b}W_k\,\delta\phi_k\bm\alpha_{\mathbf k}\}$,
+$\bm\Sigma_\pi=\mathcal F^{-1}\{\partial_{\mathcal N_b}W_k\,\delta\pi_k\bm\alpha_{\mathbf k}\}$ and the
+mode functions in the uniform-$\mathcal N$ gauge. Defining $\Pi^>\equiv H^>\partial_{\mathcal N_b}\phi^>$
+and differentiating (derived here),
+\begin{equation}
+\begin{gathered}
+\frac{\partial\Pi^>}{\partial\mathcal N_b}+3\Pi^>+\frac{V_{,\phi}}{H^>}=\bm\Sigma,\qquad
+\bm\Sigma=H\bigl[\bm\Sigma_\pi+\partial_{\mathcal N_b}\bm\Sigma_\phi+(3-\varepsilon_1)\bm\Sigma_\phi\bigr]\\
+=H\,\mathcal F^{-1}\Bigl\{\bigl[\delta\phi_k\,\partial^2_{\mathcal N_b}W_k+\bigl(2\partial_{\mathcal N_b}\delta\phi_k+(3-\varepsilon_1)\delta\phi_k\bigr)\partial_{\mathcal N_b}W_k\bigr]\bm\alpha_{\mathbf k}\Bigr\}.
+\end{gathered}
+\end{equation}
+On the other side, Eq.~\eqref{sigr:SR} in e-folds is
+$\mathcal S_{\mathcal R}=H^2\{\mathcal R_k\partial^2_{\mathcal N_b}W_k+[2\partial_{\mathcal N_b}\mathcal R_k+(3-\varepsilon_1-\varepsilon_2)\mathcal R_k]\partial_{\mathcal N_b}W_k\}$,
+and in the long-wavelength limit of the uniform-$\mathcal N$ gauge
+$\delta\phi_k\simeq\sqrt{2\varepsilon_1}\Mpl\mathcal R_k$, so
+$\partial_{\mathcal N_b}\mathcal R_k=\partial_{\mathcal N_b}\delta\phi_k/(\sqrt{2\varepsilon_1}\Mpl)+\tfrac12\varepsilon_2\mathcal R_k$
+and
+\begin{equation}
+\frac{1}{H}\,\bm{\mathcal S}_\Pi=\frac{\sqrt{2\varepsilon_1}\Mpl}{H}\,\bm{\mathcal S}_{\mathcal R}=\bm\Sigma .
+\label{sigr:SIlimit}
+\end{equation}
+The full system therefore contains the usual one when (a) the left-hand side of
+Eq.~\eqref{sigr:adm-Pi} is replaced by its leading gradient order with $\beta^i=0$ and
+$\partial_t\mathcal N=1$, (b) $K$ is eliminated with the long-wavelength Hamiltonian constraint, and
+(c) the mode is long and decoupled. Outside (c) the two noises differ: the usual treatment windows
+$\delta\phi$ in the uniform-$\mathcal N$ gauge, which is proportional to $\mathcal R$ only in that
+limit.
+
+\paragraph{Tensor noise.}\label{sigr:tensor}
+At linear order the transverse-traceless part of the metric, $\gamma_{ij}=a^2(\delta_{ij}+h_{ij})$,
+decouples and is gauge invariant. From Eq.~\eqref{sigr:Kdef},
+$\tilde K_{ij}=-\tfrac12a^2\dot h_{ij}$, and the linear part of the trace-free
+Eq.~\eqref{sigr:adm-K} is
+\begin{equation}
+-\frac{a^2}{2}\Bigl[\ddot h_{ij}+3H\dot h_{ij}-\frac{\nabla^2}{a^2}h_{ij}\Bigr]=0 ,
+\label{sigr:hMS}
+\end{equation}
+using ${}^{(3)}\!R_{ij}=-\tfrac12\nabla^2h_{ij}$ and $\tfrac13K\tilde K_{ij}=\tfrac12a^2H\dot h_{ij}$
+(derived here). With $h_{ij}(\mathbf k)=\sum_{s=+,\times}\epsilon^s_{ij}(\mathbf k)h^s_k$ and a window
+$W^h_k$, the same steps give
+\begin{equation}
+\bm{\mathcal S}^{(h)}_{\tilde K_{ij}}=-\frac{a^2}{2}\sum_{s}\epsilon^s_{ij}(\mathbf k)\,\mathcal S_h(k)\,\bm\alpha^s_{\mathbf k},\qquad
+\mathcal S_h=h_k\ddot W^h_k+\bigl[2\dot h_k+3Hh_k\bigr]\dot W^h_k,\qquad
+\langle\bm\alpha^{s}_{\mathbf k}\bm\alpha^{s'*}_{\mathbf k'}\rangle=(2\pi)^3\delta^3(\mathbf k-\mathbf k')\delta^{ss'},
+\label{sigr:Sh}
+\end{equation}
+added to Eq.~\eqref{sigr:SA}, with $\bm\alpha^s$ independent of the scalar $\bm\alpha$; in the
+conformal variables $\bm{\mathcal S}^{(h)}_{\tilde A_{ij}}=-\tfrac12\sum_s\epsilon^s_{ij}\mathcal S_h\bm\alpha^s$.
+The sources leave the normalisation implicit; it is (derived here) fixed by the quadratic action
+$S=\tfrac18\Mpl^2\!\int\!\dd t\,\dd^3x\,a^3[\dot h_{ij}^2-a^{-2}(\partial h_{ij})^2]$: with
+$\epsilon^s_{ij}\epsilon^{s'}_{ij}=2\delta^{ss'}$ the canonical variable is
+$v^s=aMh^s/\sqrt2$ with $M\equiv\Mpl$, and the Bunch--Davies mode is
+\begin{equation}
+h_k(\tau)=\frac{H}{\Mpl\sqrt{k^3}}\,(1+ik\tau)\,e^{-ik\tau}\quad(\text{de Sitter}),\qquad
+\mathcal P_T\equiv\sum_s2\,\frac{k^3|h_k|^2}{2\pi^2}\;\longrightarrow\;\frac{2H^2}{\pi^2\Mpl^2}.
+\label{sigr:hmode}
+\end{equation}
+In the $\tilde A_{ij}$ equation the scalar and tensor sources compete: per unit window derivative the
+scalar amplitude is $\varepsilon_1|\mathcal R_k|\simeq\sqrt{\varepsilon_1}H/(2\Mpl k^{3/2})$ and the
+tensor amplitude $\tfrac12|h_k|\simeq H/(2\Mpl k^{3/2})$, a ratio $\sqrt{\varepsilon_1}$ per
+component, and $\sqrt{\varepsilon_1/6}$ for the invariant $(\tilde A_{ij}\tilde A^{ij})^{1/2}$ summed
+over the two polarisations, since $(\tfrac13\delta_{ij}-\hat k_i\hat k_j)^2=\tfrac23$ (derived here). In
+slow roll the linear shear of the grid is dominated by the gravitons, as the sources remark without
+the number; during ultra-slow roll, where $\varepsilon_1\to0$ and $\varepsilon_1|\mathcal R_k|\propto\sqrt{\varepsilon_1}$,
+the scalar shear source is smaller than the tensor one by orders of magnitude.
+
+\subsection{Constraints, gauge and interpretation of the noise beyond linear order}\label{sigr:constraints}
+\paragraph{Order of the constraint violation (derived here).}
+Let $u$ be the vector of evolved fields, $u=u_b+u_1$ with $u_1$ the inhomogeneity already on the grid, and
+let a kick $\delta u$ be added, which obeys the constraints linearised about the background,
+$C'[u_b]\,\delta u=0$. Then
+\begin{equation}
+C[u+\delta u]-C[u]=\underbrace{C'[u_b]\,\delta u}_{=0}+C''[u_b](u_1,\delta u)+\tfrac12C''[u_b](\delta u,\delta u)+\dots
+\label{sigr:kickviol}
+\end{equation}
+Each kick violates the constraints at second order, by a cross term with the existing inhomogeneity and
+by a self term. The sources measure this: with noise of amplitude $10^{-5}$ in $\mathcal R$ the
+Hamiltonian constraint relative to the sum of the absolute values of its terms is $\sim10^{-10}$, and
+flipping the sign of any one source raises it to $10^{-5}$~\cite{Launay:2025lnc}. The cross term is the
+reason the violation grows with the accumulated amplitude: once $u_1=O(1)$, as in the tail of a
+distribution or after an ultra-slow-roll phase, the kick violates the constraints at \emph{first} order
+in $\delta u$. The sources do not solve the constraints after a kick and use no constraint damping;
+the violation is left to redshift. Removing the cross term requires linearising about the local state
+instead of the background [level 2 of Sec.~\ref{sigr:backreaction} goes part of the way], or projecting
+the kick onto the constraint surface of the current state.
+
+\paragraph{Gauge.}
+The Langevin equations~\eqref{sigr:L-K}--\eqref{sigr:L-Pi} have the same sources in every gauge that is
+perturbatively close to the homogeneous slicing while the mode crosses the window; lapse and shift
+may then be evolved by any driver. Two restrictions follow from the derivation and are not stated as
+such in the sources. (i) With a dynamical gauge, $\alpha$ and $\beta^i$ have their own linear mode
+functions, and in the jump form~\eqref{sigr:jump} they must be kicked consistently with the driver; in
+the source form this is automatic only if the driver equations contain no second derivative of
+$\mathcal R^>$. (ii) Far from the homogeneous slicing, for instance with $1+\log$ slicing after
+$\alpha$ has departed from $\alpha_b$ by $O(1)$, the linear statement no longer applies and the
+factor $\alpha$ in Eq.~\eqref{sigr:L-Pi} is a prescription. All simulations of the sources use geodesic
+slicing, $\alpha=1$, $\beta^i=0$.
+
+\paragraph{It\^o or Stratonovich.}
+With a smooth window the noise has a finite correlation time and the equations are ordinary
+differential equations driven by a differentiable process; by the Wong--Zakai theorem their white-noise
+limit is the Stratonovich one, which is the argument of the thesis for integrating the sources with
+the Runge--Kutta substeps. Two further remarks (derived here). First, at level 0 and in geodesic
+slicing the sources of Eq.~\eqref{sigr:bssn-src} do not depend on the evolved fields: the noise is
+additive in $(\hat K,\tilde A_{ij},\Pi)$ and the two calculi coincide. The distinction is created by
+(a) a lapse multiplying the source, (b) backreaction levels 1 and 2, and (c) a change of variables.
+Second, case (c) occurs in the uniform-field-gauge example of Sec.~\ref{sigr:toy}, where
+$Z\equiv\dot\phi_b/\alpha$ obeys $\dd Z=(\dots)\dd t+\alpha\,\bm S_\Pi\dd t$ and the lapse is
+$\alpha=f(Z)=\dot\phi_b/Z$. It\^o's lemma gives the extra drift
+$\tfrac12f''(Z)\langle(\dd Z)^2\rangle/\dd t$ with $f''=2\alpha^3/\dot\phi_b^2$ and
+$\langle(\dd Z)^2\rangle=\alpha^2\langle\bm S_\Pi^2\rangle\dd t$:
+\begin{equation}
+\text{derived here:}\quad\frac{\alpha^5}{\dot\phi_b^2}\langle\bm S_\Pi^2\rangle;\qquad
+\text{Ref.~\cite{Launay:2024qsm}, Sec.~V, and thesis:}\quad\frac{\alpha^3}{\dot\phi_b^2}\langle\bm S_\Pi^2\rangle .
+\label{sigr:itoterm}
+\end{equation}
+The printed term omits the factor $\alpha^2$ of the multiplicative noise. The resulting equation was
+then integrated with a Stratonovich solver, which shifts the drift again at the same order (the thesis
+notes this in a footnote). With $\langle\bm S^2\rangle\sim9\Pz$ per e-fold the term is negligible at
+$\Pz\sim10^{-9}$ and of order $0.1$ per e-fold at $\Pz\sim10^{-2}$, the regime of interest here.
+
+\subsection{Backreaction of the long field on the noise}\label{sigr:backreaction}
+Assumption (A3) fixes the coefficients of the mode equation~\eqref{sigr:MSreal} to the background.
+Reference~\cite{Launay:2025lnc} defines three levels for $(K_b,\dot\phi_b,\alpha_b,\beta_b^i)$ in
+Eq.~\eqref{sigr:MSreal}: level 0, the solution of the Friedmann equations (the Starobinsky
+approximation, which allows the noise to be computed before the run); level 1, the lattice average of
+the evolving fields; level 2, the local values $K(t,\mathbf x)$, $\Pi(t,\mathbf x)$,
+$\alpha(t,\mathbf x)$, $\beta^i(t,\mathbf x)$, which makes the noise non-Gaussian. The prescription is
+heuristic: Eq.~\eqref{sigr:MSreal} with local coefficients is not the linearisation of the field
+equations about an inhomogeneous state (it has no couplings between $\mathcal R$ and the gradients of
+the long field, and no mode mixing), and the source coefficients $c_Y$ of Eq.~\eqref{sigr:lemma} are
+kept at their background values. The measured effect of level 2 against level 0 is a relative change
+of the power spectrum below $10^{-4}$ in both test models. The thesis calls stochastic backreaction
+``still an open problem''.
+
+\subsection{Noise amplitude in slow roll and ultra-slow roll}\label{sigr:usramp}
+For a sharp window far outside the Hubble radius, $\sigma\ll1$, the source in e-folds is
+\begin{equation}
+S_k\equiv\frac{\mathcal S_{\mathcal R}}{H^2}=\partial_{\mathcal N_b}\bigl(\mathcal R_k\,\partial_{\mathcal N_b}W_k\bigr)
++\bigl[\partial_{\mathcal N_b}\mathcal R_k+(3-\varepsilon_1-\varepsilon_2)\mathcal R_k\bigr]\partial_{\mathcal N_b}W_k,
+\label{sigr:Sk}
+\end{equation}
+which is Eq.~\eqref{sigr:SRsplit}. From Eq.~\eqref{sigr:modeBD}, keeping the time dependence of
+$\varepsilon_1$,
+\begin{equation}
+\partial_{\mathcal N_b}\mathcal R_k\Big|_{k=\sigma aH}=\frac{\varepsilon_2}{2}\mathcal R_k-\frac{H\sigma^2}{\Mpl\sqrt{4\varepsilon_1k^3}}e^{i\sigma}
+\simeq\begin{cases}0&\text{slow roll},\\ 3\mathcal R_k&\text{ultra-slow roll}.\end{cases}
+\label{sigr:dR}
+\end{equation}
+Two treatments exist and they differ.
+
+\emph{Reference~\cite{Launay:2024qsm}, App.~D.} The total derivative in Eq.~\eqref{sigr:Sk} is dropped
+and $\partial_{\mathcal N_b}\mathcal R_k$ is said to be negligible in both regimes, which leaves
+$S_k=(3-\varepsilon_1-\varepsilon_2)\mathcal R_k\,\partial_{\mathcal N_b}W_k$, of modulus $3|\mathcal R_k|$
+both for $\varepsilon_2=0$ and for $\varepsilon_2=6$. The second step differentiates
+Eq.~\eqref{sigr:modeBD} at fixed $\varepsilon_1$ and is wrong in ultra-slow roll: with
+Eq.~\eqref{sigr:dR} the bracket of Eq.~\eqref{sigr:Sk} is $(3-\varepsilon_1-\tfrac12\varepsilon_2)\mathcal R_k$,
+which is $3\mathcal R_k$ in slow roll and \emph{vanishes} at $\varepsilon_2=6$.
+
+\emph{Thesis, appendix ``(U)SR noise amplitude'' (erratum).} The total derivative is kept by passing to the phase-space pair of
+Eq.~\eqref{sigr:ps}, which on super-Hubble scales reads
+\begin{equation}
+\partial_{\mathcal N_b}\mathcal R^>=p+\bm\Sigma_{\mathcal R},\qquad
+\partial_{\mathcal N_b}p=-(3-\varepsilon_1-\varepsilon_2)\,p+\bm\Sigma_{\partial\mathcal R},
+\qquad\bm\Sigma_X\equiv\mathcal F^{-1}\{X_k\,\partial_{\mathcal N_b}W_k\,\bm\alpha_{\mathbf k}\}.
+\label{sigr:aux}
+\end{equation}
+In slow roll $\bm\Sigma_{\partial\mathcal R}\simeq0$ and only the jump $\bm\Sigma_{\mathcal R}$ of the
+configuration variable remains. In ultra-slow roll $\bm\Sigma_{\partial\mathcal R}=3\bm\Sigma_{\mathcal R}$
+and the friction is $-3$: a kick at $\mathcal N_b=u$ gives
+$p=3\mathcal R_k e^{3(\mathcal N_b-u)}$ and
+$\mathcal R^>=\mathcal R_k+\mathcal R_k(e^{3(\mathcal N_b-u)}-1)=\mathcal R_ke^{3(\mathcal N_b-u)}$,
+the growing mode. A model that kicks the momentum only can reproduce the late-time amplitude of both
+cases with one effective source,
+\begin{equation}
+S_{\rm eff}=3\mathcal R_k\,\partial_{\mathcal N_b}W_k,\qquad
+\sqrt{\langle\bm S^2\rangle}=\Bigl[\frac{|S_{\rm eff}|^2}{6\pi^2}\frac{\dd(\sigma aH)^3}{\dd\mathcal N_b}\Bigr]^{1/2}
+\simeq\frac{3}{2\pi}\frac{H}{\sqrt{2\varepsilon_1}\,\Mpl}=3\sqrt{\Pz}\quad\text{per (e-fold)}^{1/2},
+\label{sigr:Seff}
+\end{equation}
+valid in ultra-slow roll if the phase lasts more than about one e-fold after the crossing, so that the
+non-growing part is negligible. The final number of Ref.~\cite{Launay:2024qsm} is therefore
+unchanged, by a compensation of two errors. The equivalence is only asymptotic (derived here): a momentum
+kick $J$ in slow roll gives $\mathcal R^>(\mathcal N_b)=\tfrac13J(1-e^{-3(\mathcal N_b-u)})$, which
+reaches the jump $\mathcal R_k$ of Eq.~\eqref{sigr:aux} only after about one e-fold. A quantity
+sensitive to the time at which the fluctuation is in place, such as a first-passage time or a
+threshold crossing, distinguishes the two. The exact statement is Eq.~\eqref{sigr:jump}: every variable
+jumps by its mode amplitude. The thesis adds that the example of Sec.~\ref{sigr:toy} omits the kick of
+the e-fold variable, that including it ``would, as checked numerically, show slightly enhanced
+non-Gaussianity'', and that ``a proper treatment of the Hamiltonian (or phase-space) coarse-graining in
+full GR is currently in preparation''.
+
+\subsection{A long-wavelength example in the uniform-field gauge}\label{sigr:toy}
+The only non-linear stochastic computation in Ref.~\cite{Launay:2024qsm} is a separate-universe model
+in the gauge $\phi^>=\phi_b(t)$, $\beta^i=0$, in which the fluctuation is carried by the lapse and the
+local e-folds. Dropping gradients and shear, the Hamiltonian constraint~\eqref{sigr:cons} is
+$\tfrac23K^2=\Mpl^{-2}(\dot\phi_b^2/\alpha^2+2V)$, and with
+$\partial_t\mathcal N=-\alpha K/3$ and Eq.~\eqref{sigr:bgid},
+\begin{equation}
+\frac{\partial\mathcal N}{\partial\mathcal N_b}=\sqrt{1+(\alpha^2-1)\bigl(1-\tfrac13\varepsilon_1\bigr)} .
+\label{sigr:toyN}
+\end{equation}
+The field equation~\eqref{sigr:L-Pi} for $\Pi=\dot\phi_b/\alpha$ becomes an equation for the lapse;
+dividing $\partial_t(\dot\phi_b/\alpha)=K\dot\phi_b-\alpha V_{,\phi}+\alpha\bm S_\Pi$ by
+$-\dot\phi_bH/\alpha^2$ and using Eq.~\eqref{sigr:bgid} (checked here),
+\begin{equation}
+\frac{\partial\alpha}{\partial\mathcal N_b}=3\alpha\Bigl(\frac{\partial\mathcal N}{\partial\mathcal N_b}-1\Bigr)
++\Bigl(-3+\varepsilon_1+\frac{\varepsilon_2}{2}\Bigr)\alpha(\alpha^2-1)+\alpha^3\bm S(\mathcal N_b)
+\;[\;+\text{ the drift of Eq.~\eqref{sigr:itoterm}}],\qquad\bm S\equiv-\frac{\bm S_\Pi}{H\dot\phi_b},
+\label{sigr:toyalpha}
+\end{equation}
+with $\bm S$ white and of amplitude~\eqref{sigr:Seff}. The noise is multiplicative through $\alpha^3$,
+and that factor is the non-linearity of general relativity in this gauge: setting $\alpha^3\to1$ in the
+noise term changes the sign of the skewness of the result. The potential is a plateau $V_0$ joined at
+$\phi_c=9.056$ to $V_0[3(\phi/\phi_c)^2-2(\phi/\phi_c)^3]$, with $\phi_\star=10$,
+$\pi_\star=-2.0001$, $H_\star=10^{-5}$ (units of $\Mpl$), so that the field is in ultra-slow roll on
+the plateau. The noise is on between 2 and 6 e-folds, $5\times10^4$ paths are integrated with a step of
+$0.01$ e-fold, and the distribution of $\mathcal N-\mathcal N_b$ acquires a tail that the authors
+describe as exponential. The sample resolves probabilities down to about $10^{-4}$; the abundance of
+black holes needs $10^{-10}$ and below. A footnote says that the far tail ``would be possible using
+the constrained stochastic formalism or importance sampling''; neither was done.
+
+\subsection{Quantitative classicality: when a mode may be injected}\label{sigr:qcl}
+The Langevin system treats modes with $k<k_\sigma$ as classical. Reference~\cite{Launay:2024trh} and
+the corresponding thesis chapter ask when that is accurate for interacting fields. The answer fixes how small
+$\sigma$ must be.
+
+\paragraph{Closed-time-path integral.}
+For $\mathcal R$ with quadratic action
+$S_2=\tfrac12\!\int\!\dd t\,\dd^3x\,\mathcal R\,\mathcal D_0\mathcal R$,
+\begin{equation}
+\mathcal D_0\equiv-\partial_t\Bigl(\frac{a z^2}{c_s^2}\,\partial_t\Bigr)+\frac{z^2}{a}\,\partial^2,\qquad
+z^2=2a^2\varepsilon_1\Mpl^2,
+\end{equation}
+($c_s$ the speed of sound of a $P(X,\phi)$ model; $c_s=1$ for the canonical field), equal-time
+correlators in the state $\rho_{\rm in}$ follow from a path integral over two copies of the field, one for
+each branch of the time contour, joined at the final time $t_f$:
+\begin{equation}
+Z[J_+,J_-]=\!\int\!\mathcal D\mathcal R_+\mathcal D\mathcal R_-\,
+\rho_{\rm in}[\mathcal R_+(t_{\rm in}),\mathcal R_-(t_{\rm in})]\,
+\exp\Bigl\{\frac{i}{\gamma}\bigl(S[\mathcal R_+]-S[\mathcal R_-]\bigr)+i\!\int\!(J_+\mathcal R_+-J_-\mathcal R_-)\Bigr\},
+\qquad\mathcal R_+(t_f)=\mathcal R_-(t_f).
+\label{sigr:ctp}
+\end{equation}
+The parameter $\gamma$ stands for $\hbar$ and counts semiclassical orders. The Keldysh rotation
+\begin{equation}
+\mathcal R_\pm=\mathcal R_{cl}\pm\frac{\gamma}{2}\mathcal R_q
+\label{sigr:keldysh}
+\end{equation}
+makes the quadratic part $\gamma^{-1}(S_2[\mathcal R_+]-S_2[\mathcal R_-])=\int\!\mathcal R_q\mathcal D_0\mathcal R_{cl}$
+up to boundary terms, which carry the initial state. The propagators are
+\begin{equation}
+\langle\mathcal R_{cl}\mathcal R_{cl}\rangle=F(k;t,t')\equiv{\rm Re}\bigl[\mathcal R_k(t)\mathcal R_k^*(t')\bigr],\qquad
+\langle\mathcal R_{cl}(t)\mathcal R_q(t')\rangle=-i\,\theta(t-t')\,G(k;t,t'),\qquad
+\langle\mathcal R_q\mathcal R_q\rangle=0,
+\label{sigr:FG}
+\end{equation}
+with $G\equiv2\,{\rm Im}[\mathcal R_k(t)\mathcal R_k^*(t')]$ in the notation of the source. $F$ is the
+anticommutator (statistical) function, fixed by the initial state and of order $\gamma$; $G$ is the
+commutator (spectral) function, fixed by the canonical commutation relation; $\theta(t-t')G$ is, up to normalisation, the retarded
+Green function of $\mathcal D_0$. The appendix of Ref.~\cite{Launay:2024trh} solves for the
+four propagators with the boundary conditions of Eq.~\eqref{sigr:ctp} at finite $t_{\rm in}$ and $t_f$
+and recovers Eq.~\eqref{sigr:FG}.
+
+\paragraph{Classical and quantum vertices.}
+For a cubic vertex $-\lambda a\mathcal R^3$ in the Hamiltonian the rotation gives (derived here in one
+line)
+\begin{equation}
+\frac{1}{\gamma}\Bigl[\bigl(\mathcal R_{cl}+\tfrac{\gamma}{2}\mathcal R_q\bigr)^3-\bigl(\mathcal R_{cl}-\tfrac{\gamma}{2}\mathcal R_q\bigr)^3\Bigr]
+=3\,\mathcal R_{cl}^2\mathcal R_q+\frac{\gamma^2}{4}\mathcal R_q^3 .
+\label{sigr:vertex}
+\end{equation}
+A closed system has only vertices with an odd number of $\mathcal R_q$ legs. The vertex with one
+$\mathcal R_q$ is of order $\gamma^0$ and the vertex with three is of order $\gamma^2$. At tree level
+the bispectrum at $t_f$ is, with $K\equiv-iF$ the Keldysh propagator of the source,
+\begin{equation}
+\langle\mathcal R_{\mathbf k_1}\mathcal R_{\mathbf k_2}\mathcal R_{\mathbf k_3}\rangle'
+=\underbrace{-2\lambda\!\int_{t_{\rm in}}^{t_f}\!\dd t\,a\,K_{k_1}(t,t_f)K_{k_2}(t,t_f)G^R_{k_3}(t_f,t)}_{B^{cl}:\ F\,F\,G}
++\underbrace{\frac{\gamma^2}{4}\lambda\!\int_{t_{\rm in}}^{t_f}\!\dd t\,a\,G^R_{k_1}G^R_{k_2}G^R_{k_3}}_{B^{q}:\ G\,G\,G}+\text{perm.}
+\label{sigr:Bclq}
+\end{equation}
+The first term is what a classical field theory with random initial data of spectrum $F$ produces:
+two factors of the initial statistics and one retarded response. The second has no classical
+counterpart. A vertex with $p$ quantum legs contributes $p$ factors of $G$ in place of $F$, so the
+classical dynamics are accurate when
+\begin{equation}
+F\gg G
+\label{sigr:FggG}
+\end{equation}
+on the support of the time integrals. (Table~1 of Ref.~\cite{Launay:2024trh} lists the classical
+vertex of $\dot{\mathcal R}^3$ as $2\dot{\mathcal R}_q\dot{\mathcal R}_{cl}^2$; Eq.~\eqref{sigr:vertex}
+gives 3, and the thesis corrects it.)
+
+\paragraph{The kernels in de Sitter space.}
+With Eq.~\eqref{sigr:modeBD} at constant $\varepsilon_1$, $c_s=1$ and $\Delta\equiv\eta_1-\eta_2$,
+\begin{equation}
+\begin{aligned}
+F&=\frac{\gamma H^2}{4\varepsilon_1\Mpl^2k^3}\bigl[(1+k^2\eta_1\eta_2)\cos k\Delta+k\Delta\sin k\Delta\bigr],\\
+G&=\frac{\gamma H^2}{2\varepsilon_1\Mpl^2k^3}\bigl[(1+k^2\eta_1\eta_2)\sin k\Delta-k\Delta\cos k\Delta\bigr].
+\end{aligned}
+\label{sigr:FGdS}
+\end{equation}
+Inside the Hubble radius the two are of the same size and out of phase. Outside, expanding in
+$k\eta_{1,2}$ (derived here),
+\begin{equation}
+\frac{G}{F}\;\longrightarrow\;\frac23\,k^3\bigl(\eta_1^3-\eta_2^3\bigr),\qquad\text{so}\qquad
+\Bigl|\frac{G}{F}\Bigr|\simeq\frac23\Bigl(\frac{k}{aH}\Bigr)^3_{\text{earlier time}} :
+\label{sigr:GoverF}
+\end{equation}
+the commutator decays as $a^{-3}$, the decaying mode. One e-fold after crossing the ratio is
+$0.03$ and at $\sigma=0.1$ it is $7\times10^{-4}$. In exact ultra-slow roll Eq.~\eqref{sigr:modeBD}
+multiplies $F$ and $G$ by the same factor $[\varepsilon_1(\eta_1)\varepsilon_1(\eta_2)]^{-1/2}$, so that
+both grow and their ratio~\eqref{sigr:GoverF} is unchanged (derived here; not in the sources): the
+criterion is the same function of $k/aH$ at the earlier time. \verify{This uses the exact
+ultra-slow-roll mode function; a mode that crosses during the transition into or out of the phase
+should be checked with a numerical solution.}
+
+\paragraph{Results for the cubic vertices of general relativity.}
+The leading cubic Hamiltonian of a $P(X,\phi)$ inflaton is a sum of four vertices,
+$g_1\dot{\mathcal R}^3$, $g_2\mathcal R\dot{\mathcal R}^2$, $g_3\mathcal R(\partial\mathcal R)^2$ and
+$g_4\dot{\mathcal R}\,\partial\mathcal R\,\partial\partial^{-2}\dot{\mathcal R}$, with
+$g_1\propto(1-c_s^{-2})$ absent for the canonical field. For each the source computes $B^{cl}_i$ and
+$B^{q}_i$ analytically in the elementary symmetric polynomials $e_1=k_1+k_2+k_3$,
+$e_2=k_1k_2+k_2k_3+k_3k_1$, $e_3=k_1k_2k_3$. Three facts matter here.
+(i) In the squeezed limit $B\simeq B^{cl}\gg B^{q}$: the local shape, and with it the consistency
+relation, is classical. (ii) In the folded limit $B^{cl}\simeq-B^{q}$ and each diverges as
+$(e_1^3-4e_1e_2+8e_3)^{-2}=[(k_1+k_2-k_3)(k_2+k_3-k_1)(k_3+k_1-k_2)]^{-2}$, while the sum is regular.
+A classical simulation that contains sub-Hubble modes therefore has spurious folded poles. (iii)
+Truncating the time integrals to $t>t_0$ defines the late contributions and the \emph{quantum
+interactivity}
+\begin{equation}
+\mathcal{QI}(t_0,t_f,\{k_j\})\equiv\frac{|\mathcal C^{q}_{\rm late}|}{|\mathcal C^{cl}_{\rm late}|+|\mathcal C^{q}_{\rm late}|},
+\label{sigr:QI}
+\end{equation}
+the fraction of the correlator generated after $t_0$ that a classical evolution started at $t_0$ would
+miss. The vertex with most time derivatives, $\dot{\mathcal R}^3$, is the last to become classical,
+then $\mathcal R\dot{\mathcal R}^2$ and $g_4$, and $\mathcal R(\partial\mathcal R)^2$ is the first; the
+equilateral configuration is the slowest shape. For the canonical field $\mathcal{QI}$ is small already
+slightly before the largest $k$ of the triangle crosses the Hubble radius, and for $c_s\neq1$ slightly
+after. This is earlier than Eq.~\eqref{sigr:GoverF} suggests, because the vertex factors and the
+measure weight the integrand.
+
+\paragraph{Classical statistical approximation and stochastic inflation.}
+Dropping the $\gamma^2$ vertices and integrating out $\mathcal R_q$, which then appears linearly,
+turns Eq.~\eqref{sigr:ctp} into
+\begin{equation}
+Z^{\rm sto}=\!\int\!\mathcal D\mathcal R_{cl}\,\mathcal D\xi\;P[\mathcal R_{cl}(t_{\rm in})]\,P[\xi]\;
+\delta\bigl[\mathcal D_0\mathcal R_{cl}+3\lambda a\,\mathcal R_{cl}^2-\xi\bigr],
+\label{sigr:csa}
+\end{equation}
+a classical equation of motion with Gaussian initial data and, when modes are fed in over time, a
+Gaussian source $\xi$. Its tree diagrams are those of $B^{cl}$. Stochastic inflation with the sharp
+window is this approximation with the lower limit of each vertex integral at the time the mode joins
+the long sector: the statistical function becomes
+$F^{\rm SI}(k;t,t')=W_k(t)W_k(t')F(k;t,t')$, and the stochastic bispectrum equals
+$\mathcal C^{cl}_{\rm late}$ with $t_0$ the crossing time of $k_\sigma$ by the largest wavenumber.
+Hence $\mathcal{QI}$ evaluated at $k_{\max}=k_\sigma$ is the relative error made by the stochastic
+system on that correlator. The conclusion of the source is that $\sigma\ll1$ is not required for
+classicality: for the vertices of general relativity $\sigma\simeq1$ already gives a small
+$\mathcal{QI}$; the usual reason for $\sigma\ll1$ is the gradient expansion, which the full system does
+not use. The limits of the statement are named in the source: it is shown at tree level, for the
+bispectrum, for quasi-de Sitter mode functions and for these four vertices; the extension to higher
+correlators is ``expected, without having shown it''; coincident real-space quantities contain
+ultraviolet divergences that the Fourier-space statement does not address; and no
+ultra-slow-roll background was analysed.
+
+\paragraph{Field redefinitions.}
+The cubic action of $\mathcal R$ is brought to the four-vertex form by a redefinition
+$\mathcal R\to\mathcal R_n+f(\mathcal R_n)$,
+$f=\frac{\varepsilon_2}{4c_s^2}\mathcal R^2+\frac{1}{c_s^2H}\mathcal R\dot{\mathcal R}+\dots$, which
+removes terms proportional to the equation of motion. It contributes to the bispectrum a product of
+two-point functions,
+$\langle\mathcal R^3\rangle\supset\frac{\varepsilon_2}{4c_s^2}[\langle\mathcal R_{\mathbf k_1}\mathcal R_{\mathbf k_2}(\mathcal R^2)_{\mathbf k_3}\rangle+\text{perm.}]
+=\frac{\varepsilon_2}{2c_s^2}[F_{k_1}F_{k_2}+\text{perm.}]$ at leading order in $\gamma$, which is
+classical: a simulation that evolves the unredefined variable includes it automatically, and one that
+compares with an in-in calculation in the redefined variable must add it. \verify{The sign of
+$\varepsilon_2$ in $f$ relative to the usual $\eta$ of the redefinition, given the sign convention of
+Eq.~\eqref{sigr:eps}, was not checked against the original derivation.} In ultra-slow roll, where
+$|\varepsilon_2|=6$, this term is of order one, the size of the total $\fnl=5/2$ of that phase, so the
+statement that it is classical is the part of the analysis that bears most directly on black-hole
+formation.
+
+\subsection{Bunch--Davies initial data for numerical relativity}\label{sigr:sync}
+Reference~\cite{Launay:2025kef} and two thesis chapters treat the case of a time-independent window:
+all modes with $k\le k^{\mathcal R}_{\max}$ are placed on the grid at one time $t_\circledast$ and
+evolved without sources. The construction is the $\dot W=0$ limit of Sec.~\ref{sigr:cg} and supplies
+the jump amplitudes of Eq.~\eqref{sigr:jump}.
+
+\paragraph{The numerical-relativity gauge.}
+A code prescribes lapse and shift, so the natural family is $\Psi=\Psi_G$, $B=B_G$ with $\Psi_G,B_G$
+given small functions; $\Psi_G=B_G=0$ is the synchronous gauge of cosmology and geodesic slicing in a
+code. The two constraints do not fix $\Phi$, $\chi$, $E$, $\delta\phi$ algebraically in this family.
+From the definitions~\eqref{sigr:gi} and \eqref{sigr:kappa},
+\begin{equation}
+\dot\chi=\Psi_G-\Psi_B,\qquad\dot E=B_G+\frac{\chi}{a^2},\qquad\Phi=\Phi_B-H\chi,\qquad
+\delta\phi=\frac{\dot\phi_b}{H}\bigl(\mathcal R-\Phi\bigr),
+\label{sigr:nrgauge}
+\end{equation}
+so $\chi$ and $E$ are time integrals with integration ``constants'' $\chi_\circledast(\mathbf x)$ and
+$E_\circledast(\mathbf x)$. These are the residual gauge freedom: the transformation~\eqref{sigr:gt}
+with
+\begin{equation}
+\xi^0=-g(\mathbf x),\qquad\lambda=f(\mathbf x)-g(\mathbf x)\!\int_{t_\circledast}^{t}\!\frac{\dd t'}{a^2(t')}
+\label{sigr:residual}
+\end{equation}
+leaves $\Psi$ and $B$ unchanged and shifts $\chi\to\chi+g$, $E\to E-\lambda$ (derived here; the thesis
+writes $\lambda=f-g\,(t-t_\circledast)/a^2$, which preserves $B$ only at $t=t_\circledast$). A
+synchronous slicing has two free functions of position; the sources fix them by
+$\chi_\circledast=E_\circledast=0$ at the starting time. The choice has a consequence that the sources
+note only in passing: the simulation is in the synchronous gauge \emph{whose slice at $t_\circledast$
+has zero shear}. A stochastic run that adds modes later must add them in that same gauge, with
+$\chi_k$ and $E_k$ integrated from $t_\circledast$ by Eq.~\eqref{sigr:nrgauge} for each mode, or else
+state that each mode is injected with its own $\chi_k(t_k)=E_k(t_k)=0$, which is a different, and
+$k$-dependent, choice of $g$ and $f$. In the source form~\eqref{sigr:bssn-src} this question does not
+arise because the sources are gauge independent and $X$, $\tilde\gamma_{ij}$ are not kicked; in the
+jump form it must be answered.
+
+\paragraph{Initial data.}
+With Eq.~\eqref{sigr:dict}, Eq.~\eqref{sigr:nrgauge}, $\chi_\circledast=E_\circledast=0$ and
+$a_\circledast=1$, and with the mode on shell so that $\Psi_B=\Phi_B$,
+\begin{equation}
+\begin{aligned}
+\delta\phi_k&=\sqrt{2\varepsilon_1}\,\Mpl\,(\mathcal R_k-\Phi_{Bk}), &
+\delta X_k&=2\Phi_{Bk}, &
+\delta\tilde\gamma_{ij}&=0,\\
+\delta K_k&=3\bigl(\dot\Phi_{Bk}+H\Psi_{Bk}\bigr)=3\varepsilon_1H(\mathcal R_k-\Phi_{Bk}), &
+\delta\tilde A_{ij}&=\bigl(\partial_i\partial_j-\tfrac13\delta_{ij}\nabla^2\bigr)B_G, &&
+\end{aligned}
+\label{sigr:ic}
+\end{equation}
+all evaluated at $t_\circledast$, with $\Phi_{Bk}=-\varepsilon_1Ha^2k^{-2}\dot{\mathcal R}_k$. The second
+form of $\delta K_k$ is the momentum constraint (derived here). The data are conformally flat with
+vanishing shear for $B_G=0$, and the conformal factor is \emph{not} flat. For the momentum,
+$\delta\Pi=\delta\dot\phi-\dot\phi_b\Psi_G$ and
+$\dot\Phi=\dot\Phi_B-H(\Psi_G-\Psi_B)$ at $\chi=0$, so that $\Psi_G$ cancels:
+\begin{align}
+\text{derived here:}\quad\delta\Pi_k&=\sqrt{2\varepsilon_1}\,\Mpl\Bigl[\dot{\mathcal R}_k-\dot\Phi_{Bk}-H\Psi_{Bk}
+-\frac{\varepsilon_2}{2}H(\mathcal R_k-\Phi_{Bk})\Bigr], \label{sigr:icPi}\\
+\text{Ref.~\cite{Launay:2025kef} and thesis:}\quad\delta\Pi_k&=\sqrt{2\varepsilon_1}\,\Mpl\Bigl[-H\Psi_G+\dot{\mathcal R}_k-\dot\Phi_{Bk}
+-\frac{\varepsilon_2}{2}H(\mathcal R_k-\Phi_{Bk})\Bigr]. \label{sigr:icPi-src}
+\end{align}
+The two differ by $\Psi_G\leftrightarrow\Psi_B$. $\delta\Pi$ at fixed slice cannot depend on
+$\Psi_G$, which changes only $\dot\xi^0$. The printed form violates the linear Hamiltonian constraint by
+$\mathcal E_{\mathcal H}=-4\varepsilon_1H^2(\Psi_B-\Psi_G)$, and Eq.~\eqref{sigr:icPi} satisfies it; both
+statements are verified in the check script. For $\Psi_G=0$ the missing term is
+$-H\Psi_B=\varepsilon_1H^2a^2k^{-2}\dot{\mathcal R}_k$, of relative size
+$\varepsilon_1(aH/k)^2$ against $\dot{\mathcal R}_k$. The simulations of the source show
+second-order constraint violation, so the code presumably contains the correct term.
+\verify{Whether the released \textsc{stoiic} generator uses Eq.~\eqref{sigr:icPi} or
+Eq.~\eqref{sigr:icPi-src} cannot be decided from the text.}
+
+\paragraph{One realisation for all fields, and how many draws.}
+There is one scalar degree of freedom, so one set $\{\bm\alpha_{\mathbf k}\}$ serves all fields, and the
+complex amplitudes $f_k$ are used, not $|f_k|$: the relative phases are what satisfies the
+constraints. On a periodic box of side $L$ with $N^3$ points and $\dd k=2\pi/L$, Eq.~\eqref{sigr:rf}
+becomes (derived here)
+\begin{equation}
+\bm f(\mathbf x)=\Bigl(\frac{\dd k}{2\pi}\Bigr)^{3/2}\sum_{\mathbf k}\frac1{\sqrt2}\Bigl[f_k\,\bm s_{\mathbf k}\,e^{i\mathbf k\cdot\mathbf x}+{\rm c.c.}\Bigr],
+\qquad\langle\bm s_{\mathbf k}\bm s^*_{\mathbf k'}\rangle=\delta_{\mathbf k\mathbf k'},\quad\langle\bm s_{\mathbf k}\bm s_{\mathbf k'}\rangle=0,
+\qquad\langle\bm f^2\rangle=\Bigl(\frac{\dd k}{2\pi}\Bigr)^{3}\sum_{\mathbf k}|f_k|^2 ,
+\label{sigr:discrete}
+\end{equation}
+from $\int\!\dd^3k\to\dd k^3\sum$ and $\delta^3(\mathbf k-\mathbf k')\to\delta_{\mathbf k\mathbf k'}/\dd k^3$.
+On the half of Fourier space that a real transform stores, the coefficient of
+$e^{i\mathbf k\cdot\mathbf x}$ is $2^{-1/2}(f_k\bm s_{\mathbf k}+f_k^*\bm s^*_{-\mathbf k})
+={\rm Re}(f_k)\,\bm A_{\mathbf k}+i\,{\rm Im}(f_k)\,\bm B_{\mathbf k}$, with
+$\bm A=(\bm s_{\mathbf k}+\bm s^*_{-\mathbf k})/\sqrt2$ and $\bm B=(\bm s_{\mathbf k}-\bm s^*_{-\mathbf k})/\sqrt2$
+independent unit complex Gaussians. Because the constraints are linear with real coefficients in the
+mode functions, the real and the imaginary parts of the set $\{f_k^X\}$ satisfy them separately, so
+this field satisfies them for every realisation.
+
+Reference~\cite{Launay:2025kef} (and Ref.~\cite{Launay:2025lnc}, which uses the same generator)
+prescribes instead one draw per pair: ``building a real stochastic Fourier expansion doesn't require
+the addition of the hermitian conjugate \dots\ (we can find $\bm\alpha$ such that
+$\bm\alpha_{-\mathbf k}=\bm\alpha^*_{\mathbf k}$ while $\hat a_{-\mathbf k}\neq\hat a^\dagger_{\mathbf k}$)'',
+that is, a coefficient $f_k\bm s_{\mathbf k}$ on the stored half and its conjugate on the other. The two
+prescriptions have the same power spectrum and the same one-point statistics of every field. They
+differ in every correlator of two different mode functions (derived here):
+\begin{equation}
+\text{two draws:}\quad\langle\bm f_{\mathbf k}\bm g^*_{\mathbf k}\rangle\propto{\rm Re}\bigl[f_kg_k^*\bigr],\qquad
+\text{one draw:}\quad\langle\bm f_{\mathbf k}\bm g^*_{\mathbf k}\rangle\propto f_kg_k^*\ \ (\mathbf k\text{ in the stored half}).
+\label{sigr:onetwo}
+\end{equation}
+The imaginary part of $f_kg_k^*$ for a field and its momentum, or for one field at two times, is the
+Wronskian, that is, the commutator function $G$ of Sec.~\ref{sigr:qcl}. With one draw it enters the
+classical statistics as a correlation that is odd under $\mathbf k\to-\mathbf k$: each mode is a
+wave travelling into the stored half-space, and the realisation carries a net momentum density
+\begin{equation}
+\langle\bm\Pi\,\partial_i\bm\phi\rangle=2\!\int_{\rm half}\!\frac{\dd^3k}{(2\pi)^3}\,k_i\,{\rm Im}\bigl[\dot\phi_k\phi_k^*\bigr]
+=-\frac1{a^3}\!\int_{\rm half}\!\frac{\dd^3k}{(2\pi)^3}\,k_i ,
+\label{sigr:netmom}
+\end{equation}
+of magnitude $k_{\max}^4/32\pi^2a^3$ along the axis of the half-space, for a canonically normalised
+field. It is of second order, it does not average to zero over realisations, and on a torus its box
+mean cannot be absorbed by any solution of the momentum constraint. The quantum state has no such
+momentum: $\hat a_{\mathbf k}$ and $\hat a_{-\mathbf k}$ are independent, which is the content of
+Eq.~\eqref{sigr:rf}. This program measured the effect (\texttt{noise\_draws.md}): the box mean of
+$\Pi\,\partial_x\phi$ is $-23$ times its own scatter with one draw, as Eq.~\eqref{sigr:netmom} predicts,
+and consistent with zero with two. The classical statistical approximation of Sec.~\ref{sigr:qcl}
+requires the symmetrised correlator $F$ and nothing else, so two draws are the correct prescription.
+
+For the normalisation, Ref.~\cite{Launay:2025kef} and the thesis print the prefactor as
+$(\dd k/2\pi)^3(\dd k/2\pi)^{-3/2}(2\pi)^{3/2}=\dd k^{3/2}$ in one line and as
+$(\dd k/\sqrt{2\pi})^{3/2}$ in the next; the two are not equal, and neither is the
+$(\dd k/2\pi)^{3/2}$ of Eq.~\eqref{sigr:discrete}. The thesis changes the normalisation constant of
+$\langle\bm\alpha\bm\alpha^*\rangle$ from $(2\pi)^{3/2}$ to $(2\pi)^3$ without changing the final
+line. The spectra of the simulations agree with the Mukhanov--Sasaki solution, so the code is
+normalised correctly; a reimplementation should use Eq.~\eqref{sigr:discrete} and test
+$\langle\bm f^2\rangle$.
+
+\paragraph{Design of the box and the ultraviolet.}
+The recommendations of the source are
+\begin{equation}
+k^{\mathcal R}_{\max}=\sigma\,(aH)_\circledast,\qquad\dd x\le\frac{2\pi}{n\,\sigma\,(aH)_\circledast}\quad(n\ge4),\qquad
+1\le\sigma\le\sigma_{\max},\qquad k_{\min}=\frac{2\pi}{N\dd x},
+\label{sigr:box}
+\end{equation}
+with the modes started in the Bunch--Davies state at least $\ln(k_{\max}/k_{\min})$ e-folds before
+$t_\circledast$ and integrated to $t_\circledast$ with the Mukhanov--Sasaki equation
+(\textsc{oscode}). Units are rescaled to $a_\circledast=1$, $\Mpl=100$ so that second-order quantities
+stay above round-off. The bound $\sigma_{\max}$ exists because the vacuum spectrum grows into the
+ultraviolet: data that solve the constraints at first order violate them at second order by an
+amount that grows with $\sigma$, and the source finds, in a scan of $\sigma$ at fixed $\sigma L$ for
+quadratic inflation, that ``the momentum's contrast in the geodesic gauge has usually been the first to
+break perturbation theory''. An estimate explains the observation (derived here). For
+$k\gg aH$, Eq.~\eqref{sigr:modeBD} gives $|\mathcal R_k|^2\simeq(H^2/4\varepsilon_1\Mpl^2k^3)(k/aH)^2$
+and $|\dot{\mathcal R}_k|=H|\mathcal R_k|_{k\to0}(k/aH)^2$ exactly, so with
+$\delta\Pi/\Pi\simeq\dot{\mathcal R}/H$ and $\delta\phi\,H/\dot\phi_b\simeq\mathcal R$,
+\begin{equation}
+\Bigl\langle\Bigl(\frac{\delta\Pi}{\Pi}\Bigr)^2\Bigr\rangle\simeq\Pz\!\int^{\sigma aH}\!\frac{\dd k}{k}\Bigl(\frac{k}{aH}\Bigr)^4=\frac{\Pz\,\sigma^4}{4},
+\qquad
+\bigl\langle\mathcal R^2\bigr\rangle\simeq\Pz\Bigl[\ln\frac{k_{\max}}{k_{\min}}+\frac{\sigma^2}{2}\Bigr].
+\label{sigr:uvscaling}
+\end{equation}
+The momentum contrast grows as $\sigma^2$, the field contrast as $\sigma$, and the linear construction
+needs $\sigma\ll\sigma_{\max}\sim(4/\Pz)^{1/4}$. For $\Pz=10^{-10}$ this is $\sigma_{\max}\sim450$, far
+above the values used ($\sigma\le4.5$). For a spectrum enhanced to $\Pz\sim10^{-2}$ it is
+$\sigma_{\max}\simeq4.5$, and $\sigma=1$ already gives a momentum contrast of $5\%$ from the injected
+shell alone. \verify{The estimate uses the slow-roll mode function; in ultra-slow roll
+$\delta\Pi/\Pi$ contains the additional term $\tfrac12\varepsilon_2\mathcal R$ and the bound must be
+re-derived.} The source leaves open whether deep sub-Hubble vacuum modes should gravitate at all,
+mentions adiabatic regularisation, and uses the cutoff.
+
+\paragraph{Extraction.}
+The observables are built from the evolved fields by inverting Eq.~\eqref{sigr:dict} (derived here; the
+thesis gives the same, with the remark that the factors of Ref.~\cite{Launay:2025kef} are corrected):
+\begin{equation}
+\begin{aligned}
+\langle\mathcal N\rangle&=-\tfrac12\ln\langle X\rangle, &
+E_k&=-\frac34\,\frac{k_ik_j}{k^4}\bigl(\tilde\gamma_{ij}-\delta_{ij}\bigr)_k,\\
+\Phi_k&=\frac12\bigl(a^2X_k-1\bigr)+\frac14\,\frac{k_ik_j}{k^2}\bigl(\tilde\gamma_{ij}-\delta_{ij}\bigr)_k, &
+\mathcal R&=\Phi-\frac{\langle K\rangle}{3\langle\alpha\rangle\langle\Pi\rangle}\bigl(\phi-\langle\phi\rangle\bigr).
+\end{aligned}
+\label{sigr:extract}
+\end{equation}
+Reference~\cite{Launay:2025kef} prints $-\frac1{48}$ and $-\frac1{16}$ for the coefficients $\frac14$
+and $-\frac34$, and omits the factor 3 in the last line. Equation~\eqref{sigr:extract} is linear: it
+subtracts box averages and is meaningful only while the contrasts are small. For large amplitude
+the sources use the covector
+\begin{equation}
+\mathcal R_i\equiv-\frac16\partial_i\ln\det\gamma+\frac16\frac{\partial_t\ln\det\gamma}{\partial_t\phi}\,\partial_i\phi,
+\qquad\mathcal R^{\rm NL}\equiv\nabla^{-2}\partial_i\mathcal R_i,\qquad
+\mathcal R^{(1)}_i=\partial_i\bigl(\mathcal R-\tfrac13\nabla^2E\bigr),
+\label{sigr:RNL}
+\end{equation}
+(the linearisation is that of the thesis; Ref.~\cite{Launay:2025kef} has an additional
+$-\partial_i\Phi_B(t_0)$). With $\det\gamma=e^{6\mathcal N}$,
+$\mathcal R_i=-\partial_i\mathcal N+(\partial_t\mathcal N/\partial_t\phi)\partial_i\phi$ is minus the
+gradient of the e-folds along the surface of constant $\phi$: in the conventions of
+Sec.~\ref{sec:scope}, $\mathcal R^{\rm NL}=-\zeta$ exactly in the comoving gauge and
+$\mathcal R^{\rm NL}\simeq-\zeta_{\delta N}$ up to gradient corrections in any other, as the thesis
+states. $\mathcal R^{\rm NL}$ is the quantity to compare with a $\delta N$ or compaction-function
+calculation; it is non-local through $\nabla^{-2}$ and exact only if $\mathcal R_i$ is a gradient,
+which holds at leading order in gradients.
+
+\paragraph{What was run without sources.}
+Three models, each one realisation at $N=256$ (GRChombo, BSSN, fourth-order stencils, no
+mesh refinement, no constraint damping, geodesic slicing, $\dd t/\dd x=0.025$): quadratic inflation
+($\varepsilon_1=0.01$, $H_0=10^{-5}\Mpl$, $\sigma=3$, $L=64/H_\circledast$), where the spectrum of
+$\mathcal R$ follows the Mukhanov--Sasaki solution and the constraints converge at fourth order; the
+Higgs-like inflection potential of Sec.~\ref{sigr:nr} ($\sigma=4$, $L=32/H_\circledast$), with
+contrasts of $\mathcal R$ up to $30\%$, a small departure from the linear spectrum at low $k$, and
+skewness and kurtosis of $\mathcal R$ reported as functions of time without interpretation; and a
+quadratic potential with an axion-monodromy modulation ($\sigma=4.5$, $L=16/H_\circledast$), where the
+field distribution becomes bimodal, part of the volume is trapped in a false vacuum, domain walls
+form, and the momentum constraint fails on the walls ($\sim15\%$ of the points) without improvement
+under resolution. The geodesic gauge is expected to fail when collapse begins; the growth of
+$\delta X/X_b$ is monitored and remains perturbative in these runs.
+
+\subsection{Implementation in numerical relativity}\label{sigr:nr}
+\paragraph{Code and pipeline.}
+\textsc{istoriz}~\cite{Launay:2025lnc} adds the sources~\eqref{sigr:bssn-src} to the BSSN solver
+GRTeclyn (AMReX; GPU; RK4 in time, sixth-order stencils in space), with mesh refinement off,
+no constraint damping, periodic boundaries and geodesic slicing. The steps are: (i) background and
+mode functions $\mathcal R_k,\dot{\mathcal R}_k$ at $t_\circledast$ from the generator of
+Sec.~\ref{sigr:sync}; (ii) one draw of $\bm{\mathcal R}(\mathbf x)$, $\partial_t\bm{\mathcal R}(\mathbf x)$,
+then evolved on the grid by Eq.~\eqref{sigr:MSreal} together with the BSSN fields, so the grid carries
+both the long field and the full linear field; (iii) initialisation of the long fields at
+$t_\circledast$ from $W*\bm{\mathcal R}$ by Eq.~\eqref{sigr:ic}, needed because a smooth window is not
+exactly zero at the start (omitting it visibly degrades the lowest modes); (iv) at every Runge--Kutta
+substage, a Fourier transform of $\bm{\mathcal R}$ and $\partial_t\bm{\mathcal R}$, the time-integrated
+source
+\begin{equation}
+\int_t^{t+\Delta t}\!\!c_Y\,\bm{\mathcal S}_{\mathcal R}\,\dd u\simeq c_Y(t,\mathbf k)\Bigl\{\bm{\mathcal R}_{\mathbf k}(t)\bigl[\dot W_k\bigr]_t^{t+\Delta t}
++\bigl[2\dot{\bm{\mathcal R}}_{\mathbf k}(t)+(3-\varepsilon_2)H\bm{\mathcal R}_{\mathbf k}(t)\bigr]\bigl[W_k\bigr]_t^{t+\Delta t}\Bigr\},
+\label{sigr:stepint}
+\end{equation}
+an inverse transform, and addition to the right-hand sides of $K$, $\tilde A_{ij}$ and $\Pi$. The
+window is integrated exactly and the mode functions are frozen over the step.
+
+\paragraph{Window and lattice.}
+The window is
+\begin{equation}
+W_k(t)=\frac12\Bigl\{1+\tanh\Bigl[s\ln\frac{k_\sigma(t)}{k}\Bigr]\Bigr\},\qquad s=5,\qquad\sigma=1,
+\label{sigr:tanh}
+\end{equation}
+whose derivative has a width of about $1/s$ in $\ln k$ and in e-folds: a mode enters over
+$\sim0.4$ e-fold centred on $k=aH$, and the noise is coloured over that time. The box has
+$Lk_{\sigma\circledast}=2\pi$, so that the fundamental mode enters at the start, and the last mode is
+$k^{\mathcal R}_{\max}=Nk_{\sigma\circledast}/4$, a quarter of the sampling wavenumber, so that the
+shortest injected wavelength has four points. The sourcing lasts
+$\mathcal N^\otimes=\ln(k^{\mathcal R}_{\max}/k_{\min})=\ln(N/4)$ e-folds, $4.2$ for $N=256$; the
+dynamic range of the stochastic phase is therefore set by the grid, logarithmically. With Courant
+factor $\theta=\Delta t/\dd x$ the number of steps is
+$N_T\simeq N\sigma(\mathcal N^\otimes+\Delta\mathcal N)/(2\pi\theta)$, and the number of lattice shells
+entering per step is $\simeq(2\pi\theta/N\sigma)e^{\mathcal N}$; no more than one shell per step
+requires $\theta<n\sigma/2\pi$ with $n=4$.
+
+\paragraph{Scheme and convergence.}
+The deterministic part is RK4. The stochastic part, entering through Eq.~\eqref{sigr:stepint} at each
+substage, has the strong order of the Euler--Maruyama method; stochastic Runge--Kutta schemes
+(R\"o\ss ler) are named as future work that ``would take significant edits in the AMReX core''. With the
+smooth window the system is a random ordinary differential equation and RK4 retains its order as
+long as $\Delta t$ resolves $\dot W$ and $\ddot W$, which is the working regime of the source; the
+Euler--Maruyama remark applies to the sharp-window limit (derived here). The convergence study uses
+$N=32,64,128,256$ at fixed $k^{\mathcal R}_{\max}/\dd k=8$ (two e-folds of sourcing): the constraint
+norms show a plateau at second order in the noise while modes enter and then decay, and the
+spectrum of quadratic inflation converges to the Mukhanov--Sasaki result. The source notes that a
+fair convergence test is hard to design at late times, when higher resolution reaches round-off sooner
+or resolves more of the unphysical small-scale power.
+
+\paragraph{Models and results.}
+Two models, one realisation each at $N=256$, $\Mpl=100$, backreaction level 2:
+\begin{align}
+&\text{quadratic:} && V=\tfrac12m^2\phi^2,\ \ \varepsilon_1=0.01,\ \varepsilon_2=-0.02,\ H_0=10^{-5}\Mpl,\ \
+\text{5 e-folds of linear evolution, 8 of simulation};\nonumber\\
+&\text{inflection:} && V=\frac{\Lambda v^4\phi^2\,(3\phi^2+2\sqrt2\,\phi v+6v^2)}{3\,(3\phi^2+2v^2)^2},\ \
+\Lambda=1.86\times10^{-6},\ v=0.198\,\Mpl,\ \phi_0=-1.2\,\Mpl,\ \ 3\text{ and }10\text{ e-folds}.
+\label{sigr:models}
+\end{align}
+In the second the field passes an inflection near $\phi\simeq0.28\Mpl$; the lattice contains modes that
+enter before, during and after the transition to ultra-slow roll, which starts near
+$\mathcal N\simeq3.5$ and ends near $\mathcal N\simeq8$. Reported: (i) the lattice means follow the
+Friedmann solution in both; (ii) the spectrum of the extracted $\mathcal R$ agrees with the
+Mukhanov--Sasaki spectrum once the window has passed, in both, including the ultra-slow-roll growth, up
+to $\Delta[\mathcal R]\equiv k^3|\mathcal R_k|^2/2\pi^2\sim0.1$--$1$ and outliers
+$|\mathcal R|\sim10$ in real space; the departure from the linear spectrum is ``seemingly not as
+strong as'' in lattice simulations without metric perturbations (Sec.~\ref{sec:lattice}), and a
+quantitative comparison is deferred; (iii) the constraints: $|\mathcal H|/[\mathcal H]\sim10^{-10}$
+during sourcing with noise $\sim10^{-5}$, decaying afterwards; $|\mathcal M|/[\mathcal M]$ at second
+order during sourcing and near $10^{-2}$ late in the inflection run, where $\mathcal R=O(10)$; (iv)
+the field contrast shows two growth phases and that of $K$ only one, because on the plateau field
+fluctuations no longer change the energy density; (v) spectra of $K$, of
+$\tilde K_{ij}\tilde K^{ij}$ and of $(\tfrac32\tilde K_{ij}\tilde K^{ij})^{1/2}$: the shear decays
+after horizon crossing and is negligible against the perturbation of $K$ in the quadratic case, while
+in the ultra-slow-roll case the perturbation of $K$ decays as well and the hierarchy is absent, so the
+separate-universe truncation of the momentum constraint is not justified a priori there; (vi) the
+difference between backreaction levels in the spectrum is below $10^{-4}$. The transverse-traceless
+projection, hence scalar-induced gravitational waves, is left for future work, and so is every
+statistic beyond the power spectrum: no one-point distribution of $\mathcal R$ is fitted, no bispectrum
+is measured, no ensemble of realisations is run.
+
+\paragraph{Quantum-diffusion regime (thesis only; ``preliminary and unpublished'').}
+Dropping gradients, the system is $\partial_{\mathcal N_b}(\phi,\Pi,H)=(\Pi/H,\Delta_c^{(\Pi)},\Delta_c^{(H)})
++(0,\Delta_q^{(\Pi)},\Delta_q^{(H)})\,\xi$ with
+$\Delta_c^{(\Pi)}=-3\Pi-V_{,\phi}/H$, $\Delta_c^{(H)}=-\Pi^2/(2H\Mpl^2)$, and noise amplitudes that
+follow from Eqs.~\eqref{sigr:SPi}, \eqref{sigr:SK} and \eqref{sigr:Seff}:
+$\Delta_q^{(\Pi)}\simeq3H^2/2\pi$ and $\Delta_q^{(H)}=\Pi\,\Delta_q^{(\Pi)}/(6H\Mpl^2)$. The second relation
+is the derivative of the Friedmann constraint: the sources of $\Pi$ and $K$ are such that the
+constraint is preserved by the noise (checked here from $\bm{\mathcal S}_K/\bm{\mathcal S}_\Pi
+=-\varepsilon_1/\sqrt{2\varepsilon_1}\Mpl$). With $\mu_X\equiv|\Delta_q^{(X)}/\Delta_c^{(X)}|$ and
+$g\equiv1+V_{,\phi}/(3H\Pi)$,
+\begin{equation}
+\partial_{\mathcal N_b}\ln\Pi=-3\,(g+\mu\,\xi),\qquad
+\partial_{\mathcal N_b}\ln H=-\frac{\Pi^2}{2H^2\Mpl^2}\,(1+\mu\,\xi),\qquad\mu_\Pi=\frac{\mu}{|g|},\quad\mu_H=\mu .
+\label{sigr:mu}
+\end{equation}
+Here (derived here) $\mu=\Delta_q^{(\Pi)}/|V_{,\phi}/H|=H/(2\pi\sqrt{2\varepsilon_1}\Mpl)=\sqrt{\Pz}$ in
+slow roll, and $g=\eta_H/3$: the diffusion parameter is the square root of the power spectrum, and the
+momentum diffuses before the field by the factor $3/|\eta_H|$. Runs at $N=64$, level 0,
+$V=\tfrac12m^2\phi^2$ with $m=10^{-3}\Mpl$, $\varepsilon_1=5\times10^{-3}$ and
+$\mu_i\simeq0.01,0.03,0.06,0.61$, with three e-folds of sourcing, show the momentum fully diffusive
+from $\mu_i\simeq0.03$, up to $30\%$ of points with the field moving up the potential at
+$\mu_i\simeq0.06$, and all three of $\phi,\Pi,K$ diffusive at $0.61$. For this potential
+$\eta_H=O(\varepsilon_1^2)$, so $\mu_\Pi/\mu$ is at its largest; the ordering ``momentum, then
+expansion rate, then field'' should not be assumed for an ultra-slow-roll phase, where $\eta_H=3$,
+$g=1$, the drift $V_{,\phi}$ that defines $\mu$ vanishes, and
+$\mu_\Pi=\Delta_q^{(\Pi)}/3|\Pi|=H/(2\pi\sqrt{2\varepsilon_1}\Mpl)$ is the square root of the
+instantaneous spectrum, growing as $a^3$. The thesis concludes that this regime ``challenges the perturbative noise
+assumption itself'': with $g\to0$ the momentum kick per e-fold is of relative size $\mu$.
+
+\subsection{Beyond general relativity}\label{sigr:bgr}
+Reference~\cite{Launay:2026vxc} and the last thesis chapter repeat the construction of
+Secs.~\ref{sigr:cg} and~\ref{sigr:sources} for every scalar-tensor theory whose quadratic action about a
+Friedmann background has the form of the effective field theory of dark energy. The assumptions are:
+one scalar degree of freedom, whose background fixes the unitary-gauge slicing; no other matter;
+short modes linear on the long background; long modes classical. Not assumed: a specific theory, the
+decoupling limit, a specific window, the Bunch--Davies state. No simulation is reported.
+
+\paragraph{Linear theory.}
+In unitary gauge the quadratic action is written with five functions of time (the $\alpha$ basis),
+\begin{equation}
+S^{(2)}=\!\int\!\dd t\,\dd^3x\,a^3\frac{M_*^2}{2}\Bigl[\delta K_{ij}\delta K^{ij}-\delta K^2
++(1+\alpha_T)\Bigl({}^{3}\!R\,\frac{\delta\sqrt h}{a^3}+\delta_2{}^{3}\!R\Bigr)+\alpha_KH^2\delta N^2
++4\alpha_BH\,\delta K\,\delta N+(1+\alpha_H)\,{}^{3}\!R\,\delta N\Bigr],
+\label{sigr:eft}
+\end{equation}
+with $\delta N$ the lapse perturbation, $M_*^2(t)$ the effective Planck mass and
+$\alpha_M\equiv\dd\ln M_*^2/\dd N$. General relativity with a canonical field is
+$M_*=\Mpl$, $\alpha_K=2\varepsilon_1$, $\alpha_B=\alpha_T=\alpha_M=\alpha_H=0$. The scalar is restored
+by $t\to t+\pi$, so that $\delta\phi=\dot\phi_b\pi$ and $\mathcal R=\Phi+H\pi$. With
+\begin{equation}
+\bar\alpha\equiv\alpha_K+6\alpha_B^2,\qquad z^2\equiv\frac{a^3M_*^2\,\bar\alpha}{(1+\alpha_B)^2},\qquad
+z_h^2\equiv\frac{a^3M_*^2}{4},\qquad c_T^2=1+\alpha_T,
+\label{sigr:zeft}
+\end{equation}
+and a sound speed $c_s$ that is a known function of the $\alpha$'s and their first derivatives
+($c_s=1$ in general relativity), the scalar and each tensor polarisation obey
+\begin{equation}
+\ddot{\mathcal R}_k+2\frac{\dot z}{z}\dot{\mathcal R}_k+\frac{c_s^2k^2}{a^2}\mathcal R_k=0,\qquad
+\ddot h_k+2\frac{\dot z_h}{z_h}\dot h_k+\frac{c_T^2k^2}{a^2}h_k=0 .
+\label{sigr:MSeft}
+\end{equation}
+Note that $z$ here contains $a^{3/2}$: in general relativity $2\dot z/z=(3-\varepsilon_2)H$ and
+Eq.~\eqref{sigr:MS} is recovered. In the comoving gauge ($\pi=E=0$, $\Phi=\mathcal R$) the momentum and
+Hamiltonian constraints give
+\begin{equation}
+\Psi^{\rm co}=-\frac{\dot{\mathcal R}}{H(1+\alpha_B)},\qquad
+\chi^{\rm co}=-\frac{1}{2(1+\alpha_B)^2}\Bigl[\frac{2(1+\alpha_B)(1+\alpha_H)}{H}\mathcal R+\frac{a^2\bar\alpha}{k^2}\dot{\mathcal R}\Bigr],
+\label{sigr:coeft}
+\end{equation}
+which reduce to $\Phi_B=\mathcal R+H\chi^{\rm co}=-\varepsilon_1Ha^2k^{-2}\dot{\mathcal R}$ of
+Eq.~\eqref{sigr:gi-PhiB} in general relativity (checked here). Every perturbation in every gauge is
+again a functional of $\mathcal R$ and of one gauge function, here $\pi$. The slip
+$\Phi_B-\Psi_B$ does not vanish on shell beyond general relativity; it equals
+$[(1+\alpha_H)\alpha_M/(1+\alpha_B)-\alpha_T]\mathcal R+O(\dot{\mathcal R})$.
+
+\paragraph{Sources.}
+Replacing $\mathcal R_k\to W_k\mathcal R_k$ in these functionals, inserting them in the linear equations
+$\mathcal E^{(1)}_{\mu\nu}$, $\mathcal E^{(1)}_\pi$ (defined as $2M_*^{-2}(-g)^{-1/2}\delta S/\delta g^{\mu\nu}$ and
+$2M_*^{-2}(-g)^{-1/2}\delta S/\delta\pi$) and using Eq.~\eqref{sigr:MSeft} for $\mathcal R_k$ only after the
+window is in place, the source reports
+\begin{equation}
+\begin{gathered}
+\mathcal S^{\rm EFT}_{\mathcal R}=\mathcal R\ddot W+\Bigl(2\dot{\mathcal R}+2\frac{\dot z}{z}\mathcal R\Bigr)\dot W,\qquad
+\mathcal S_{\mathcal H}=\mathcal S_{\mathcal M}=0,\qquad
+\mathcal S_\pi=-\frac{2H\bar\alpha}{(1+\alpha_B)^2}\,\mathcal S^{\rm EFT}_{\mathcal R},\\
+\mathcal S_{\mathcal E_{ij}}=\frac{\bar\alpha}{2(1+\alpha_B)^2}\,\tilde{\rm P}_{ij}\,\mathcal S^{\rm EFT}_{\mathcal R}
++\frac{a^2}{2}\sum_{s}\epsilon^s_{ij}\,\mathcal S^{\rm EFT}_h\,[\bm\alpha^s],\qquad
+\tilde{\rm P}_{ij}\equiv a^2\Bigl(\frac{k_ik_j}{k^2}-\delta_{ij}\Bigr),\qquad
+\mathcal S^{\rm EFT}_h=h\ddot W+\Bigl(2\dot h+2\frac{\dot z_h}{z_h}h\Bigr)\dot W,
+\end{gathered}
+\label{sigr:eftsrc}
+\end{equation}
+with one scalar draw shared by $\mathcal S_\pi$ and $\mathcal S_{\mathcal E_{ij}}$ and two independent tensor
+draws. In general relativity $\bar\alpha/(1+\alpha_B)^2=2\varepsilon_1$. The theory enters the sources
+through the mode functions and through three functions of time,
+\begin{equation}
+\frac{z^2}{a^3M_*^2}=\frac{\bar\alpha}{(1+\alpha_B)^2},\qquad2\frac{\dot z}{z},\qquad2\frac{\dot z_h}{z_h};
+\label{sigr:three}
+\end{equation}
+all other dependence on the theory is in the non-linear left-hand sides, to which the sources are
+added. For $P(X,\phi)$ theories $\alpha_K=2\varepsilon_1/c_s^2$ and $\alpha_B=0$ (derived here from
+$\varepsilon_1=XP_{,X}/\Mpl^2H^2$ and $c_s^2=P_{,X}/(P_{,X}+2XP_{,XX})$), so the scalar sources of the
+metric and field equations are those of general relativity multiplied by $c_s^{-2}$, with the mode
+functions of the theory. For Horndeski theories with the standard functions $\Sigma$, $\Theta$ of the
+background, $z^2/a^3M_*^2=2(3+\Sigma M_*^2/\Theta^2)$, which is $2\varepsilon_1$ in general relativity
+(checked here). The source tabulates the $\alpha$'s of Einstein--Gauss--Bonnet, $f(R)$,
+Brans--Dicke-type and non-minimally coupled theories and of kinetic braiding, and writes the
+corresponding stochastic field equations.
+
+\paragraph{Why the sources have this form (derived here).}
+The structure of Eq.~\eqref{sigr:eftsrc}, and of Eqs.~\eqref{sigr:SPi}--\eqref{sigr:SA}, follows from two
+facts. First, the constraints are not sourced, $\mathcal S_{00}=\mathcal S_{0i}=0$, because the long
+variables are defined by solving them. Second, the action is diffeomorphism invariant, so that for any
+field configuration
+\begin{equation}
+\nabla^\mu\bigl(M_*^2\mathcal E_{\mu\nu}\bigr)=-\frac{M_*^2}{2}\,\mathcal E_\phi\,\partial_\nu\phi ,
+\label{sigr:bianchi}
+\end{equation}
+the contracted Bianchi identity with the field equation on the right. Linearised about the
+background with first-order sources on both sides and $\mathcal S_{0\mu}=0$, the component $\nu=j$ of
+Eq.~\eqref{sigr:bianchi} is $k^i\mathcal S_{ij}=0$: the scalar source of the spatial equations is
+transverse, so it is $A(t,k)\,\tilde{\rm P}_{ij}$ with one function $A$. The component $\nu=0$ is
+$-Ha^{-2}\delta^{ij}\mathcal S_{ij}=-\tfrac12\dot\phi_b\,\mathcal S_\phi$, that is
+\begin{equation}
+\mathcal S_\phi=-\frac{4HA}{\dot\phi_b},\qquad\mathcal S_\pi=\dot\phi_b\,\mathcal S_\phi=-4HA .
+\label{sigr:bianchi2}
+\end{equation}
+With $A=\bar\alpha\,\mathcal S^{\rm EFT}_{\mathcal R}/2(1+\alpha_B)^2$ this is the $\mathcal S_\pi$ of
+Eq.~\eqref{sigr:eftsrc}. In general relativity $A=\varepsilon_1\mathcal S_{\mathcal R}$ and
+$\Mpl^2\mathcal S_\phi/2=-\sqrt{2\varepsilon_1}\Mpl\mathcal S_{\mathcal R}$, the source of
+Eq.~\eqref{sigr:SPi} with the sign of $\Box\phi=-\ddot\phi+\dots$. In the 3+1 form the source of the
+evolution equation of $K_{ij}$ is $-(\mathcal S_{ij}-\tfrac12\gamma_{ij}\gamma^{kl}\mathcal S_{kl})$, hence
+\begin{equation}
+\bm{\mathcal S}_{K_{ij}}=-\varepsilon_1\,a^2\,\frac{k_ik_j}{k^2}\,\bm{\mathcal S}_{\mathcal R}\qquad\text{(general relativity)},
+\label{sigr:SKij}
+\end{equation}
+whose trace and trace-free parts are Eqs.~\eqref{sigr:SK} and~\eqref{sigr:SA}. The noise of the
+extrinsic curvature is purely longitudinal: it changes the expansion along $\hat{\bm k}$ only. The
+whole scalar noise is therefore fixed by a single function, the source of the Mukhanov--Sasaki
+equation times $z^2/a^3M_*^2$, and any implementation can be tested on the two relations
+$k^i\bm{\mathcal S}_{K_{ij}}=k_j\bm{\mathcal S}_K$ and
+$\dot\phi_b\bm{\mathcal S}_\Pi=-2\Mpl^2H\bm{\mathcal S}_K$ without reference to the mode functions.
+The same identity shows what is lost when the sources are built on the background and added to the
+non-linear equations: Eq.~\eqref{sigr:bianchi} then fails by terms of first order in the long
+perturbation times the source, which is the constraint violation of Eq.~\eqref{sigr:kickviol}.
+
+\paragraph{Several fields.}
+The source sketches the multi-field case in general relativity, with field-space metric $G_{IJ}$. The
+variable to coarse-grain is $Q^I\equiv\delta\phi^I+(\dot\phi^I_b/H)\Phi$, with
+\begin{equation}
+\mathcal D_t^2Q^I+3H\mathcal D_tQ^I+\frac{k^2}{a^2}Q^I+\mathcal M^I{}_JQ^J=0,\qquad
+\mathcal D_tX^I\equiv\dot X^I+\Gamma^I_{JK}\dot\phi_b^JX^K ;
+\label{sigr:multiMS}
+\end{equation}
+the constraints are solved in the flat gauge ($\Phi=E=0$, $\delta\phi^I=Q^I$), where
+$\Psi^{\rm flat}=\dot\phi_{bI}Q^I/2\Mpl^2H$ and $B^{\rm flat}$ follows from the Hamiltonian constraint
+(the comoving gauge does not close with entropic modes); a window matrix $W^I{}_J$ is allowed. The
+sources are not written; the source expects them ``proportional to'' that of
+Eq.~\eqref{sigr:multiMS} and leaves equations and application to future work. The argument of the
+previous paragraph gives them for a common window and flat field space (derived here):
+\begin{equation}
+\bm{\mathcal S}_{\Pi_I}=\bm{\mathcal S}_{Q^I}\equiv Q^I\ddot W+\bigl(2\dot Q^I+3HQ^I\bigr)\dot W,\qquad
+\bm{\mathcal S}_{K_{ij}}=-\frac{\dot\phi_{bI}\bm{\mathcal S}_{Q^I}}{2\Mpl^2H}\,a^2\frac{k_ik_j}{k^2},\qquad
+\bm{\mathcal S}_{\mathcal H}=\bm{\mathcal S}_{\mathcal M}=0 .
+\label{sigr:multisrc}
+\end{equation}
+The first equality holds because in the flat gauge the field equation with the constraints inserted
+is Eq.~\eqref{sigr:multiMS}, and the source is gauge independent by the argument of
+Sec.~\ref{sigr:sources}; for one field $\bm{\mathcal S}_Q=(\dot\phi_b/H)\bm{\mathcal S}_{\mathcal R}$
+identically, since $\dd\ln(\dot\phi_b/H)/\dd t=-\varepsilon_2H/2$. The metric is sourced by the
+adiabatic projection of the field noise only; the entropic noise enters the metric at second order.
+Equation~\eqref{sigr:multisrc} was not obtained here by direct substitution. It is, however, the form
+that this program implemented independently (\texttt{multi\_field.md}), and there the linearised
+constraints hold with it to rounding and fail at order one when the kick of $K$ is switched off
+(Sec.~\ref{sec:sigr-status}).
+
+\paragraph{Not in the source.}
+No window is chosen (with $c_s\ne1$ the natural scale is the sound horizon, $k_\sigma=\sigma aH/c_s$); no
+classicality criterion is evaluated for these theories beyond the $P(X,\phi)$ vertices of
+Sec.~\ref{sigr:qcl}; no example with $\alpha_H\ne0$ is worked; the equations are not put in a
+well-posed 3+1 form; nothing is simulated. The thesis states that the sources are ``at the level of the
+equations, yet to be simulated'', and that the multi-field case ``was only outlined''.
+
+\subsection{Errors and inconsistencies found in the sources}\label{sigr:errata}
+Each item gives the printed form and the form used in this note. ``Derived here'' means that the
+corrected form was obtained in this section; item 10 is also verified numerically, together with the
+coefficients of the sources and the unsourced constraints of Sec.~\ref{sigr:sources}
+(\texttt{checks/sigr/cg\_sources.py}). None of these invalidates a numerical result of the sources as
+far as can be told from the text: where a simulation depends on the item, its reported agreement
+with linear theory or its second-order constraint violation implies that the code has the correct
+form.
+\begin{enumerate}
+\item \emph{Noise amplitude in ultra-slow roll} (Ref.~\cite{Launay:2024qsm}, appendix on the (U)SR
+amplitude). Printed: the total derivative in $\mathcal S_k=\partial_{\mathcal N}(\mathcal R_k\partial_{\mathcal N}W_k)
++[\partial_{\mathcal N}\mathcal R_k+(3-\varepsilon_1-\varepsilon_2)\mathcal R_k]\partial_{\mathcal N}W_k$ dropped and
+$\partial_{\mathcal N}\mathcal R_k$ neglected. In ultra-slow roll $\partial_{\mathcal N}\mathcal R_k=3\mathcal R_k$
+and the remaining bracket vanishes. Corrected in the thesis erratum by the phase-space pair,
+Eqs.~\eqref{sigr:dR}--\eqref{sigr:Seff}; the final amplitude $3\sqrt{\Pz}$ is unchanged.
+\item \emph{Friedmann constraint of the long-wavelength system} (Refs.~\cite{Launay:2024qsm,Launay:2025lnc}; the
+thesis notes it in a footnote). Printed: $(H^>)^2=V(\phi^>)/[1-(\pi^>)^2/6\Mpl^2]$. Correct:
+$(H^>)^2=V(\phi^>)/[\Mpl^2(3-\varepsilon_1^>)]$ with $\varepsilon_1^>=(\pi^>)^2/2\Mpl^2$,
+Eq.~\eqref{sigr:SIusual}; the printed form is larger by $3\Mpl^2$.
+\item \emph{It\^o correction of the uniform-field toy} (Ref.~\cite{Launay:2024qsm} and thesis). Printed:
+$\alpha^3\langle\bm{\mathcal S}_\Pi^2\rangle/\dot\phi_b^2$. Derived here: $\alpha^5\langle\bm{\mathcal
+S}_\Pi^2\rangle/\dot\phi_b^2$, Eq.~\eqref{sigr:itoterm}; a thesis footnote quotes the order $\alpha^5$.
+\item \emph{Tensor mode equation} (Ref.~\cite{Launay:2024qsm} and thesis). Printed:
+$\ddot h_k^s+3H\dot h_k^s+k^2h_k^s=0$. Correct: $k^2\to k^2/a^2$, Eq.~\eqref{sigr:hMS}, as in the real-space
+equation printed just above it.
+\item \emph{Trace-free stress} (Refs.~\cite{Launay:2024qsm,Launay:2025kef,Launay:2025lnc}). Printed:
+$\tilde S_{ij}=\tfrac12(\partial_i\phi\partial_j\phi-\tfrac13\partial_k\phi\partial^k\phi\,\delta_{ij})$. Correct:
+no factor $\tfrac12$ (from $S_{ij}=\partial_i\phi\partial_j\phi+\gamma_{ij}(\dots)$,
+Eq.~\eqref{sigr:matter}), and $\gamma_{ij}$ for $\delta_{ij}$.
+\item \emph{Sign of $\mathcal R$.} Refs.~\cite{Launay:2024qsm,Launay:2025kef,Launay:2025lnc} use
+$\gamma_{ij}=a^2(1-2\Phi)\delta_{ij}$, $\mathcal R=\Phi+H\delta\phi/\dot\phi_b$, so $\mathcal R=-\zeta$;
+Ref.~\cite{Launay:2024trh} uses $g_{ij}=a^2e^{2\mathcal R}\delta_{ij}$, so $\mathcal R=+\zeta$. Cubic
+couplings and $\fnl$ change sign between the two.
+\item \emph{Classical vertex of $\dot{\mathcal R}^3$} (Ref.~\cite{Launay:2024trh}, table of vertices).
+Printed: $2\dot{\mathcal R}_q\dot{\mathcal R}_{\rm cl}^2$. Correct: $3\dot{\mathcal R}_q\dot{\mathcal R}_{\rm cl}^2$,
+Eq.~\eqref{sigr:vertex}; corrected in the thesis.
+\item \emph{Anticommutator and commutator} (Ref.~\cite{Launay:2024trh}). Printed, per mode:
+$\langle\{\hat{\mathcal R},\hat{\mathcal R}\}\rangle\to2\,\mathrm{Re}[\mathcal R_k\mathcal R_k^*]=F/2$ and
+$\langle[\hat{\mathcal R},\hat{\mathcal R}]\rangle\to2\,\mathrm{Im}[\mathcal R_k\mathcal R_k^*]=G$. With the
+definitions~\eqref{sigr:FG}: $2F$ and $iG$.
+\item \emph{Time derivative of the coarse-grained lapse} (Ref.~\cite{Launay:2025lnc}). Printed:
+$\dot\Psi^>\ni a^2H^{-1}k^2\mathcal R^>$ (thesis: $a^2k^{-2}\mathcal R^>$). Derived here:
+$k^2a^{-2}H^{-1}\mathcal R^>$, from $-\ddot{\mathcal R}/H-\varepsilon_1\dot{\mathcal R}
+=k^2\mathcal R/a^2H+(3-\varepsilon_1-\varepsilon_2)\dot{\mathcal R}-\mathcal S_{\mathcal R}/H$. Same reference:
+$\dd V/\dd\phi=(-3+\varepsilon_1+\tfrac12\varepsilon_2)H\dot\phi_b^{-1}$ for
+$(-3+\varepsilon_1+\tfrac12\varepsilon_2)H\dot\phi_b$; lapse and shift named in the wrong order; in the
+BSSN appendix $4\pi$ for $\Mpl^{-2}/2$ and an extra $\alpha$ in $S_{ij}$ (both corrected in the thesis).
+\item \emph{Initial momentum in the numerical-relativity gauge} (Ref.~\cite{Launay:2025kef} and thesis).
+Printed: Eq.~\eqref{sigr:icPi-src}, with $-H\Psi_G$. Derived here: Eq.~\eqref{sigr:icPi}, with
+$-H\Psi_B$; the printed form violates the linear Hamiltonian constraint by
+$-4\varepsilon_1H^2(\Psi_B-\Psi_G)$. This program's initial slice uses the corrected form.
+\item \emph{Normalisation of the discrete random field} (Ref.~\cite{Launay:2025kef} and thesis). Printed:
+prefactors $\dd k^{3/2}$ and $(\dd k/\sqrt{2\pi})^{3/2}$ in consecutive lines. Derived here:
+$(\dd k/2\pi)^{3/2}$, Eq.~\eqref{sigr:discrete}.
+\item \emph{Extraction of $\Phi$, $E$, $\mathcal R$ from the conformal variables}
+(Ref.~\cite{Launay:2025kef}). Printed: coefficients $-\tfrac1{48}$, $-\tfrac1{16}$ and no factor 3 in the
+field term. Correct (thesis; rederived here): Eq.~\eqref{sigr:extract}.
+\item \emph{Linearisation of $\mathcal R_i$} (Ref.~\cite{Launay:2025kef}). Printed with an additional
+$-\partial_i\Phi_B(t_0)$; the thesis has Eq.~\eqref{sigr:RNL}.
+\item \emph{Residual synchronous transformation} (thesis appendix). Printed:
+$\lambda=f-g\,(t-t_\circledast)/a^2$. Derived here: $\lambda=f-g\int_{t_\circledast}^t\dd t'/a^2$,
+Eq.~\eqref{sigr:residual}; the printed form leaves $B$ invariant only at $t_\circledast$.
+\item \emph{Source of the scalar equation beyond general relativity} (Ref.~\cite{Launay:2026vxc} and
+thesis). Printed: $\mathcal S_\phi=-2\dot\phi_bH\bar\alpha(1+\alpha_B)^{-2}\mathcal S^{\rm EFT}_{\mathcal R}$,
+obtained from $\mathcal S_\pi$ with $\delta\phi=\dot\phi_b\pi$. Derived here, from the chain rule and
+independently from Eq.~\eqref{sigr:bianchi2}:
+$\mathcal S_\phi=-2H\bar\alpha\,\dot\phi_b^{-1}(1+\alpha_B)^{-2}\mathcal S^{\rm EFT}_{\mathcal R}$. The two
+differ by $\dot\phi_b^2$ and the printed form has the wrong dimension; $\mathcal S_\pi$ is correct.
+\item \emph{Worked examples beyond general relativity} (same reference). With the general
+result~\eqref{sigr:eftsrc} and the tabulated $\alpha$'s, three printed right-hand sides are not
+reproduced. Einstein--Gauss--Bonnet, scalar equation: printed coefficient
+$-\tfrac12\sqrt{\alpha_K}\Mpl(1-w)^{3/2}(1-\tfrac32w)^{-2}[1+\dots]$, whose limit $w\to0$ is
+$-\tfrac12\sqrt{2\varepsilon_1}\Mpl$; general relativity requires $-\sqrt{2\varepsilon_1}\Mpl$. Non-minimal
+coupling $F(\phi)R$: printed $(6F_b+\dot\phi_b^2F_b^2/\dot F_b^2)$; from
+$\alpha_K=\dot\phi_b^2/2F_bH^2$, $\alpha_B=-\dot F_b/2HF_b$ one finds
+$(3F_b+\dot\phi_b^2F_b^2/\dot F_b^2)$. Brans--Dicke-type action: the printed kinetic term
+$-\omega(\nabla\phi)^2/2\phi$ inside $\Mpl^2/2$ gives $\alpha_K=\omega\dot\phi_b^2/2H^2\phi_b^2$, half the
+tabulated value. \verify{These three were obtained from the paper's own general formula; an
+independent coarse-graining of each theory is needed before any of the worked examples is used.}
+\item \emph{Draws per pair of wave vectors.} Ref.~\cite{Launay:2024qsm}:
+$\bm f=2^{-1/2}[\mathcal F^{-1}\{f_k\bm\alpha_{\mathbf k}\}+{\rm c.c.}]$ with
+$\langle\bm\alpha_{\mathbf k}\bm\alpha_{\mathbf k'}\rangle=0$ (two draws per pair $\pm\mathbf k$).
+Refs.~\cite{Launay:2025kef,Launay:2025lnc}: $\bm\alpha_{-\mathbf k}=\bm\alpha^*_{\mathbf k}$ (one draw).
+The two differ as in Eq.~\eqref{sigr:onetwo}; the second carries the net momentum of
+Eq.~\eqref{sigr:netmom}. Found and measured by this program.
+\item \emph{Field redefinition} (Ref.~\cite{Launay:2024trh}). The sign of the $\varepsilon_2$ term of
+the redefinition that removes the boundary terms depends on item 6 and was not rederived here.
+\end{enumerate}
