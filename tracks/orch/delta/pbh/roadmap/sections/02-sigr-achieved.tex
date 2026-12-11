@@ -1,4 +1,303 @@
 % Owner: SIGR agent.
 \section{What stochastic inflation in general relativity has achieved, and what it has not}\label{sec:sigr-status}
 \owner{SIGR agent}
-\tbd{to be written}
+
+This section states what the work derived in Sec.~\ref{sec:sigr} established, what it left undone,
+and how this program's code compares with it, ingredient by ingredient. Statements about the sources
+were checked against their text; statements about this program refer to its interface documents
+(\texttt{coord/INTERFACES/}), abbreviated SF1--3 (\texttt{scalar\_field}, \texttt{\_2}, \texttt{\_3}), NL2
+(\texttt{noise\_level2}), ND (\texttt{noise\_draws}), NT (\texttt{noise\_tensor}), KSO
+(\texttt{kick\_second\_order}), TT2 and TTM (\texttt{tt\_second\_order}, \texttt{\_mean}), CG
+(\texttt{cosmo\_gauge}), MF (\texttt{multi\_field}), MPI (\texttt{sf\_mpi}), RNG (\texttt{rng}), TP
+(\texttt{table\_potential}), to its design document (DESIGN) and to its technical record (TR). The
+track directory \texttt{tracks/E-stoch-inf} holds no scope document or notes on this branch; nothing
+is quoted from it.
+
+\subsection{Achieved}\label{sigr:achieved}
+\begin{enumerate}
+\item \emph{A gauge-consistent coarse-graining in full general relativity}~\cite{Launay:2024qsm}. The long
+fields are defined as the constraint solution built on $W_k\mathcal R_k$; the resulting sources of
+the ADM and BSSN equations, Eqs.~\eqref{sigr:SPi}--\eqref{sigr:bssn-src}, contain no gradient expansion
+and no slow-roll expansion, leave both constraints unsourced, and are the same in every gauge close
+to the background. The same construction gives the tensor source, Eq.~\eqref{sigr:Sh}.
+\item \emph{A direct stochastic $\Delta\mathcal N$ equation} in the uniform-field gauge
+(Sec.~\ref{sigr:toy}), without a first-passage analysis, and with it the non-Gaussian tail of
+ultra-slow roll from $5\times10^4$ paths of an ordinary stochastic differential equation.
+\item \emph{A quantitative criterion for classicality}~\cite{Launay:2024trh}: the split of the tree-level
+bispectrum into a part reproduced by classical evolution from Gaussian data and a remainder, the
+quantum interactivity, evaluated in closed form for four cubic vertices on a quasi-de Sitter
+background, with the identification of stochastic inflation as the classical part restricted to late
+times (Sec.~\ref{sigr:qcl}).
+\item \emph{Linear Bunch--Davies data for numerical relativity}~\cite{Launay:2025kef}: every BSSN
+variable on a slice of a prescribed-lapse gauge as a functional of $\mathcal R_k$,
+$\dot{\mathcal R}_k$, Eq.~\eqref{sigr:ic}, with the constraints satisfied at first order and violated at
+second; three simulations at $256^3$, of which one (a potential with a resonant modulation) is
+non-perturbative and has no analytic counterpart.
+\item \emph{The first stochastic sources in a numerical-relativity code}~\cite{Launay:2025lnc}: scalar
+sources on $\Pi$, $K$, $\tilde A_{ij}$ at every Runge--Kutta substage; constraint violation of
+second order in the noise during sourcing; agreement of the spectrum of $\mathcal R$ with the
+Mukhanov--Sasaki solution in slow roll and through an ultra-slow-roll phase; first spectra of the
+shear, with the observation that the hierarchy between expansion and shear perturbations is absent in
+ultra-slow roll.
+\item \emph{The sources for scalar-tensor theories}~\cite{Launay:2026vxc}, Eq.~\eqref{sigr:eftsrc}, and a
+procedure for several fields.
+\end{enumerate}
+
+\subsection{Not achieved}\label{sigr:notachieved}
+Each item was confirmed from the text of the sources; quotations are from the thesis
+conclusion~\cite{Launay:2026tae} unless a reference is given.
+\begin{enumerate}
+\item \emph{No abundance of primordial black holes, no collapse, no radiation era.} The simulations
+end during inflation. Black holes appear as motivation and as future work:
+``phenomenology was not pushed to its edge'', and the nonlinear regimes ``have only been given first
+looks''.
+\item \emph{No rare-event sampling and no ensemble.} Each published stochastic run is one realisation
+at $256^3$. Importance sampling is mentioned once, for the one-dimensional toy.
+\item \emph{No statistic beyond the power spectrum in the stochastic runs.} No bispectrum, no
+one-point distribution of $\mathcal R$ or $\zeta$, no compaction function. The source-free runs report
+skewness and kurtosis of $\mathcal R$ for one realisation, with ``a thorough study'' left for later.
+\item \emph{One window.} $\sigma=1$ and $s=5$ throughout~\cite{Launay:2025lnc}; the dependence on
+$\sigma$ ``remains to be studied''. At $\sigma=1$ the commutator is not small:
+Eq.~\eqref{sigr:GoverF}, extrapolated to $k=aH$, gives $G/F\simeq\tfrac23$. The classicality analysis that would justify the
+choice exists for the slow-roll bispectrum only, at tree level, on a quasi-de Sitter background.
+There is none through an ultra-slow-roll transition, none for the trispectrum or the tail, and
+none beyond tree level.
+\item \emph{No stochastic gravitons in a simulation}, and no extraction of the transverse-traceless
+part: scalar-induced gravitational waves are future work.
+\item \emph{Geodesic slicing only}, without mesh refinement and without constraint damping. The
+source expects the gauge to fail when collapse begins and lists other coordinates as future work.
+\item \emph{Backreaction of the long fields on the noise is heuristic.} Three levels are compared
+on the spectrum, where they differ by less than $10^{-4}$; ``stochastic backreaction is still to be
+formulated consistently from first principles, and the linear noise approximation could fail
+severely in cases where nonlinearity and classicality become relevant at very different times''.
+\item \emph{Gauge invariance holds only for gauges close to the homogeneous background}, because the
+noise is linear about it.
+\item \emph{The data and the sources solve the constraints at first order only.} The momentum
+constraint reaches $|\mathcal M|/[\mathcal M]\sim10^{-2}$ late in the inflection run and fails on
+$\sim15\%$ of the points of the resonant run.
+\item \emph{No stochastic integrator}: the scheme is RK4 with sources at the substages; stochastic
+Runge--Kutta schemes are named and not implemented.
+\item \emph{The phase-space coarse-graining in full general relativity is missing.} The noise amplitude
+in ultra-slow roll is right only after the erratum of Sec.~\ref{sigr:usramp}, which is a statement
+about the long-wavelength reduction; ``a proper treatment of the Hamiltonian (or phase-space)
+coarse-graining in full GR is currently in preparation''.
+\item \emph{The diffusion-dominated regime} was looked at in unpublished $64^3$ runs of quadratic
+inflation; it ``challenges the perturbative noise assumption itself''.
+\item \emph{Beyond general relativity}: equations only, ``yet to be simulated''; the multi-field case
+``was only outlined''; four of the printed right-hand sides do not follow from the general result
+(Sec.~\ref{sigr:errata}, items 15 and 16).
+\item \emph{The end of inflation and reheating} are not simulated; the box contains no mode longer than
+the Hubble radius at the start ($Lk_{\sigma\circledast}=2\pi$) and none shorter than four cells.
+\end{enumerate}
+
+\subsection{Comparison with this program's implementation}\label{sigr:compare}
+Tables~\ref{sigr:tab} and~\ref{sigr:tab2} compare the two, per ingredient. ``Same'' means that the equations agree term by
+term with those of Sec.~\ref{sec:sigr}; this was checked for the sources (TR, linear rung: the code's
+three sources are Eq.~\eqref{sigr:bssn-src} with Eq.~\eqref{sigr:SR}) and for the initial slice
+(Eq.~\eqref{sigr:ic} with Eq.~\eqref{sigr:icPi}).
+
+\begin{table}[p]
+\caption{Ingredients of stochastic inflation in numerical relativity, part 1: the sources against this program's code (release core-v0.14).}\label{sigr:tab}
+{\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{p{0.12\textwidth}p{0.29\textwidth}p{0.40\textwidth}p{0.10\textwidth}}
+Ingredient & Launay \emph{et al.} & This program (document) & Status\\
+\hline
+Evolution system & BSSN (GRChombo, GRTeclyn), damping off, RK4, fourth- or sixth-order stencils,
+periodic box, no refinement & Z4c with $\Theta$ evolved (AthenaK), damping and dissipation off in the
+stochastic decks, low-storage RK4, sixth-order stencils, periodic box (SF1 \S2, \S4) & same; Z4c for
+BSSN\\[2pt]
+Scalar noise sectors & sources on $\Pi$, $K$, $\tilde A_{ij}$; none on $\phi$, $\chi$,
+$\tilde\gamma_{ij}$, $\tilde\Gamma^i$ & the same three, added to the right-hand sides at every stage;
+``nothing else'' (SF1 \S7.3) & same\\[2pt]
+Amplitude & $\mathcal S_{\mathcal R}$ of Eq.~\eqref{sigr:SR}; window integrated exactly over a step,
+mode functions frozen, Eq.~\eqref{sigr:stepint} & the same $\mathcal S_{\mathcal R}$, evaluated at each
+stage with the data of that stage; order $4.0$ to $4.1$ in the time step measured (SF1 \S7.3, \S10)
+& same; other time discretisation\\[2pt]
+Window, injection criterion & $\tanh$ window, $s=5$, $\sigma=1$, not varied; criterion evaluated for
+the slow-roll bispectrum only & same form, \texttt{noise\_sigma} and \texttt{noise\_sharpness} free,
+decks at $\sigma=1$, $s=5$; first-order window dependence of every variable derived and measured (TR);
+no criterion evaluated & same choice; criterion lacking\\[2pt]
+Mode functions & real-space $\bm{\mathcal R}$, $\partial_t\bm{\mathcal R}$ on the grid, Fourier
+transformed at every substage & per-shell ordinary differential equations in lockstep (levels 0, 1;
+continuum $k^2$), or mesh fields with projection (level 2) (SF1 \S7.3, NL2 \S2) & have; differs\\[2pt]
+Background of the noise & level 0 Friedmann, 1 box means, 2 local fields; published runs at level 2
+& the same three levels (NL2 \S1); production at level 0; level 2 on one rank only and excluded by
+the second-order kick and by several fields & have; restricted\\[2pt]
+Draws & one complex draw per pair $\pm\mathbf k$~\cite{Launay:2025kef,Launay:2025lnc}; two in
+Ref.~\cite{Launay:2024qsm} & both (\texttt{noise\_draws = pair}, \texttt{independent}); production
+\texttt{independent} (ND) & differs; corrected here\\[2pt]
+Random numbers & transform of white noise on the grid & counter-based generator, a draw is a function
+of (seed, mode); identical bits across ranks, blocks, restarts and a Python twin (RNG; SF3 \S2) &
+ours only\\[2pt]
+Initial slice & Eq.~\eqref{sigr:ic} with the printed momentum, Eq.~\eqref{sigr:icPi-src} & Eq.~\eqref{sigr:ic}
+with Eq.~\eqref{sigr:icPi}; printed form selectable; windowed or all modes (SF2 \S2) & same;
+corrected here\\[2pt]
+Gauge & geodesic slicing, zero shift & geodesic in all stochastic decks; sources carry the box-mean
+lapse; harmonic lapse with coefficient $0.05$ and a mean-curvature driver run, 1+log and conformal
+time fail within a few e-folds (SF3 \S5; CG) & same in production\\[2pt]
+Constraints & monitored; second order in the noise, first order late & monitored and decomposed:
+time-integration residual, a first-order part from the discrete Bianchi identity, the second-order
+part (SF2 \S6; SF3 \S4); damping makes the momentum residual larger (KSO \S0) & have; more complete\\[2pt]
+Second-order sources & none & \texttt{noise\_kick\_consistent}: correction of $K$ (algebraic) and
+$\tilde A_{ij}$ (elliptic, by transform) that removes the second-order constraint residual of the
+sources; four members of a family (KSO \S8) & ours only\\[2pt]
+Tensor noise & derived, not implemented & implemented; $\mathcal P_T$ within $1.1\%$ of
+$2H^2/\pi^2\Mpl^2$, tensor-to-scalar ratio within $1.7\%$ of $16\varepsilon_1$ (NT \S7) & ours only\\
+\end{tabular}
+\end{ruledtabular}}
+\end{table}
+
+\begin{table}[p]
+\caption{Continuation of Table~\ref{sigr:tab}.}\label{sigr:tab2}
+{\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{p{0.12\textwidth}p{0.29\textwidth}p{0.40\textwidth}p{0.10\textwidth}}
+Ingredient & Launay \emph{et al.} & This program (document) & Status\\
+\hline
+Induced tensors & spectra of $\tilde K_{ij}\tilde K^{ij}$; projection left for later & second-order
+transverse-traceless reference computed from deck, mode file and seed; agrees with the runs to
+$6\times10^{-5}$--$6\times10^{-4}$ for $|\bm n|^2\le16$ (TT2 \S7); not yet a gravitational-wave spectrum
+& ours, partial\\[2pt]
+Several fields & procedure sketched & two to four fields, flat field space, coupled mode matrix,
+sources of Eq.~\eqref{sigr:multisrc}; constraints tested (MF) & ours only\\[2pt]
+Beyond general relativity & sources of Eq.~\eqref{sigr:eftsrc} & none & lacking\\[2pt]
+Extraction & linear $\mathcal R$ from the conformal variables, Eq.~\eqref{sigr:extract}; non-linear
+$\mathcal R^{\rm NL}$, Eq.~\eqref{sigr:RNL} & linear $\mathcal R$ (SF2 \S6); non-linear $\zeta$ per cell
+from $-\tfrac12\ln\chi$ plus the e-folds of the local Friedmann trajectory to a common field value
+(DESIGN \S2.1), with its first-order theory in the code's gauge (TR) & differs; $\mathcal R^{\rm NL}$
+lacking\\[2pt]
+Shear diagnostics & spectra of $K$ and $\tilde K_{ij}\tilde K^{ij}$ & not reported & lacking\\[2pt]
+Convergence & $N=32$ to $256$ at $k_{\max}/\dd k=8$ & $N=32,64,128$ at the same band; orders in
+$\Delta t$ and $\dd x$ measured (SF1 \S10; SF2 \S6) & same\\[2pt]
+Models & quadratic; Higgs-like inflection; quadratic at large $\Pz$ ($64^3$) & the first two as
+validation; a transient ultra-slow-roll model with peak power $10^{-3}$ to $2\times10^{-2}$ from a
+tabulated potential (TP; TR) & have\\[2pt]
+Ensembles & one realisation per model & ensembles with known draws; estimators paired with the
+linear prediction mode by mode (TR) & ours only\\[2pt]
+Rare events & none & screening of $10^8$ seeds on a function of the draws with exact
+stratification; conditional sampler in preparation (DESIGN \S3, \S14) & ours only\\[2pt]
+Black-hole observables & none & compaction function, peaks, thresholds, mass fraction (DESIGN \S2) &
+ours only\\[2pt]
+Collapse & none & restart of peaks in a radiation fluid, scoped (DESIGN \S14, \S15) & ours, in
+progress\\[2pt]
+Diffusion regime & first look at $64^3$ & not studied; production has $\mu\simeq0.1$ & lacking\\
+\end{tabular}
+\end{ruledtabular}}
+\end{table}
+
+
+\paragraph{Where this program found something about the formalism.}
+Five results of this program bear on the formalism itself and are not in the sources.
+(i) The corrected initial momentum, Eq.~\eqref{sigr:icPi}: with the printed form the Hamiltonian
+constraint of the slice is of first order, $1.2\times10^{-9}$, $6.0\times10^{-10}$, $3.0\times10^{-10}$
+at amplitudes $1,\tfrac12,\tfrac14$, and with the corrected form of second order, $2.6\times10^{-12}$,
+$6.6\times10^{-13}$, $1.6\times10^{-13}$ (SF2 \S6), in agreement with the residual computed in
+Sec.~\ref{sigr:sync}.
+(ii) The two draws per pair of wave vectors, Eq.~\eqref{sigr:onetwo}.
+(iii) A first-order contribution to the measured constraints that is not physical: the discrete
+contracted Bianchi identity fails at the truncation order of the stencils, and at four cells per
+wavelength, the band limit of Ref.~\cite{Launay:2025lnc}, this term exceeds the second-order term by a
+factor of several hundred at its peak; it falls below it at about 13 cells per wavelength
+(SF3 \S4). The late value $|\mathcal M|/[\mathcal M]\sim10^{-2}$ of the source is therefore not a
+measure of a physical violation. The continuum counterpart of this statement is
+Eq.~\eqref{sigr:bianchi}.
+(iv) The closed form of the first-order solution of the sourced system in the code's gauge (TR):
+the gauge-invariant content of the mesh is $W_k\mathcal R_k$ exactly; the source of $\tilde A_{ij}$ is a
+kick of the slicing offset, $\dot T=-\varepsilon_1a^2k^{-2}(H\dot{\mathcal R}^>-\mathcal S_{\mathcal R})$;
+the synchronous gauge has no free function left but its offsets are driven by the window, so
+$\delta\phi$, $\delta K$ and the conformal factor depend on $\sigma$ and $s$ at first order
+($4\%$, $4\%$ and $40\%$ in slow roll between $s=5$ and $s=10$) while $\mathcal R^>$ does not. This is the
+answer to the question left open in Sec.~\ref{sigr:sync}: in the source form the gauge is fixed by the
+first slice, and what is injected later is in that gauge only up to window-dependent offsets.
+A corollary: on geodesic slices $-\tfrac12\ln\chi$ is not the curvature perturbation, even at order
+$(k/aH)^0$; it equals $-H\!\int\varepsilon_1\mathcal R^>\dd t$, and the curvature perturbation is
+carried by the field.
+(v) The second-order completion of the sources is not unique (KSO \S8): the constraints fix the
+longitudinal part of the correction and leave free where the Hamiltonian part goes and a
+transverse-traceless part. Four completions remove the same residual to four digits and change the
+skewness of $\zeta$ by relative amounts from $1.3\times10^{-4}$ to $1.9\times10^{-2}$. The formalism of
+Sec.~\ref{sec:sigr} is first order in the noise, and every second-order quantity, including the
+leading non-Gaussianity, depends on a choice it does not make.
+
+\subsection{What this program must add to be as complete as the sources}\label{sigr:gapA}
+In order of priority for the abundance. Each item names the derivation or the test it requires.
+\begin{enumerate}
+\item \emph{A classicality criterion for the models that are run.} Required: $F$ and $G$ of
+Eq.~\eqref{sigr:FG} from the mode functions already integrated, through the ultra-slow-roll phase; the
+classical and quantum parts of the tree-level bispectrum, Eq.~\eqref{sigr:Bclq}, for the cubic
+vertices of the model, with the lower limit of the time integral at the injection time; the
+quantum interactivity as a function of $\sigma$. Test: the bispectrum of plain members at
+$\sigma=\tfrac12,1,2$ against that prediction. The first-order fields do not depend on $\sigma$ (item iv
+above), so any dependence of the skewness or of the tail on $\sigma$ is the quantity sought.
+\item \emph{Level 2 in production form}, on several ranks and together with the second-order
+sources, and the comparison of levels 0, 1, 2 on the tail observable. The sources measured the
+difference on the spectrum at $\Pz\sim10^{-9}$; at the amplitudes of this program the relative
+size of a kick per e-fold is $\mu=\sqrt{\Pz}\simeq0.1$ (Eq.~\eqref{sigr:mu}), and the mass fraction
+responds to a relative change $\delta$ of the noise amplitude as $e^{\nu^2\delta}$ with $\nu\simeq8$.
+\item \emph{Shear diagnostics}: spectra of $K$ and of $\tilde A_{ij}\tilde A^{ij}$ and the ratio
+$\tilde A_{ij}\tilde A^{ij}/\tfrac13K^2$ per cell at the reading time. The reader of $\zeta$ treats each
+cell as a Friedmann universe; the source found the hierarchy that justifies this absent in
+ultra-slow roll. Test: the ratio on production members, and the change of $\zeta$ when the reading
+slice is moved by one e-fold.
+\item \emph{The covector extraction} $\mathcal R^{\rm NL}$ of Eq.~\eqref{sigr:RNL} as a second reader,
+independent of the local-Friedmann map: $\zeta+\mathcal R^{\rm NL}$ should vanish up to gradient
+terms; it tests the reader, the sign convention and the threading term $\tfrac13k^2L$ at once.
+\item \emph{The diffusion diagnostics} of Eq.~\eqref{sigr:mu} on production members: the fraction of
+cells whose field velocity or whose expansion rate is reversed by the noise during the
+ultra-slow-roll phase.
+\item \emph{Sources beyond general relativity.} Required first: Eq.~\eqref{sigr:eftsrc} rederived for
+the theory at hand by direct substitution (items 15, 16 of Sec.~\ref{sigr:errata}), and a well-posed
+3+1 system. The first case that costs nothing in the evolution system is $P(X,\phi)$, where the
+sources are those of general relativity divided by $c_s^2$. Not needed for the abundance in general
+relativity.
+\end{enumerate}
+The remaining ingredients of the sources are in the code, in the same form or in a corrected one.
+
+\subsection{What the sources did not achieve and this program needs}\label{sigr:gapB}
+\begin{enumerate}
+\item \emph{Rare-event sampling with exact weights.} Required: the identity that makes a stratified or
+conditioned ensemble of draws unbiased for any functional of the fields (the weights are functions
+of the draws only, because the first-order fields are linear in them), and its test on a case with
+a known tail. Status: screening exact for any function of the draws, built and tested; conditional
+sampler in preparation (Sec.~\ref{sec:roadmap}).
+\item \emph{A second-order completion that is derived, not chosen.} The classical statistical
+approximation of Sec.~\ref{sigr:qcl} defines one: Gaussian initial data with covariance $F$ for all
+modes, evolved classically. Stochastic injection at $k=\sigma aH$ differs from it by the classical
+non-linear evolution before injection. Required derivation: the sources at second order from that
+definition, that is, the difference between evolving $W_k\mathcal R_k$ linearly up to injection and
+evolving the whole field non-linearly, for the three sourced variables, and the member of the family
+of item (v) it selects. Test available now: the same seed run twice, once with stochastic injection
+and once with all band modes on the first slice at their sub-Hubble amplitudes
+(\texttt{slice\_window = false}); the difference of the two members, mode by mode, is of second order
+and is the quantity the derivation must reproduce. The ultraviolet cost of the second run is bounded
+by Eq.~\eqref{sigr:uvscaling}.
+\item \emph{A first-principles backreaction of the long fields on the noise}, named by the sources as
+open. Required derivation: the term of first order in the long perturbation times the source,
+which is what Eq.~\eqref{sigr:bianchi} loses when the sources are built on the background; the
+constraint residual it leaves is Eq.~\eqref{sigr:kickviol}. Test: levels 0, 1, 2 (item 2 of
+Sec.~\ref{sigr:gapA}) and the residual before and after the second-order sources.
+\item \emph{Observables of black-hole formation on the numerical-relativity slice}: the non-linear
+$\zeta$, the compaction function and its average, peaks, in the gauge of the simulation
+(Secs.~\ref{sec:threshold}, \ref{sec:abundance}). Required: the map from the geodesic slice to the
+slice on which the compaction function is defined, beyond first order; at first order it is known
+(TR).
+\item \emph{The collapse itself}, in the radiation era, for peaks taken with their environment from
+the inflation members (Sec.~\ref{sec:collapse}). The geodesic gauge of the sources cannot be used
+there; required: the sources, or at least the hand-over data, in a gauge that follows collapse. At
+first order the sources are gauge independent and only the lapse factor changes
+(Sec.~\ref{sigr:sources}); this has been run with a harmonic lapse and not validated beyond.
+\item \emph{Loops and the quantum part.} The sources bound the quantum part of one correlator at tree
+level in slow roll. For spectra of order $10^{-2}$ the one-loop correction to the spectrum and the
+classical loops generated by the lattice itself must be separated (Sec.~\ref{sec:usr-ng}). Required:
+the classical part of the one-loop spectrum, which a lattice with two draws reproduces, against the
+full in-in result for the same mode set.
+\item \emph{Ensembles and estimators}: spectrum, bispectrum and one-point statistics with errors,
+paired with the known linear field of each member; in place for the spectrum.
+\item \emph{What happens after the last simulated e-fold}: conservation of $\zeta$ from the reading
+slice to re-entry, tested by reading at two times; modes longer than the box.
+\item \emph{Stochastic gravitons in production and the induced gravitational waves} of the same
+members (Sec.~\ref{sec:abundance}): the tensor sources are implemented and validated at first order;
+the extraction of a gravitational-wave spectrum needs the gauge map of the second-order tensor field
+and a post-inflationary history.
+\end{enumerate}
