@@ -197,7 +197,7 @@ $V_{,\phi\phi}/H^2=m(N)\equiv\eta_{H,N}-\eta_H(\eta_H-3)$ and $V_{,\phi\phi\phi}
  \Sigma(N)\equiv\int\!\dd\ln k\;\mathcal{P}_{\mathcal R}(k,N),
 \end{equation}
 with $\langle\delta\phi^2\rangle=\phi_N^2\Sigma$ and the integral taken over the modes on the grid. The
-source vanishes identically after the first join (Sec.~\ref{infl:ng-flat}), and the homogeneous solution
+source decays as $e^{-4N}$ after the first join (Sec.~\ref{infl:ng-quad}), and the homogeneous solution
 then grows like the field perturbations, so that $y_N/\phi_N$ tends to a constant. Table~\ref{infl:tab:mf}
 gives the result for $\Pz^{\max}=10^{-2}$. With all the lattice modes classical from $N=-2$ the shift of the
 velocity is $+0.37\%$ at $k_{\max}=45\,k_{\rm ref}$ and scales as $k_{\max}^2$, as item~2 above requires. It is
@@ -399,8 +399,8 @@ modes from inside the Hubble radius. This captures the interactions around Hubbl
 (Ref.~\cite{Ballesteros:2026evr}), and it brings the sensitivity to the cut-off of Sec.~\ref{infl:lat-uv}. The
 stochastic schemes (STOLAS, Ref.~\cite{Launay:2025lnc}, this program) inject modes at $k=\sigma aH$ with
 linear amplitudes. They have no vacuum energy on the grid, but they treat everything before injection as
-linear and Gaussian. For Case~I the price is the part of the bispectrum generated at the first join before
-injection, $|\fnl|\le0.033$ (Sec.~\ref{infl:ng-bulk}).
+linear and Gaussian. For Case~I the price is the part of the bispectrum of the field that is generated before
+injection, bounded by $|\Delta\fnl|\le0.033$ (Sec.~\ref{infl:ng-bulk}).
 
 \emph{(c) Statistics.} Only STOLAS and the one-patch codes sample rare events. Every simulation with
 dynamical gravity so far is a single realisation.
