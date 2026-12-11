@@ -888,3 +888,52 @@ without the modes above $2k_p$}.
 `an2.log`, `an3.log`, `runC.log`, `runE.log`, and `collapse_journal_copy.md` (a copy of the collapse leg's
 journal as of delta/port, for reading). In my worktree: `criterion/scripts/__pycache__/`. Nothing of anyone
 else's was touched or deleted; I deleted nothing.
+
+## Entry 11 (2026-12-11 17:27 CST): resumed after a week; state; the NR members of the screened strata exist now; predictions for run F (before any NR number was seen)
+
+A message from the orchestrator, dated today, takes my state to be "stopped after run C, run D next" and
+repeats the relay of 2026-12-04 as four requests. For the record, all four were done on 2026-12-04 before the
+stop and are on the branch (head 70bbb1e9a, pushed, delta/port merged): (1) the coefficients re-derived
+before reading the collapse leg's derivation: entry 5; (2) the construction named and the finding under each
+weighting: entries 6 and 8 (run E); (3) r_m of a lattice peak: entry 9; (4) the pilot list: entry 9 and
+`results/pilot_peaks.txt`. Runs D, E and three analyses are entries 7 to 9.
+
+**New since then**: the NR members of the screened strata were run on batch cards (queue/done, 36 groups
+`35-pbhP1-p1e-2-gNN-sSS`, 8 members each; strata 5 to 8 are groups 00 to 15, i.e. the 32 members per stratum
+that my run D took from the strata file; each member directory holds eight dumps `pbh.sf.0000N.dump`).
+Note (iv) of entry 9 said the centres and radii of the pilot list belong to the MODEL field
+zeta = -2 ln(1 - zeta_g/2) and must be refined again on an NR dump. That can now be done, and it turns the
+list into what README 13 asks for: (member, dump, centre, r_m). The 384 plain non-Gaussianity members
+(prefixes 39 and 41) are unconditioned boxes at six amplitudes; I do not use them: at P_max = 1e-2 an
+unscreened box has its highest peak near nu = 4.4 (stratum 0 to 2), far below the bins of the pilot.
+
+**Run F** (`scripts/run_members.py --set nr`, written after this entry): for the 128 members of strata 5 to 8,
+the READER's zeta of the last dump (`collapse/nr_member_id.reader_zeta`, i.e. `th1_reduce.full_reader`, box
+mean removed), then exactly what run D did to the model field: `crit_lib.study_map` (centre and rbar by the
+maximum of Cbar_l over x and r, r_sh on |n| <= 8, every candidate's lambda_c), and beside it the model field
+of the same seed for a point-by-point comparison. Then `analyse.py --D` on the NR records (the same tables
+and the same pilot rule) and `scripts/compare_nr.py`.
+
+Predictions. I have no measured number for how well the model field reproduces an NR member map; section 05
+of the technical paper quotes 2 to 3 per cent agreement for one-point quantities. What follows is my
+expectation from that and from the slope of the map at a high peak (d zeta/d zeta_g = 2 at zeta_g = 1).
+
+- **P-CR-19 (the same field).** Correlation coefficient between the NR reader zeta and the model field of the
+  same seed above 0.97 for every one of the 128 members; rms(NR)/rms(model) inside [0.93, 1.07].
+  Refuted (and with it "run D's fields are the members' fields") if any member has a correlation below 0.9.
+- **P-CR-20 (the criterion variable, centre and radius).** The main peak is the same (centres within 2 cells)
+  for at least 102 of 128 (80 per cent). On those: mean of ln(X_NR/X_model) inside +-5 per cent, sd at most
+  5 per cent; median centre displacement below 0.5 cell; ln(r_m,NR/r_m,model) with r_m = r_sh(8): mean inside
+  +-4 per cent, sd at most 8 per cent. Refuted if |mean| of ln X ratio exceeds 10 per cent.
+- **P-CR-21 (the step across strata on NR fields).** Members with X_NR >= 0.77 by stratum (5, 6, 7, 8) of 32:
+  0 to 3, 0 to 9, 12 to 27, 29 to 32 (model: 0, 3, 20, 32).
+- **P-CR-22 (TH-2's finding on real NR members, reader's construction).** The areal average of C inside rbar at
+  the member's own amplitude has stratum means inside [0.37, 0.45] with a spread between the four strata
+  below 0.04, and the share of members at or above 2/5 is between 30 and 90 per cent in EACH stratum: a
+  plateau, no step. Refuted if the share goes from below 20 per cent (stratum 5) to above 90 (stratum 8):
+  then the averaged criterion has a threshold on NR members and the finding was a property of the model fields.
+- **P-CR-23 (the smooth candidates on NR fields).** sd of ln[lambda_c(A2 on |n| <= 8)/lambda_c(L1)] between
+  2.5 and 5.5 per cent (model: 3.7); geometric mean of X_c = lambda_c X of A2 on |n| <= 8 between 0.74 and
+  0.79 (model R3: 0.765); at most 2 members without a first crossing on |n| <= 8.
+- **P-CR-24 (the pilot peaks).** Of the 16 first-stage peaks of entry 9, at least 12 are still inside
+  X/X_c = 0.85 to 1.15 on the NR field and at least 8 are in the same bin.
