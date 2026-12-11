@@ -1061,7 +1061,7 @@ search (entry 12). No prediction was scored for runs D2/F2/G2 beyond P-CR-25.
 Temporary files added under `scratch/orch/tmp/pbh-criterion/`: `dbg_nr/`, `dbg_nr2/`, `dbg_nr.log`,
 `dbg_nr2.log`, `runF.log`, `runG.log`, `runD2.log`, `runF2.log`, `runG2.log`. Nothing deleted.
 
-## Entry 14 (2026-12-11 18:01 CST): the roadmap's section on thresholds, read after the merge; one claim of entry 9 withdrawn; the full-profile shell rule on the pilot peaks
+## Entry 14 (2026-12-11 17:57 CST): the roadmap's section on thresholds, read after the merge; one claim of entry 9 withdrawn; the full-profile shell rule on the pilot peaks
 
 delta/port (b5cbee7a7, merged into this branch) brought `roadmap/sections/06-compaction-threshold.tex`
 (owner: the collapse agent; it says its statements about papers were checked in the papers' sources). I
