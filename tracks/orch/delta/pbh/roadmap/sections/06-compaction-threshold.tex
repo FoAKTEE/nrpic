@@ -612,3 +612,451 @@ does attributes that floor to the initial data at $\epsilon=0.1$; a three-dimens
 second-order gradient-expansion data inherits the same floor unless it starts earlier. Third, all the
 numbers of Table~\ref{coll:tab:dcq} are for profiles with a single central peak, isolated in a flat
 background, of type I.
+
+\subsection{Non-Gaussian profiles and type-II data}\label{coll:sec:ng}
+
+Local non-Gaussianity changes the profile around a peak of given height, and through the profile the
+threshold. Two forms are used: the quadratic map $\zeta=\zeta_{\rm g}+\tfrac35\fnl\zeta_{\rm g}^2$ and
+the logarithmic map
+\begin{equation}
+\zeta=-\mu_*\ln\Bigl(1-\frac{\zeta_{\rm g}}{\mu_*}\Bigr),\qquad \frac{1}{\mu_*}=\frac65\fnl ,
+\label{coll:eq:logmap}
+\end{equation}
+which describes a field that overshoots a small barrier or leaves an ultra-slow-roll
+plateau~\cite{coll:Atal:2019erb}. The separate-universe map of the program's Case I,
+$\zeta=-2\ln(1-\zeta_{\rm g}/2)$, is Eq.~\eqref{coll:eq:logmap} with $\mu_*=2$, that is $\fnl=5/12$; in
+the notation $\beta=1/\mu_*$ of Ref.~\cite{coll:Shimada:2024eec} it is $\beta=1/2$.
+
+\emph{Kehagias, Musco and Riotto}~\cite{coll:Kehagias:2019eil} use the quadratic map with a
+monochromatic spectrum and the mean density profile, and simulate the collapse. The thresholds on
+$\delta_{\rm m}$ are $0.542$, $0.529$, $0.521$, $0.515$ for $\fnl=-2$, $-3/2$, $-1$, $-1/2$; $0.511$ for
+$\fnl=0$; and $0.507$, $0.504$, $0.503$, $0.502$ for $\fnl=1$, $2$, $3$, $4$. The variation is below 3
+per cent for positive $\fnl$ and about 5 per cent at $\fnl=-2$; near $\fnl\simeq-2.04$ the peak of the
+profile moves off the centre. The authors conclude that the change of the abundance through the
+threshold is at most of order $10^2$. With the profile built from the mean of $\zeta$ rather than of
+the density, the same paper finds $0.582$ at $\fnl=0$, which shows that the choice of which field is
+averaged matters more than $\fnl$ does.
+
+\emph{Atal, Cid, Escriv\`a and Garriga}~\cite{coll:Atal:2019erb} simulate both maps, with the
+normalization $\delta M/R$ of the compaction (half of ours). Converted, the threshold for the mean
+profile of a monochromatic spectrum is $\mathcal C_{\rm c}\simeq0.58$, and for the logarithmic map with
+a spectrum $\propto k^4$ up to a cutoff it is $\mathcal C_{\rm c}\simeq0.58-0.06\,\fnl$ for
+$\fnl\lesssim3.75$. The averaged criterion $\bar{\mathcal C}=2/5$ holds within about 2 per cent in all
+their runs. The dispersion of profile shapes around the mean at $\nu=5$ changes the threshold on
+$\mathcal C$ by about 1 per cent, while the threshold on the amplitude of $\zeta_{\rm g}$ varies more.
+For the program's $\fnl=5/12$ this fit gives a shift of the threshold by $-0.025$, about 4 per cent.
+
+\emph{Escriv\`a, Tada, Yokoyama and Yoo}~\cite{coll:Escriva:2022pnz} simulate
+$\zeta=\mu\,{\rm sinc}(k_*r)+\tfrac35\fnl\mu^2{\rm sinc}^2(k_*r)$ for negative and positive $\fnl$. The
+formula \eqref{coll:eq:dcq} with the $q$ of the profile reproduces $\delta_{\rm c}$ to about 2 per
+cent, but the critical amplitude $\mu_{\rm c}$ only to $2.5$ per cent (positive $\fnl$) or $4.5$ per
+cent (small negative $\fnl$), and it fails for $\fnl<-1$. The averaged criterion deviates by more than 2
+per cent for $\fnl\lesssim-0.336$ and the error then grows: the mass excess near the centre becomes
+negative and the profile has no central peak. Type-I formation is found for
+$-1.2\lesssim\fnl\lesssim-0.336$ with $\delta_{\rm c}\gtrsim0.6$; the type-II boundary is at
+$\fnl\simeq-1.29$.
+
+\emph{Shimada et al.}~\cite{coll:Shimada:2024eec} simulate the logarithmic map applied to
+$\zeta_{\rm g}=\mu\,{\rm sinc}(kr)$ for both signs of $\beta$, into the type-II range. The formula
+\eqref{coll:eq:dcq} agrees with the simulated threshold within 2--3 per cent for $\beta\gtrsim-4$; the
+averaged criterion is off by 5--6 per cent at $\beta\simeq-2$. For $\beta\lesssim-4$ the threshold lies
+in the type-II range: there are type-II perturbations that do not form a black hole. For $\beta=0.5$,
+the program's Case I, the paper reports dispersal at $\mu=0.45$ and collapse at $\mu=0.80$ (type I) and
+at $\mu=1.10$ (type II); the thresholds are given in figures only.
+
+\emph{Type-II data.} Kopp, Hofmann and Weller~\cite{coll:Kopp:2010sh} showed in the homogeneous model
+that the density contrast is not monotonic in the curvature perturbation, that the maximum of the
+density contrast is not a separate universe, and concluded that type-II perturbations form black holes
+when pressure is neglected. Uehara \emph{et al.}~\cite{coll:Uehara:2024yyp} evolved Gaussian-shaped
+$\zeta=\mu e^{-k^2r^2/2}$ in spherical symmetry through the type-II boundary $\mu=e/2$ and found
+collapse on both sides ($\mu=1.2$ and $1.8$), with final masses from $11.9$ to $21.4$ in units of their
+horizon mass for $\mu=1.2$ to $2.2$, and found that a type-II perturbation does not necessarily produce
+the horizon structure that they call type B. Together with Ref.~\cite{coll:Shimada:2024eec} the
+statement supported by simulations is: type-II data of positive or mildly negative non-Gaussianity
+collapse; type II is neither necessary nor sufficient for collapse in general; and the compaction
+function at $r_{\rm m}$ decreases with amplitude in this range, so only $\Cl$ or the amplitude of
+$\zeta$ can label the data. All of this is in spherical symmetry.
+
+The amplitudes in these papers show the conditioning of the standard criterion. From
+Eq.~\eqref{coll:eq:dCdCl}, a relative error in the threshold on $\mathcal C$ maps to the linear
+amplitude as
+\begin{equation}
+\frac{\dd\ln\Cl}{\dd\ln\mathcal C}=\frac{\mathcal C}{\Cl\,\Gamma}
+=\frac{1-\tfrac38\Cl}{1-\tfrac34\Cl}\ \ (w=1/3),
+\label{coll:eq:cond}
+\end{equation}
+which is $1.9$ at $\delta_{\rm c}=0.59$ ($\Cl=0.88$) and $1.5$ at $\delta_{\rm c}=0.50$ ($\Cl=0.67$).
+The factor of about two between the 2 per cent accuracy in $\delta_{\rm c}$ and the 4.5 per cent in
+$\mu_{\rm c}$ of Ref.~\cite{coll:Escriva:2022pnz} is this number. The abundance depends on the
+amplitude, so thresholds should be measured and quoted in $\Cl(r_{\rm m})$ or in the peak amplitude.
+
+\subsection{The mass of the black hole and critical scaling}\label{coll:sec:critical}
+
+Close to the threshold the mass of the black hole follows a power law,
+\begin{equation}
+M=\mathcal K\,M_H\,(\delta_{\rm m}-\delta_{\rm c})^{\gamma},
+\label{coll:eq:scaling}
+\end{equation}
+with $M_H$ the mass inside the Hubble radius when the perturbation enters it. The origin of the law is
+the following~\cite{coll:Evans:1994pj,coll:Koike:1995jm}.
+Data at the threshold approach a self-similar solution $Z_*(x)$ of the fluid equations, a function of
+$x=r/(t_*-t)$ only. Its linear perturbations in the logarithmic time $\tau=-\ln(t_*-t)$ are
+$\propto e^{\lambda\tau}$, with a single growing mode $\lambda_0>0$. For data with parameter $p$ near
+the critical value $p_{\rm c}$,
+\begin{equation}
+Z(x,\tau)\simeq Z_*(x)+(p-p_{\rm c})\,e^{\lambda_0\tau}\,Z_0(x) ,
+\end{equation}
+and the solution leaves the critical one when the second term is of order one, at
+$\tau_p=-\lambda_0^{-1}\ln|p-p_{\rm c}|$. The only length scale at that moment is
+$t_*-t=e^{-\tau_p}=|p-p_{\rm c}|^{1/\lambda_0}$, and the mass of the black hole is proportional to it:
+\begin{equation}
+M\propto|p-p_{\rm c}|^{\gamma},\qquad \gamma=\frac{1}{\lambda_0}.
+\label{coll:eq:gamma}
+\end{equation}
+Evans and Coleman found the exponent $\simeq0.36$ in simulations of a radiation fluid; Koike, Hara and
+Adachi showed that the critical solution is continuously self-similar with one growing mode,
+$\lambda_0\simeq2.8106$, hence $\gamma\simeq0.3558$.
+Musco and Miller~\cite{coll:Musco:2012au} measure $\lambda_0=2.81$, $1/\lambda_0=0.356$, for
+radiation, against $\gamma=0.3558$ from the perturbation analysis they cite and their own fitted
+$\gamma=0.357$; the exponent depends on $w$ and not on the profile.
+
+The measured constants are collected in Table~\ref{coll:tab:scaling}. The exponent is the same
+everywhere; the constant $\mathcal K$ is not. It depends on which $\delta$ is used, on the definition of
+$M_H$ and on the profile, and the values in use span $1$ to $16$. The law holds for
+$\delta_{\rm m}-\delta_{\rm c}\lesssim2\times10^{-2}$~\cite{coll:Musco:2008hv}; at $\delta_{\rm m}=2/3$
+the deviation is 15 per cent and the mass is about $3.7\,M_H$~\cite{coll:Escriva:2019nsa}. No lower
+cutoff of the mass was found down to $\delta_{\rm m}-\delta_{\rm c}\sim10^{-11}$ with growing-mode
+initial data~\cite{coll:Musco:2008hv}.
+
+\begin{table}[t]
+\caption{Constants of the scaling law \eqref{coll:eq:scaling} for radiation in the sources of the
+corpus. \label{coll:tab:scaling}}
+\begin{tabular}{llll}
+\toprule
+Source & $\gamma$ & $\mathcal K$ & Amplitude variable; remarks \\
+\midrule
+Musco, Miller, Polnarev~\cite{coll:Musco:2008hv} & $0.357$ & $4.02$
+   & $\delta$ averaged to the edge of the overdensity; $\delta_{\rm c}\simeq0.45$ \\
+Escriv\`a~\cite{coll:Escriva:2019nsa} & $0.357$ (assumed) & $5.87$--$5.96$
+   & $\delta_{\rm m}$ at $r_{\rm m}$; $\delta_{\rm c}=0.4977$; fitted on $0.505\le\delta_{\rm m}\le0.51$ \\
+Escriv\`a, Garriga, Pi~\cite{coll:Escriva:2025ftp} & $0.356$ & $\simeq16$
+   & $\mathcal C(r_{\rm m})$, profile of a plateau model; $\mathcal C_{\rm c}\simeq0.485$ \\
+Joana and Yuwen~\cite{coll:Joana:2025gqf} & $0.36$ & $8.44$
+   & amplitude $\mu$ of $\zeta=\mu\,{\rm sinc}$; $\mu_{\rm c}=0.60$ \\
+used by Ferrante \emph{et al.}~\cite{coll:Ferrante:2022mui} & $0.36$ & $3.3$; $4.36$
+   & log-normal; broad spectrum \\
+used by Raatikainen \emph{et al.}~\cite{coll:Raatikainen:2025gpd} & $0.36$ & $4$ & \\
+used by Gow \emph{et al.}~\cite{coll:Gow:2022jfb} & $0.36$ & $1$ & $\mathcal C_{\rm c}=0.587$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For non-spherical data two things are known and one is not. All non-spherical linear perturbations of
+the critical solution decay for $1/9<w\lesssim0.49$, which includes radiation~\cite{coll:Gundlach:2007gc}.
+Simulations of aspherical radiation data in asymptotically flat space find the spherical exponents,
+$\gamma=0.355$ to $0.357$, up to deformations of order one, and a shift of the critical parameter
+quadratic in the deformation with a coefficient of $0.0014$~\cite{coll:Celestino:2018ptx}. With
+rotation the mass scales with $\gamma$ and the angular momentum with
+$\gamma_J=\tfrac52\gamma\simeq0.89$~\cite{coll:Baumgarte:2016xjw,coll:Gundlach:2016jzm}, so the spin
+parameter $J/M^2$ goes to zero at the threshold. These results are for isolated data, not for a peak
+in an expanding background, where only the spherical case has been
+done~\cite{coll:Ning:2026jkk}. What is not known is the constant $\mathcal K$ for non-spherical data:
+the mass function built on Eq.~\eqref{coll:eq:scaling} assumes the exponent and the constant of the
+spherical member for every peak, as Escriv\`a and Yoo do explicitly~\cite{coll:Escriva:2024aeo}.
+
+\subsection{Beyond spherical symmetry}\label{coll:sec:nonsph}
+
+\emph{What the literature defines.} None of the three-dimensional collapse papers in the corpus defines
+a compaction function for non-spherical data, and none tests a criterion of that kind. Yoo, Harada and
+Okawa~\cite{coll:Yoo:2020lmg} evolve a spheroidal Gaussian
+$\zeta=-\mu\exp[-\tfrac12(k_1^2X^2+k_2^2Y^2+k_3^2Z^2)]$ (their sign of $\zeta$) and state the threshold
+in the amplitude $\mu$ at fixed deformation $\chi_2$: the spherical threshold is $\mu\simeq0.8$, and a
+deformation $\chi_2\sim0.1$ changes it by about 1 per cent, towards harder collapse. They quote the
+compaction function for the spherical member only; its volume average inside $r_{\rm m}$ at threshold
+is $0.297$ in the normalization of Shibata and Sasaki, which is $0.396$ in ours, consistent with
+$2/5$. Escriv\`a and Yoo~\cite{coll:Escriva:2024lmm} add to $\mu\,{\rm sinc}(k_{\rm p}r)$ a quadrupolar
+term built from the ellipticity $e$ and the prolateness $p$ of peak theory, defined by the eigenvalues
+$\lambda_1\ge\lambda_2\ge\lambda_3$ of $-\partial_i\partial_j\zeta$ at the peak,
+\begin{equation}
+e=\frac{\lambda_1-\lambda_3}{2\sum_i\lambda_i},\qquad p=\frac{\lambda_1-2\lambda_2+\lambda_3}{2\sum_i\lambda_i},
+\label{coll:eq:ep}
+\end{equation}
+and state the threshold as a critical ellipticity at given amplitude,
+\begin{equation}
+e_{\rm c}(\mu)=\mathcal K_e\Bigl(\frac{\mu-\mu_{\rm c,sp}}{\mu_{\rm c,sp}}\Bigr)^{\gamma_e},
+\qquad \mathcal K_e\simeq0.56,\ \ \gamma_e\simeq0.45,\ \ \mu_{\rm c,sp}\simeq0.6061\quad(w=1/3).
+\label{coll:eq:ecrit}
+\end{equation}
+The paper says in a footnote that the definition of a compaction function beyond spherical symmetry is
+outside its scope. Inverting Eq.~\eqref{coll:eq:ecrit}, the threshold on the amplitude rises by
+\begin{equation}
+\frac{\mu_{\rm c}(e)-\mu_{\rm c,sp}}{\mu_{\rm c,sp}}=\Bigl(\frac{e}{\mathcal K_e}\Bigr)^{1/\gamma_e}
+=7\times10^{-3}\quad\text{at}\ e=0.06,
+\label{coll:eq:eshift}
+\end{equation}
+the mean ellipticity the authors give for $\nu=8$~\cite{coll:Escriva:2024aeo}; they find that 90 per
+cent of configurations shift the threshold by less than 2 per cent and that the mass function changes
+by a factor between one and two. The earlier estimate of K\"uhnel and
+Sandstad~\cite{coll:Kuhnel:2016exn}, $\delta_{\rm ec}/\delta_{\rm c}\simeq1+\kappa(\sigma^2/\delta_{\rm c}^2)^{\gamma}$
+with $\kappa=0.47$, $\gamma=0.62$ taken from halo fits and no simulation, gives a shift of $3.6$ per cent
+at $\nu=8$, five times the simulated one. For rotation, de Jong \emph{et al.}~\cite{coll:deJong:2023gsx}
+evolve scalar-field data with angular momentum and find that the black hole takes of order 10 per cent
+of the mass and 5 per cent of the angular momentum, and that accretion dilutes the spin; that is a
+matter-era model with scalar fields, not a radiation fluid. For radiation, Yoo~\cite{coll:Yoo:2024lhp}
+evolves a profile whose deformation tensors are misaligned so as to maximize the tidal torque and finds
+a spin consistent with zero, $|s^2|\lesssim10^{-3}$; the analytic estimates of the root-mean-square
+spin at formation are $10^{-2}$ to $10^{-3}$~\cite{coll:Harada:2024jxl}. The review of Aurrekoetxea, Clough and
+Lim~\cite{coll:Aurrekoetxea:2024ypv} lists the effect of non-spherical perturbations on formation
+among the open questions.
+
+The thresholds of Eqs.~\eqref{coll:eq:ecrit} are therefore known for one family of profiles: a
+monochromatic mean profile with a quadrupole, Gaussian statistics of $(e,p)$, isolated in a flat
+background. For anything else a definition is needed. The rest of this subsection is derived here.
+
+\emph{A quasi-local mass.} For a closed surface $S$ in a slice, with outward unit normal $s^i$ in the
+slice, mean curvature $k=D_is^i$, and the trace of the extrinsic curvature of the slice on $S$,
+$P=(\gamma^{ij}-s^is^j)K_{ij}$, the Hawking mass is~\cite{coll:Hawking:1968qt}
+\begin{equation}
+M_{\rm H}[S]=\sqrt{\frac{A}{16\pi}}\,\Bigl[1-\frac{1}{16\pi}\oint_S\bigl(k^2-P^2\bigr)\dd A\Bigr].
+\label{coll:eq:hawking}
+\end{equation}
+For a round sphere in spherical symmetry $A=4\pi R^2$, $k=2\Gamma/R$ and $P=-2U/R$ (with
+$K_{ij}=-\tfrac{1}{2\alpha}\partial_t\gamma_{ij}$), so $M_{\rm H}=\tfrac R2(1-\Gamma^2+U^2)$, the
+Misner--Sharp mass \eqref{coll:eq:msdef}. A compaction of $S$ follows by subtracting the background
+mass at the same areal radius $R_A\equiv\sqrt{A/4\pi}$. On a constant-mean-curvature slice,
+$K_{ij}=-H\gamma_{ij}+A_{ij}$ with $A_{ij}=O(\epsilon^2)H$ trace-free, so $P=-2H-A_{ss}$ with
+$A_{ss}\equiv A_{ij}s^is^j$ and
+\begin{equation}
+\frac{1}{16\pi}\oint P^2\dd A=H^2R_A^2+\frac{H}{4\pi}\oint A_{ss}\,\dd A+O(\epsilon^2).
+\end{equation}
+The second term is of order unity. With the gradient-expansion solution
+$A_{ij}=(1-f_w)\,{}^{(3)}\!R^{\rm TF}_{ij}/H$ of Sec.~\ref{sec:collapse},
+\begin{equation}
+\mathcal C_{\rm H}^{\rm CMC}[S]\equiv\frac{2M_{\rm H}[S]}{R_A}-H^2R_A^2
+=g_{\rm W}[S]+\frac{1-f_w}{4\pi}\oint_S{}^{(3)}\!R^{\rm TF}_{ss}\,\dd A,
+\qquad
+g_{\rm W}[S]\equiv1-\frac{1}{16\pi}\oint_Sk^2\,\dd A .
+\label{coll:eq:CH}
+\end{equation}
+The Gauss equation of $S$ in the slice,
+${}^{(2)}\!R={}^{(3)}\!R-2\,{}^{(3)}\!R_{ss}+k^2-k_{ab}k^{ab}$ with
+$k_{ab}k^{ab}=\tfrac12k^2+\sigma_{ab}\sigma^{ab}$ ($\sigma_{ab}$ the trace-free part of the second
+fundamental form), and the Gauss--Bonnet theorem $\oint{}^{(2)}\!R\,\dd A=8\pi$ give
+\begin{equation}
+\frac{1}{4\pi}\oint_S\Bigl({}^{(3)}\!R_{ss}-\frac12\,{}^{(3)}\!R\Bigr)\dd A
+=-g_{\rm W}[S]-\frac{1}{8\pi}\oint_S\sigma_{ab}\sigma^{ab}\,\dd A ,
+\end{equation}
+and since ${}^{(3)}\!R^{\rm TF}_{ss}={}^{(3)}\!R_{ss}-\tfrac13{}^{(3)}\!R$,
+\begin{equation}
+\mathcal C_{\rm H}^{\rm CMC}[S]=f_w\,g_{\rm W}[S]
++(1-f_w)\,\frac{R_A^2}{6}\,\bigl\langle{}^{(3)}\!R\bigr\rangle_S
+-\frac{1-f_w}{8\pi}\oint_S\sigma_{ab}\sigma^{ab}\,\dd A ,
+\label{coll:eq:CH2}
+\end{equation}
+with $\langle\cdot\rangle_S$ the area-weighted mean over $S$. In spherical symmetry the last term
+vanishes and Eq.~\eqref{coll:eq:CH2} is Eq.~\eqref{coll:eq:CCMC}. The middle term is the difference of
+the background time labels of the two slicings. Removing it defines a compaction referred to the
+comoving slicing,
+\begin{equation}
+\mathcal C_{\rm H}[S]\equiv f_w\,g_{\rm W}[S]-\frac{1-f_w}{8\pi}\oint_S\sigma_{ab}\sigma^{ab}\,\dd A ,
+\label{coll:eq:CHcom}
+\end{equation}
+which reduces to Eq.~\eqref{coll:eq:C} for round spheres. The program's surface form
+$\mathcal C_{\rm W}=f_wg_{\rm W}$ is this quantity without the shear term, which is of second order in
+the departure of $S$ from an umbilic surface.
+
+\emph{Coordinate spheres.} In the metric $a^2e^{2\zeta}\delta_{ij}$ the sphere $|\bm x-\bm x_{\rm p}|=r$
+has $k=(2/ar)\,e^{-\zeta}(1+r\partial_r\zeta)$ and $\dd A=a^2r^2e^{2\zeta}\dd\Omega$, so, exactly and
+for any angular dependence of $\zeta$,
+\begin{equation}
+g_{\rm W}(r)=1-\bigl\langle(1+r\partial_r\zeta)^2\bigr\rangle_\Omega
+=1-(1+r\bar\zeta')^2-r^2\,{\rm Var}_\Omega(\partial_r\zeta),
+\label{coll:eq:gW}
+\end{equation}
+where $\langle\cdot\rangle_\Omega$ is the mean over the coordinate solid angle and
+$\bar\zeta(r)=\langle\zeta\rangle_\Omega$. The surface form is the compaction of the angle-averaged
+profile minus the angular variance of the radial gradient:
+\begin{equation}
+\mathcal C_{\rm W}(r)=\mathcal C[\bar\zeta](r)-f_w\,r^2\,{\rm Var}_\Omega(\partial_r\zeta).
+\label{coll:eq:CWvar}
+\end{equation}
+
+\emph{The Ricci form and the weighting.} The volume form of the program,
+$\mathcal C_R(r)=(f_w/2R_A)\int_0^r\langle{}^{(3)}\!R\rangle_SR_A^2\,\dd R_A$, uses the area-weighted
+mean of the Ricci scalar on each coordinate sphere. Write $\zeta=\bar\zeta(r)+s(r,\Omega)$ with
+$\langle s\rangle_\Omega=0$. From Eq.~\eqref{coll:eq:ricci}, with $\langle\nabla^2_\Omega s\rangle_\Omega=0$,
+\begin{equation}
+\bigl\langle{}^{(3)}\!R\bigr\rangle_SR_A^2=r^2\bigl\langle e^{2\zeta}\,{}^{(3)}\!R\bigr\rangle_\Omega a^2
+=-r^2\Bigl[4\bar\zeta''+\frac8r\bar\zeta'+2\bar\zeta'^2\Bigr]-2r^2\bigl\langle|\nabla s|^2\bigr\rangle_\Omega .
+\label{coll:eq:Rarea}
+\end{equation}
+The first bracket is the spherical expression for $\bar\zeta$; the second term is negative definite.
+The coordinate-weighted mean differs: $\langle{}^{(3)}\!R\rangle_\Omega$ carries the factor
+$e^{-2\zeta}=e^{-2\bar\zeta}(1-2s+\dots)$ inside the average, and
+$-\langle(1-2s)\,4\nabla^2s\rangle=8\langle s\nabla^2s\rangle$, which for statistically homogeneous
+small-scale structure equals $-8\langle|\nabla s|^2\rangle$. The general statement is an identity on
+the periodic box: with $e^{p\zeta}$ as weight and one integration by parts,
+\begin{equation}
+a^2\!\int e^{p\zeta}\,{}^{(3)}\!R\,\dd^3x=-\int e^{(p-2)\zeta}\bigl(4\nabla^2\zeta+2|\nabla\zeta|^2\bigr)\dd^3x
+=(4p-10)\int e^{(p-2)\zeta}|\nabla\zeta|^2\,\dd^3x ,
+\label{coll:eq:weights}
+\end{equation}
+that is $-10$, $-2$ and $+2$ times a positive integral for the coordinate ($p=0$), area ($p=2$) and
+proper-volume ($p=3$) weights. This confirms the collapse leg's reading of its three constructions. In
+particular the box mean of the density contrast on a constant-mean-curvature slice is not zero at
+second order and depends on the weight.
+
+For short-wavelength structure that is statistically isotropic, with
+$\langle|\nabla s|^2\rangle=\sigma_s^2$ and $\langle(\partial_rs)^2\rangle=\sigma_s^2/3$, and where
+$R\simeq ar$, Eqs.~\eqref{coll:eq:CWvar}, \eqref{coll:eq:Rarea} and \eqref{coll:eq:weights} give the
+offsets from the compaction of the angle-averaged profile,
+\begin{equation}
+\mathcal C_{\rm W}-\mathcal C[\bar\zeta]\simeq\mathcal C_R-\mathcal C[\bar\zeta]\simeq-\frac{f_w}{3}\,\sigma_s^2r^2,
+\qquad
+\mathcal C_{\delta}-\mathcal C[\bar\zeta]\simeq-\frac{5f_w}{3}\,\sigma_s^2r^2 ,
+\label{coll:eq:offsets}
+\end{equation}
+where $\mathcal C_\delta$ is built from the coordinate-weighted mean density and the mean conformal
+factor. The offsets grow as $r^2$ and are weighted by $k^2$ of the short modes, so they are dominated
+by the shortest wavelengths in the data. On the member peak of the collapse leg the three constructions
+give $+0.107$, $+0.072$ and $-0.047$ at the same radius: offsets $-0.035$ and $-0.154$, in the ratio
+$4.4$ against the $5$ of Eq.~\eqref{coll:eq:offsets}. The disagreement of the three constructions is
+therefore the second-order contribution of small-scale gradients, entering with three different
+weights, and not an error of any of them.
+
+\emph{Monotonicity.} The area-weighted form has a property the others lack. Under the flow of $S$
+along its normal with speed $1/k$, for which $\dd A/\dd\lambda=A$, the first variation of the mean
+curvature, the Gauss equation and the Gauss--Bonnet theorem give
+\begin{equation}
+\frac{\dd}{\dd\lambda}\Bigl(\frac{R_A}{2}\,g_{\rm W}\Bigr)
+=\frac{R_A}{32\pi}\oint_S\Bigl[{}^{(3)}\!R+\sigma_{ab}\sigma^{ab}+\frac{2|\nabla_Sk|^2}{k^2}\Bigr]\dd A ,
+\label{coll:eq:geroch}
+\end{equation}
+the monotonicity formula of Geroch. In spherical symmetry it is the derivative of
+Eq.~\eqref{coll:eq:Cricci}. The geometric mass $\tfrac12R_Ag_{\rm W}$ is thus the integral over the
+leaves of the area-weighted Ricci scalar, which is $6H^2\delta_{\rm CMC}$, plus non-negative shear
+terms: the area weight is the one that belongs to a quasi-local mass. This singles out the pair
+$(\mathcal C_{\rm W},\mathcal C_R)$ among the constructions, but it does not make them a collapse
+criterion.
+
+\subsection{Where the literature stops, and the program's finding}\label{coll:sec:limits}
+
+\emph{The averaged compaction as a function of amplitude.} The program found that on lattice peaks the
+non-linear averaged compaction lies on a plateau, $0.39$ to $0.42$ for linear averaged compactions from
+$0.65$ to $0.94$, and that on the mean profile of Case I the value $2/5$ is touched rather than
+crossed: the maximum over the amplitude is $0.4007$, with logarithmic slope $0.07$. This is a property
+of Eq.~\eqref{coll:eq:Cbar}, not of the lattice. For a profile of fixed shape, $\zeta=A\,g(r)$, the
+integrand of Eq.~\eqref{coll:eq:Cbar} is
+\begin{equation}
+\mathcal C\,R^2\frac{\partial R}{\partial r}=\Cl\bigl(1-\tfrac38\Cl\bigr)\,a^3r^2e^{3\zeta}\,\bigl(1-\tfrac34\Cl\bigr),
+\end{equation}
+and both the compaction and the areal volume element stall where $\Cl\to4/3$: the shell near
+$r_{\rm m}$, which carries most of the volume, contributes less and less. Equivalently, the ratio
+$g=\bar{\mathcal C}/\mathcal C(r_{\rm m})$ of Eq.~\eqref{coll:eq:g} falls as the amplitude grows,
+because $q$ grows by Eq.~\eqref{coll:eq:qnl}. Table~\ref{coll:tab:cbarA} gives
+$\bar{\mathcal C}(A)$ for six shapes. For the mean profiles of peaked spectra ($q_{\rm l}$ between $1$
+and $1.4$) the averaged compaction crosses $2/5$ at an amplitude that agrees with the simulated
+threshold, then reaches a maximum only 4 to 6 per cent above $2/5$, and decreases towards the type-II
+boundary. For steeper profiles, $q_{\rm l}\gtrsim2$, it never reaches $2/5$. The reason is elementary:
+since $\mathcal C\le f_w$, the criterion $\bar{\mathcal C}=2/5$ can be met only if
+\begin{equation}
+g=\frac{\bar{\mathcal C}}{\mathcal C(r_{\rm m})}\ \ge\ \frac{2/5}{2/3}=\frac35 ,
+\end{equation}
+the value of a homogeneous overdensity. A profile whose compaction is more concentrated towards
+$r_{\rm m}$ than $\mathcal C\propto R^2$ cannot satisfy the criterion in the type-I range. Simulations
+contradict the criterion there. For $\zeta\propto\exp[-(r/r_{\rm m})^{2p}]$, which has $q_{\rm l}=p^2$,
+the review of Escriv\`a~\cite{coll:Escriva:2021aeh} quotes simulated thresholds
+$0.442<\delta_{\rm c}<0.656$ for $0.34\lesssim p\lesssim2$, all of type I, and
+Ref.~\cite{coll:Escriva:2025rja} finds that the threshold enters the type-II range only for
+$-r_{\rm m}^2\Cl''\gtrsim30$ to $40$, that is $q_{\rm l}\gtrsim6$ ($p\simeq2.5$). At $p=2$ the averaged
+compaction at the simulated threshold is $0.30$ by the quadrature of Table~\ref{coll:tab:cbarA}, a
+quarter below $2/5$, while Eq.~\eqref{coll:eq:dcq} with the $q$ of Eq.~\eqref{coll:eq:qnl}, here
+$q\simeq56$, gives $0.655$. For profiles that are flat at the centre the rule ``same $q$, same
+threshold'' holds and the rule ``$\bar{\mathcal C}=2/5$'' does not.
+
+\begin{table}[t]
+\caption{Averaged compaction \eqref{coll:eq:Cbar} against amplitude for $\zeta=A\,g(r)$, radiation.
+Columns: linear shape parameter; $\Cl(r_{\rm m})$ and $\mathcal C(r_{\rm m})$ where
+$\bar{\mathcal C}=2/5$; the logarithmic slope $s=\dd\ln\bar{\mathcal C}/\dd\ln A$ there; the maximum of
+$\bar{\mathcal C}$ over the type-I range and its value at the type-II boundary. Quadrature of
+Eq.~\eqref{coll:eq:Cbar} \verify{not a registered run; to be repeated in the registry before any use
+outside this note}. \label{coll:tab:cbarA}}
+\begin{tabular}{lllllll}
+\toprule
+$g(r)$ & $q_{\rm l}$ & $\Cl$ at $2/5$ & $\mathcal C$ at $2/5$ & $s$ & $\max\bar{\mathcal C}$ & type-II limit \\
+\midrule
+$e^{-r}$ & $0.25$ & $0.577$ & $0.452$ & $0.66$ & $0.524$ & $0.507$ \\
+$e^{-r^{3/2}}$ & $0.56$ & $0.666$ & $0.500$ & $0.55$ & $0.469$ & $0.450$ \\
+$e^{-r^{2}}$ & $1.00$ & $0.808$ & $0.563$ & $0.37$ & $0.424$ & $0.405$ \\
+${\rm sinc}(r)$ & $1.38$ & $0.872$ & $0.587$ & $0.30$ & $0.415$ & $0.399$ \\
+$e^{-r^{3}}$ & $2.25$ & -- & -- & -- & $0.356$ & $0.337$ \\
+$e^{-r^{4}}$ & $4.00$ & -- & -- & -- & $0.306$ & $0.288$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two rows that can be compared with simulations agree with them at the stated 2 per cent: $0.563$
+against $\simeq0.55$ for a Gaussian $\zeta$~\cite{coll:Musco:2018rwt}, and $0.587$ against $\simeq0.59$
+for the monochromatic mean profile~\cite{coll:Musco:2020jjb}. For the Gaussian $\zeta$ the truth is
+known much better: the critical amplitude of $\zeta=\mu\exp(-r^2/r_{\rm m}^2)$ is
+$\mu_{\rm c}=0.79579\pm10^{-5}$ in spherical symmetry and in three
+dimensions~\cite{coll:Ning:2026jkk}, which is $\Cl(r_{\rm m})=(8/3e)\mu_{\rm c}=0.7807$ and
+$\mathcal C(r_{\rm m})=0.5521$. The averaged criterion gives $\Cl=0.808$, high by $3.4$ per cent in
+amplitude; Eq.~\eqref{coll:eq:dcq} with Eq.~\eqref{coll:eq:qnl} solved self-consistently gives
+$\Cl\simeq0.81$, high by 4 per cent. At $\nu_{\rm c}=8$ a 3.4 per cent error in the critical amplitude
+is a factor $e^{-2.2}\simeq1/9$ in the abundance. The weakness of both criteria is their conditioning. An error $\delta\ln\bar{\mathcal C}_{\rm c}$ in the critical value moves
+the critical amplitude by $\delta\ln\bar{\mathcal C}_{\rm c}/s$, and the abundance by
+\begin{equation}
+\delta\ln\beta\simeq-\nu_{\rm c}^2\,\frac{\delta\ln\bar{\mathcal C}_{\rm c}}{s}.
+\label{coll:eq:sens}
+\end{equation}
+With the stated 2 per cent, $\nu_{\rm c}=8$ and $s=0.30$ this is a factor $e^{4.3}\simeq70$ in $\beta$;
+with the program's $s=0.07$ it is $e^{18}$. The same estimate for the criterion on
+$\mathcal C(r_{\rm m})$ uses Eq.~\eqref{coll:eq:cond}: 2 per cent in $\delta_{\rm c}$ is $3.9$ per
+cent in amplitude at $\delta_{\rm c}=0.59$, a factor $e^{2.5}\simeq12$. Neither criterion fixes the
+abundance of the program's peaks to better than an order of magnitude; the averaged one is the worse
+of the two near the type-II boundary, where the program's peaks lie.
+
+\emph{Definitions that differ from the literature's.} The literature's averaged criterion is the areal
+volume average of the non-linear $\mathcal C$ inside the first maximum of $\mathcal C$, which is the
+first maximum of $\Cl$. The program's pipeline averaged inside the maximum of the linear average
+$\Cbar$, a radius 18 per cent larger; and $\Cbar$ itself, the coordinate-volume average of $\Cl$ with
+kernel $4j_2(kr)$, is a different quantity with no threshold in the literature. It is a legitimate
+collective variable for sampling; it is not the variable of Ref.~\cite{coll:Escriva:2019phb}.
+
+\emph{Profiles with small-scale structure.} Raatikainen, R\"as\"anen and
+Tomberg~\cite{coll:Raatikainen:2023bzk,coll:Raatikainen:2025gpd} build radial profiles from stochastic
+$\delta N$ realizations without smoothing and apply both criteria. The profiles have several maxima
+(39 per cent have more than one above $0.4$) and shape parameters $q\sim10^3$ to $10^4$; the abundance
+is $0.01$ with the threshold $0.4$ on the maximum and $5\times10^{-9}$ with $0.4$ on the average, and a
+transfer function lowers it by another two to three orders. The authors state that collapse criteria
+from simulations of smooth profiles cannot be reliably applied to rapidly varying profiles and call
+their abundance preliminary. No collapse simulation of a peak with structure on scales shorter than
+$r_{\rm m}$ exists in the corpus. Equation~\eqref{coll:eq:offsets} shows what is at stake: every
+non-linear compaction contains a term $\propto\sigma_s^2r^2$ from the short modes, with a coefficient
+that depends on the construction. Those modes enter the Hubble radius before the peak does and become
+sound waves; the prescriptions in use replace them by a linear transfer function or a
+window~\cite{coll:Musco:2020jjb}. Whether that replacement is right is a question for a simulation.
+
+\emph{Summary: what the literature cannot say about the program's peaks.}
+\begin{enumerate}
+\item It has no compaction function and no criterion for a non-spherical peak. The thresholds in three
+dimensions are for one profile family and are stated in amplitude and ellipticity
+[Eq.~\eqref{coll:eq:ecrit}].
+\item It has no simulation of a non-Gaussian peak that is also non-spherical, and none of a peak in a
+field with power on shorter scales. For neighbours there are two studies: overlapping spherical
+perturbations lower the threshold by a few per cent, at most 10~\cite{coll:Escriva:2023qnq}, and pairs
+of peaks in three dimensions can form no, one or two black holes~\cite{coll:Escriva:2026kov}.
+\item Its spherical thresholds are known to $10^{-3}$ for one profile and to 1--2 per cent otherwise
+(Table~\ref{coll:tab:dcq}); by Eq.~\eqref{coll:eq:cond} this is 2--4 per cent in amplitude, a factor
+of 4 to 12 in $\beta$ at $\nu_{\rm c}=8$.
+\item Its averaged criterion is degenerate in amplitude near the type-II boundary
+(Table~\ref{coll:tab:cbarA}) and undefined beyond it.
+\item For the logarithmic map with $\beta=1/2$ the spherical threshold exists only in the figures of
+Ref.~\cite{coll:Shimada:2024eec}, for the sinc profile.
+\end{enumerate}
+The program's finding, that the averaged criterion cannot decide collapse on its lattice peaks, agrees
+with what the criterion's own formula implies and contradicts no simulation. The quantity that must
+come out of the collapse simulations is the critical value of a variable that is monotonic in
+amplitude, $\Cl(r_{\rm m})$ of the angle-averaged profile or the peak height $\nu$, as a function of
+the shape, measured on the program's own profiles (Sec.~\ref{sec:collapse}).
