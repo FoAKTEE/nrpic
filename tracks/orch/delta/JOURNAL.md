@@ -1095,3 +1095,35 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   - the background lapse at the corner reaches 108.
   The yes/no is robust; a mass is not, until the finder, the refinement over the shell and the slicing are
   fixed. Relayed to the collapse-theory agent for roadmap section 07.
+
+## 2026-12-11 19:40 CST, entry 51: roadmap sections 01-05 merged; the inflation agent's findings on Case I; a misattributed reference
+
+- Merged delta/roadmap-sigr (84fc80bfc; sections 01-02, 24 pages) and delta/roadmap-infl (sections 03-05,
+  about 22 pages). The note now compiles to 54 pages; pages looked at. Four Launay entries were defined in
+  both refs-sigr.bib and refs-inflation.bib; the same eprints were checked, then the copies were removed from
+  the second file. An Opus reviewer checks sections 01-02 (18 errata of the sources, the draw convention, the
+  longitudinal K source, sigma_max, Z4c equations). Sections 03-05 are to be checked next.
+- Inflation agent, findings that bear on the PRX framing. These are one author's work, so not yet citable;
+  the review is queued:
+  1. Case I is linear by construction after the first join. The field climbs and crosses a quadratic
+     hilltop with epsilon_1 < 1e-5 after N = 1. The Langevin system is exactly solvable; stochastic delta N,
+     classical delta N and the lattice map coincide. "NR equals linear theory plus the map" is therefore a
+     validation of the code and the reader, not a result about USR inflation. A model with a cubic vertex
+     (Case II/III of 2410.23942, an inflection point, or a sharp exit; lambda = 3, pole at zeta_g = 1/3) is
+     where the simulation is expected to differ from the map.
+  2. "V''/H^2 = -7/4 exact after the first transition" holds only asymptotically: the residual is
+     28 e^{-4N} (0.51 at N = 1, 9e-3 at N = 2). That residual cubic term is the whole origin of the bulk
+     bispectrum.
+  3. Injection at sigma = 1 misses most of that bulk bispectrum at and above the peak: Delta f_NL = -0.010
+     at P_max = 1e-2, which lowers the tail probability at zeta = 1 by about 17 per cent.
+  4. The lattice back-reaction of Caravano et al. I is a cut-off effect (Braglia et al. 2610.26669); no
+     conflict with the program.
+  5. KY3's Wands-duality cancellation covers Case I after the first join. Firouzjahi's (6h + 54) does not
+     apply (no jump, s = 4).
+  No numerical disagreement with TH-1/TH-2: the map, f_NL, g_NL, tau_NL, the variance shift and the in-in
+  totals were reproduced independently.
+- DESIGN section 1.3 conflated two papers. arXiv:2507.19166 is Cheng, Giannadakis, Heurtier, Lim (JCAP 07
+  (2026) 048, 3D kination); Joana's "the trapped, the overdense, and the void" is arXiv:2607.20423. The
+  DESIGN row and the PRX note's refs.bib entry were corrected.
+- Fetched as TeX for the agents' requests: 0912.2920, 1212.2901, 2307.08358, 2211.02586, 2304.14260,
+  2407.19742.
