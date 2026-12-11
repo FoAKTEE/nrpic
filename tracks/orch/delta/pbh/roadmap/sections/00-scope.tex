@@ -1,5 +1,81 @@
 % Owner: orchestrator.
 \section{Scope and how to read this note}\label{sec:scope}
 \owner{orchestrator}
-\tbd{After the sections: the question, the chain from inflation to the black hole, what each section derives,
-and the conventions shared by all sections.}
+
+\subsection{The question}
+The program asks for the abundance of primordial black holes produced by a single-field model of
+inflation, computed with every step in general relativity and with every approximation either removed or
+bounded. The chain has five links:
+\begin{enumerate}
+\item quantum fluctuations of the inflaton and the metric, inside the Hubble radius, become classical
+      stochastic sources for the long-wavelength fields (Secs.~\ref{sec:sigr}, \ref{sec:sigr-status});
+\item the long-wavelength fields evolve non-linearly in full general relativity through the transient
+      phase that amplifies the perturbations, here an ultra-slow-roll phase
+      (Secs.~\ref{sec:beyond-su}, \ref{sec:lattice});
+\item at the end of inflation the curvature perturbation of a patch is read off a slice, with its
+      non-Gaussian statistics (Sec.~\ref{sec:usr-ng});
+\item each rare peak re-enters the Hubble radius in the radiation era and either collapses to a black hole
+      or disperses (Secs.~\ref{sec:threshold}, \ref{sec:collapse});
+\item the weighted fraction of collapsing realizations, with the mass of each black hole, gives the
+      abundance, and the same field sources the induced gravitational waves (Sec.~\ref{sec:abundance}).
+\end{enumerate}
+Section~\ref{sec:roadmap} turns the gaps found in each link into the program's ordered tasks.
+
+\subsection{The reference program: stochastic inflation in numerical relativity}
+The most complete treatment of links 1 and 2 is the program of Launay, Rigopoulos and Shellard
+(arXiv:2401.08530, 2412.16143, 2502.06783, 2512.14649, 2606.07467, and the thesis 2610.32592; cited in
+Secs.~\ref{sec:sigr} and~\ref{sec:sigr-status}). The thesis conclusion lists what it achieved:
+\begin{itemize}
+\item a quantitative criterion, the quantum interactivity of a correlator, for when a mode may be treated
+      classically, with the result that injection close to Hubble crossing is accurate for the
+      slow-roll bispectrum;
+\item constraint-satisfying, linear Bunch--Davies initial data for the BSSN variables on general
+      perturbed slices, built from the Mukhanov--Sasaki spectrum;
+\item Langevin sources for every sector of the BSSN system, scalar and tensor, derived without the
+      gradient expansion, with the constraints satisfied at the order of the noise by construction;
+\item a gauge in which the stochastic $\Delta\mathcal{N}$ equations follow directly, without a
+      Fokker--Planck treatment;
+\item the first implementation of these sources in four-dimensional numerical relativity, validated
+      against linear theory in slow roll and ultra-slow roll, with scalar-induced tensor
+      inhomogeneities extracted;
+\item the Langevin spectra of all scalar-tensor theories with second-order equations of motion, through
+      the effective field theory of dark energy, and a multi-field generalisation.
+\end{itemize}
+The same conclusion lists what it did not achieve:
+\begin{itemize}
+\item phenomenology was not pushed: the simulations validated the construction against linear theory,
+      and the non-linear regimes were given first looks only;
+\item the runs used a single coarse-graining parameter and no stochastic graviton sources;
+\item the noise is linear about a homogeneous background, so gauge invariance holds only for gauges
+      close to that background, and the backreaction of the long-wavelength fields on the noise is
+      heuristic; a first-principles stochastic backreaction is open;
+\item the initial data are constrained at linear order, and the momentum constraint is violated at late
+      times in the most extreme runs;
+\item the scalar-tensor sources were not simulated;
+\item there is no rare-event sampling, no collapse in the radiation era, and no black-hole abundance.
+\end{itemize}
+Sections~\ref{sec:sigr} and~\ref{sec:sigr-status} derive this formalism in full and compare it, ingredient
+by ingredient, with this program's implementation. The last item of the second list is where this program
+begins; the other items set the standard its first links must meet.
+
+\subsection{The rest of the literature}
+Links 2--5 draw on several communities that rarely cite one another: stochastic inflation and the
+separate-universe approach; non-Gaussianity and loops through ultra-slow roll; lattice simulations of
+inflation with and without gravity; the compaction function and the collapse threshold; spherical and
+three-dimensional simulations of collapse in the radiation era; and the induced gravitational waves.
+Each section states, for its link, what is derived, what has been simulated, what has not, and what
+this program must add. The corpus was read from the authors' \TeX{} sources.
+
+\subsection{Conventions}
+Metric signature $(-,+,+,+)$; $\Mpl^{-2}=8\pi G$; $c=\hbar=1$. Cosmic time $t$, number of e-folds
+$N=\ln a$, conformal time $\tau$. Hubble-flow parameters $\epsilon_H=-\dot H/H^2$ and
+$\eta_H=-\ddot\phi/(H\dot\phi)$. The comoving curvature perturbation is $\mathcal{R}$ and the curvature
+perturbation on uniform-density slices is $\zeta$; on super-Hubble scales they agree, and the spatial
+metric is $\gamma_{ij}=a^2e^{2\zeta}\tilde\gamma_{ij}$ with $\det\tilde\gamma_{ij}=1$. The power spectrum is
+$\Pz(k)=k^3P_\zeta(k)/(2\pi^2)$. Compaction functions are written $\mathcal{C}$, their linear part $\Cl$,
+their volume average $\Cbar$. Each section names any further convention of its sources where it first
+uses it.
+
+\subsection{Status markers}
+Red brackets mark what is not yet written or obtained; orange brackets mark statements about a paper that
+were not checked against its source. Each section names its owner.

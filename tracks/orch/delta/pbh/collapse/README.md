@@ -415,3 +415,131 @@ per cent, not for a threshold to 1 per cent. Proposed: allow n_file = 2^p n_root
 **Cost of an F6 run [ESTIMATE].** 687 blocks of 16^3, 2.8e6 cells, about 10 GB; 2700 steps to t = 60;
 7.6e9 cell updates; at 2e6 to 5e6 per second on an A100: 0.4 to 1.1 card-hours. Prediction: 1 card-hour
 per run, at most 2.
+
+## 11. V2: spherical thresholds to one per cent (plan and inputs; 2026-12-04, JOURNAL entries 12, 14)
+
+**What is reproduced.** The threshold of the compaction maximum, delta_c(q), of the one-parameter family
+of `qfamily.py` (areal C(R) = C_m R^2 exp[(1 - R^(2q))/q]) in a radiation universe. Reference values: the
+formula of `analysis/threshold.py` [LIT K5: arXiv:1907.13311; its stated accuracy against simulations, 2 per
+cent, and the simulation values themselves (arXiv:1809.02127 and the spherical-code papers it cites) are
+to be supplied by the knowledge base; not fetched here]:
+
+| q | 0.5 | 0.75 | 1 | 1.5 | 2 | 3 | 5 | 10 |
+|---|---|---|---|---|---|---|---|---|
+| delta_c (formula) | 0.456946 | 0.474732 | 0.489191 | 0.511720 | 0.528745 | 0.553156 | 0.582426 | 0.615195 |
+| central zeta at threshold | 1.0897 | 0.9733 | 0.9094 | 0.8414 | 0.8063 | 0.7718 | 0.7471 | 0.7338 |
+| R_m/r_m at threshold | 1.583 | 1.484 | 1.428 | 1.366 | 1.331 | 1.290 | 1.247 | 1.200 |
+
+(run orch-20261205-002626-1df20ae; the averaged compaction is 0.4 at each to 1e-9, as it must be.)
+The comparison is with the SIMULATION values of the literature; the formula is itself a fit, so "to one
+per cent" means against those numbers once the knowledge base has them, and against the formula at its
+own accuracy meanwhile.
+
+**Which q.** q = 1 and q = 3 first (smooth; spectral data good to 3e-7 and 1e-9 on 128^3). The broad end at
+q = 0.75. q = 0.5 only with a tolerance of its own (kink at the centre, entry 8). Three thresholds.
+
+**Deck and meshes.** `decks/f6_peak.athinput` with the file changed: root 64^3 over [-46, 46)^3 (r_m = 10,
+start 1/(H r_m) = 0.1), file mesh 256^3 (p = 2), static levels to r_m/111 over +-0.43 r_m, and the C2
+lapse ladder for levels 5 and 6 (r_m/222, r_m/444) once it exists: near threshold the collapsing region
+shrinks and the static levels alone will not hold a run within a few per cent of delta_c. Finest-level
+start residual from the 256^3 file: 3e-3 to 4e-3 of the local source (q = 1), 1e-3 (q = 3).
+
+**Decision per run.** COLLAPSE: the finder accepts a surface in three consecutive searches with
+non-decreasing irreducible mass. DISPERSAL: min(alpha)/<alpha> has passed its minimum and is back above
+0.9, and max(rho)/<rho> is below 2 and falling over one r_m of conformal time. Neither by tlim: restart
+once with tlim doubled; then UNDECIDED, reported, and the bracket is not narrowed with it.
+
+**Bisection.** In C_m/delta_c(q): first bracket 0.95 and 1.05 (files written: `v2/SHA256SUMS`, run
+orch-20261205-002626-1df20ae), then halving: 1.00; +-0.025; +-0.0125; +-0.00625. Six runs give the
+threshold to +-0.3 per cent of delta_c if every run decides; near-threshold runs last longer (the
+lifetime grows as -ln|C_m - C_c|), which is why the ladder is needed. If the first bracket does not
+straddle (both collapse or both disperse), that is already a result at the 5 per cent level and goes to
+the coordinator before more cards are spent.
+
+**Convergence and systematics (q = 1 only, at the two ends of the final bracket; each must leave the
+decision unchanged, else the bracket is widened until it does and that width is the error):**
+(i) spacing: root 128^3 with the same file and levels (all spacings halved); (ii) start: 1/(H r_m) = 0.05;
+(iii) box: 13.8 r_m instead of 9.2 (root 96^3); (iv) gauge: `lapse_kdriver` 0.5 against 1; (v) tracer:
+1e-10 against 1e-8; (vi) order of the data: "cf" against "full" (the decaying mode). The stated
+threshold error is the largest of the bracket width and these.
+
+**Cost [ESTIMATE until F6 has run].** Base run 2.8e6 cells, 2700 steps to t = 6 r_m: 1 card-hour (0.4 to
+2). Near threshold, with two ladder levels and twice the time: about 3. Per q: 2 + 4 runs, about 12
+card-hours. Convergence set: 6 variations x 2 runs x 2 to 4 card-hours, about 35. Three q: **about 70
+card-hours, 140 with a factor two in hand**; all on the interactive lane in one-hour segments with
+restarts.
+
+**Order.** F6 first (it is V2 at +-20 per cent and gives the measured cost). Then q = 1 bracket and
+bisection, the convergence set, then q = 3 and 0.75.
+
+## 12. Initial data from an NR member (2026-12-04, JOURNAL entries 11, 13, 14)
+
+Module `nr_member_id.py`, test `scripts/member_test.py`. Steps: reader's zeta at N_f (never zeta_S) ->
+box mean removed -> the criterion agent's peak (centre, r_m) -> units H_i = 1, a_i = 1 with the start set
+by the SHORTEST carried wave, k_max/H_i = 0.3 -> Fourier interpolation to the file mesh 2^p x root with
+the peak moved to the origin -> `radiation_id(order = "full")` -> NRCOSMO2 -> deck with static levels
+about the origin. The whole periodic box goes in.
+
+Test on M1 smoke member p1e-2_n128 (run orch-20261204-183906-1ab37be; sigma = 0.129, maximum 0.74):
+
+| | native 128^3 | file 256^3 |
+|---|---|---|
+| Hamiltonian, spectral checker | 5.0e-3 | 7.5e-7 |
+| momentum, spectral checker | 1.0e-3 | 2.1e-7 |
+| Hamiltonian, fourth-order differences | 0.078 | 6.0e-3 |
+| momentum, fourth-order differences | 0.050 | 3.7e-3 |
+
+E/rho_b in [0.987, 1.006], |S|/E below 2.5e-4, the file reproducible bit for bit. The 256^3 file is
+2.55 GB and takes 2 minutes on 16 cores.
+
+**The start is not 1/(H r_m) = 0.1.** With modes to n = 32 that puts the short waves at k/H of 1 to 4
+(inside the Hubble radius), where the data are not the growing mode: the box mean of the density departs
+from its gradient-expansion value by 11 to 24 per cent there, against 1 per cent at k_max/H = 0.3. The
+path starts at k_max/H = 0.3, i.e. 1/(H r_m) = 0.3/(k_max r_m), 0.007 to 0.03 for the peaks of this
+member. In conformal time this costs nothing.
+
+**Which compaction (a finding for the criterion; JOURNAL entries 13, 14).** On a member, three "compactions"
+of the same peak differ at second order in the gradients of the short modes: the reader's (angular mean of
+zeta), the geometric one of DESIGN (2.5) (area-weighted mean of the Ricci scalar), and a mass excess from
+separately averaged density and conformal factor. For the test peak at its shell radius: +0.107, +0.070,
+-0.047. The differences are the box-mean terms -10 : -2 : +2 times <|grad zeta|^2> r^2/9 for coordinate,
+area and proper-volume weighting, of order 0.2 at 6.5 cells and 3 at 27 cells for sigma = 0.13. They vanish
+for a spherical profile. Consequences: the criterion variable must state its weighting; diagnostics
+"relative to the background" in a run must use the box mean at that time (on K = -3H the box-mean energy
+density is not 3H^2/8 pi); and only the evolution says which, if any, predicts collapse.
+
+## 13. The pilot (specification; nothing run)
+
+**Peaks.** Chosen by the criterion agent from the screened strata; this leg takes (member, dump, centre,
+r_m) per peak. Requested spread: 16 peaks in four bins of the criterion variable X about its expected
+threshold X_c (X/X_c in 0.85-0.95, 0.95-1.00, 1.00-1.05, 1.05-1.15), four per bin, from at least 8
+different members; then 16 more in the two middle bins.
+
+**Per peak.** One file (256^3 from a 128^3 member, p = 1; 2 minutes of 16 cores, 2.6 GB) and one deck
+written by `nr_member_id.deck_text`: root = the member's 128^3, blocks 32^3, static levels 1 to 3 as the
+central half, quarter and eighth of the box (for a box of 9 to 20 r_m: 13 to 52 cells per r_m on level 3
+and up), then the C2 ladder to at least r_m/200 where the lapse falls. Gauge and fluid as F6. Start at
+k_max/H = 0.3. tlim: 6 r_m of conformal time after the entry of r_m.
+
+**What decides a run.** As V2: COLLAPSE (three consecutive accepted surfaces, non-decreasing mass), DISPERSAL
+(lapse ratio back above 0.9 and max density contrast below 2 and falling), else UNDECIDED after one
+extension. Recorded per run: the time and mass of the first surface, the minimum lapse ratio, the maximum
+density, the constraint norms inside and outside the refined region, and the three compactions of section
+12 on the initial slice.
+
+**What is measured.** (1) The outcome of each NR peak as it is: 16, then 32, yes/no values against X; a
+logistic fit gives X_c and the width s of the transition (the scatter of the true threshold about the
+criterion). (2) For 8 of the 16 (then 16 of the 32) the peak's own threshold by rescaling zeta -> lambda
+zeta of the whole box (a controlled deformation, not a member) and bisecting in lambda to 3 per cent
+(3 more runs each): the criterion variable at lambda_c, peak by peak, which measures s directly.
+
+**Cost [ESTIMATE].** Root 128^3 with three static levels: 232 blocks of 32^3, 7.6e6 cells, about 15 GB;
+2700 to 5000 steps; 2e10 to 4e10 cell updates; **2 to 5 card-hours per run** at 2e6 to 5e6 updates per
+second (to be replaced by F6's measured rate). First stage: 16 + 24 = 40 runs, **80 to 200 card-hours**.
+Second stage the same again: 160 to 400 in all. One card each, interactive lane in one-hour segments or
+the batch partition when it moves; task prefix 12-.
+
+**Gates.** After F6: the measured rate replaces the estimate; above 8 card-hours per pilot run the
+second stage is cut to the as-is runs (16 more, no rescaling). After V2 at q = 1: if the spherical
+threshold is not reproduced within 2 per cent the pilot does not start. After the first 8 pilot runs: if
+more than 2 are UNDECIDED the ladder or the gauge is revisited before the rest.
