@@ -273,10 +273,14 @@ For Case~I, $\lambda=1/2$ and $\zeta=-2\ln(1-\zeta_g/2)$. The same map is found 
 Ref.~\cite{Caravano:2025diq}, and in the stochastic treatment of constant roll,
 Refs.~\cite{Tomberg:2023kli,Ballesteros:2024pwn} (Sec.~\ref{infl:stoch-caseI}).
 
-\paragraph*{Other exits.} If instead the initial point is in exact USR ($m=0$, $s_1=0$, $s_2=-3$), the
-second form of Eq.~\eqref{infl:logdual} applies with $\pi_e$ fixed by the end of the flat region, and
-$\zeta=-\tfrac13\ln(1+\delta\pi_i/\pi_i)$: the map with $\lambda=3$, which gives $\fnl=5/2$ and Cai et al.'s
-family~\eqref{infl:cai} when a linear potential follows. The coefficient $\lambda$ is thus a property of
+\paragraph*{Other exits.} If instead the initial point is in exact USR on a flat stretch of potential
+($m=0$, $s_1=0$, $s_2=-3$) that ends at a fixed field value $\phi_e$, the second form of
+Eq.~\eqref{infl:logdual} gives $N_e-N_i=-\tfrac13\ln(\pi_e/\pi_i)$, and $\pi+3\phi$ is constant along the
+trajectory, so a perturbation $\delta\phi$ changes the arrival velocity by $\delta\pi_e=3\delta\phi$:
+$\zeta=-\tfrac13\ln(1+\delta\pi_e/\pi_e)$. This is the map with $\lambda=3$. It gives $\fnl=5/2$ if the
+later evolution adds nothing ($h\to-\infty$), and Cai et al.'s family~\eqref{infl:cai} when a linear potential
+follows.
+The coefficient $\lambda$ is thus a property of
 the exit: $1/2$ for the Wands-dual exit of Case~I, $3$ for a sharp end of USR, and in general, for a
 transient constant-roll phase near a maximum, $\lambda=(-3+\sqrt{9-12\eta_V})/2$ with
 $\eta_V=\Mpl^2V''/V$~\cite{Atal:2018neu,Atal:2019cdz}.
@@ -367,21 +371,23 @@ equilateral triangles; the totals reproduce the program's values to all quoted d
 \begin{table}[t]
 \caption{Equilateral $\fnl$ of Case~I at $N_0=7.2$ (our in-in evaluation; Wronskian conserved to
 $5\times10^{-11}$). ``Bulk'' is Eq.~\eqref{infl:Bbulk}, equal to Eq.~\eqref{infl:Bflat}; the redefinition
-part is $5/12$. $N_{90}$ is the time after which the flat-gauge integral stays within $10\%$ of its final
-value; the second join is centred at $\Delta N=2.02$ ($1.73$) for $\Pz^{\max}=10^{-2}$ ($10^{-3}$).}
+part is $5/12$. ``Before injection'' is the part of the flat-gauge integral with the weight $1-W_k^3(N)$,
+where $W_k=\tfrac12\{1+\tanh[5\ln(aH/k)]\}$ is the program's window: the part generated before the three
+modes are on the grid. $N_{90}$ is the time after which the flat-gauge integral stays within $10\%$ of its
+final value; the second join is centred at $\Delta N=2.02$ ($1.73$) for $\Pz^{\max}=10^{-2}$ ($10^{-3}$).}
 \label{infl:tab:bulk}
 \begin{ruledtabular}
-\begin{tabular}{ccccccc}
-$\Pz^{\max}$ & $k/k_p$ & bulk & total & program & $N_{90}$ & Hubble crossing of $k$ \\
+\begin{tabular}{cccccccc}
+$\Pz^{\max}$ & $k/k_p$ & bulk & before injection & total & program & $N_{90}$ & $N$ at $k=aH$ \\
 \hline
-$10^{-2}$ & 0.5 & $-0.01181$ & $0.40486$ & $0.4049$ & 1.86 & $N=0.76$\\
-$10^{-2}$ & 1 & $-0.01295$ & $0.40371$ & $0.4037$ & 1.86 & $1.45$\\
-$10^{-2}$ & 2 & $-0.00809$ & $0.40858$ & $0.4085$ & 2.03 & $2.14$\\
-$10^{-2}$ & 4 & $-0.00051$ & $0.41616$ & $0.4160$ & 2.51 & $2.84$\\
-$10^{-3}$ & 0.5 & $-0.03027$ & $0.38640$ & $0.3864$ & 1.63 & \\
-$10^{-3}$ & 1 & $-0.03248$ & $0.38420$ & $0.3842$ & 1.65 & \\
-$10^{-3}$ & 2 & $-0.01420$ & $0.40248$ & $0.4024$ & 1.88 & \\
-$10^{-3}$ & 4 & $+0.00073$ & $0.41740$ & $0.4173$ & 2.35 & \\
+$10^{-2}$ & 0.5 & $-0.01181$ & $-0.0034$ & $0.40486$ & $0.4049$ & 1.86 & $0.76$\\
+$10^{-2}$ & 1 & $-0.01295$ & $-0.0098$ & $0.40371$ & $0.4037$ & 1.86 & $1.45$\\
+$10^{-2}$ & 2 & $-0.00809$ & $-0.0079$ & $0.40858$ & $0.4085$ & 2.03 & $2.14$\\
+$10^{-2}$ & 4 & $-0.00051$ & $-0.0005$ & $0.41616$ & $0.4160$ & 2.51 & $2.84$\\
+$10^{-3}$ & 0.5 & $-0.03027$ & $-0.0105$ & $0.38640$ & $0.3864$ & 1.63 & $0.75$\\
+$10^{-3}$ & 1 & $-0.03248$ & $-0.0279$ & $0.38420$ & $0.3842$ & 1.65 & $1.45$\\
+$10^{-3}$ & 2 & $-0.01420$ & $-0.0141$ & $0.40248$ & $0.4024$ & 1.88 & $2.14$\\
+$10^{-3}$ & 4 & $+0.00073$ & $+0.0007$ & $0.41740$ & $0.4173$ & 2.35 & $2.83$\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -394,12 +400,18 @@ after); in the flat gauge the source is the tail of the first join, weighted by 
 and the integral accumulates until $N\simeq1.9$. The gauge-independent statement is: the bulk part is the
 effect of the cubic term of the potential between its minimum and its maximum, and it is generated during
 the USR phase, both before and after the modes cross the Hubble radius. (iii) What the program's simulation
-misses is only the portion generated before a mode is injected at $k=aH$. For $k\le k_p$ the Hubble
-crossing ($N\le1.45$) precedes most of the accumulation, so most of the bulk part is generated on the grid
-by the classical non-linear evolution; for $k\ge2k_p$ the bulk part is itself below $0.015$. The missing
-portion is therefore bounded by the bulk part, $|\Delta\fnl|\le0.033$, and is probably several times
-smaller. \tbd{Split the integral of Eq.~(\ref{infl:Bflat}) at the injection time of each mode to obtain the
-missing portion; then measure the bispectrum of the field on the grid at $N=2.5$ against it.}
+misses is the portion generated before the modes are injected at $k=aH$, the fourth column of
+Table~\ref{infl:tab:bulk}. It is most of the bulk part at and above the peak: $-0.010$ of $-0.013$ at $k_p$
+for $\Pz^{\max}=10^{-2}$, and $-0.028$ of $-0.032$ for $10^{-3}$; only for $k=k_p/2$ is most of it generated on
+the grid. The reason is that the source decays as $e^{-4N}$ while the modes that carry the peak are still
+inside the Hubble radius or crossing it. The non-Gaussianity of the field in Case~I is thus generated
+around Hubble crossing, where the classical evolution of a lattice is not reliable either
+(Sec.~\ref{infl:lat-limits}), and the simulation with linear Gaussian injection contains about one quarter
+of it at the peak. The deficit is $\Delta\fnl\simeq-0.010$ at $\Pz^{\max}=10^{-2}$, that is $2.4\%$ of $\fnl$. For
+a threshold at $\zeta=1$ a change of $\lambda$ by $-2.4\%$ moves the threshold in $\zeta_g$ from $0.787$ to $0.791$
+and lowers the probability by about $17\%$. \tbd{Measure the bispectrum of the field on the grid at $N=2.5$
+against the third and fourth columns of Table~\ref{infl:tab:bulk}; then correct the abundance for the
+deficit by reweighting.}
 
 \subsection{Check of the program's numbers}\label{infl:ng-checks}
 
@@ -565,5 +577,6 @@ The program follows the second route, and Sec.~\ref{sec:abundance} builds on it.
 cannot contain is non-Gaussianity of the field itself, which for Case~I is the bulk part of
 Sec.~\ref{infl:ng-bulk}; a perturbative correction of the Edgeworth type is appropriate for that part,
 because it is small and does not grow in the tail faster than the map does. \tbd{Quantify the effect of the
-bulk part on the abundance: weight the samples of the Gaussian field with the first Edgeworth term built
-from Eq.~(\ref{infl:Bflat}); the estimate from the shift of $\fnl$ alone is 10 to $30\%$ in $\beta$.}
+part of the bulk bispectrum that the simulation misses on the abundance: weight the samples of the Gaussian
+field with the first Edgeworth term built from Eq.~(\ref{infl:Bflat}) with the weight $1-W_k^3$; the estimate
+from the shift of $\fnl$ alone is about $-17\%$ in $\beta$ at $\Pz^{\max}=10^{-2}$ (Sec.~\ref{infl:ng-bulk}).}
