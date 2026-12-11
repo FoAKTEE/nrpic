@@ -1127,3 +1127,29 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   DESIGN row and the PRX note's refs.bib entry were corrected.
 - Fetched as TeX for the agents' requests: 0912.2920, 1212.2901, 2307.08358, 2211.02586, 2304.14260,
   2407.19742.
+
+## 2026-12-11 20:30 CST, entry 52: roadmap note complete in draft (89 pages); section 09 written
+
+- Merged delta/roadmap-coll (sections 06-08, about 30 pages). Three journal-less @article entries made
+  @misc (apsrev4-2 stopped on them). The note compiles with no undefined reference: 89 pages, pages looked
+  at.
+- Collapse-theory agent, findings for the collapse leg (under Opus review, not yet citable):
+  - the averaged criterion is ill-conditioned for peaked profiles and fails for steep ones;
+  - thresholds must be measured and quoted in amplitude: mu_c = 0.79579 for the Gaussian zeta (Ning et
+    al. 2608.13206, 3D); delta_c = 0.4977 at q = 1 (the fit formula used for V2 lies 1.7 per cent below);
+  - the weighting identity int e^{p zeta} R = (4p - 10) int e^{(p-2) zeta}|grad zeta|^2 was derived
+    independently. This is the second derivation of the collapse leg's -10, -2, +2; the criterion agent
+    is making a third;
+  - start at k_max/(a_i H_i) <= 0.3 (derived per mode);
+  - zero shift serves the yes/no but not a mass (Ning et al. use a Gamma driver);
+  - f_PBH = 3.76e8 beta (M_H/M_sun)^{-1/2};
+  - d ln Omega_GW / d ln A = 2 against d ln beta / d ln A ~ 32.
+- Section 09 (orchestrator): status per link; ordered phases:
+  - A, checks that gate citation;
+  - B, collapse benchmarks in amplitude, with the simulation requirements;
+  - C, realistic peaks (the main paper's result);
+  - D, the inflation side to Launay's standard (injection test, sigma scan, backreaction on the tail,
+    diagnostics, the missed bulk bispectrum);
+  - E, a model with a cubic vertex (the user's decision);
+  - F, the abundance; G, induced waves.
+  It also states what the paper can claim after each phase.

@@ -1,4 +1,163 @@
 % Owner: orchestrator.
 \section{Roadmap of this program}\label{sec:roadmap}
 \owner{orchestrator}
-\tbd{to be written}
+
+This section turns the gaps of Secs.~\ref{sec:sigr}--\ref{sec:abundance} into ordered tasks. Each task names
+the derivation or test that closes it, what it depends on, and, where a run exists to scale from, its cost.
+Statements taken from Secs.~\ref{sec:sigr}--\ref{sec:abundance} that are still under independent review are
+marked in the text of those sections; the order below does not depend on them, but the numbers quoted in
+Sec.~\ref{sec:roadmap-claims} do.
+
+\subsection{Where the program stands}\label{sec:roadmap-status}
+\begin{description}
+\item[Link 1, sources.] The stochastic sources of the scalar sector agree term by term with those of
+  Refs.~\cite{Launay:2024qsm,Launay:2025lnc}, with three corrections: the initial momentum, the factor
+  $a^{-2}$ of the tensor equation, and two independent draws per pair of wave vectors
+  (Sec.~\ref{sec:sigr-status}). A constraint-consistent second-order kick exists as one member of a family;
+  the family is not derived from first principles. Tensor noise is implemented and not used in production.
+\item[Link 2, evolution through ultra-slow roll.] Ensembles of the validation model (Case~I) have run:
+  screened strata at $\mathcal{P}_\zeta^{\max}=10^{-2}$, several hundred plain members across five amplitudes,
+  and whole-box $256^3$ runs. For Case~I the field stays linear after the first transition and the map of
+  Sec.~\ref{sec:usr-ng} is exact up to a residual cubic term that decays as $28\,e^{-4N}$; the simulation is
+  therefore a validation of the code and the reader for this model (Sec.~\ref{sec:beyond-su}).
+\item[Link 3, the curvature perturbation.] The $\delta N$ reader and the map agree; the bulk bispectrum
+  generated before injection is missing from the simulation (Sec.~\ref{sec:usr-ng}).
+\item[Link 4, collapse.] A radiation fluid coupled to Z4c exists and has passed its homogeneous, plane-wave,
+  restart and byte tests; an independent review asked for nine input stops, which are being added. On a
+  spherical peak at $0.8$ and $1.2$ times the threshold of the fit formula the yes/no outcome is right on
+  static nested levels, but the apparent-horizon finder accepts no surface, the background lapse grows, and
+  the Hamiltonian residual reaches order unity where the trapped shell crosses coarse levels
+  (Sec.~\ref{sec:collapse}). The path from a simulated realization to radiation-era data satisfies the
+  constraints to $10^{-6}$ on the data mesh.
+\item[Link 5, abundance.] Not computed. The estimator, the mass function and the conversion to
+  $f_{\rm PBH}$ are derived in Sec.~\ref{sec:abundance}.
+\end{description}
+
+\subsection{Ordered tasks}\label{sec:roadmap-tasks}
+The order follows dependence first and the size of the effect on the abundance second. Phase~A gates the
+use of every number below; phases B and C are the collapse result of the main paper; D and E complete the
+inflation side to the standard of Sec.~\ref{sec:sigr-status}; F and G turn the result into observables.
+
+\paragraph{Phase A: checks that gate citation.}
+\begin{enumerate}
+\item[A1.] Independent review of Secs.~\ref{sec:sigr}--\ref{sec:abundance}: the errata of the sources, the
+  draw convention, the linearity of Case~I, the missed bulk bispectrum, the benchmarks of
+  Sec.~\ref{sec:threshold}. \emph{Test:} a second agent rederives each claim from the source \TeX{} and
+  records a verdict.
+\item[A2.] The compaction of a realization depends on its weighting: on coordinate spheres the coordinate,
+  area and proper-volume means of the three-curvature are $-10$, $-2$ and $+2$ times
+  $\langle|\nabla\zeta|^2\rangle$. Two derivations agree (the collapse leg and Sec.~\ref{sec:threshold}); the
+  criterion of the program must name its weighting and its radius $r_m$. \emph{Test:} the lattice-peak
+  threshold analysis repeated under each weighting.
+\item[A3.] The nine input stops of the fluid, with the stop suite, the byte regression without the fluid
+  and F1 rerun; then the merge into the main line.
+\end{enumerate}
+
+\paragraph{Phase B: collapse benchmarks, in amplitude.}
+Thresholds are quoted in the amplitude of the curvature perturbation: a one per cent error in the compaction
+is about two per cent in amplitude near $\delta_c\simeq 0.59$ and a factor of order ten in $\beta$ at
+$\nu_c\simeq 8$ (Sec.~\ref{sec:threshold}).
+\begin{enumerate}
+\item[B1.] Simulation requirements, from Sec.~\ref{sec:collapse}: lapse driven by $K-\langle K\rangle$;
+  a Gamma-driver shift scaled with the expansion, or a demonstration that zero shift stays converged, for
+  any mass; an apparent-horizon finder started outside the trapped shell, with a step that scales with the
+  proper size of the surface; refinement covering the shell where it forms, at least $30$ cells per radius;
+  at least $64$ cells per shortest wavelength and a step $\min(C\,a\Delta x,\,0.02/H)$; data band-limited at a
+  stated $k_{\max}$ and started at $k_{\max}/(a_iH_i)\le 0.3$.
+\item[B2.] Gaussian profile $\zeta=\mu\exp(-r^2/r_m^2)$: $\mu_c=0.79579$, with the mass-scaling constants of
+  Ref.~\cite{coll:Ning:2026jkk}. \emph{Test:} bisection to $0.5$ per cent at three resolutions.
+\item[B3.] The family of Sec.~\ref{sec:threshold} at $q=1$: $\delta_c=0.4977\pm10^{-3}$; then $q=3$ and
+  $q=0.75$. The fit formula used so far is not a one-per-cent target: it lies $1.7$ per cent below the
+  simulated value at $q=1$.
+\item[B4.] An ellipsoidal peak at the mean ellipticity of the ensemble's peaks: a shift of about $0.7$ per cent
+  is expected.
+\item[B5.] Black-hole masses from the horizon area, followed until $\dot M/(HM)\lesssim0.1$ or extrapolated;
+  $K$ and $\gamma$ of $M=K M_H(\mu-\mu_c)^\gamma$ measured on the program's own profiles, since published
+  values of $K$ range from $1$ to $16$.
+\end{enumerate}
+\emph{Cost.} The spherical peak of the fluid tests cost $0.15$ card-hours to $t=60$ on one A100 at
+$1.2\times10^6$ cells; the collapse leg's estimate for three values of $q$ with convergence sets is $70$
+to $140$ card-hours, to be rescaled by the measured rate once B1 is in place.
+
+\paragraph{Phase C: collapse of realistic peaks (the main paper's result).}
+\begin{enumerate}
+\item[C1.] Pilot: $16$ peaks in four bins of the criterion variable from at least $8$ realizations, then
+  $16$ more in the two middle bins. Each peak carries its environment (the whole periodic box). \emph{Output:}
+  the yes/no outcome and, for half the peaks, the threshold of the realization itself by rescaling its
+  $\zeta$.
+\item[C2.] The scatter of the threshold across realizations at fixed criterion value: a scatter $s$ in
+  $\nu_c$ multiplies $\beta$ by $\exp(\nu^4s^2/2)$. \emph{Test:} thresholds of at least $32$ realizations.
+\item[C3.] The same realizations with modes shorter than $r_m$ removed, and type-II realizations, to
+  separate the effect of short-scale structure from that of the profile.
+\item[C4.] For every run, the three compactions at threshold, so that the criterion can be calibrated
+  instead of assumed.
+\end{enumerate}
+\emph{Cost.} $2$ to $5$ card-hours per run, $160$ to $400$ card-hours for both stages of C1; the estimate is
+rescaled after B.
+
+\paragraph{Phase D: inflation side, to the standard of the reference program.}
+\begin{enumerate}
+\item[D1.] Injection test: the same seed with stochastic injection and with all modes present at the start,
+  to measure what injection at $\sigma=1$ changes; then a scan $\sigma=1/2,1,2$ of the tail, not only of the
+  spectrum. The classicality criterion of Sec.~\ref{sec:sigr} has been shown only for the slow-roll
+  bispectrum at tree level.
+\item[D2.] Backreaction of the long field on the noise at the three levels of the code, compared on the
+  tail of $\zeta$ and on the abundance, where the response is $\exp(\nu^2\delta)$, not on the spectrum alone.
+\item[D3.] Diagnostics of Sec.~\ref{sec:sigr-status}: the spectra of $K$ and of $\tilde A_{ij}\tilde A^{ij}$ at the
+  reading slice; a second, independent reader of the curvature perturbation; diffusion diagnostics on the
+  production members, since the relative kick per e-fold is about $0.1$ at $\mathcal{P}_\zeta^{\max}=10^{-2}$.
+\item[D4.] The bulk bispectrum missed before injection: $\Delta f_{\rm NL}\simeq-0.010$ at the peak for
+  $\mathcal{P}_\zeta^{\max}=10^{-2}$, about $-17$ per cent in the tail probability at $\zeta=1$
+  (Sec.~\ref{sec:usr-ng}). \emph{Test:} weight samples of the simulated field with the first Edgeworth term of
+  the missed part, and compare.
+\end{enumerate}
+
+\paragraph{Phase E: a model in which the simulation can differ from the map.}
+\begin{enumerate}
+\item[E1.] A second model with a cubic vertex after the transition: Case~III of Ref.~\cite{Caravano:2024moy},
+  an inflection-point potential, or a sharp exit. There the map has $\lambda=3$ and a pole at
+  $\zeta_g=1/3$, inside the range that matters for collapse (Sec.~\ref{sec:beyond-su}). \tbd{Decision of the
+  user: the priority of this model relative to phase C.}
+\item[E2.] For that model, the same chain: map, in-in bispectrum, ensembles, and the comparison of the
+  simulated tail with the map.
+\end{enumerate}
+
+\paragraph{Phase F: abundance.}
+\begin{enumerate}
+\item[F1.] The estimator: weighted fraction of collapsing realizations with the weights of the rare-event
+  sampling, against peak counting and threshold statistics of Sec.~\ref{sec:abundance}, which differ by a
+  factor of order $10^2$ at $\nu_c\simeq8$ for a narrow spectrum.
+\item[F2.] The mass function from the measured $K$, $\gamma$ and the horizon mass at the scale where
+  $aHr_me^{\bar\zeta(r_m)}=1$; then $f_{\rm PBH}$ with its error budget: threshold, scatter, missed
+  bispectrum, injection, and resolution.
+\end{enumerate}
+
+\paragraph{Phase G: induced gravitational waves.}
+\begin{enumerate}
+\item[G1.] $\Omega_{\rm GW}$ from the program's own spectrum, with the non-Gaussian correction (about one per cent
+  for Case~I), and the frequency of the peak for a given black-hole mass, which sits two to three times higher
+  than the naive relation (Sec.~\ref{sec:abundance}).
+\item[G2.] Because $\dd\ln\Omega_{\rm GW}/\dd\ln A=2$ while $\dd\ln\beta/\dd\ln A\simeq32$, turning a measured
+  background into $f_{\rm PBH}$ within a factor of a few needs the critical amplitude to about one per cent;
+  phase B sets whether that is reached.
+\end{enumerate}
+
+\paragraph{Beyond the main paper.}
+A derived second-order completion of the sources; a first-principles backreaction of the long field on the
+noise; stochastic gravitons in production and the transverse-traceless spectrum; the one-loop correction at
+the peak scale, which no paper in the corpus computes; and the scalar-tensor sources of
+Ref.~\cite{Launay:2026vxc}, which have not been simulated by anyone.
+
+\subsection{What the main paper can claim at each stage}\label{sec:roadmap-claims}
+\begin{description}
+\item[After A and B.] Thresholds of known profiles reproduced in three-dimensional numerical relativity with
+  a radiation fluid, to a stated fraction of a per cent in amplitude; the dependence of the compaction of a
+  non-spherical peak on its weighting, derived and measured.
+\item[After C.] The collapse threshold of realistic, non-Gaussian, three-dimensional peaks taken with their
+  environment from inflation simulated in full general relativity, with its scatter across realizations,
+  and its relation to the criteria in use.
+\item[After F.] The abundance for the validation model, with an error budget. For Case~I the inflation side
+  adds no physics beyond the map (phase D bounds what it adds); the physics of the abundance is the collapse.
+\item[After E.] Whether full general relativity during inflation changes the tail for a model with a cubic
+  vertex: the first place where the inflation simulation can be a result in itself.
+\end{description}
