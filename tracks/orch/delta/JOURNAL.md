@@ -1056,3 +1056,42 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   each weighting; the collapse-theory agent sets out what the literature defines for non-spherical peaks.
   Which radius is r_m of a lattice peak is also open (finder 0.215 of the box, against an innermost shell
   maximum of 0.051).
+
+## 2026-12-11 17:50 CST, entry 50: a week without the orchestrator; batch nodes ran the queue; agents resumed; P-F6e evaluated
+
+- From the evening of 2026-12-04 to 2026-12-11 17:15 no agent ran. Every Fable agent and the librarian stopped
+  at the account's 5-hour limit (about 20:00 on 12-04), and the session was not resumed. The keeper stopped at
+  its KEEP_UNTIL (2026-12-05 08:00), so no interactive lane ran after that. The three gpuA100x4 batch
+  nodes (24972856/8/9) started on 12-06 21:05 and ran the card queue to their 2-day limit, draining it.
+  Done: the 36 P1 strata groups (35-pbhP1), 384 plain non-Gaussianity members (39/41-ng), TH-1 B1-B4,
+  C (six scales), D (three amplitudes), the whole-box 256^3 member, e2e (3 seeds) and the C1 card tasks.
+  GPU balance: 3238 h of 7001 deposited.
+- Failed and not rerun: 16 members of 40-ng-m0 (seeds 20270101-116). They fail at once: "Parameter
+  'dump_vars' in block 'scalar_field' on command line not found", because the v13 executable is given a
+  deck with a v14 key. Nothing was computed. They are for the ng agent, which is paused: rerun with v14,
+  or drop the key.
+- Keeper restarted until 2026-12-18 08:00 (pid 102228).
+- Six extraction reports that finished after their parent agents had stopped were saved verbatim to
+  lit-src/_extracts/: the USR transition papers, the one-loop debate in four parts, and 13 3D-collapse
+  papers. The librarian finished: 314 papers (308 TeX), 1.7 GB, all 211 requests fetched, CORPUS.md,
+  CITES.md.
+- Resumed: SIGR, inflation and collapse-theory agents (the roadmap note), and the criterion agent, with
+  the compaction-weighting check and the pilot list. Each was told to spawn helpers on Opus only. Held: C2
+  (F6 ran on static nested levels; lapse-driven refinement is not needed yet), S6, M1, TH-1/TH-2 checks,
+  screen, ng. An Opus reviewer reads the C1 source before any merge.
+- C1 report (2026-12-04, branch delta/core-c1 4aa4b7c80): radiation fluid built. S0, bytes without <mhd>,
+  F1 (processors and card), F2, F5 and F6-start hold. F3's 1 per cent clause needs 64 cells per wavelength
+  and H0 dt 0.02. F4 is 0.7 per cent (predicted 0.2). F6: the yes/no is right at 0.8 and 1.2 delta_c, but
+  the finder accepts no surface above threshold (it starts inside the trapped shell). Ten corrections to the
+  draft are listed in its interface fluid_cosmo.md.
+- P-F6e (C1's prediction, evaluated by the orchestrator, run orch-20261211-232110-9309afa; figure looked at):
+  - reaches t = 90: HOLDS.
+  - the shell stays and widens, smallest Theta R/2 < -0.3: HOLDS (-0.58 at x = 11.0).
+  - outer zero between x = 9 and 12: FAILS (about 15, from the figure; the inner zero moved in to about 3.8).
+  - finder accepts nothing, trial surface within 0.05 of radius 8: HOLDS (0 of 112, radius 8.004).
+  New:
+  - the Hamiltonian residual on the axis over 16 pi mean rho rises to about 1 by t = 55 and to 26 at t = 90
+    at x = 12.6, where the shell's outer part sits on coarser levels;
+  - the background lapse at the corner reaches 108.
+  The yes/no is robust; a mass is not, until the finder, the refinement over the shell and the slicing are
+  fixed. Relayed to the collapse-theory agent for roadmap section 07.
