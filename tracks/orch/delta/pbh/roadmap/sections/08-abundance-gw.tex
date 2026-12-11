@@ -1,4 +1,558 @@
 % Owner: collapse agent.
 \section{Abundance, mass function, and induced gravitational waves}\label{sec:abundance}
 \owner{collapse agent}
-\tbd{to be written}
+
+This section derives the steps from a collapse threshold to the abundance of black holes today, with
+the assumptions of each step and the size of the uncertainty it carries, and derives the spectrum of
+gravitational waves induced at second order by the same curvature perturbation. In this section
+$\hbar=c=1$ and $G$ is written explicitly where it helps; $M_{\rm P}=G^{-1/2}=1.221\times10^{19}$~GeV.
+
+\subsection{From the threshold to the mass fraction}\label{coll:sec:beta}
+
+\emph{Definition.} The mass fraction at formation is the fraction of the energy density that is in
+black holes when the scale of interest enters the Hubble radius,
+\begin{equation}
+\beta\equiv\frac{\rho_{\rm PBH}}{\rho_{\rm tot}}\Big|_{\rm formation}.
+\label{coll:eq:betadef}
+\end{equation}
+The reference mass is the mass inside the Hubble radius at that time,
+\begin{equation}
+M_H=\frac{4\pi}{3}\rho\,H^{-3}=\frac{1}{2GH}.
+\label{coll:eq:MH}
+\end{equation}
+
+\emph{Threshold statistics.} Let $X$ be a Gaussian variable of the smoothed field with variance
+$\sigma^2$, on which a threshold $X_{\rm c}$ is placed, and $\nu=X/\sigma$. If every region of one
+horizon mass with $X>X_{\rm c}$ becomes a black hole of mass $M(X)$, the fraction of mass is
+\begin{equation}
+\beta=2\int_{X_{\rm c}}^{\infty}\frac{M(X)}{M_H}\,\frac{e^{-X^2/2\sigma^2}}{\sqrt{2\pi}\,\sigma}\,\dd X
+\ \xrightarrow{\ M=M_H\ }\ {\rm erfc}\Bigl(\frac{\nu_{\rm c}}{\sqrt2}\Bigr)
+\simeq\sqrt{\frac2\pi}\,\frac{e^{-\nu_{\rm c}^2/2}}{\nu_{\rm c}},
+\qquad\nu_{\rm c}=\frac{X_{\rm c}}{\sigma}.
+\label{coll:eq:PS}
+\end{equation}
+The factor 2 is the convention of Press and Schechter and is kept by part of the literature. The
+assumptions are: (i) $X$ is Gaussian; (ii) the threshold is the same for every region; (iii) regions
+are counted by volume, not as peaks; (iv) one smoothing scale.
+
+\emph{Sensitivity.} From Eq.~\eqref{coll:eq:PS},
+\begin{equation}
+\frac{\dd\ln\beta}{\dd\ln\nu_{\rm c}}=-\nu_{\rm c}^2-1,\qquad
+\frac{\dd\ln\beta}{\dd\ln\sigma^2}=\frac{\nu_{\rm c}^2+1}{2}.
+\label{coll:eq:sensbeta}
+\end{equation}
+For $\beta\sim10^{-15}$, $\nu_{\rm c}\simeq8$: one per cent in the threshold or in the root-mean-square
+amplitude is a factor $1.9$ in $\beta$, and 10 per cent is a factor 600. All the uncertainties of this
+section are to be read against these numbers.
+
+\emph{The variable.} The threshold of Sec.~\ref{sec:threshold} is on the compaction function, which is
+a quadratic function of the Gaussian linear compaction, Eq.~\eqref{coll:eq:Cl}. A threshold
+$\delta_{\rm c}$ on $\mathcal C$ is the pair
+\begin{equation}
+\mathcal C_{\rm l,c\pm}=\frac43\Bigl[1\pm\sqrt{1-\tfrac32\delta_{\rm c}}\Bigr]
+\label{coll:eq:Clc}
+\end{equation}
+on the linear variable, and the type-I range is
+$\mathcal C_{\rm l,c-}<\Cl<4/3$~\cite{coll:Young:2019yug}. With the variance fixed by the power
+spectrum, replacing the linear relation $\mathcal C=\Cl$ by the quadratic one raises the critical value
+of the Gaussian variable from $\delta_{\rm c}$ to $\mathcal C_{\rm l,c-}$, so the amplitude of the
+power spectrum needed for a given abundance rises by
+\begin{equation}
+\frac{A_{\rm NL}}{A_{\rm L}}=\Bigl(\frac{\mathcal C_{\rm l,c-}}{\delta_{\rm c}}\Bigr)^2,
+\end{equation}
+which is $2.0$ for $\delta_{\rm c}=0.55$ and between $1.5$ and $4$ over the range of
+thresholds~\cite{coll:Young:2019yug}; the same effect is found as a factor $1.4^2$ in
+Ref.~\cite{coll:Kawasaki:2019mbl} and as a factor 2 to 3 in Ref.~\cite{coll:DeLuca:2019qsy}. This
+non-linearity is present for a Gaussian $\zeta$ and is included automatically when the criterion is
+applied to the non-linear field, as the program does.
+
+\subsection{Peak theory}\label{coll:sec:peaks}
+
+Black holes form at peaks, and counting peaks differs from counting volume. For a Gaussian field $F$
+with spectral moments $\sigma_j^2=\int\dd\ln k\,k^{2j}\mathcal P_F(k)$, the number density of maxima is
+the expectation of $\delta^3(\nabla F)\,|\det\partial_i\partial_jF|$ over negative-definite Hessians.
+For a high peak this can be evaluated simply. The gradient at a point is independent of $F$ and of the
+Hessian there, with $\langle\partial_iF\partial_jF\rangle=\tfrac13\sigma_1^2\delta_{ij}$, so the density
+of the gradient at zero is $(2\pi\sigma_1^2/3)^{-3/2}$. The Hessian is correlated with the height,
+$\langle F\,\partial_i\partial_jF\rangle=-\tfrac13\sigma_1^2\delta_{ij}$, so its mean at height
+$F=\nu\sigma_0$ is $-\nu(\sigma_1^2/3\sigma_0)\delta_{ij}$, and for $\nu\gg1$ the fluctuations around
+this mean are negligible: $|\det|\simeq(\nu\sigma_1^2/3\sigma_0)^3$. Multiplying the three factors,
+\begin{equation}
+n_{\rm pk}(\nu)\,\dd\nu\simeq
+\Bigl(\frac{\nu\sigma_1^2}{3\sigma_0}\Bigr)^{3}\Bigl(\frac{3}{2\pi\sigma_1^2}\Bigr)^{3/2}
+\frac{e^{-\nu^2/2}}{\sqrt{2\pi}}\,\dd\nu
+=\frac{k_\star^3}{4\pi^2}\,\nu^3e^{-\nu^2/2}\,\dd\nu,\qquad
+k_\star\equiv\frac{\sigma_1}{\sqrt3\,\sigma_0},
+\label{coll:eq:npk}
+\end{equation}
+the high-peak limit of the result of Bardeen \emph{et al.}~\cite{coll:Bardeen:1985tr}, in the form used
+by Germani and Musco~\cite{coll:Germani:2018jgr}. The mass fraction is the mass in black holes per
+comoving volume over the mean density. With $R_H$ the comoving radius of the sphere that contains one
+horizon mass at the time of entry,
+\begin{equation}
+\beta_{\rm pk}=\frac{4\pi}{3}R_H^3\int_{\nu_{\rm c}}^\infty\frac{M(\nu)}{M_H}\,n_{\rm pk}(\nu)\,\dd\nu
+\ \xrightarrow{\ M=M_H\ }\ \frac{(k_\star R_H)^3}{3\pi}\,\nu_{\rm c}^2\,e^{-\nu_{\rm c}^2/2},
+\label{coll:eq:betapk}
+\end{equation}
+using $\int_{\nu_{\rm c}}^\infty\nu^3e^{-\nu^2/2}\dd\nu\simeq\nu_{\rm c}^2e^{-\nu_{\rm c}^2/2}$. The
+ratio to Eq.~\eqref{coll:eq:PS} is
+\begin{equation}
+\frac{\beta_{\rm pk}}{\beta_{\rm PS}}=\frac{1}{3\sqrt{2\pi}}\,\bigl(k_\star R_H\bigr)^3\nu_{\rm c}^3
+\simeq0.133\,\bigl(k_\star R_H\bigr)^3\nu_{\rm c}^3 .
+\label{coll:eq:pkps}
+\end{equation}
+For a narrow spectrum $\sqrt3\,k_\star=k_{\rm p}$ and $R_H\simeq r_{\rm m}=2.74/k_{\rm p}$, so
+$k_\star R_H=1.58$ and the ratio is $270$ at $\nu_{\rm c}=8$: the two countings differ by two orders
+of magnitude in $\beta$ at fixed threshold, which is a shift $\ln(270)/\nu_{\rm c}^2\simeq9$ per cent
+in $\nu_{\rm c}$ or 18 per cent in the amplitude of the spectrum. This is the size found in the
+literature: Young, Byrnes and Sasaki~\cite{coll:Young:2014ana} find the peak count systematically
+higher, by a factor of order 10 while $\nu$ is not too large; Gow \emph{et al.}~\cite{coll:Gow:2020bzo}
+find that the amplitude needed for a fixed abundance changes by at most 20 per cent when the method or
+the window is changed alone and by about 30 per cent for both.
+
+\emph{Which field has the peaks.} Young, Byrnes and Sasaki argue for the density contrast rather than
+the curvature perturbation, because the density depends on second derivatives of $\zeta$ and is not
+affected by modes much longer than the horizon; using $\zeta$ overestimates the abundance by many
+orders of magnitude. Yoo \emph{et al.}~\cite{coll:Yoo:2018kvb} count peaks of $\zeta$ characterized by
+height and curvature, convert each to a compaction through the mean profile, and find abundances larger
+than threshold statistics on the density by many orders of magnitude; for broad spectra their method
+needs a window function, and the result then depends on the window, the top-hat in $k$ giving the
+largest abundance~\cite{coll:Yoo:2020dkz}. Germani and Sheth~\cite{coll:Germani:2019zez} count peaks of
+the compaction function itself, whose statistics are those of a non-central chi-square; for a narrow
+spectrum their threshold is close to that of the linear treatment of Germani and Musco, though they
+note that the abundance may still differ by orders of magnitude, and for a broad spectrum the two
+treatments differ. For the
+window, Young~\cite{coll:Young:2019osy} shows that if the same window is used for the threshold and for
+the variance the critical $\nu_{\rm c}$ changes by about 10 per cent between a real-space top-hat, a
+Fourier top-hat and a Gaussian, where an earlier analysis with inconsistent windows had found an order
+of magnitude in amplitude.
+Fumagalli \emph{et al.}~\cite{coll:Fumagalli:2024kgg} find that for a broad plateau the mass function is
+bimodal, with the dominant peak set by the infrared end of the plateau.
+
+\emph{Assessment.} For a Gaussian field with a narrow spectrum the statistical prescriptions agree to
+10 to 30 per cent in the amplitude of the power spectrum, which by Eq.~\eqref{coll:eq:sensbeta} is
+three to eight orders of magnitude in $\beta$ at $\nu_{\rm c}=8$. They disagree by more for broad
+spectra. The program counts collapsing regions in an ensemble of realizations, so it does not choose
+among these prescriptions; its ladder of Sec.~\ref{sec:usr-ng} should quote Eqs.~\eqref{coll:eq:PS}
+and \eqref{coll:eq:betapk} as the first rungs and state which convention ($R_H$, the factor 2) is used.
+
+\subsection{Critical scaling and the mass function}\label{coll:sec:massfn}
+
+With the scaling law \eqref{coll:eq:scaling}, $M=\mathcal KM_H(X-X_{\rm c})^\gamma$, a region just above
+the threshold makes a black hole much lighter than the horizon mass~\cite{coll:Niemeyer:1997mt}. In
+Eq.~\eqref{coll:eq:PS} without the factor 2, expand the Gaussian around the threshold,
+$e^{-X^2/2\sigma^2}\simeq e^{-\nu_{\rm c}^2/2}e^{-X_{\rm c}(X-X_{\rm c})/\sigma^2}$, and use
+$\int_0^\infty x^\gamma e^{-X_{\rm c}x/\sigma^2}\dd x=\Gamma(1+\gamma)(\sigma^2/X_{\rm c})^{1+\gamma}$:
+\begin{equation}
+\beta\simeq\frac{e^{-\nu_{\rm c}^2/2}}{\sqrt{2\pi}\,\nu_{\rm c}}\;\mathcal K\,\Gamma(1+\gamma)
+\Bigl(\frac{X_{\rm c}}{\nu_{\rm c}^2}\Bigr)^{\gamma},
+\qquad
+\frac{\langle M\rangle}{M_H}=\mathcal K\,\Gamma(1+\gamma)\Bigl(\frac{X_{\rm c}}{\nu_{\rm c}^2}\Bigr)^{\gamma}.
+\label{coll:eq:betacrit}
+\end{equation}
+The distribution in mass follows from $x=(M/\mathcal KM_H)^{1/\gamma}$,
+$\dd x/\dd\ln M=x/\gamma$:
+\begin{equation}
+\frac{\dd\beta}{\dd\ln M}\propto\Bigl(\frac{M}{\mathcal KM_H}\Bigr)^{1+1/\gamma}
+\exp\Bigl[-\frac{\nu_{\rm c}^2}{X_{\rm c}}\Bigl(\frac{M}{\mathcal KM_H}\Bigr)^{1/\gamma}\Bigr],
+\qquad
+M_{\rm peak}=\mathcal KM_H\Bigl[\frac{(1+\gamma)X_{\rm c}}{\nu_{\rm c}^2}\Bigr]^{\gamma}.
+\label{coll:eq:massfn}
+\end{equation}
+The low-mass tail is a power law with index $1+1/\gamma=3.8$, and the high-mass side is cut off
+exponentially. This is the mass function of Niemeyer and Jedamzik and of
+Yokoyama~\cite{coll:Yokoyama:1998xd}, who gives the exponents $3.86$ and $2.86$ for $\gamma=0.35$ and
+a total that is $0.80$ of the fraction without scaling. With $\gamma=0.36$, $X_{\rm c}=0.5$,
+$\nu_{\rm c}=8$, the mean mass is $0.155\,\mathcal KM_H$ and the peak is at $0.195\,\mathcal KM_H$: for
+$\mathcal K$ between 4 and 6 the typical black hole has 0.6 to 1.2 horizon masses, and the abundance
+is dominated by $X-X_{\rm c}\sim X_{\rm c}/\nu_{\rm c}^2\simeq8\times10^{-3}$, inside the range where
+the scaling law holds. The spread of $\mathcal K$ in Table~\ref{coll:tab:scaling}, from 1 to 16, is a
+spread of the same factor in the mass scale and, through Eq.~\eqref{coll:eq:fpbh} below, of its square
+root in $f_{\rm PBH}$ at fixed $\beta$. K\"uhnel, Rampf and Sandstad~\cite{coll:Kuhnel:2015vtw} find
+that neglecting the scaling shifts and lowers the mass function by more than 100 per cent in peak
+position and height.
+
+The mass scale has a second ingredient. The Hubble mass that enters Eq.~\eqref{coll:eq:scaling} is the
+one at the entry of the scale $r_{\rm m}$ of the perturbation, not of the wave number $k_{\rm p}$ of
+the peak of the spectrum. Since $M_H\propto a^2$ in the radiation era, and entry is at
+$aH\,r_{\rm m}e^{\bar\zeta(r_{\rm m})}=1$,
+\begin{equation}
+M_H(r_{\rm m})=\bigl(k_{\rm p}r_{\rm m}e^{\bar\zeta(r_{\rm m})}\bigr)^2M_H(k_{\rm p})
+\simeq7.5\,e^{2\bar\zeta(r_{\rm m})}M_H(k_{\rm p})\quad(k_{\rm p}r_{\rm m}=2.74),
+\label{coll:eq:MHrm}
+\end{equation}
+where $M_H(k)$ is the Hubble mass when $k=aH$. A black hole of one horizon mass in the sense of
+Eq.~\eqref{coll:eq:scaling} is thus about eight times $M_H(k_{\rm p})$; the factor $8.7$ of
+Ref.~\cite{coll:Yoo:2018kvb} is this one.
+
+\subsection{From the mass fraction to the abundance today}\label{coll:sec:fpbh}
+
+\emph{Horizon mass and temperature.} In the radiation era
+$H^2=\tfrac{8\pi G}{3}\tfrac{\pi^2}{30}g_*T^4$, so $H=1.660\,g_*^{1/2}T^2/M_{\rm P}$ and, from
+Eq.~\eqref{coll:eq:MH},
+\begin{equation}
+M_H=\frac{M_{\rm P}^3}{3.320\,g_*^{1/2}T^2}
+=0.0475\,M_\odot\Bigl(\frac{g_*}{106.75}\Bigr)^{-1/2}\Bigl(\frac{T}{\rm GeV}\Bigr)^{-2},
+\label{coll:eq:MHT}
+\end{equation}
+which is the $1.5\times10^5M_\odot\,(g_*/10.75)^{-1/2}(T/{\rm MeV})^{-2}$ of
+Ref.~\cite{coll:Byrnes:2018clq}.
+
+\emph{Horizon mass and wave number.} A mode enters when $k=aH$, and entropy conservation gives
+$a=(g_{*s0}/g_{*s})^{1/3}T_0/T$ with $a_0=1$. At $T=1$~GeV, $g_*=g_{*s}=106.75$, with
+$T_0=2.349\times10^{-13}$~GeV and $g_{*s0}=3.909$: $a=7.80\times10^{-14}$,
+$H=1.405\times10^{-18}$~GeV, $k=1.096\times10^{-31}~{\rm GeV}=1.71\times10^{7}~{\rm Mpc}^{-1}$.
+Since $k\propto g_*^{1/2}g_{*s}^{-1/3}T$,
+\begin{equation}
+M_H(k)=14.0\,M_\odot\Bigl(\frac{g_*}{106.75}\Bigr)^{-1/6}\Bigl(\frac{k}{10^6~{\rm Mpc}^{-1}}\Bigr)^{-2},
+\qquad
+f=\frac{k}{2\pi}=1.546\times10^{-15}~{\rm Hz}\;\frac{k}{{\rm Mpc}^{-1}} .
+\label{coll:eq:MHk}
+\end{equation}
+At $g_*=10.75$ the coefficient is $20.5\,M_\odot$. The coefficients printed in the literature for the
+same quantity are $17\,M_\odot$~\cite{coll:Byrnes:2018clq,coll:Carr:2020gox} and
+$12.6\,M_\odot$~\cite{coll:Sasaki:2018dmp} (both at $g_*=10.75$, for the full horizon mass): a spread
+of 40 per cent that comes from the inputs and should be removed by stating them.
+
+\emph{Abundance.} After formation the black holes dilute as $a^{-3}$ and the radiation as
+$g_*T^4$ with $g_{*s}a^3T^3$ constant. With $\rho_{\rm PBH}=\beta\,\tfrac{\pi^2}{30}g_*(T_{\rm f})T_{\rm f}^4$
+at formation and $(a_{\rm f}/a_0)^3=g_{*s0}T_0^3/[g_{*s}(T_{\rm f})T_{\rm f}^3]$,
+\begin{equation}
+\rho_{\rm PBH,0}=\beta\,\rho_{\rm r,0}\,\frac{T_{\rm f}}{T_0}\,
+\frac{g_*(T_{\rm f})}{g_{*0}}\,\frac{g_{*s0}}{g_{*s}(T_{\rm f})},
+\qquad \rho_{\rm r,0}\equiv\frac{\pi^2}{30}g_{*0}T_0^4 .
+\end{equation}
+With $g_*=g_{*s}$ at formation, $g_{*0}=3.363$, $\Omega_{\rm r,0}h^2=4.18\times10^{-5}$ and
+$\Omega_{\rm DM}h^2=0.12$,
+\begin{equation}
+f_{\rm PBH}\equiv\frac{\Omega_{\rm PBH}}{\Omega_{\rm DM}}
+=1.72\times10^{9}\,\beta\,\frac{T_{\rm f}}{\rm GeV}
+=3.76\times10^{8}\,\beta\,\Bigl(\frac{g_*}{106.75}\Bigr)^{-1/4}\Bigl(\frac{M_H}{M_\odot}\Bigr)^{-1/2},
+\label{coll:eq:fpbh}
+\end{equation}
+the second form by Eq.~\eqref{coll:eq:MHT}. This is the relation of Carr
+\emph{et al.}~\cite{coll:Carr:2020gox},
+$\beta=7.06\times10^{-18}\,\Omega_{\rm PBH}(M/10^{15}{\rm g})^{1/2}$ for $h=0.67$, and agrees with that
+of Ref.~\cite{coll:Sasaki:2018dmp} to 10 per cent. Here $\beta$ and $M_H$ refer to the same time, the
+entry of $r_{\rm m}$; if the black holes have mean mass $\langle M\rangle\ne M_H$ the factor
+$\langle M\rangle/M_H$ is already inside $\beta$ by Eq.~\eqref{coll:eq:betacrit}. For
+$M_H=10^{-12}M_\odot$, $T_{\rm f}=2.2\times10^5$~GeV and $f_{\rm PBH}=1$ needs
+$\beta=2.7\times10^{-15}$. The assumptions are: radiation domination from formation to equality with the
+standard thermal history; no accretion or mergers after the black hole has reached its asymptotic
+mass; a monochromatic mass. For an extended mass function $f_{\rm PBH}=\int\dd\ln M\,(\dd f/\dd\ln M)$
+with Eq.~\eqref{coll:eq:fpbh} applied at each formation time.
+
+\emph{The window.} Black holes can be all of the dark matter only in the range
+$10^{17}~{\rm g}<M<10^{23}~{\rm g}$, bounded below by the extragalactic gamma-ray background from
+evaporation and above by microlensing~\cite{coll:Carr:2020gox}. The program's target mass of
+$10^{-12}M_\odot=2\times10^{21}$~g is inside it.
+
+\subsection{Clustering}\label{coll:sec:clustering}
+
+What matters for the program is whether the black holes can be treated as formed independently, one
+per conditioned peak. Three statements are established. (i) For Gaussian initial conditions with a
+narrow spectrum the black holes are not clustered at formation beyond Poisson noise on scales larger
+than the exclusion scale: Ali-Ha\"imoud~\cite{coll:Ali-Haimoud:2018dau} shows this from the two-point
+function of thresholded regions; Desjacques and Riotto~\cite{coll:Desjacques:2018wuu} add that the
+correlation is $-1$ inside the exclusion radius and that the clustering length is far below the mean
+separation for solar masses; Moradinezhad Dizgah \emph{et al.}~\cite{coll:MoradinezhadDizgah:2019wjf}
+reach the same conclusion for broad spectra. (ii) Local non-Gaussianity that couples the peak scale to
+much longer modes modulates the abundance and produces clustering and an isocurvature
+perturbation: the bias is $b=\tfrac65(1+\zeta_{\rm c}^2/\sigma_{\rm s}^2)\fnl$~\cite{coll:Young:2015kda}
+and the isocurvature power is $(2\fnl\nu^2)^2\Pz$~\cite{coll:Tada:2015noa}, so that black holes as all
+of the dark matter require $|\fnl|\lesssim10^{-3}$ for that coupling; in terms of the trispectrum the
+power spectrum of black holes is $\tau_{\rm NL}\nu^4\Pz$ on large scales~\cite{coll:Suyama:2019cst}.
+These bounds concern the correlation between the scales of the microwave background and the scale of
+the peak. The $\fnl=5/12$ of the program's Case I is the coefficient of a map that is local in the
+Gaussian field on the scale of the peak; whether a mode twenty e-folds longer modulates the variance
+on the peak scale is a separate question, answered for single-field models by the consistency relation
+(Sec.~\ref{sec:usr-ng}) \verify{the statement that Case I has no such long--short coupling belongs to
+Sec.~\ref{sec:usr-ng} and is to be checked there}. (iii) With heavy tails from quantum diffusion the
+two-point function of rare regions factorizes with a correlation independent of the threshold, and the
+clustering is always larger than in the Gaussian case~\cite{coll:Animali:2024jiz}.
+
+On the scale of the perturbation itself the question is that of neighbours: Sec.~\ref{coll:sec:limits}
+quotes the two studies. The program's boxes hold one conditioned peak in a volume of a few
+$r_{\rm m}$, so the abundance from the ensemble assumes that the collapse of one peak is not affected
+by rare neighbours; for $\beta\sim10^{-15}$ a second peak above threshold within the box has
+probability of that order and is negligible, while the common, sub-threshold neighbours are in the
+realizations.
+
+\subsection{Non-Gaussian abundance}\label{coll:sec:ngbeta}
+
+\emph{The two-variable formula.} If $\zeta=F(\zeta_{\rm g})$ with $\zeta_{\rm g}$ Gaussian, then
+$r\zeta'=F'(\zeta_{\rm g})\,r\zeta_{\rm g}'$ and the linear compaction at a radius $r$ is
+\begin{equation}
+\Cl(r)=F'\bigl(\zeta_{\rm g}(r)\bigr)\,\mathcal C_{\rm g}(r),\qquad
+\mathcal C_{\rm g}\equiv-\frac43\,r\zeta_{\rm g}'(r),\qquad
+\mathcal C=\Cl-\frac38\Cl^2 .
+\label{coll:eq:CNG}
+\end{equation}
+The pair $(\mathcal C_{\rm g},\zeta_{\rm g})$ at the same $r$ is jointly Gaussian with
+\begin{equation}
+\sigma_c^2=\frac{16}{81}\int\frac{\dd k}{k}(kr)^4W^2(kr)\,\Pz,\quad
+\sigma_{cr}^2=\frac49\int\frac{\dd k}{k}(kr)^2W(kr)W_s(kr)\,\Pz,\quad
+\sigma_r^2=\int\frac{\dd k}{k}W_s^2(kr)\,\Pz,
+\end{equation}
+with $W$ the top-hat window and $W_s=\sin(kr)/kr$ the shell window, and a transfer function if the
+modes inside the horizon are to be damped. The abundance is~\cite{coll:Ferrante:2022mui,coll:Gow:2022jfb}
+\begin{equation}
+\beta=\int_{\mathcal D}\mathcal K\,(\mathcal C-\mathcal C_{\rm c})^\gamma\,
+P_{\rm G}(\mathcal C_{\rm g},\zeta_{\rm g})\,\dd\mathcal C_{\rm g}\,\dd\zeta_{\rm g},
+\qquad
+\mathcal D=\bigl\{\mathcal C>\mathcal C_{\rm c},\ \Cl<\tfrac43\bigr\},
+\label{coll:eq:ferrante}
+\end{equation}
+with $P_{\rm G}$ the bivariate Gaussian of the three moments. The domain excludes type-II data in both
+references. This formula is threshold statistics at one radius with a profile-independent threshold;
+its inputs are the map $F$, the spectrum, the radius $r=r_{\rm m}$ and the threshold.
+
+For the logarithmic map \eqref{coll:eq:logmap}, $F'=1/(1-\zeta_{\rm g}/\mu_*)$. The compaction depends
+on $\zeta_{\rm g}$ at the edge $r_{\rm m}$ of the perturbation, where it is small, not at the centre.
+For a monochromatic spectrum the mean of $\zeta_{\rm g}(r_{\rm m})$ given $\mathcal C_{\rm g}$ is
+$0.0995\,\mathcal C_{\rm g}$~\cite{coll:Young:2022phe}, so for Case I ($\mu_*=2$) at
+$\mathcal C_{\rm g}\simeq0.87$ the factor is $F'\simeq1.045$: the threshold on the Gaussian variable is
+lowered by $4.5$ per cent, and by Eq.~\eqref{coll:eq:sensbeta} the abundance at $\nu_{\rm c}=8$ rises
+by $e^{2.9}\simeq18$. This is the size of the effect of the map in the mean-profile approximation. It
+is much smaller than the effect of the same map on the one-point distribution of $\zeta$ at the centre,
+which is the general result of Young: for a comparable effect on the compaction $\fnl$ must be one to
+two orders of magnitude larger than for $\zeta$.
+
+\emph{What the literature finds beyond this.} Ferrante \emph{et al.} show that truncating the map at
+quadratic or cubic order does not give reliable results: for their curvaton case the change in the
+required amplitude is $-25$ per cent with the full map and $-40$ per cent with the quadratic one, and
+for a broad spectrum the expansion does not converge at any order. Gow \emph{et al.} match
+distributions non-perturbatively and find that the region of $\zeta$ between about $0.2$ and $1.6$
+decides the abundance, with a significant weight at $\Cl>4/3$, which they leave out. Biagetti
+\emph{et al.}~\cite{coll:Biagetti:2021eep} obtain a heavy tail for the linear compaction of an
+ultra-slow-roll model and an abundance larger than the Gaussian one by several orders of magnitude.
+Atal \emph{et al.}~\cite{coll:Atal:2019cdz} find for the map \eqref{coll:eq:logmap} that the critical
+Gaussian amplitude falls from $0.54$ to $0.44$ at $1/\mu_*=1.25$, so that the spectrum can be $1.5$
+times smaller, and by a factor 10 in amplitude at $1/\mu_*=6$. Raatikainen
+\emph{et al.}~\cite{coll:Raatikainen:2023bzk,coll:Raatikainen:2025gpd} draw radial profiles from
+stochastic $\delta N$ and find abundances 13 to 22 orders of magnitude above the Gaussian mean-profile
+estimate, with the caveats quoted in Sec.~\ref{coll:sec:limits}. The stochastic trees of Animali
+\emph{et al.}~\cite{coll:Animali:2025pyf,coll:Animali:2026rvi} build the volume statistics of a
+branching inflating patch, place the criterion on the linear compaction with a representative
+threshold $\mathcal C_{\rm c}=1/2$ that the authors do not present as universal, and find that in the
+diffusion-dominated regime type-II fluctuations become as frequent as type-I ones. Escriv\`a finds that
+the dispersion of profiles around the mean raises the abundance by a factor $1.9$ for a Gaussian field
+and by up to eight orders of magnitude for strongly negative logarithmic
+non-Gaussianity~\cite{coll:Escriva:2026hel}; a factor $1.9$ corresponds to a scatter of $1.8$ per cent
+in $\ln\nu_{\rm c}$ in the estimate of Sec.~\ref{coll:sec:spec}.
+
+\emph{Assessment.} Every one of these calculations places a threshold calibrated on smooth spherical
+profiles on a non-Gaussian, non-spherical field, and several note that this is their largest
+uncertainty. None includes type-II data. The program's ensemble with the collapse decided by
+simulation replaces the threshold; Eq.~\eqref{coll:eq:ferrante} with the program's map and spectrum is
+the semi-analytic rung against which it should be compared.
+
+\subsection{Scalar-induced gravitational waves}\label{coll:sec:sigw}
+
+\emph{The source.} Write the metric in the conformal Newtonian gauge with a transverse-traceless
+perturbation,
+\begin{equation}
+\dd s^2=a^2(\eta)\Bigl[-(1+2\Phi)\,\dd\eta^2+\Bigl((1-2\Psi)\delta_{ij}+\frac12h_{ij}\Bigr)\dd x^i\dd x^j\Bigr],
+\label{coll:eq:newt}
+\end{equation}
+and $\Phi=\Psi$ for a perfect fluid. The part of the Einstein equations that is quadratic in the scalar
+and survives the transverse-traceless projection can be read from the 3+1 form with lapse
+$N=ae^{\Phi}$ and spatial metric $a^2e^{-2\Psi}\delta_{ij}$; changing $(1+2\Phi)$ to $e^{2\Phi}$ adds
+only terms $\partial_i\partial_j(\Phi^2)$ and $\delta_{ij}(\dots)$, which the projection removes. The
+spatial Einstein tensor is ${}^{(3)}\!G_{ij}-N^{-1}(D_iD_jN-\gamma_{ij}D^2N)$ plus terms built from the
+extrinsic curvature, which is pure trace here. Up to terms proportional to $\delta_{ij}$ or of the
+form $\partial_i\partial_j(\dots)$,
+\begin{equation}
+{}^{(3)}\!R_{ij}\simeq\partial_i\Psi\partial_j\Psi,\qquad
+\frac{D_iD_jN}{N}\simeq\partial_i\Phi\partial_j\Phi+\partial_i\Phi\partial_j\Psi+\partial_j\Phi\partial_i\Psi,
+\end{equation}
+so for $\Phi=\Psi$ the quadratic part of $G_{ij}$ is $-2\,\partial_i\Psi\partial_j\Psi$. The matter
+side is $8\pi G(\rho+p)u_iu_j$ with $u_i=a\,\partial_iv$, and the momentum constraint
+$\partial_i(\Psi'+\mathcal H\Psi)=-4\pi Ga^2(\rho+p)\,\partial_iv$ with
+$4\pi Ga^2(\rho+p)=\tfrac32(1+w)\mathcal H^2$ gives
+$8\pi GT_{ij}\simeq\tfrac{4}{3(1+w)}\partial_i(\Psi'/\mathcal H+\Psi)\,\partial_j(\Psi'/\mathcal H+\Psi)$.
+The linear part of $G_{ij}$ in $h_{ij}$ is $\tfrac14(h_{ij}''+2\mathcal Hh_{ij}'-\nabla^2h_{ij})$.
+Therefore
+\begin{equation}
+h_{ij}''+2\mathcal Hh_{ij}'-\nabla^2h_{ij}
+=\Bigl[8\,\partial_i\Psi\partial_j\Psi+\frac{16}{3(1+w)}\,
+\partial_i\Bigl(\frac{\Psi'}{\mathcal H}+\Psi\Bigr)\partial_j\Bigl(\frac{\Psi'}{\mathcal H}+\Psi\Bigr)\Bigr]^{\rm TT}.
+\label{coll:eq:sigweom}
+\end{equation}
+This agrees with the source of the review of Dom\`enech~\cite{coll:Domenech:2021ztg}, whose $h_{ij}$ is
+half of the one here, and with Refs.~\cite{coll:Kohri:2018awv,coll:Adshead:2021hnm}.
+
+\emph{Fourier space and the kernel.} With polarization tensors normalized to
+$e^\lambda_{ij}e^{\lambda'}_{ij}=\delta^{\lambda\lambda'}$ and
+$e^\lambda(\bm k,\bm q)\equiv e^\lambda_{ij}(\bm k)q_iq_j$, transversality turns
+$\partial_i\Psi\partial_j\Psi$ into $+e^\lambda(\bm k,\bm q)\Psi_{\bm q}\Psi_{\bm k-\bm q}$. In the
+radiation era $\Psi_{\bm q}=\tfrac23\zeta_{\bm q}T(q\eta)$ with $T$ of Eq.~\eqref{coll:eq:Tx},
+$\mathcal H=1/\eta$ and $w=1/3$, so
+\begin{equation}
+h_\lambda''+2\mathcal Hh_\lambda'+k^2h_\lambda=4\int\!\frac{\dd^3q}{(2\pi)^3}\,e^\lambda(\bm k,\bm q)\,
+\zeta_{\bm q}\zeta_{\bm k-\bm q}\,f(u,v,x),
+\end{equation}
+\begin{equation}
+f=\frac49\Bigl[3T_uT_v+x\,\partial_x(T_uT_v)+x^2\,\partial_xT_u\,\partial_xT_v\Bigr],
+\quad T_u\equiv T(ux),\quad u=\frac{|\bm k-\bm q|}{k},\ v=\frac qk,\ x=k\eta .
+\label{coll:eq:fkernel}
+\end{equation}
+Since $a\propto\eta$, the function $ah_\lambda$ obeys an oscillator equation with Green function
+$\sin[k(\eta-\bar\eta)]/k$, and
+\begin{equation}
+h_\lambda(\bm k,\eta)=\frac{4}{k^2}\int\!\frac{\dd^3q}{(2\pi)^3}\,e^\lambda(\bm k,\bm q)\,
+\zeta_{\bm q}\zeta_{\bm k-\bm q}\,I(u,v,x),\qquad
+I=\int_0^x\dd\bar x\,\frac{\bar x}{x}\,\sin(x-\bar x)\,f(u,v,\bar x).
+\label{coll:eq:Ikernel}
+\end{equation}
+The integrand is a sum of products of trigonometric functions of $u\bar x/\sqrt3$, $v\bar x/\sqrt3$ and
+$\bar x$ with inverse powers of $\bar x$; the integrals are elementary, of the types
+$\int_0^\infty\sin(c\bar x)\,\dd\bar x/\bar x=\tfrac\pi2{\rm sgn}\,c$ and
+$\int_0^\infty[\cos(c_1\bar x)-\cos(c_2\bar x)]\,\dd\bar x/\bar x=\ln|c_2/c_1|$, with frequencies
+$1\pm(u\pm v)/\sqrt3$. At late times, $x\to\infty$,
+\begin{align}
+I&\to\frac{1}{x}\bigl[\mathcal I_c\sin x-\mathcal I_s\cos x\bigr],\nonumber\\
+\mathcal I_c&=\frac{3(u^2+v^2-3)}{4u^3v^3}\Bigl[-4uv+(u^2+v^2-3)\ln\Bigl|\frac{3-(u+v)^2}{3-(u-v)^2}\Bigr|\Bigr],
+\qquad
+\mathcal I_s=\frac{3(u^2+v^2-3)^2}{4u^3v^3}\,\pi\,\Theta\bigl(u+v-\sqrt3\bigr),
+\label{coll:eq:IcIs}
+\end{align}
+the result of Kohri and Terada~\cite{coll:Kohri:2018awv} and of Espinosa
+\emph{et al.}~\cite{coll:Espinosa:2018eve}. The logarithm diverges, and the step turns on, at
+$u+v=\sqrt3$: two sound waves, which travel at $1/\sqrt3$, are then in resonance with the
+gravitational wave. The closed forms \eqref{coll:eq:IcIs} were checked here against direct quadrature
+of Eq.~\eqref{coll:eq:Ikernel} at four pairs $(u,v)$, to four digits.
+
+\emph{The spectrum.} With $\langle\zeta_{\bm q}\zeta_{\bm q'}\rangle=(2\pi)^3\delta^3(\bm q+\bm q')\,
+(2\pi^2/q^3)\Pz(q)$ and a Gaussian $\zeta$, the four-point function in $\langle h_\lambda h_\lambda\rangle$
+has two equal pairings. Defining $\langle h_\lambda(\bm k)h_{\lambda'}(\bm k')\rangle
+=\delta^{\lambda\lambda'}(2\pi)^3\delta^3(\bm k+\bm k')(2\pi^2/k^3)\mathcal P_h$,
+\begin{equation}
+\mathcal P_h=\frac{8}{\pi k}\int\dd^3q\;\frac{[e^\lambda(\bm k,\bm q)]^2}{q^3|\bm k-\bm q|^3}\,
+I^2\,\Pz(q)\Pz(|\bm k-\bm q|).
+\end{equation}
+With $\mu$ the cosine between $\bm k$ and $\bm q$, $e^+=q^2(1-\mu^2)\cos2\varphi/\sqrt2$,
+$\dd^3q=k^3uv\,\dd u\,\dd v\,\dd\varphi$ and $v^2(1-\mu^2)=[4v^2-(1+v^2-u^2)^2]/4$,
+\begin{equation}
+\mathcal P_h(k,\eta)=4\int_0^\infty\!\dd v\int_{|1-v|}^{1+v}\!\dd u\,
+\Bigl[\frac{4v^2-(1+v^2-u^2)^2}{4uv}\Bigr]^2I^2(u,v,x)\,\Pz(kv)\,\Pz(ku)
+\label{coll:eq:Ph}
+\end{equation}
+for each polarization. The energy density of the waves inside the horizon is
+$\rho_{\rm GW}=\langle h_{ij}'h_{ij}'\rangle/(128\pi Ga^2)$ for the normalization of
+Eq.~\eqref{coll:eq:newt}, so per logarithmic interval and summed over the two polarizations
+\begin{equation}
+\Omega_{\rm GW}(k,\eta)=\frac{1}{24}\Bigl(\frac{k}{\mathcal H}\Bigr)^2\overline{\mathcal P_h}
+=\frac{1}{12}\int_0^\infty\!\dd v\int_{|1-v|}^{1+v}\!\dd u\,
+\Bigl[\frac{4v^2-(1+v^2-u^2)^2}{4uv}\Bigr]^2\bigl(\mathcal I_c^2+\mathcal I_s^2\bigr)\,\Pz(kv)\,\Pz(ku),
+\label{coll:eq:OmegaGW}
+\end{equation}
+where the bar is the average over the oscillations, $\overline{I^2}=(\mathcal I_c^2+\mathcal I_s^2)/2x^2$,
+and $k/\mathcal H=x$. The result is constant in the radiation era; call it $\Omega_{\rm GW,c}$.
+
+\emph{A narrow peak.} For $\Pz=A\,\delta(\ln k-\ln k_{\rm p})$ the integrals set $u=v=k_{\rm p}/k$, with
+Jacobian $uv$, and with $\tilde k=k/k_{\rm p}$,
+\begin{equation}
+\Omega_{\rm GW,c}=\frac{3A^2}{64}\,\tilde k^2\Bigl(1-\frac{\tilde k^2}{4}\Bigr)^2(3\tilde k^2-2)^2
+\Bigl\{\pi^2(3\tilde k^2-2)^2\Theta(2\sqrt3-3\tilde k)+\Bigl[4+(3\tilde k^2-2)\ln\Bigl|1-\frac{4}{3\tilde k^2}\Bigr|\Bigr]^2\Bigr\}
+\Theta(2-\tilde k),
+\label{coll:eq:deltapeak}
+\end{equation}
+in agreement with Ref.~\cite{coll:Adshead:2021hnm}. It vanishes above $2k_{\rm p}$ by momentum
+conservation, has a logarithmic spike at $\tilde k=2/\sqrt3$, equals $0.48\,A^2$ at $\tilde k=1$, and
+falls as $\tilde k^2\ln^2\tilde k$ in the infrared. For a peak of finite width $\Delta$ the spike is
+smoothed and the infrared slope becomes $k^3$ for $k\ll2k_{\rm p}\Delta$~\cite{coll:Domenech:2021ztg,coll:Pi:2020otn}.
+For a scale-invariant spectrum quadrature of Eq.~\eqref{coll:eq:OmegaGW} gives $0.822\,A^2$. For a
+log-normal spectrum of integrated power $A$ and width $\Delta$, with peak value
+$P_{\max}=A/(\sqrt{2\pi}\Delta)$, quadrature gives peak values of $\Omega_{\rm GW,c}$ of
+$0.64\,A^2$, $0.32\,A^2$ and $0.10\,A^2$ for $\Delta=0.3$, $0.5$ and $1$, that is $0.36$, $0.50$ and
+$0.65\,P_{\max}^2$ \verify{the three numbers of this paragraph that come from quadrature (scale-invariant
+and log-normal) are outside the run registry; the program's own spectrum must be inserted in
+Eq.~\eqref{coll:eq:OmegaGW} in a registered run}.
+
+\emph{Today.} After the source has decayed the waves redshift as radiation, and
+\begin{equation}
+\Omega_{\rm GW,0}h^2=\Omega_{\rm r,0}h^2\,\frac{g_*(T)}{g_{*0}}\Bigl(\frac{g_{*s0}}{g_{*s}(T)}\Bigr)^{4/3}\Omega_{\rm GW,c}
+=1.6\times10^{-5}\;\Omega_{\rm GW,c}\quad(g_*=g_{*s}=106.75),
+\label{coll:eq:today}
+\end{equation}
+which is the factor of Ref.~\cite{coll:Domenech:2021ztg}. The frequency is that of
+Eq.~\eqref{coll:eq:MHk}:
+\begin{equation}
+f=5.8\times10^{-9}~{\rm Hz}\,\Bigl(\frac{M_H(k)}{M_\odot}\Bigr)^{-1/2}\Bigl(\frac{g_*}{106.75}\Bigr)^{-1/12},
+\label{coll:eq:fM}
+\end{equation}
+which is $5.8$~mHz for $M_H(k)=10^{-12}M_\odot$. The relation between the frequency of the peak and
+the mass of the black holes contains Eq.~\eqref{coll:eq:MHrm} and the mean mass of
+Eq.~\eqref{coll:eq:betacrit}: black holes of mass $M$ come from a spectrum that peaks at
+$M_H(k_{\rm p})\simeq M/[7.5\,e^{2\bar\zeta}\langle M\rangle/M_H]$, a factor of 5 to 10 below $M$, so
+the induced waves peak at a frequency 2 to 3 times higher than Eq.~\eqref{coll:eq:fM} evaluated at
+$M$. For $M=10^{-12}M_\odot$ this is 10 to 20~mHz.
+
+\emph{Gauge.} The tensor perturbation at second order depends on the slicing. The review states that
+the synchronous and Newtonian gauges give the same spectrum in a radiation-dominated universe, and
+that for modes inside the horizon with no active source the difference between suitable gauges is of
+order $\mathcal H^2/k^2$; the comoving slicing is excluded from that statement, and in a
+matter-dominated universe the difference is of orders of magnitude~\cite{coll:Domenech:2021ztg}.
+
+\emph{Non-Gaussian corrections.} For $\zeta=\zeta_{\rm g}+F_{\rm NL}(\zeta_{\rm g}^2-\langle\zeta_{\rm g}^2\rangle)$
+with $F_{\rm NL}=\tfrac35\fnl$, the four-point function of $\zeta$ acquires terms of order
+$F_{\rm NL}^2A^3$ and $F_{\rm NL}^4A^4$. Cai, Pi and Sasaki~\cite{coll:Cai:2018dig} kept the
+disconnected ones and found additional peaks, with the non-Gaussian part dominant when
+$AF_{\rm NL}^2\gtrsim1$. Adshead, Lozanov and Weiner~\cite{coll:Adshead:2021hnm} computed all seven
+contributions and showed that the connected ones cannot be neglected; the expansion parameter is
+$AF_{\rm NL}^2$, and the terms of each order sum to a positive correction. Perna
+\emph{et al.}~\cite{coll:Perna:2024ehx} extended the expansion to fifth order in the map; at order
+$A^3$ the only term sensitive to the sign is $12\,g_{\rm NL}\langle\zeta_{\rm g}^2\rangle$ times the
+Gaussian spectrum, where $g_{\rm NL}$ is the coefficient of $\zeta_{\rm g}^3$. For the program's Case I
+the map is $\zeta=\zeta_{\rm g}+\tfrac14\zeta_{\rm g}^2+\tfrac1{12}\zeta_{\rm g}^3+\dots$, so
+$F_{\rm NL}=1/4$ and the cubic coefficient is $1/12$: the expansion parameter is $A/16$, and the cubic
+term rescales the spectrum by $1+\langle\zeta_{\rm g}^2\rangle$. For integrated power $10^{-2}$ the
+non-Gaussian correction to $\Omega_{\rm GW}$ is of order one per cent. The induced waves measure the
+two-point function of $\zeta$; the abundance is decided by its tail. Franciolini
+\emph{et al.}~\cite{coll:Franciolini:2023pbf} make the same estimate for a plateau model,
+a correction below $O(10^{-2})$.
+
+\subsection{What the detectors would see for the program's amplitudes}\label{coll:sec:detectors}
+
+\emph{LISA.} For the program's amplitudes $P_{\max}=10^{-3}$ to $2\times10^{-2}$ and a spectrum of
+width $0.5$ to $1$, Eqs.~\eqref{coll:eq:OmegaGW} and \eqref{coll:eq:today} give
+\begin{equation}
+\Omega_{\rm GW,0}h^2\simeq(0.8\ \text{to}\ 1.0)\times10^{-5}\,P_{\max}^2
+=10^{-11}\ \text{to}\ 4\times10^{-9}
+\end{equation}
+at the peak, at 10 to 20~mHz for black holes of $10^{-12}M_\odot$. The LISA Cosmology Working
+Group~\cite{coll:LISACosmologyWorkingGroup:2025vdz} finds that in its most sensitive range, wave
+numbers $10^{-3}$ to $10^{-1}~{\rm s}^{-1}$, LISA constrains $\Pz\lesssim2\times10^{-4}$, and that a
+non-detection would close the asteroid-mass window for black holes formed from moderately
+non-Gaussian curvature perturbations. The program's amplitudes are 5 to 100 times above that bound in
+$\Pz$, so 25 to $10^4$ times in $\Omega_{\rm GW}$. Any model of the program's class that gives
+$f_{\rm PBH}\sim1$ in the window is detected by LISA with a large signal-to-noise ratio; with the
+signal that strong, Perna \emph{et al.} forecast that the parameters of the peak are measured to
+$10^{-4}$ relative and $\fnl$ to $10^{-3}$ for their fiducial amplitude $10^{-2}$.
+
+\emph{Pulsar timing arrays.} At nanohertz frequencies the wave numbers are $10^6$ to
+$10^8~{\rm Mpc}^{-1}$ and the Hubble masses from $10^{-3}$ to $20\,M_\odot$ by Eq.~\eqref{coll:eq:MHk}.
+A signal of $\Omega_{\rm GW}h^2\sim10^{-9}$ there needs $\Pz\sim10^{-2}$~\cite{coll:Domenech:2021ztg}.
+Franciolini \emph{et al.} find that the amplitude required to explain the NANOGrav 15-year signal with
+induced waves overproduces black holes for Gaussian perturbations, at $2\sigma$, and for single-field
+models with their non-Gaussianity at $3\sigma$; the tension is relaxed if non-Gaussianity suppresses
+the abundance. Ianniccari \emph{et al.}~\cite{coll:Ianniccari:2024bkh} find it worse with broad
+profiles. This comparison rests on the abundance at a given amplitude, that is on the thresholds of
+Sec.~\ref{sec:threshold} and the statistics of this section, in exactly the regime where a factor in
+the threshold is orders of magnitude in the abundance.
+
+\emph{What the pair of observables fixes.} The two predictions respond very differently to the
+amplitude:
+\begin{equation}
+\frac{\dd\ln\Omega_{\rm GW}}{\dd\ln A}=2,\qquad
+\frac{\dd\ln\beta}{\dd\ln A}=\frac{\nu_{\rm c}^2+1}{2}\simeq32 .
+\end{equation}
+A measurement of $\Omega_{\rm GW}$ to 10 per cent fixes the amplitude to 5 per cent and the abundance
+only to a factor $e^{1.6}\simeq5$, if the map from amplitude to abundance were exact. Conversely the
+theoretical uncertainty of that map found in Secs.~\ref{sec:threshold} and \ref{sec:abundance}, 2 to 4
+per cent in the critical amplitude from the criterion and 10 to 30 per cent in the amplitude from the
+statistical prescription, is larger than what the observation would allow. To turn a measured induced
+background into a statement about $f_{\rm PBH}$ within a factor of a few, the critical amplitude must
+be known to about one per cent for the realizations that actually occur. That is the purpose of the
+simulations specified in Sec.~\ref{coll:sec:spec}.

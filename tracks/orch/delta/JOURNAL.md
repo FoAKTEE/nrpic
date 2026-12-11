@@ -1056,3 +1056,74 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   each weighting; the collapse-theory agent sets out what the literature defines for non-spherical peaks.
   Which radius is r_m of a lattice peak is also open (finder 0.215 of the box, against an innermost shell
   maximum of 0.051).
+
+## 2026-12-11 17:50 CST, entry 50: a week without the orchestrator; batch nodes ran the queue; agents resumed; P-F6e evaluated
+
+- From the evening of 2026-12-04 to 2026-12-11 17:15 no agent ran. Every Fable agent and the librarian stopped
+  at the account's 5-hour limit (about 20:00 on 12-04), and the session was not resumed. The keeper stopped at
+  its KEEP_UNTIL (2026-12-05 08:00), so no interactive lane ran after that. The three gpuA100x4 batch
+  nodes (24972856/8/9) started on 12-06 21:05 and ran the card queue to their 2-day limit, draining it.
+  Done: the 36 P1 strata groups (35-pbhP1), 384 plain non-Gaussianity members (39/41-ng), TH-1 B1-B4,
+  C (six scales), D (three amplitudes), the whole-box 256^3 member, e2e (3 seeds) and the C1 card tasks.
+  GPU balance: 3238 h of 7001 deposited.
+- Failed and not rerun: 16 members of 40-ng-m0 (seeds 20270101-116). They fail at once: "Parameter
+  'dump_vars' in block 'scalar_field' on command line not found", because the v13 executable is given a
+  deck with a v14 key. Nothing was computed. They are for the ng agent, which is paused: rerun with v14,
+  or drop the key.
+- Keeper restarted until 2026-12-18 08:00 (pid 102228).
+- Six extraction reports that finished after their parent agents had stopped were saved verbatim to
+  lit-src/_extracts/: the USR transition papers, the one-loop debate in four parts, and 13 3D-collapse
+  papers. The librarian finished: 314 papers (308 TeX), 1.7 GB, all 211 requests fetched, CORPUS.md,
+  CITES.md.
+- Resumed: SIGR, inflation and collapse-theory agents (the roadmap note), and the criterion agent, with
+  the compaction-weighting check and the pilot list. Each was told to spawn helpers on Opus only. Held: C2
+  (F6 ran on static nested levels; lapse-driven refinement is not needed yet), S6, M1, TH-1/TH-2 checks,
+  screen, ng. An Opus reviewer reads the C1 source before any merge.
+- C1 report (2026-12-04, branch delta/core-c1 4aa4b7c80): radiation fluid built. S0, bytes without <mhd>,
+  F1 (processors and card), F2, F5 and F6-start hold. F3's 1 per cent clause needs 64 cells per wavelength
+  and H0 dt 0.02. F4 is 0.7 per cent (predicted 0.2). F6: the yes/no is right at 0.8 and 1.2 delta_c, but
+  the finder accepts no surface above threshold (it starts inside the trapped shell). Ten corrections to the
+  draft are listed in its interface fluid_cosmo.md.
+- P-F6e (C1's prediction, evaluated by the orchestrator, run orch-20261211-232110-9309afa; figure looked at):
+  - reaches t = 90: HOLDS.
+  - the shell stays and widens, smallest Theta R/2 < -0.3: HOLDS (-0.58 at x = 11.0).
+  - outer zero between x = 9 and 12: FAILS (about 15, from the figure; the inner zero moved in to about 3.8).
+  - finder accepts nothing, trial surface within 0.05 of radius 8: HOLDS (0 of 112, radius 8.004).
+  New:
+  - the Hamiltonian residual on the axis over 16 pi mean rho rises to about 1 by t = 55 and to 26 at t = 90
+    at x = 12.6, where the shell's outer part sits on coarser levels;
+  - the background lapse at the corner reaches 108.
+  The yes/no is robust; a mass is not, until the finder, the refinement over the shell and the slicing are
+  fixed. Relayed to the collapse-theory agent for roadmap section 07.
+
+## 2026-12-11 19:40 CST, entry 51: roadmap sections 01-05 merged; the inflation agent's findings on Case I; a misattributed reference
+
+- Merged delta/roadmap-sigr (84fc80bfc; sections 01-02, 24 pages) and delta/roadmap-infl (sections 03-05,
+  about 22 pages). The note now compiles to 54 pages; pages looked at. Four Launay entries were defined in
+  both refs-sigr.bib and refs-inflation.bib; the same eprints were checked, then the copies were removed from
+  the second file. An Opus reviewer checks sections 01-02 (18 errata of the sources, the draw convention, the
+  longitudinal K source, sigma_max, Z4c equations). Sections 03-05 are to be checked next.
+- Inflation agent, findings that bear on the PRX framing. These are one author's work, so not yet citable;
+  the review is queued:
+  1. Case I is linear by construction after the first join. The field climbs and crosses a quadratic
+     hilltop with epsilon_1 < 1e-5 after N = 1. The Langevin system is exactly solvable; stochastic delta N,
+     classical delta N and the lattice map coincide. "NR equals linear theory plus the map" is therefore a
+     validation of the code and the reader, not a result about USR inflation. A model with a cubic vertex
+     (Case II/III of 2410.23942, an inflection point, or a sharp exit; lambda = 3, pole at zeta_g = 1/3) is
+     where the simulation is expected to differ from the map.
+  2. "V''/H^2 = -7/4 exact after the first transition" holds only asymptotically: the residual is
+     28 e^{-4N} (0.51 at N = 1, 9e-3 at N = 2). That residual cubic term is the whole origin of the bulk
+     bispectrum.
+  3. Injection at sigma = 1 misses most of that bulk bispectrum at and above the peak: Delta f_NL = -0.010
+     at P_max = 1e-2, which lowers the tail probability at zeta = 1 by about 17 per cent.
+  4. The lattice back-reaction of Caravano et al. I is a cut-off effect (Braglia et al. 2610.26669); no
+     conflict with the program.
+  5. KY3's Wands-duality cancellation covers Case I after the first join. Firouzjahi's (6h + 54) does not
+     apply (no jump, s = 4).
+  No numerical disagreement with TH-1/TH-2: the map, f_NL, g_NL, tau_NL, the variance shift and the in-in
+  totals were reproduced independently.
+- DESIGN section 1.3 conflated two papers. arXiv:2507.19166 is Cheng, Giannadakis, Heurtier, Lim (JCAP 07
+  (2026) 048, 3D kination); Joana's "the trapped, the overdense, and the void" is arXiv:2607.20423. The
+  DESIGN row and the PRX note's refs.bib entry were corrected.
+- Fetched as TeX for the agents' requests: 0912.2920, 1212.2901, 2307.08358, 2211.02586, 2304.14260,
+  2407.19742.

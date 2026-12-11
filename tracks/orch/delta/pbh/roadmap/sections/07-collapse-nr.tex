@@ -1,4 +1,720 @@
 % Owner: collapse agent.
 \section{From the end of inflation to the black hole: initial data and collapse}\label{sec:collapse}
 \owner{collapse agent}
-\tbd{to be written}
+
+Inflation hands over a curvature perturbation $\zeta(\bm x)$ on scales far outside the Hubble radius
+(Sec.~\ref{sec:usr-ng}). This section derives the initial data for the radiation era that carry this
+$\zeta$, with the condition on when the simulation must start; reviews what the spherical and the
+three-dimensional collapse codes have and have not done; derives what locating a horizon requires in
+an expanding background; states the assumptions hidden in the passage from inflation to radiation; and
+ends with the specification of the program's collapse simulations. Units and notation are those of
+Sec.~\ref{sec:threshold}.
+
+\subsection{The 3+1 equations and the ordering}\label{coll:sec:adm}
+
+The metric is $\dd s^2=-\alpha^2\dd t^2+\gamma_{ij}(\dd x^i+\beta^i\dd t)(\dd x^j+\beta^j\dd t)$, the
+extrinsic curvature is $K_{ij}=-\tfrac{1}{2\alpha}(\partial_t-\mathcal L_\beta)\gamma_{ij}$, so that
+$K=-3H$ in the expanding background, and
+\begin{equation}
+\gamma_{ij}=a^2(t)\,e^{2\zeta_{\rm tot}}\,\tilde\gamma_{ij},\quad\det\tilde\gamma_{ij}=1,\qquad
+K_{ij}=\frac K3\gamma_{ij}+A_{ij},\qquad \tilde\gamma_{ij}=\delta_{ij}+h_{ij}.
+\label{coll:eq:split}
+\end{equation}
+The fluid has four-velocity $u^\mu$ with spatial covariant components $u_i$ and Lorentz factor
+$W=\sqrt{1+\gamma^{ij}u_iu_j}$ relative to the normal observers. Its energy density, momentum density
+and stress measured by them are
+\begin{equation}
+E=(\rho+p)W^2-p,\qquad J_i=(\rho+p)W\,u_i,\qquad S_{ij}=(\rho+p)u_iu_j+p\,\gamma_{ij}.
+\label{coll:eq:EJS}
+\end{equation}
+The equations needed are the two constraints,
+\begin{align}
+{}^{(3)}\!R+\frac23K^2-A_{ij}A^{ij}&=16\pi E, \label{coll:eq:ham}\\
+D_jA^j{}_i-\frac23D_iK&=8\pi J_i, \label{coll:eq:mom}
+\end{align}
+and, for zero shift, the evolution equations
+\begin{align}
+\partial_t\ln\sqrt\gamma&=-\alpha K, \label{coll:eq:dvol}\\
+\partial_tK&=-D^2\alpha+\alpha\Bigl[A_{ij}A^{ij}+\frac13K^2+4\pi(E+S)\Bigr], \label{coll:eq:dK}\\
+\partial_tA^i{}_j&=\alpha\bigl[{}^{(3)}\!R^{{\rm TF}\,i}{}_j+K\,A^i{}_j\bigr]-\bigl(D^iD_j\alpha\bigr)^{\rm TF}
+-8\pi\alpha\,S^{{\rm TF}\,i}{}_j, \label{coll:eq:dA}\\
+\partial_t\tilde\gamma_{ij}&=-2\alpha\,\tilde A_{ij},\qquad \tilde A_{ij}\equiv a^{-2}e^{-2\zeta_{\rm tot}}A_{ij}.
+\label{coll:eq:dgt}
+\end{align}
+The mixed-index form \eqref{coll:eq:dA} has no term quadratic in $K_{ij}$: it cancels against the
+derivative of the inverse metric.
+
+The ordering in $\epsilon=k/(aH)$ is that of Shibata and Sasaki~\cite{coll:Shibata:1999zs} and of
+Harada \emph{et al.}~\cite{coll:Harada:2015yda}:
+\begin{equation}
+\zeta_{\rm tot}=O(\epsilon^0),\qquad
+\delta,\ \alpha-1,\ h_{ij},\ A_{ij}/H=O(\epsilon^2),\qquad u_i=O(\epsilon^3)\times a/k .
+\label{coll:eq:order}
+\end{equation}
+It rests on assumptions (A3) and (A4) of Sec.~\ref{coll:sec:setup}: $\delta\to0$ and $h_{ij}\to0$ as
+$t\to0$. A homogeneous time-dependent $\tilde\gamma_{ij}$ is excluded, and a piece of $\tilde A_{ij}$
+that is not sourced by $\zeta$ decays as $a^{-3}$~\cite{coll:Lyth:2004gb}. The slicing is that of
+constant mean curvature, $K=-3H(t)$, with zero shift.
+
+\subsection{The growing-mode solution to second order}\label{coll:sec:ge}
+
+\emph{Density.} In Eq.~\eqref{coll:eq:ham}, $K^2=9H^2$, $A_{ij}A^{ij}=O(\epsilon^4)H^2$ and
+$E=\rho_{\rm b}(1+\delta)[1+O(\epsilon^6)]$. With $16\pi\rho_{\rm b}=6H^2$ and the Ricci scalar
+\eqref{coll:eq:ricci} of the leading-order metric,
+\begin{equation}
+\delta_{\rm CMC}=\frac{{}^{(3)}\!R}{6H^2}=-\frac{e^{-2\zeta}}{6\,(aH)^2}\bigl(4\nabla^2\zeta+2|\nabla\zeta|^2\bigr)
+=-\frac43\,\frac{\psi^{-5}\nabla^2\psi}{(aH)^2}+O(\epsilon^4),\qquad\psi=e^{\zeta/2}.
+\label{coll:eq:dCMC}
+\end{equation}
+
+\emph{Shear.} In Eq.~\eqref{coll:eq:dA} the lapse term is $O(\epsilon^4)$ and the stress term
+$O(\epsilon^6)$. The trace-free Ricci tensor of $a^2e^{2\zeta}\delta_{ij}$ with one index raised is
+$a^{-2}e^{-2\zeta}P_{ij}$, with
+\begin{equation}
+P_{ij}\equiv-\bigl(\partial_i\partial_j\zeta-\partial_i\zeta\,\partial_j\zeta\bigr)^{\rm TF},
+\label{coll:eq:P}
+\end{equation}
+which is independent of time. So $\partial_tA^i{}_j+3HA^i{}_j=a^{-2}e^{-2\zeta}P_{ij}$. With
+$a\propto t^n$, $n=2/[3(1+w)]$, $H=n/t$, the trial solution $A^i{}_j=b\,t\,a^{-2}e^{-2\zeta}P_{ij}$
+gives $b\,(1-2n)+3nb=1$, $b=1/(1+n)$, and $t=n/H$:
+\begin{equation}
+A^i{}_j=\frac{2}{(5+3w)H}\,{}^{(3)}\!R^{{\rm TF}\,i}{}_j,\qquad
+A_{ij}=\frac{2}{(5+3w)H}\,P_{ij}=\frac{1-f_w}{H}\,P_{ij}.
+\label{coll:eq:Aij}
+\end{equation}
+The homogeneous solution $\propto a^{-3}$ is the decaying mode.
+
+\emph{Velocity.} In Eq.~\eqref{coll:eq:mom}, $D_iK=0$ and $J_i=(1+w)\rho_{\rm b}u_i$ at this order. The
+contracted Bianchi identity $D_j\,{}^{(3)}\!R^j{}_i=\tfrac12D_i{}^{(3)}\!R$ gives
+$D_j{}^{(3)}\!R^{{\rm TF}\,j}{}_i=\tfrac16D_i{}^{(3)}\!R=H^2\partial_i\delta_{\rm CMC}$, so
+\begin{equation}
+\frac{2H}{5+3w}\,\partial_i\delta_{\rm CMC}=8\pi(1+w)\rho_{\rm b}\,u_i=3(1+w)H^2u_i
+\quad\Longrightarrow\quad
+u_i=\frac{2\,\partial_i\delta_{\rm CMC}}{3(1+w)(5+3w)\,H}.
+\label{coll:eq:ui}
+\end{equation}
+
+\emph{Lapse.} In Eq.~\eqref{coll:eq:dK}, $D^2\alpha=O(\epsilon^4)H^2$ and
+$E+S=\rho_{\rm b}(1+3w)(1+\delta)$. With $K=-3H(t)$,
+$-3\dot H=\alpha\,[3H^2+\tfrac32(1+3w)H^2(1+\delta)]$, and subtracting the background equation
+$-3\dot H=3H^2+\tfrac32(1+3w)H^2$,
+\begin{equation}
+(\alpha-1)\Bigl[3+\frac32(1+3w)\Bigr]+\frac32(1+3w)\,\delta_{\rm CMC}=0
+\quad\Longrightarrow\quad
+\alpha-1=-\frac{1+3w}{3(1+w)}\,\delta_{\rm CMC}.
+\label{coll:eq:lapse}
+\end{equation}
+
+\emph{Conformal factor.} Equation~\eqref{coll:eq:dvol} with $\sqrt\gamma=a^3e^{3\zeta_{\rm tot}}$ gives
+$\dot\zeta_{\rm tot}=H(\alpha-1)$. Since $\delta\propto(aH)^{-2}\propto t^{2-2n}$,
+$\int H\delta\,\dd t=n\,\delta/(2-2n)=\delta/(1+3w)$, and
+\begin{equation}
+\zeta_{\rm tot}=\zeta-\frac{\delta_{\rm CMC}}{3(1+w)}.
+\label{coll:eq:zetatot}
+\end{equation}
+
+\emph{Conformal metric.} Equation~\eqref{coll:eq:dgt} with Eq.~\eqref{coll:eq:Aij} gives
+$\partial_th_{ij}=-[4/(5+3w)]\,e^{-2\zeta}P_{ij}/(Ha^2)$, and
+$\int\dd t/(Ha^2)=1/[(1+3w)(aH)^2]$, so
+\begin{equation}
+h_{ij}=-\frac{4}{(5+3w)(1+3w)}\,\frac{e^{-2\zeta}P_{ij}}{(aH)^2}.
+\label{coll:eq:hij}
+\end{equation}
+
+For radiation Eqs.~\eqref{coll:eq:dCMC}--\eqref{coll:eq:hij} read
+\begin{equation}
+A_{ij}=\frac{P_{ij}}{3H},\qquad u_i=\frac{\partial_i\delta_{\rm CMC}}{12H},\qquad
+\alpha=1-\frac{\delta_{\rm CMC}}{2},\qquad \zeta_{\rm tot}=\zeta-\frac{\delta_{\rm CMC}}{4},\qquad
+h_{ij}=-\frac{e^{-2\zeta}P_{ij}}{3\,(aH)^2}.
+\label{coll:eq:rad}
+\end{equation}
+Every coefficient of Eqs.~\eqref{coll:eq:dCMC}--\eqref{coll:eq:hij} agrees with
+Ref.~\cite{coll:Harada:2015yda}, whose expressions are in the same normal coordinates; those that
+Ref.~\cite{coll:Shibata:1999zs} gives in closed form (density, velocity, lapse) agree as well.
+Equations~\eqref{coll:eq:rad} are the formulae (C.1)--(C.5) of the program's generator
+\texttt{radiation\_id.py}.
+
+\emph{Other slicings.} The velocity \eqref{coll:eq:ui} is a gradient, $u_i=\partial_i\Delta t$ with
+\begin{equation}
+\Delta t(\bm x)=\frac{2\,\delta_{\rm CMC}}{3(1+w)(5+3w)\,H},
+\label{coll:eq:Dt}
+\end{equation}
+so the fluid is orthogonal to the surfaces $\tau\equiv t-\Delta t=$~const: these are the comoving
+slices. The density on the comoving slice labelled $\tau$ is that at $t=\tau+\Delta t$,
+$\rho_{\rm b}(\tau)[1+\delta_{\rm CMC}-3H(1+w)\Delta t]$, hence
+\begin{equation}
+\delta_{\rm com}=\Bigl[1-\frac{2}{5+3w}\Bigr]\delta_{\rm CMC}=f_w\,\delta_{\rm CMC},
+\end{equation}
+which is Eq.~\eqref{coll:eq:comcmc} and the origin of the factor $f_w$ in the compaction function.
+The same argument gives $\delta_{\rm G}=[3(1+w)/(5+9w)]\,\delta_{\rm CMC}$ on the geodesic slice and
+zero on the uniform-density slice; the gradient expansion is consistent in all
+four~\cite{coll:Harada:2015yda}. The quasi-homogeneous solution of Polnarev and
+Musco~\cite{coll:Polnarev:2006aa} that starts the Misner--Sharp codes, in units of their
+$\epsilon=(R_H/R_0)^2$,
+\begin{equation}
+\tilde e=f_w\frac{(r^3K)'}{3r^2}r_0^2,\qquad \tilde M=f_wKr_0^2,\qquad
+\tilde U=\tfrac12(f_w-1)Kr_0^2,\qquad \tilde a=-\frac{w}{1+w}\,\tilde e ,
+\end{equation}
+is the same solution on the comoving slice: it is Eqs.~\eqref{coll:eq:mu}, \eqref{coll:eq:step3} and
+\eqref{coll:eq:delta} of Sec.~\ref{sec:threshold}.
+
+\subsection{The fluid from the constraints}\label{coll:sec:idprog}
+
+A series truncated at $O(\epsilon^2)$ violates the constraints at $O(\epsilon^4)$. The program's
+generator avoids this: it takes the metric data of Eqs.~\eqref{coll:eq:rad}, with $K=-3H$ exactly,
+computes the left-hand sides of Eqs.~\eqref{coll:eq:ham} and \eqref{coll:eq:mom} by finite differences
+on the mesh, and solves Eqs.~\eqref{coll:eq:EJS} for the fluid. For radiation,
+$E=\tfrac13\rho\,(4W^2-1)$ and $J^2\equiv\gamma^{ij}J_iJ_j=\tfrac{16}{9}\rho^2W^2(W^2-1)$. Eliminating
+$W^2=(3E+\rho)/(4\rho)$,
+\begin{equation}
+3J^2=(3E+\rho)(E-\rho)\quad\Longrightarrow\quad
+\rho=-E+\sqrt{4E^2-3J^2},\qquad W^2=\frac{3E+\rho}{4\rho},\qquad u_i=\frac{3J_i}{4\rho W}.
+\label{coll:eq:prim}
+\end{equation}
+The data then satisfy the constraints to the truncation error of the differences, and the error of the
+expansion appears only as a departure from the growing mode. This is the construction of the published
+radiation codes as well: COSMOS~\cite{coll:Yoo:2026itl,coll:Yoo:2024lhp} and Ning
+\emph{et al.}~\cite{coll:Ning:2026jkk} take the growing mode through $O(\epsilon^2)$ on a
+constant-mean-curvature slice with zero shift and determine the fluid algebraically from the
+constraints. The program's initial data do not differ from the literature's. Shibata and Sasaki
+iterate the lowest-order solution with the constraints~\cite{coll:Shibata:1999zs}.
+
+Other choices in the literature are not growing-mode data. De Jong
+\emph{et al.}~\cite{coll:deJong:2021bbo} take a conformally flat metric with constant $K=-3H_0$, which
+satisfies the integrability condition of the Hamiltonian constraint in a periodic box, a static field
+profile of size $R_0H_0$ between $0.6$ and $1.6$, and solve for the conformal factor. Cheng
+\emph{et al.}~\cite{coll:Cheng:2025eas} fix the conformal factor and solve the Hamiltonian constraint
+algebraically for $K$ and the momentum constraint as a Poisson problem. Joana and
+Yuwen~\cite{coll:Joana:2025gqf} compare conformally flat data with $K=-3H$ and vanishing momentum
+density against gradient-expansion data, both started at $k_*/(aH)=10^{-2}$, and find identical
+thresholds and masses. The next subsection explains why: an error in the initial velocity is almost
+entirely decaying mode.
+
+\subsection{When the simulation must start}\label{coll:sec:start}
+
+\emph{The exact linear solution on the uniform-Hubble slice.} For a single Fourier mode in the
+radiation era, with $x\equiv k/(aH)=k\eta$ and $y=x/\sqrt3$, the Newtonian potential of the growing
+mode is $\Phi=\Phi_0T(x)$, $\Phi_0=-\tfrac23\zeta$,
+\begin{equation}
+T(x)=\frac{3(\sin y-y\cos y)}{y^3}=1-\frac{x^2}{30}+\frac{x^4}{2520}-\dots,\qquad
+T+x\frac{\dd T}{\dd x}=1-\frac{x^2}{10}+\frac{x^4}{504}-\dots
+\label{coll:eq:Tx}
+\end{equation}
+In the Newtonian gauge the energy constraint gives
+$\delta_{\rm N}=-\tfrac23x^2\Phi-2(\Phi+x\Phi_x)$ and the expansion of the normals is
+$\theta_{\rm N}=(3/a)(\mathcal H-\mathcal H\Phi-\Phi')$, with $\mathcal H=1/\eta$. Under a change of
+slicing $\tilde\eta=\eta+\mathcal T(\bm x)$ a scalar changes by
+$\delta\tilde\rho=\delta\rho-\bar\rho'\mathcal T$, and the expansion of the normals in addition by the
+divergence of their tilt, $-\nabla^2\mathcal T/a$. With $\bar\rho'/\bar\rho=-4\mathcal H$ and
+$\bar\theta'=-6\mathcal H^2/a$,
+\begin{equation}
+\tilde\delta=\delta_{\rm N}+4\mathcal H\mathcal T,\qquad
+a\,\delta\tilde\theta=-3(\mathcal H\Phi+\Phi')+\bigl(6\mathcal H^2+k^2\bigr)\mathcal T .
+\end{equation}
+The comoving slice has $\tilde\delta=-\tfrac23x^2\Phi$ (the Poisson equation), which fixes
+$\mathcal H\mathcal T_{\rm com}=\tfrac12(\Phi+x\Phi_x)$. The uniform-Hubble slice has
+$\delta\tilde\theta=0$:
+\begin{equation}
+\mathcal H\mathcal T_{\rm UH}=\frac{3(\Phi+x\Phi_x)}{6+x^2}=\frac{6}{6+x^2}\,\mathcal H\mathcal T_{\rm com}.
+\end{equation}
+The density contrast on the uniform-Hubble slice and the velocity potential of the fluid relative to
+it, which is proportional to $\mathcal T_{\rm com}-\mathcal T_{\rm UH}$, are therefore
+\begin{align}
+\delta_{\rm UH}&=\frac23x^2\zeta\;D(x), &
+D(x)&=\frac23\,T+\frac{2\,(T+xT_x)}{6+x^2}=1-\frac{x^2}{9}+\frac{17}{1080}x^4-\dots, \label{coll:eq:Dx}\\
+u_i&=\frac{\partial_i\delta^{(2)}_{\rm UH}}{12H}\;V(x), &
+V(x)&=\frac{6\,(T+xT_x)}{6+x^2}=1-\frac{4}{15}x^2+\frac{13}{280}x^4-\dots, \label{coll:eq:Vx}
+\end{align}
+where $\delta^{(2)}_{\rm UH}=\tfrac23x^2\zeta$ is the leading term, the linear limit of
+Eq.~\eqref{coll:eq:dCMC}. Table~\ref{coll:tab:DV} gives the two functions.
+
+\begin{table}[t]
+\caption{The exact linear growing mode on the uniform-Hubble slice in units of the leading order of the
+gradient expansion, Eqs.~\eqref{coll:eq:Dx} and \eqref{coll:eq:Vx}: density $D$, velocity $V$; and the
+comoving density $T$. \label{coll:tab:DV}}
+\begin{tabular}{lllllllll}
+\toprule
+$x=k/(aH)$ & $0.1$ & $0.2$ & $0.3$ & $0.5$ & $1$ & $2$ & $3$ & $4$ \\
+\midrule
+$D$ & $0.9989$ & $0.9956$ & $0.9901$ & $0.973$ & $0.902$ & $0.708$ & $0.520$ & $0.358$ \\
+$V$ & $0.9973$ & $0.9894$ & $0.9764$ & $0.936$ & $0.773$ & $0.378$ & $0.100$ & $-0.043$ \\
+$T$ & $0.9997$ & $0.9987$ & $0.9970$ & $0.992$ & $0.967$ & $0.873$ & $0.730$ & $0.559$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{What the second-order data get right.} The data of Sec.~\ref{coll:sec:ge} contain the
+corrections \eqref{coll:eq:zetatot} and \eqref{coll:eq:hij} to the metric, and the density follows from
+the Hamiltonian constraint. To linear order the Ricci scalar of $a^2e^{2\zeta_{\rm tot}}(\delta_{ij}+h_{ij})$
+is $a^{-2}(-4\nabla^2\zeta_{\rm tot}+\partial_i\partial_jh_{ij})$. With
+$\zeta_{\rm tot}=\zeta(1-x^2/6)$ and $k_ik_jh_{ij}=-\tfrac29k^4\zeta/(aH)^2$,
+\begin{equation}
+\delta_{\rm data}=\frac23x^2\zeta\Bigl(1-\frac{x^2}{6}\Bigr)+\frac{x^4\zeta}{27}
+=\frac23x^2\zeta\Bigl(1-\frac{x^2}{9}\Bigr),
+\end{equation}
+which is $D(x)$ through its second term. The density of the data is low by $\tfrac{17}{1080}x^4=0.016\,x^4$
+relative to the growing mode; with only one of the two metric corrections it is off at relative order
+$x^2$. The momentum density of the data is the leading order, high by $\tfrac{4}{15}x^2$. These are
+the coefficients the collapse leg measured on plane waves.
+
+\emph{Growing and decaying parts.} The general linear solution is $\Phi=\mathcal AT+\mathcal BT_{\rm d}$
+with $T_{\rm d}=(\cos y+y\sin y)/y^3$. Matching density and velocity of the data at $x_{\rm i}$ to
+Eqs.~\eqref{coll:eq:Dx} and \eqref{coll:eq:Vx} written for the general $\Phi$ gives the two conditions
+\begin{equation}
+\mathcal AT+\mathcal BT_{\rm d}=\Phi_0\Bigl(1-\frac{x_{\rm i}^2}{6}\Bigr),\qquad
+\mathcal A\,xT_x+\mathcal B\,xT_{{\rm d},x}=\Phi_0\,\frac{x_{\rm i}^2}{3},
+\end{equation}
+and with $T_{\rm d}\simeq y^{-3}$, $xT_{{\rm d},x}\simeq-3y^{-3}$,
+\begin{equation}
+\mathcal A=\Phi_0\bigl[1+O(x_{\rm i}^4)\bigr],\qquad
+\frac{\mathcal BT_{\rm d}(x)}{\mathcal AT(x)}\simeq-\frac{2}{15}\,x_{\rm i}^2\Bigl(\frac{x_{\rm i}}{x}\Bigr)^3 .
+\label{coll:eq:AB}
+\end{equation}
+The amplitude of the growing mode is right to $O(10^{-2})\,x_{\rm i}^4$. The error of the velocity is a
+decaying mode whose share of the potential is $\tfrac{2}{15}x_{\rm i}^2$ at the start and falls as the
+cube of the scale factor. For $x_{\rm i}=0.3$ these are $10^{-4}$ and $1.2$ per cent, the latter
+reduced to $3\times10^{-4}$ when the mode enters the Hubble radius. For $x_{\rm i}=1$ they are
+$10^{-2}$ and 13 per cent. For $x_{\rm i}\ge2$ the expansion has failed: Table~\ref{coll:tab:DV} gives
+$D=0.71$ where the second-order series gives $0.56$.
+
+\emph{The condition.} A field on a lattice contains modes up to some $k_{\max}$, and
+Eq.~\eqref{coll:eq:AB} must hold for each. The start time is therefore fixed by the shortest mode in
+the data,
+\begin{equation}
+x_{\max}\equiv\frac{k_{\max}}{a_{\rm i}H_{\rm i}}\le0.3
+\qquad\Longleftrightarrow\qquad
+\frac{1}{a_{\rm i}H_{\rm i}\,r_{\rm m}}\le\frac{0.3}{k_{\max}r_{\rm m}},
+\label{coll:eq:start}
+\end{equation}
+for an accuracy of $10^{-3}$ in every mode at its Hubble crossing. There is a second reason to place
+the condition on $k_{\max}$. Quantities of second order in $\zeta$ are dominated by the short modes:
+by Eq.~\eqref{coll:eq:weights} the coordinate mean of the density contrast on the initial slice is
+\begin{equation}
+\langle\delta_{\rm CMC}\rangle=-\frac53\,\frac{\langle e^{-2\zeta}|\nabla\zeta|^2\rangle}{(aH)^2}
+\simeq-\frac53\int\frac{\dd k}{k}\,\Bigl(\frac{k}{aH}\Bigr)^2\Pz(k),
+\end{equation}
+weighted by $x^2$. It sets the relation between the mean density and the expansion rate of the box,
+that is the background against which the peak evolves. If the short modes start at $x$ of 1 to 4, where
+$D$ is $0.9$ to $0.36$, this mean is wrong at order unity of itself; the collapse leg measured 11 to 24
+per cent. For a member map with modes up to $k_{\max}r_{\rm m}$ between 10 and 43,
+Eq.~\eqref{coll:eq:start} is $1/(a_{\rm i}H_{\rm i}r_{\rm m})$ between $0.03$ and $0.007$, which is what
+the collapse leg adopted. The start at $1/(a_{\rm i}H_{\rm i}r_{\rm m})=0.1$ is correct only for a
+smooth isolated profile.
+
+\emph{What the literature uses.} All published runs start smooth, isolated profiles, and their start
+times satisfy Eq.~\eqref{coll:eq:start} for the dominant wave number of the profile.
+Musco~\cite{coll:Musco:2018rwt} and Escriv\`a~\cite{coll:Escriva:2019nsa} start at $ar_{\rm m}=10\,R_H$;
+for the monochromatic profile $k_*r_{\rm m}=2.74$, so $x=0.27$. Escriv\`a attributes a floor of
+$O(10^{-3})$ on $\delta_{\rm c}$ to the initial data at this $\epsilon$, which is the size found above.
+Polnarev and Musco~\cite{coll:Polnarev:2006aa} and Musco, Miller and
+Polnarev~\cite{coll:Musco:2008hv} state the same start in their convention
+$\epsilon\equiv(R_H/R_0)^2=10^{-2}$. Shibata and Sasaki start at $t=10^{-4}r_0$, which corresponds to a
+Hubble radius of $0.02\,ar_0$. Yoo, Harada and Okawa~\cite{coll:Yoo:2020lmg} and Escriv\`a and
+Yoo~\cite{coll:Escriva:2024lmm} start at $k/(aH)=0.2$, and Ning \emph{et al.}~\cite{coll:Ning:2026jkk}
+at $a_{\rm i}H_{\rm i}r_{\rm m}=12$, all with the expansion through $O(\epsilon^2)$. Joana and Yuwen
+start at $10^{-2}$ and can then drop the velocity altogether. Polnarev, Nakama and
+Yokoyama~\cite{coll:Polnarev:2012bi} carry the expansion to seventh order in spherical symmetry and
+quantify the trade: with the first order alone an accuracy of $10^{-5}$ requires a start at
+$(R_H/R)^2=0.0064$, while the seventh order is good to $(R_H/R)^2=0.51$. No paper in the corpus starts
+a field with a range of scales, so none states the condition in terms of $k_{\max}$.
+
+The cost of violating the condition is documented. Niemeyer and
+Jedamzik~\cite{coll:Niemeyer:1999ak} imposed their profiles at horizon crossing and found thresholds
+of $0.67$ to $0.71$ in the density contrast averaged over the horizon volume. Musco, Miller and
+Rezzolla~\cite{coll:Musco:2004ak} reproduced those values with the same data and showed that pure
+growing-mode data give $0.43$ to $0.47$: the earlier data carried a decaying-mode component. The
+difference is 50 per cent in the threshold.
+
+\emph{Cost.} In conformal time the run from $\eta_{\rm i}$ to the collapse lasts a few times
+$r_{\rm m}$ whatever $\eta_{\rm i}$ is, so an early start does not lengthen the run if the time step is
+set by the light-crossing time of a cell. It does if the step must resolve the expansion: the
+program's fluid tests need $H\,\dd t\lesssim0.02$ for 1 per cent on the density contrast, and
+$H\,\dd t=\dd\eta/\eta$ is largest at the start. With a fixed Courant factor chosen for the first step
+the number of steps is $50\,\eta_{\rm end}/\eta_{\rm i}$, which is $2\times10^4$ for
+$k_{\max}r_{\rm m}=40$, against about $3\times10^3$ for the run of Sec.~\ref{coll:sec:status}. A step
+$\min(C\,a\Delta x,\,0.02/H)$ removes this cost: the early phase then takes of order $10^2$ steps. This
+is the step of Ref.~\cite{coll:Ning:2026jkk}, with the same number $0.02$. The second cost is accuracy:
+the perturbation is $\delta\sim\epsilon^2$ at the start, so the truncation error of the background over
+the run must stay below $x_{\max}^2\zeta$ of the shortest modes.
+
+\subsection{Spherical codes}\label{coll:sec:spherical}
+
+\emph{Misner--Sharp and Hernandez--Misner.} The Lagrangian codes of Musco and
+collaborators~\cite{coll:Musco:2004ak,coll:Musco:2008hv,coll:Musco:2012au,coll:Musco:2018rwt} integrate
+Eqs.~\eqref{coll:eq:ms1}--\eqref{coll:eq:ms3} on the cosmic-time slicing only to set the initial data
+and to carry them to an outgoing null surface. The collapse is then followed with the equations of
+Hernandez and Misner~\cite{coll:Hernandez:1966zia}, in which the time coordinate is the time at which
+an outgoing light ray reaches a distant observer, as in the earlier code of Niemeyer and
+Jedamzik~\cite{coll:Niemeyer:1999ak}. On this slicing the lapse goes to zero as a horizon is
+approached, so the formation is seen only asymptotically and no singularity is met; on the cosmic-time
+slicing the singularity forms shortly after the horizon. The grid has logarithmic spacing in a mass
+coordinate, an outer edge at 90 or 1000 Hubble radii, and adaptive refinement by zone splitting that
+reaches more than thirty levels. The black-hole mass is read where $2M/R$ tends to one and the lapse
+to zero. With this set-up the scaling law was followed over more than three decades in mass, down to
+$\delta_{\rm m}-\delta_{\rm c}\sim10^{-11}$; the equation of state was varied over $0.01\le w\le0.6$.
+The first of these papers states that no artificial viscosity was needed; the later one corrects this.
+
+\emph{Pseudo-spectral.} Escriv\`a~\cite{coll:Escriva:2019nsa} integrates the Misner--Sharp equations on
+the cosmic-time slicing with Chebyshev collocation in one domain and a fourth-order Runge--Kutta step,
+with the lapse in closed form, $A=(\rho_{\rm b}/\rho)^{w/(1+w)}$, and decides collapse or dispersal by
+bisection on whether the maximum of the compaction function grows towards one or falls below $0.3$.
+The threshold is resolved to $2\times10^{-5}$; the gap that cannot be closed is $O(10^{-5})$. For the
+mass an excision surface follows the apparent horizon $2M/R=1$, and the final mass is obtained by
+fitting the late accretion to
+\begin{equation}
+\frac{\dd M}{\dd t}=4\pi F\,R_{\rm BH}^2\,\rho_{\rm b}(t),\qquad R_{\rm BH}=2M,\quad
+\rho_{\rm b}=\frac{3}{32\pi t^2}
+\quad\Longrightarrow\quad
+\frac{1}{M(t)}=\frac{1}{M_a}-\frac{3F}{2}\Bigl(\frac{1}{t_a}-\frac1t\Bigr),
+\label{coll:eq:accretion}
+\end{equation}
+so that $M(\infty)=[1/M_a-3F/(2t_a)]^{-1}$, with $F$ between $3.5$ and $3.75$ and the fit made where
+$\dot M/(HM)\lesssim0.1$. Close to the threshold the code cannot follow the evolution to the formation
+of the horizon, and there is no refinement. A later version evolves type-II data by using $K$ as an
+auxiliary variable~\cite{coll:Escriva:2025eqc}.
+
+\emph{Constant mean curvature.} Shibata and Sasaki~\cite{coll:Shibata:1999zs} evolve the conformal
+factor on constant-mean-curvature slices with the minimal-distortion shift, solving elliptic equations
+for the lapse and the shift at each step, on 3000 radial points. The spherical version of COSMOS used
+for type-II data~\cite{coll:Uehara:2024yyp} evolves the BSSN equations.
+
+\emph{What the spherical codes have settled}: the threshold as a function of the shape of an isolated
+profile, to $10^{-3}$ for the basis profile and to $10^{-5}$ in amplitude for a Gaussian $\zeta$
+(Sec.~\ref{coll:sec:limits}); the scaling law and its exponent; the dependence on $w$; and, recently,
+type-II data and non-Gaussian templates (Sec.~\ref{coll:sec:ng}). \emph{What they cannot address}:
+anything that is not spherical.
+
+\subsection{Three-dimensional simulations}\label{coll:sec:3d}
+
+Table~\ref{coll:tab:3d} lists the three-dimensional simulations of collapse in an expanding background
+in the corpus.
+
+\begin{table}[t]
+\caption{Three-dimensional collapse simulations in an expanding background. ``AH'' is an
+apparent-horizon finder. Entries are from the sources. \label{coll:tab:3d}}
+\begin{tabular}{p{2.5cm}p{1.8cm}p{3.3cm}p{3.4cm}p{2.6cm}p{3.0cm}}
+\toprule
+Paper & Matter & Initial data & Formulation, gauge & Grid & Diagnostics, result \\
+\midrule
+Yoo, Harada, Okawa~\cite{coll:Yoo:2020lmg} & radiation
+ & growing mode to $O(\epsilon^2)$; spheroidal Gaussian $\zeta$; $k/(aH)=0.2$
+ & BSSN; gauge of an earlier paper, not restated
+ & octant, periodic, $100^3$, stretched coordinates
+ & AH reported; no mass; $\chi_2\sim0.1$ shifts $\mu_{\rm th}$ by 1\%; horizon not resolved \\
+Yoo~\cite{coll:Yoo:2024lhp} & $w=1/3$, $1/5$
+ & same; deformation tensor misaligned to give spin
+ & BSSN (COSMOS)
+ & 60--80 points per side; two layers added when the central lapse falls below $0.1$, $0.05$
+ & AH, excision; spin from area and circumference: $|s^2|\lesssim10^{-3}$ \\
+Escriv\`a, Yoo~\cite{coll:Escriva:2024lmm} & $w=1/10$, $1/3$
+ & same; sinc plus quadrupole in $(e,p)$; $k_{\rm p}/(aH)=0.2$
+ & BSSN (COSMOS)
+ & $60^3$, $100^3$, no refinement
+ & lapse at origin $\lesssim0.1$; no AH, no mass; Eq.~\eqref{coll:eq:ecrit} \\
+Ning \emph{et al.}~\cite{coll:Ning:2026jkk} & radiation
+ & same; spherical Gaussian $\zeta$; $a_{\rm i}H_{\rm i}r_{\rm m}=12$
+ & BSSN; $\partial_t\alpha=-2\alpha(K+3H)$, Gamma driver with coefficients scaled by $a_{\rm i}/a$
+ & octant, $64^3$ base, five or six levels on gradients of $\chi$ and $E$
+ & AH; $M=\sqrt{A/16\pi}$; $\mu_{\rm c}$ to $2\times10^{-5}$; scaling law; accretion to $t/t_H\simeq267$ \\
+de Jong \emph{et al.}~\cite{coll:deJong:2021bbo,coll:deJong:2023gsx} & two scalar fields
+ & conformally flat, $K=-3H_0$; spherical, later with angular momentum
+ & CCZ4; $\partial_t\alpha=-\mu\alpha K+\beta^i\partial_i\alpha$, Gamma driver
+ & octant; base $80^3$--$128^3$ with refinement
+ & AH finder of Thornburg; mass to 1\%; spin from the horizon \\
+Cheng \emph{et al.}~\cite{coll:Cheng:2025eas} & scalar, $w=1$
+ & conformal factor fixed, $K$ from the constraint; three crossed modes
+ & CCZ4; $\partial_t\alpha=-2\alpha(K-\langle K\rangle-2\Theta)+\beta^i\partial_i\alpha$, Gamma driver
+ & periodic cube, $128^3$--$160^3$
+ & AH finder of Thornburg; $M^2\simeq A/16\pi$, to 5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Ning et al.}~\cite{coll:Ning:2026jkk} is the reference for a radiation fluid in three dimensions.
+For $\zeta=\mu\exp(-r^2/r_{\rm m}^2)$ they bracket the threshold as $0.79578<\mu_{\rm c}<0.79580$
+($0.79583$ to $0.79585$ at higher resolution), against $0.79579\pm10^{-5}$ from a Misner--Sharp code
+and $0.795$ to $0.805$ from COSMOS. The masses at first detection of the horizon follow
+Eq.~\eqref{coll:eq:scaling} in the amplitude $\mu$ with $\mathcal K\simeq3.6$ and $\gamma\simeq0.356$
+($3.1$ and $0.339$ at higher resolution; the authors say this is not a precision measurement of the
+exponent). The late accretion fits Eq.~\eqref{coll:eq:accretion} with $F$ from $2.96$ to $3.61$ and
+asymptotic masses from $0.96$ to $2.77\,M_H$ for $\mu$ from $0.805$ to $0.9$; the authors note that
+$F$ depends on the foliation. The run with the standard Gamma driver needs about $10^5$ coarse steps
+where the scaled one needs $10^3$; a run with zero shift breaks down at $t/t_H\simeq75$, and a full
+box without a regularization of the interior at $t/t_H\simeq45$, because of steep and under-resolved
+fields inside the black hole. The data are spherical; ellipticity is named as future work, and no
+compaction function is defined for non-spherical data.
+
+\emph{The other radiation runs} are those of the COSMOS group, on grids of at most $100^3$ points with
+at most two added layers. Yoo, Harada and Okawa state that the resolution is not enough to resolve the
+horizon. Escriv\`a and Yoo classify by the lapse at the origin, measure no mass, and report that some
+runs failed late; the mass function of Ref.~\cite{coll:Escriva:2024aeo} therefore uses the spherical
+scaling law as an ansatz. Yoo~\cite{coll:Yoo:2024lhp} finds a threshold between $\mu=0.91$ and $0.92$
+for a profile built to maximize the tidal torque, and a spin consistent with zero. Escriv\`a has since
+evolved pairs of neighbouring peaks in three dimensions and finds that they can form no, one or two
+black holes~\cite{coll:Escriva:2026kov}. The runs with scalar fields in a matter-like or kination
+background start from data that are not the growing mode of an inflationary $\zeta$.
+
+\emph{Not done by anyone}: a radiation run from a random field; a non-Gaussian profile in three
+dimensions; a peak with power on scales shorter than its own; a black-hole mass for non-spherical
+radiation data; a threshold in three dimensions more accurate than one per cent for anything but the
+spherical Gaussian. The review~\cite{coll:Aurrekoetxea:2024ypv} says that these techniques ``have not
+yet been extensively used by the PBH community'' and lists among the open problems the gauge and
+boundary conditions for expanding spacetimes, initial data beyond conformal flatness, and the effect of
+non-spherical perturbations.
+
+\subsection{Gauge}\label{coll:sec:gauge}
+
+\emph{Why the standard lapse fails.} The moving-puncture lapse $\partial_t\alpha=-2\alpha K$ is built
+for asymptotically flat space, where $K\to0$. In a Friedmann background $K=-3H$, so
+$\partial_t\ln\alpha=6H$ and the lapse grows as $a^6$~\cite{coll:Aurrekoetxea:2024ypv}. Three remedies
+are in use. (i) Subtract the background or the mean:
+$\partial_t\alpha=-\mu\,\alpha\,(K-K_{\rm b})$ with $K_{\rm b}=-3H(t)$~\cite{coll:Ning:2026jkk} or
+$K_{\rm b}=\langle K\rangle$~\cite{coll:Cheng:2025eas}, which leaves the homogeneous solution at
+$\alpha=1$ (cosmic time) and makes the lapse fall where the fluid contracts relative to the mean.
+(ii) A slicing whose homogeneous solution is conformal time, $\partial_t\alpha=-\tfrac13\alpha^2K$, for
+which $\alpha=a$. (iii) Constant mean curvature, which needs an elliptic solve at each
+step~\cite{coll:Shibata:1999zs}. The review calls the question of gauges in cosmology insufficiently
+studied.
+
+\emph{The shift.} With zero shift the grid points near a black hole fall into it: the horizon grows in
+coordinate radius and the metric steepens across it. The Gamma driver,
+$\partial_t\beta^i=b\,B^i$, $\partial_tB^i=\partial_t\tilde\Gamma^i-\eta B^i$, counters this, but its
+coefficients have dimensions. In cosmic time on a comoving grid the speed of light in coordinates is
+$1/a$, and Ning \emph{et al.} scale $b=\tfrac34(a_{\rm i}/a)^2$ and $\eta=a_{\rm i}/a$ so that the
+gauge speeds follow it; this is what removes the factor of about 100 in the number of steps quoted
+above. Their zero-shift run fails late.
+
+\emph{The program's choice.} The collapse runs use
+\begin{equation}
+\partial_t\alpha=-\frac13\alpha^2K-\mu\,\alpha_{\rm ref}\,\alpha\,\bigl(K-\langle K\rangle_V\bigr),
+\qquad\beta^i=0,
+\label{coll:eq:proglapse}
+\end{equation}
+with $\langle K\rangle_V$ the proper-volume mean, $\alpha_{\rm ref}$ the largest lapse on the mesh and
+$\mu=1$. In the homogeneous solution $\alpha=a$ and $t$ is conformal time: the time step set by the
+light-crossing time of a comoving cell is then constant. The second term is remedy (i) written in
+conformal time. The growth of the lapse in the background is therefore by construction, linear in
+conformal time, and is not the runaway of the moving-puncture lapse; the driver in addition raises the
+lapse above $a$ in underdense regions, where $K<\langle K\rangle$. The lapse condition is within what
+the literature uses. The zero shift is not adequate for a run that continues after the horizon forms:
+that is the experience of Ref.~\cite{coll:Ning:2026jkk} and of the run in Sec.~\ref{coll:sec:status}.
+
+\subsection{Horizons in the radiation era}\label{coll:sec:horizon}
+
+\emph{Expansions.} For a closed surface $S$ in a slice, with the notation of
+Eq.~\eqref{coll:eq:hawking}, the expansions of the outgoing and ingoing null normals $n^\mu\pm s^\mu$
+are
+\begin{equation}
+\Theta_\pm=\pm k-P=\pm D_is^i+K_{ij}s^is^j-K .
+\label{coll:eq:theta}
+\end{equation}
+In spherical symmetry $k=2\Gamma/R$ and $P=-2U/R$, so
+\begin{equation}
+\frac{R}{2}\Theta_\pm=U\pm\Gamma,\qquad
+\frac{R^2}{4}\Theta_+\Theta_-=U^2-\Gamma^2=\frac{2M}{R}-1 .
+\label{coll:eq:thetasph}
+\end{equation}
+In the Friedmann background $U=HR$ and $\Gamma=1$: $\tfrac R2\Theta_+=1+HR>0$ everywhere and
+$\tfrac R2\Theta_-=HR-1$. There are three kinds of surfaces. Inside the Hubble radius a sphere is
+normal, $\Theta_+>0>\Theta_-$. Outside it both expansions are positive: the sphere is anti-trapped,
+and $2M/R>1$ there without any black hole. The cosmological horizon is $\Theta_-=0$. A black hole is a
+region with $\Theta_+<0$ and $\Theta_-<0$, and its apparent horizon is the outermost surface with
+\begin{equation}
+\Theta_+=0,\qquad \Theta_-<0 .
+\label{coll:eq:ah}
+\end{equation}
+The condition $2M/R=1$ alone does not distinguish the two horizons; the sign of $\Theta_-$, or of $U$,
+does. This matters for a criterion applied automatically to a slice that contains super-Hubble
+regions.
+
+\emph{The trapped region on a singularity-avoiding slice.} When the lapse collapses at the centre, the
+central part of the slice stops advancing while the outer part continues. The slice then contains a
+trapped shell: $\Theta_+<0$ between an inner and an outer marginal surface, and $\Theta_+>0$ inside the
+inner one, where the slice still shows the fluid before trapping. The apparent horizon
+\eqref{coll:eq:ah} is the outer boundary of the shell.
+
+\emph{What a finder needs.} (i) A start surface outside the trapped shell, or on its outer boundary. A
+flow $\partial_\lambda h=-\Theta_+$ for the radius function $h(\theta,\varphi)$ moves a surface inwards
+where $\Theta_+>0$ and outwards where $\Theta_+<0$; started inside the inner boundary it contracts and
+finds nothing. A scan removes the guess: compute the mean of $\Theta_+$ over coordinate spheres centred
+on the minimum of the lapse, as a function of radius, and start from the outermost zero. (ii) A step
+that is covariant under the cosmological scaling. Under $\gamma_{ij}\to a^2\gamma_{ij}$ the expansion
+scales as $a^{-1}$, so an iteration whose step is a fixed multiple of $\Theta_+$ in coordinate units
+slows down as $1/a$; at $a\sim60$ it does not move. The dimensionless residual is
+$\tfrac12R_A\Theta_+$, which is $U+\Gamma$ in spherical symmetry and $1+HR$ in the background, and the
+step should be proportional to it times the coordinate radius. (iii) Resolution of the shell where it
+forms, which is not where the lapse is smallest. (iv) Tolerances stated for the dimensionless residual
+and for the area.
+
+\emph{Mass.} On the apparent horizon $2M/R=1$, so the mass is the irreducible mass of the surface,
+\begin{equation}
+M_{\rm AH}=\sqrt{\frac{A}{16\pi}},\qquad
+M^2=\frac{A}{16\pi}+\frac{4\pi J^2}{A}\ \ \text{with spin},
+\label{coll:eq:mass}
+\end{equation}
+the second form with the angular momentum $J$ measured on the horizon, as in
+Ref.~\cite{coll:deJong:2023gsx}. This is the mass at the time of the slice. In the radiation era the
+black hole accretes, and the mass that enters the abundance is the asymptotic one. By
+Eq.~\eqref{coll:eq:accretion} the correction is $3FM_a/(2t_a)$ relative, with $F\simeq3.6$: it falls
+below 10 per cent only when $t_a>54\,M_a$. For a black hole of the horizon mass at entry,
+$M_a\simeq t_H$, this is a factor $7$ in scale factor after the entry. A mass measurement needs the
+run to continue that long past the formation of the horizon, with the horizon resolved throughout, or
+an extrapolation with Eq.~\eqref{coll:eq:accretion} from a shorter run whose validity has been
+checked. The masses at first detection are lower than the asymptotic ones by tens of per cent.
+
+\emph{What the literature uses.} The GRChombo
+papers~\cite{coll:deJong:2021bbo,coll:deJong:2023gsx,coll:Cheng:2025eas,coll:Ning:2026jkk} use that
+code's finder, in the scalar-field papers cited as the algorithm of Thornburg, a Newton iteration on
+$\Theta_+=0$, together with refinement that follows the collapse and a Gamma-driver shift, and report
+masses from the area converged to 1 to 5 per cent; Ning \emph{et al.} do not excise the fluid in their
+octant runs. COSMOS detects the horizon and then excises~\cite{coll:Yoo:2024lhp}. The radiation runs of
+Escriv\`a and Yoo~\cite{coll:Escriva:2024lmm} use no finder: a run is classified as collapsing when the
+lapse at the origin falls continuously below about $0.1$, which the authors describe as suggesting the
+eventual formation of a horizon. This is adequate for a yes or no far enough from the threshold, and
+gives no mass. The spherical codes use $2M/R=1$ with the sign of $U$, or the collapse of the lapse on
+a null slicing.
+
+\subsection{From inflation to radiation}\label{coll:sec:transition}
+
+\emph{Instant reheating.} The program reads $\zeta$ on a slice at the end of inflation and uses it in
+Eqs.~\eqref{coll:eq:rad} for a radiation fluid. Nothing is simulated in between. The assumption is that
+$\zeta$ is conserved from the end of inflation to the start of the radiation run. By the result of
+Lyth, Malik and Sasaki~\cite{coll:Lyth:2004gb} this holds on scales outside the Hubble radius if the
+pressure is a function of the density alone during the transition. It requires that (i) the
+perturbation is adiabatic: a single field that has reached its attractor, with no relative
+perturbation between the field and its decay products; (ii) every mode kept in the data is outside the
+Hubble radius until radiation dominates; (iii) no decaying mode of order one is present at the start of
+the radiation era. Condition (ii) is again a statement about $k_{\max}$: a mode that left the Hubble
+radius $N$ e-folds before the end of inflation has $k/(aH)=e^{-N}$ at the end, so modes that left
+within the last e-fold or so are not covered. Condition (i) fails for the field values that never
+complete the transition, discussed next.
+
+\emph{The field's own evolution.} Joana~\cite{coll:Joana:2026myf} follows a scalar field in spherical
+symmetry from slow roll through an ultra-slow-roll phase into a kination era and to collapse, with the
+profile produced by the dynamics and with a sinc profile. In kination the threshold on the amplitude of
+the curvature perturbation is $0.65\pm0.01$ for a sinc overdensity and $1.22$ for the profile from the
+inflationary phase, against $0.72$ for an ideal stiff fluid; the maximum of the linear compaction at
+threshold is $1.04$ and $0.84$ respectively. So the threshold of the field differs from that of the
+fluid with the same equation of state by about 10 per cent, and the profile changes it by a factor of
+two in amplitude. The same paper and Ref.~\cite{coll:Joana:2025gqf} find that a negative peak of
+$\zeta$, a void, also collapses, through its overdense rim: for radiation the thresholds are
+$\mu_{\rm c}=0.60$ for the positive and $-1.59$ for the negative sinc profile, each $\pm0.01$. For
+Gaussian statistics the negative channel is suppressed by the larger threshold; for a non-Gaussian map
+with an enhanced negative tail it is not excluded by this argument. Cheng
+\emph{et al.}~\cite{coll:Cheng:2025eas} evolve a kination field in three dimensions and note that
+spherical data are hard to reconcile with periodic boundaries. None of these works reheats the field
+into radiation.
+
+\emph{Trapped regions.} With the logarithmic map \eqref{coll:eq:logmap}, a Gaussian fluctuation
+$\zeta_{\rm g}\ge\mu_*$ does not complete the transition: the field stays behind the barrier, or on
+the plateau, and the region keeps inflating. Escriv\`a, Atal and Garriga~\cite{coll:Escriva:2023uko}
+evolve the field in spherical symmetry on the inflating background, without its gravitational field,
+and find that such bubbles form above a critical amplitude slightly below $\mu_*$; the surrounding
+perturbation is of type II, and the black hole is assigned a mass of about three horizon masses of the
+scale of the tail. The bubble channel dominates the abundance for $\fnl\gtrsim2.6$. For a flat
+ultra-slow-roll plateau without a barrier, Escriv\`a, Garriga and Pi~\cite{coll:Escriva:2025ftp} find
+the opposite order: the adiabatic channel is about 50 times the bubble channel. For the program's
+Case I, $\mu_*=2$ and $\fnl=5/12$: the bubble channel needs $\zeta_{\rm g}\gtrsim2$, against
+$\zeta_{\rm g}\simeq0.6$ to $0.9$ for the adiabatic one, and at the same variance it is suppressed by
+many orders of magnitude. The program's lattice runs of inflation classify trapped and stopped regions
+directly and find each below one per cent of the weighted mass at the amplitudes studied
+(Sec.~\ref{sec:lattice}). Neither paper simulates the collapse after inflation, and neither states
+what is assumed about reheating.
+
+\subsection{Status of the program's collapse code}\label{coll:sec:status}
+
+The radiation fluid in the periodic cosmological generator exists on the branch
+\texttt{delta/core-c1}; it has not yet been reviewed, and everything in this subsection carries that
+caveat. Its interface document and journal record the following.
+
+\emph{Tests.} A homogeneous radiation universe from $a=1$ to $100$ converges at third order in the
+step. A plane wave followed through its Hubble crossing converges at second order in the mesh: the
+density contrast is within $2.7$ per cent of the linear solution at 32 cells per wavelength and within
+$0.7$ per cent at 64 cells with $H_0\,\dd t=0.02$. The fluid carries a tracer rest mass of $10^{-8}$ of
+the energy density, so it is radiation to that accuracy times the scale factor.
+
+\emph{The spherical test F6.} The basis profile \eqref{coll:eq:basis} with $q=1$ at $1.2$ and $0.8$
+times the reference threshold, $r_{\rm m}=10$, started at $1/(Hr_{\rm m})=0.1$, on a root mesh of
+$64^3$ with four static nested levels around the centre ($1.18\times10^6$ cells, about $0.15$
+card-hours per run on one A100). Below threshold the ratio of the smallest to the largest lapse dips to
+$0.594$ and recovers to $0.918$, and no coordinate sphere is trapped. Above threshold the ratio falls
+to $0.027$ at $t=60$, the density reaches 545 times the mean, and the outgoing expansion of coordinate
+spheres on the axes, computed from Eq.~\eqref{coll:eq:thetasph}, turns negative at $t=58$. The static
+levels carried all four runs; refinement driven by the lapse was not needed for this test.
+
+\emph{The horizon finder.} The finder accepted no surface in 70 calls. It was started at coordinate
+radius 3, inside the inner edge (5.3) of the trapped shell, and its step does not scale with the
+proper size of the surface. A continuation to $t=90$ with the finder started at radius 8 reached the
+end: the lapse ratio is $5\times10^{-4}$, the density 1608 times the mean, the largest Lorentz factor
+$1.11$; the axis is trapped for coordinate radii from about $3.8$ to 15, with the smallest
+$\tfrac12R\,\Theta_+=-0.58$ at areal radius 322. The finder again accepted nothing in 112 calls: its
+trial surface sat at radius $8.004$, inside the trapped region, and did not move. The Hamiltonian
+residual on the axis, in units of $16\pi$ times the mean density, grew from $1.4\times10^{-4}$ at the
+start to about 1 at $t=55$ and 26 at $t=90$ near the outer part of the shell, which by then crosses the
+boundary between two refinement levels. The largest lapse at $t=90$ is 108, against the scale factor
+$a=91$ of the homogeneous solution of Eq.~\eqref{coll:eq:proglapse}.
+
+\emph{Reading.} The yes or no of the test is robust: it is the same from a $64^3$ and a $256^3$ data
+file, and the two outcomes differ in every diagnostic. A mass from this run is not available. What a
+mass measurement needs follows from Secs.~\ref{coll:sec:gauge} and \ref{coll:sec:horizon}: a finder
+started outside the trapped region, with a scale-covariant step, or a different finder; refinement that
+covers the shell where it forms, between $0.5$ and $1.5\,r_{\rm m}$ in the comoving coordinates of this
+zero-shift run, and not only the lapse minimum; and a gauge in which the horizon does not drift across
+level boundaries, which in the published runs is a lapse driven by $K-K_{\rm b}$ together with a
+scaled Gamma-driver shift. Corrections to the deck found on the way: the refinement block is named
+\texttt{<refined\_regionN>}; the key \texttt{a = 0.0} of \texttt{<coord>} is required; the constraint
+history needs \texttt{excise\_chi = 0.0}; region edges must lie on block faces; and 64 cells per
+wavelength with $H_0\,\dd t\simeq0.02$ are needed for 1 per cent on the density contrast.
+
+\subsection{What the program's collapse simulations must do}\label{coll:sec:spec}
+
+The literature has thresholds for smooth, isolated, nearly spherical profiles, and black-hole masses in
+three dimensions for one spherical profile. To go beyond it the program's collapse simulations must
+meet the following, in this order.
+\begin{enumerate}
+\item \emph{Reproduce the benchmarks, in amplitude.} The critical amplitude
+$\mu_{\rm c}=0.79579\pm10^{-5}$ of $\zeta=\mu\exp(-r^2/r_{\rm m}^2)$, with $\mathcal K\simeq3.6$,
+$\gamma\simeq0.356$ and the asymptotic masses of Ref.~\cite{coll:Ning:2026jkk}; the threshold of the
+basis profile with $q=1$, $\delta_{\rm c}=0.4977\pm10^{-3}$~\cite{coll:Escriva:2019nsa}; the critical
+amplitude $\mu_{\rm c}=0.606$ of $\zeta=\mu\,{\rm sinc}(k_{\rm p}r)$~\cite{coll:Escriva:2024lmm}; and
+the shift \eqref{coll:eq:eshift} of $0.7$ per cent at $e=0.06$. The target accuracy is $0.5$ per cent
+in amplitude, a factor $e^{0.3}$ in $\beta$ at $\nu_{\rm c}=8$. The reference values of
+Eq.~\eqref{coll:eq:dcq} are not benchmarks at this accuracy (Table~\ref{coll:tab:dcq}).
+\item \emph{Initial data.} Second-order growing-mode data, Eqs.~\eqref{coll:eq:rad}, with the fluid
+from the constraints, Eq.~\eqref{coll:eq:prim}; the field band-limited at a stated $k_{\max}$; the start
+at $k_{\max}/(a_{\rm i}H_{\rm i})\le0.3$, Eq.~\eqref{coll:eq:start}; a check that the threshold moves by
+less than the target when the start is halved.
+\item \emph{Resolution and step.} At least 64 cells per wavelength of the shortest mode kept, on the
+levels where that mode matters, and a step $\min(C\,a\Delta x,\,0.02/H)$.
+\item \emph{Gauge.} A lapse driven by $K-\langle K\rangle$, Eq.~\eqref{coll:eq:proglapse} or its
+cosmic-time form, stated with its coefficients. For a yes or no, zero shift suffices up to the first
+trapped surface. For a mass, a Gamma-driver shift with coefficients scaled to the expansion, or a
+demonstration that the zero-shift run stays converged until the mass is read.
+\item \emph{Decision.} Collapse is declared by a trapped surface, $\Theta_+<0$ with $\Theta_-<0$ on a
+closed surface, found by the scan and the scale-covariant iteration of Sec.~\ref{coll:sec:horizon};
+dispersal by the recovery of the lapse and the decay of the density maximum. The collapse of the lapse
+below $0.1$ is a secondary indicator, to be calibrated against the first.
+\item \emph{Refinement.} Levels that cover the shell where the horizon forms, with at least 30 cells
+across its radius, and that follow it. Close to the threshold the scale of the collapse shrinks as
+$(\delta_{\rm m}-\delta_{\rm c})^{\gamma}$: a bisection to $10^{-3}$ in amplitude meets black holes of
+about a quarter of the horizon mass, which static levels can still cover; the scaling regime below
+that needs refinement driven by the solution, as in Ref.~\cite{coll:Ning:2026jkk}.
+\item \emph{Mass.} From the area of the apparent horizon, Eq.~\eqref{coll:eq:mass}, followed until
+$\dot M/(HM)\lesssim0.1$ or extrapolated with Eq.~\eqref{coll:eq:accretion}; the constant $\mathcal K$
+and the exponent of Eq.~\eqref{coll:eq:scaling} measured on the program's own profiles, with $M_H$
+defined as the Hubble mass when $aHr_{\rm m}e^{\bar\zeta(r_{\rm m})}=1$. Table~\ref{coll:tab:scaling}
+shows that $\mathcal K$ cannot be taken from the literature.
+\item \emph{The runs that are new.} (a) The mean profile of Case I with the map
+$\zeta=-2\ln(1-\zeta_{\rm g}/2)$, spherical, against the figures of Ref.~\cite{coll:Shimada:2024eec}.
+(b) Members of the lattice ensemble, rescaled in amplitude through the threshold: this gives the
+threshold of each realization in the peak height $\nu$ and, over the ensemble, its scatter. A scatter
+$s$ in $\ln\nu_{\rm c}$ multiplies the abundance by $\exp(\nu_{\rm c}^4s^2/2)$: $1.2$, $2.3$ and $6.3$
+for 1, 2 and 3 per cent at $\nu_{\rm c}=8$. (c) The same members with the modes shorter than
+$r_{\rm m}$ removed, which tests the transfer-function prescriptions and the offsets of
+Eq.~\eqref{coll:eq:offsets}. (d) Members beyond the type-II boundary. (e) For each, the three
+compactions of Sec.~\ref{coll:sec:nonsph} at the threshold, so that a criterion can be calibrated
+afterwards.
+\item \emph{Convergence and record.} Three resolutions for each threshold; the Hamiltonian residual
+normalized by the local source, along the run; every threshold quoted in $\nu$ and in $\Cl(r_{\rm m})$
+of the angle-averaged profile, with its error.
+\end{enumerate}
