@@ -1,4 +1,614 @@
 % Owner: collapse agent.
 \section{The compaction function and the collapse threshold}\label{sec:threshold}
 \owner{collapse agent}
-\tbd{to be written}
+
+This section derives the quantity on which the collapse criterion is placed, collects what is known about
+its critical value, and states where that knowledge stops. Units are $G=c=1$ in this section and the
+next. The fluid has $p=w\rho$ with constant $w$; radiation is $w=1/3$. Two combinations of $w$ recur,
+\begin{equation}
+f_w\equiv\frac{3(1+w)}{5+3w},\qquad 1-f_w=\frac{2}{5+3w},\qquad f_{1/3}=\frac23 .
+\label{coll:eq:fw}
+\end{equation}
+A prime is a derivative with respect to the coordinate radius $r$. A statement about a paper was checked
+in the paper's source unless it is marked; results derived here and not taken from a paper are said to
+be so. Numbers obtained by quadrature of an equation of this note, outside the program's run registry,
+are marked as such.
+
+\subsection{A spherical perturbation outside the Hubble radius}\label{coll:sec:setup}
+
+The assumptions are the following.
+\begin{enumerate}
+\item[(A1)] The matter is a perfect fluid with $p=w\rho$.
+\item[(A2)] The comoving scale $L$ of the perturbation is much larger than the comoving Hubble radius,
+\begin{equation}
+\epsilon\equiv\frac{1}{aHL}\ll1 ,
+\label{coll:eq:eps}
+\end{equation}
+and all quantities are expanded in $\epsilon$. The amplitude of the perturbation is not assumed small.
+\item[(A3)] Only the growing mode is present.
+\item[(A4)] The conformal part of the spatial metric is flat at leading order in $\epsilon$: there is
+no primordial tensor mode of order $\epsilon^0$.
+\end{enumerate}
+Under (A1)--(A4) the metric on a comoving, a uniform-density or a constant-mean-curvature slice is
+\begin{equation}
+\dd s^2=-\alpha^2\dd t^2+a^2(t)\,e^{2\zeta(\bm x)}\,\delta_{ij}\,\dd x^i\dd x^j\,\bigl[1+O(\epsilon^2)\bigr],
+\qquad \alpha=1+O(\epsilon^2),
+\label{coll:eq:metric}
+\end{equation}
+with $\zeta$ independent of time. The conservation of $\zeta$ on uniform-density slices follows from
+energy conservation alone when the pressure is a function of the density, to first order in
+$\epsilon$~\cite{coll:Lyth:2004gb}; with the Einstein equations the uniform-density, uniform-Hubble and
+comoving slices coincide to that order~\cite{coll:Lyth:2004gb,coll:Harada:2015yda}, which is why
+Eq.~\eqref{coll:eq:metric} does not need the slice to be named. The $O(\epsilon^2)$ terms do depend on
+the slice; they are derived in Sec.~\ref{sec:collapse}. The sign convention is that of
+Eq.~\eqref{coll:eq:metric}: a positive peak of $\zeta$ is an overdensity. In the notation of Shibata and
+Sasaki~\cite{coll:Shibata:1999zs} the conformal factor is $\psi=e^{\zeta/2}$.
+
+In spherical symmetry $\zeta=\zeta(r)$, and the areal radius of the sphere of coordinate radius $r$ is
+\begin{equation}
+R(t,r)=a(t)\,r\,e^{\zeta(r)},\qquad
+\frac{\partial R}{\partial r}=a\,e^{\zeta}\,(1+r\zeta').
+\label{coll:eq:areal}
+\end{equation}
+
+\subsection{The Misner--Sharp equations}\label{coll:sec:ms}
+
+A spherically symmetric metric in coordinates comoving with the fluid is
+\begin{equation}
+\dd s^2=-A^2(t,r)\,\dd t^2+B^2(t,r)\,\dd r^2+R^2(t,r)\,\dd\Omega^2 ,\qquad u^\mu=A^{-1}\delta^\mu_t .
+\label{coll:eq:msmetric}
+\end{equation}
+With the derivatives along and across the fluid world lines,
+\begin{equation}
+D_t\equiv\frac1A\frac{\partial}{\partial t},\qquad D_r\equiv\frac1B\frac{\partial}{\partial r},\qquad
+U\equiv D_tR,\qquad \Gamma\equiv D_rR ,
+\label{coll:eq:UG}
+\end{equation}
+the Misner--Sharp mass $M$ is defined by the norm of the gradient of the areal
+radius~\cite{coll:Misner:1964je},
+\begin{equation}
+1-\frac{2M}{R}\equiv g^{\mu\nu}\partial_\mu R\,\partial_\nu R=\Gamma^2-U^2 .
+\label{coll:eq:msdef}
+\end{equation}
+It is a scalar on the two-dimensional space of orbits; the pair $(U,\Gamma)$ may be evaluated with any
+orthonormal pair of vectors orthogonal to the spheres. The Einstein equations for the perfect fluid
+are~\cite{coll:Misner:1964je}
+\begin{align}
+D_rM&=4\pi\rho R^2\,\Gamma, &
+D_tM&=-4\pi pR^2\,U, \label{coll:eq:ms1}\\
+\frac{D_rA}{A}&=-\frac{D_rp}{\rho+p}, &
+\frac{D_tB}{B}&=\frac{D_rU}{\Gamma}, \label{coll:eq:ms2}\\
+D_tU&=-\frac{\Gamma}{\rho+p}D_rp-\frac{M}{R^2}-4\pi pR, &
+\frac{D_t\rho}{\rho+p}&=-\frac{1}{R^2\Gamma}D_r\bigl(R^2U\bigr). \label{coll:eq:ms3}
+\end{align}
+The first of Eqs.~\eqref{coll:eq:ms1} holds in this simple form because the slices $t=$~const are
+orthogonal to the fluid: on another slicing the momentum density of the fluid enters, a point that
+matters in Sec.~\ref{coll:sec:slicings}.
+
+The background is the flat Friedmann solution, $A=1$, $B=a$, $R=ar$, with
+\begin{equation}
+U_{\rm b}=HR,\qquad \Gamma_{\rm b}=1,\qquad M_{\rm b}=\frac{4\pi}{3}\rho_{\rm b}R^3=\frac12H^2R^3,\qquad
+H^2=\frac{8\pi}{3}\rho_{\rm b},\qquad \dot\rho_{\rm b}=-3H(1+w)\rho_{\rm b},
+\label{coll:eq:bg}
+\end{equation}
+so that $a\propto t^{2/[3(1+w)]}$ and $\dot H=-\tfrac32(1+w)H^2$.
+
+\subsection{Derivation of the compaction function}\label{coll:sec:derivation}
+
+The compaction function is twice the mass excess over the background inside a sphere, divided by the
+areal radius of the sphere,
+\begin{equation}
+\mathcal C(t,r)\equiv\frac{2\,[M(t,r)-M_{\rm b}(t,r)]}{R(t,r)},\qquad
+M_{\rm b}(t,r)\equiv\frac{4\pi}{3}\rho_{\rm b}(t)\,R^3(t,r).
+\label{coll:eq:Cdef}
+\end{equation}
+The background mass is taken at the same areal radius and at the same value of the time coordinate of
+the comoving slicing, normalized so that $A\to1$ far from the perturbation. Both choices are part of the
+definition: Sec.~\ref{coll:sec:slicings} shows that another slicing changes $\mathcal C$ at order unity.
+This is the normalization of Musco~\cite{coll:Musco:2018rwt} and of Escriv\`a, Germani and
+Sheth~\cite{coll:Escriva:2019phb}; the original function of Shibata and
+Sasaki~\cite{coll:Shibata:1999zs} differs (Table~\ref{coll:tab:conv}).
+
+Write the solution of Eqs.~\eqref{coll:eq:ms1}--\eqref{coll:eq:ms3} as the background values at the same
+areal radius times small corrections,
+\begin{equation}
+\rho=\rho_{\rm b}(1+\delta),\qquad M=\frac{4\pi}{3}\rho_{\rm b}R^3(1+m),\qquad U=HR\,(1+u),\qquad
+A=1+\lambda,
+\label{coll:eq:pert}
+\end{equation}
+and define the local expansion parameter
+\begin{equation}
+\epsilon^2(t,r)\equiv\frac{1}{H^2R^2}.
+\label{coll:eq:epsloc}
+\end{equation}
+The quantities $\delta$, $m$, $u$, $\lambda$ are $O(\epsilon^2)$. The function $\Gamma$ is not close to
+one: $1-\Gamma^2$ is of order unity for a perturbation that can form a black hole. Because $H^2R^2$ is
+$O(\epsilon^{-2})$, a correction of relative order $\epsilon^2$ to $U^2$ or to $M$ contributes at order
+unity to $\mathcal C$; this is why the calculation must keep $u$ and $m$.
+
+\emph{Step 1: the constraint.} Inserting Eqs.~\eqref{coll:eq:pert} in the definition
+\eqref{coll:eq:msdef},
+\begin{equation}
+\Gamma^2=1+U^2-\frac{2M}{R}=1+H^2R^2(1+u)^2-H^2R^2(1+m)
+\quad\Longrightarrow\quad
+1-\Gamma^2=\frac{m-2u}{\epsilon^2}+O(\epsilon^2).
+\label{coll:eq:step1}
+\end{equation}
+
+\emph{Step 2: $\Gamma$ is constant in time.} From $\Gamma=R'/B$, $\partial_tR=AU$ and the second of
+Eqs.~\eqref{coll:eq:ms2} in the form $\partial_tB/B=AU'/R'$,
+\begin{equation}
+\partial_t\Gamma=\frac{(AU)'}{B}-\frac{R'}{B}\,\frac{AU'}{R'}=\frac{A'U}{B}
+\quad\Longrightarrow\quad
+\frac{\partial_t\Gamma}{H\Gamma}=\frac{\partial\lambda}{\partial\ln R}\,[1+O(\epsilon^2)]=O(\epsilon^2).
+\label{coll:eq:step2}
+\end{equation}
+Over a Hubble time $\Gamma$ changes by a relative amount $O(\epsilon^2)$. With the leading-order metric
+\eqref{coll:eq:metric}, $B=ae^\zeta$ and Eq.~\eqref{coll:eq:areal} give
+\begin{equation}
+\Gamma=1+r\zeta'(r)+O(\epsilon^2).
+\label{coll:eq:Gamma}
+\end{equation}
+Equation~\eqref{coll:eq:step2} is the conservation of $\zeta$ in this language.
+
+\emph{Step 3: the lapse.} The first of Eqs.~\eqref{coll:eq:ms2} with $p=w\rho$ gives
+$\lambda'=-w\delta'/(1+w)$, and with $\lambda\to0$ where $\delta\to0$,
+\begin{equation}
+\lambda=-\frac{w}{1+w}\,\delta .
+\label{coll:eq:step3}
+\end{equation}
+
+\emph{Step 4: the mass equation.} The second of Eqs.~\eqref{coll:eq:ms1} is
+$\partial_tM=-4\pi w\rho R^2\,\partial_tR$ with $\partial_tR=AU=HR\,(1+\lambda+u)$ to first order. The
+left-hand side is, at fixed $r$ and to first order,
+\begin{align}
+\partial_tM&=\frac{4\pi}{3}\Bigl[\dot\rho_{\rm b}R^3(1+m)+3\rho_{\rm b}R^2\,\partial_tR\,(1+m)
+           +\rho_{\rm b}R^3\,\partial_tm\Bigr]\nonumber\\
+&=\frac{4\pi}{3}\rho_{\rm b}R^3\Bigl[-3Hw(1+m)+3H(\lambda+u)+\partial_tm\Bigr],
+\end{align}
+and the right-hand side is
+$\tfrac{4\pi}{3}\rho_{\rm b}R^3\,[-3Hw(1+\delta+\lambda+u)]$. Equating them,
+\begin{equation}
+\partial_tm+3H(1+w)(\lambda+u)+3Hw(\delta-m)=0
+\quad\xrightarrow{\ \text{Eq.~\eqref{coll:eq:step3}}\ }\quad
+\partial_tm+3H(1+w)\,u-3Hw\,m=0 .
+\label{coll:eq:step4}
+\end{equation}
+
+\emph{Step 5: solution.} Eliminating $u$ with Eq.~\eqref{coll:eq:step1},
+$u=\tfrac12[m-(1-\Gamma^2)\epsilon^2]$,
+\begin{equation}
+\partial_tm+\frac32(1-w)H\,m=\frac32(1+w)H\,(1-\Gamma^2)\,\epsilon^2 .
+\label{coll:eq:step5}
+\end{equation}
+At leading order $R\propto a$, so $\partial_t\epsilon^2=-2(\dot H/H+H)\epsilon^2=(1+3w)H\epsilon^2$. A
+solution $m=c(r)\,\epsilon^2$ requires
+\begin{equation}
+c\,\Bigl[(1+3w)+\frac32(1-w)\Bigr]=\frac32(1+w)(1-\Gamma^2)
+\quad\Longrightarrow\quad
+c=\frac{3(1+w)}{5+3w}\,(1-\Gamma^2)=f_w\,(1-\Gamma^2).
+\end{equation}
+The homogeneous solution is $m\propto a^{-3(1-w)/2}$; relative to the particular solution, which grows
+as $a^{1+3w}$, it decays as $a^{-(5+3w)/2}$ and is discarded by (A3). Then
+$u=\tfrac12(f_w-1)(1-\Gamma^2)\epsilon^2$, that is
+\begin{equation}
+m=f_w\,(1-\Gamma^2)\,\epsilon^2,\qquad u=-\frac{1}{5+3w}\,(1-\Gamma^2)\,\epsilon^2,\qquad m=-3(1+w)\,u .
+\label{coll:eq:mu}
+\end{equation}
+These are the mass and velocity perturbations of the quasi-homogeneous solution used to start the
+spherical codes (Sec.~\ref{sec:collapse}); the same coefficients appear in the initial data of
+Ref.~\cite{coll:Escriva:2019nsa}.
+
+\emph{Step 6: the result.} From Eqs.~\eqref{coll:eq:Cdef}, \eqref{coll:eq:pert} and \eqref{coll:eq:bg},
+$\mathcal C=H^2R^2\,m=m/\epsilon^2$, so
+\begin{equation}
+\boxed{\ \mathcal C(r)=f_w\,\bigl[1-\Gamma^2(r)\bigr]=f_w\,\bigl[1-(1+r\zeta')^2\bigr]
+=-f_w\,r\zeta'\,(2+r\zeta')\ }
+\label{coll:eq:C}
+\end{equation}
+up to $O(\epsilon^2)$. It is independent of time while the perturbation is outside the Hubble radius,
+it depends on $\zeta$ only through $r\zeta'$, and the scale factor and the Hubble rate have dropped out.
+For radiation
+\begin{equation}
+\mathcal C(r)=\frac23\bigl[1-(1+r\zeta')^2\bigr].
+\label{coll:eq:Crad}
+\end{equation}
+
+\subsection{Forms of the result}\label{coll:sec:forms}
+
+\emph{Linear and non-linear parts.} Define the linear compaction as the part of
+Eq.~\eqref{coll:eq:C} that is linear in $\zeta$,
+\begin{equation}
+\Cl(r)\equiv-2f_w\,r\zeta'(r)\ \overset{w=1/3}{=}\ -\frac43\,r\zeta'(r),
+\qquad
+\mathcal C=\Cl-\frac{1}{4f_w}\,\Cl^2\ \overset{w=1/3}{=}\ \Cl-\frac38\,\Cl^2 ,
+\qquad \Gamma=1-\frac{\Cl}{2f_w}.
+\label{coll:eq:Cl}
+\end{equation}
+The compaction is a function of the linear compaction alone, and
+\begin{equation}
+\frac{\dd\mathcal C}{\dd\Cl}=1-\frac{\Cl}{2f_w}=\Gamma,
+\qquad
+\mathcal C_{\max}=f_w\ \ \text{at}\ \ \Cl=2f_w\ \ (\Gamma=0).
+\label{coll:eq:dCdCl}
+\end{equation}
+For radiation the maximum is $2/3$ at $\Cl=4/3$. For a single Fourier mode,
+$\zeta\propto j_0(kr)$ gives $\Cl\propto\tfrac43\,kr\,j_1(kr)$, which is the kernel the program applies
+to the lattice field.
+
+\emph{Geometric form.} The spatial metric $a^2e^{2\zeta}\delta_{ij}$ has Ricci scalar
+\begin{equation}
+{}^{(3)}\!R=-\frac{e^{-2\zeta}}{a^2}\bigl(4\nabla^2\zeta+2|\nabla\zeta|^2\bigr)
+=-\frac{8}{a^2}\,\psi^{-5}\nabla^2\psi ,\qquad \psi=e^{\zeta/2},
+\label{coll:eq:ricci}
+\end{equation}
+which in spherical symmetry is $-(2/a^2)e^{-2\zeta}(2\zeta''+4\zeta'/r+\zeta'^2)$. With
+Eq.~\eqref{coll:eq:areal},
+\begin{align}
+{}^{(3)}\!R\,R^2\,\frac{\partial R}{\partial r}
+&=-2a\,e^{\zeta}\,r^2(1+r\zeta')\bigl(2\zeta''+\tfrac4r\zeta'+\zeta'^2\bigr)\nonumber\\
+&=-2a\,e^{\zeta}\bigl[2r^2\zeta''+4r\zeta'+5r^2\zeta'^2+2r^3\zeta'\zeta''+r^3\zeta'^3\bigr]
+=-2a\,\frac{\dd}{\dd r}\Bigl[r\,e^{\zeta}\bigl(2r\zeta'+r^2\zeta'^2\bigr)\Bigr],
+\end{align}
+as one checks by expanding the derivative. Therefore
+\begin{equation}
+\frac{1}{2R}\int_0^{R}{}^{(3)}\!R\,\tilde R^2\,\dd\tilde R=1-(1+r\zeta')^2=1-\Gamma^2,
+\qquad
+\mathcal C(r)=\frac{f_w}{2R}\int_0^{R}{}^{(3)}\!R\,\tilde R^2\,\dd\tilde R .
+\label{coll:eq:Cricci}
+\end{equation}
+The function $1-\Gamma^2$ is a property of the three-geometry of the slice alone. It is twice the
+compactness $M/R$ of the static space obtained by removing the scale factor from the
+metric~\cite{coll:Harada:2024trx}. The equation of state enters only through the factor $f_w$, which
+comes from the velocity perturbation in Eq.~\eqref{coll:eq:mu}.
+
+\emph{Density contrast.} The first of Eqs.~\eqref{coll:eq:ms1} with Eqs.~\eqref{coll:eq:pert} gives
+$(R^3[1+m])'=3(1+\delta)R^2R'$, and with $m=\mathcal C/(H^2R^2)$,
+\begin{equation}
+\delta(t,r)=\frac{1}{3H^2R^2}\,\frac{\partial(\mathcal C R)}{\partial R}
+=\frac{f_w}{6H^2}\,{}^{(3)}\!R ,
+\label{coll:eq:delta}
+\end{equation}
+the second form by Eq.~\eqref{coll:eq:Cricci}. This is the density contrast on the comoving slice. On a
+constant-mean-curvature slice the Hamiltonian constraint gives $\delta_{\rm CMC}={}^{(3)}\!R/(6H^2)$
+(Sec.~\ref{sec:collapse}), so
+\begin{equation}
+\delta_{\rm com}=f_w\,\delta_{\rm CMC},
+\label{coll:eq:comcmc}
+\end{equation}
+in agreement with Ref.~\cite{coll:Harada:2015yda}. At the radius $r_{\rm m}$ of a maximum of
+$\mathcal C$, where $\partial\mathcal C/\partial R=0$, Eq.~\eqref{coll:eq:delta} gives
+\begin{equation}
+\mathcal C(r_{\rm m})=3\,\delta(t,r_{\rm m})\,H^2R_{\rm m}^2 :
+\label{coll:eq:delta3}
+\end{equation}
+the compaction at its maximum is three times the local density contrast at $r_{\rm m}$, extrapolated to
+$HR_{\rm m}=1$ with the growth law $\delta\propto\epsilon^2$~\cite{coll:Musco:2018rwt}.
+
+\emph{The amplitude $\delta_{\rm m}$ and the meaning of ``horizon crossing''.} The mass excess inside
+$r_{\rm m}$ relative to the background is $(M-M_{\rm b})/M_{\rm b}=m=\mathcal C\,\epsilon^2$. The
+literature calls
+\begin{equation}
+\delta_{\rm m}\equiv\mathcal C(r_{\rm m})
+\label{coll:eq:deltam}
+\end{equation}
+the smoothed density contrast ``at horizon crossing''. This is the linear extrapolation of the
+super-Hubble growth law to $\epsilon=1$, not the value the perturbation has when
+$HR_{\rm m}=1$; the true non-linear value at that time is larger by a factor between $1.7$ and $2$
+according to Ref.~\cite{coll:Musco:2020jjb}. Every threshold quoted below is a threshold on the
+time-independent super-Hubble quantity.
+
+\subsection{Slicings and normalizations in the literature}\label{coll:sec:slicings}
+
+Three functions are called compaction function, and thresholds quoted for one are not thresholds for
+another. Table~\ref{coll:tab:conv} lists them.
+
+\emph{The Shibata--Sasaki function.} On the constant-mean-curvature slice, Shibata and
+Sasaki~\cite{coll:Shibata:1999zs} define $\mathcal C_{\rm SS}=\delta M/R$ without the factor of two,
+with $\delta M$ the volume integral of the density excess on that slice. With
+$\delta_{\rm CMC}={}^{(3)}\!R/(6H^2)$ and Eq.~\eqref{coll:eq:Cricci},
+\begin{equation}
+\mathcal C_{\rm SS}(r)=\frac{1}{R}\int_0^{R}4\pi\rho_{\rm b}\,\delta_{\rm CMC}\,\tilde R^2\dd\tilde R
+=\frac{1}{4R}\int_0^{R}{}^{(3)}\!R\,\tilde R^2\dd\tilde R=\frac12\bigl[1-(1+r\zeta')^2\bigr],
+\label{coll:eq:CSS}
+\end{equation}
+which is the expression given for it in Refs.~\cite{coll:Harada:2015yda,coll:Harada:2023ffo}. It is
+bounded by $1/2$, reached where $\Gamma=0$~\cite{coll:Harada:2024trx}. Harada, Yoo and Koga point out
+that $\mathcal C_{\rm SS}$ is not the Misner--Sharp mass excess on the constant-mean-curvature slice,
+because the fluid has a velocity relative to that slice and the momentum density enters the mass
+integral~\cite{coll:Harada:2023ffo}.
+
+\emph{The Misner--Sharp excess on the constant-mean-curvature slice.} The same result follows from
+Sec.~\ref{coll:sec:derivation}. The Misner--Sharp mass of a given sphere is a scalar, but the background
+mass subtracted from it depends on which time label the sphere is given. Section~\ref{sec:collapse}
+shows that the comoving slice through a point carries a background time earlier by
+$\Delta t=2\,\delta_{\rm CMC}/[3(1+w)(5+3w)H]$ than the constant-mean-curvature slice through the same
+point. Subtracting the background at the time of the latter gives
+\begin{align}
+\mathcal C_{\rm CMC}&\equiv\frac{2M}{R}-H^2(t_{\rm CMC})R^2
+=\mathcal C-2H\dot H\,\Delta t\,R^2
+=\mathcal C+\frac{2}{5+3w}\,H^2R^2\,\delta_{\rm CMC}(r)\nonumber\\
+&=f_w\,(1-\Gamma^2)+(1-f_w)\,\frac{R^2\,{}^{(3)}\!R}{6},
+\label{coll:eq:CCMC}
+\end{align}
+where $\dot H=-\tfrac32(1+w)H^2$ was used. This is the relation given in
+Ref.~\cite{coll:Harada:2023ffo} (there with the normalization $\delta M/R$). The second term is of order
+unity, and it vanishes at the radius where the density contrast changes sign. Only the comoving
+function \eqref{coll:eq:C} and the Shibata--Sasaki function \eqref{coll:eq:CSS} depend on $\zeta$
+through $r\zeta'$ alone.
+
+\begin{table}[t]
+\caption{Normalizations of the compaction function, written with $\Gamma=1+r\zeta'$. The last column
+converts the value $\mathcal C_{\rm SS}\simeq0.4$, which Shibata and Sasaki found at threshold for
+radiation, to each normalization. \label{coll:tab:conv}}
+\begin{tabular}{llll}
+\toprule
+Function & Expression & Maximum & $\mathcal C_{\rm SS}=0.4$ becomes \\
+\midrule
+Shibata--Sasaki~\cite{coll:Shibata:1999zs}; $\mathcal C_{\rm CMC}$ of Ref.~\cite{coll:Harada:2015yda}
+   & $\tfrac12(1-\Gamma^2)$ & $1/2$ & $0.40$ \\
+$\mathcal C_{\rm com}=\delta M_{\rm com}/R$ of Refs.~\cite{coll:Harada:2015yda,coll:Harada:2023ffo}
+   & $\tfrac12 f_w(1-\Gamma^2)$ & $f_w/2=1/3$ & $0.27$ \\
+$\mathcal C=2\,\delta M_{\rm com}/R$ of Refs.~\cite{coll:Musco:2018rwt,coll:Escriva:2019phb}; this note
+   & $f_w(1-\Gamma^2)$ & $f_w=2/3$ & $0.53$ \\
+$\delta^{\rm UH}_H$ of Ref.~\cite{coll:Harada:2013epa} (homogeneous region)
+   & $1-\Gamma^2$ & $1$ & $0.80$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Type I and type II perturbations}\label{coll:sec:types}
+
+By Eq.~\eqref{coll:eq:areal} the areal radius increases with $r$ where $\Gamma=1+r\zeta'>0$. A
+perturbation with $\Gamma>0$ everywhere is of type I. If $\Gamma<0$ in an interval of $r$, the areal
+radius has a local maximum and a local minimum (a throat) at the two ends of the interval, where
+$\Gamma=0$; the perturbation is of type II~\cite{coll:Kopp:2010sh}. In terms of the linear compaction,
+\begin{equation}
+\text{type II}\quad\Longleftrightarrow\quad \max_r\Cl(r)>2f_w\ \ (=4/3\ \text{for radiation}).
+\label{coll:eq:typeII}
+\end{equation}
+Three consequences follow from Eqs.~\eqref{coll:eq:Cl} and \eqref{coll:eq:dCdCl}.
+\begin{enumerate}
+\item The compaction function never exceeds $f_w$. As the amplitude of a profile of fixed shape grows,
+$\mathcal C(r_{\rm m})$ grows up to $f_w$ and then decreases, while two maxima with
+$\mathcal C=f_w$ appear on either side at the points where $\Gamma=0$. The maximum of $\mathcal C$ is
+not a monotonic measure of the amplitude; the maximum of $\Cl$ is.
+\item The bound $\mathcal C\le f_w$ is not a bound on the amplitude of the perturbation, and a
+perturbation beyond it is not a separate universe: in the homogeneous model the density contrast is
+largest at the three-hemisphere, not at the closed
+configuration~\cite{coll:Kopp:2010sh,coll:Harada:2013epa}.
+\item Near the type-II boundary, $\dd\mathcal C/\dd\Cl=\Gamma\to0$: the compaction, and every criterion
+placed on it, loses sensitivity to the amplitude. This point returns in Sec.~\ref{coll:sec:limits}.
+\end{enumerate}
+The spherical thresholds collected below were obtained for type-I data. The dynamics of type-II data
+are summarized in Sec.~\ref{coll:sec:ng}.
+
+\subsection{The volume average, the shape parameter and the analytic threshold}\label{coll:sec:avg}
+
+\emph{Areal coordinates.} Many papers write the leading-order metric with the areal coordinate
+$\bar r\equiv re^{\zeta(r)}$,
+\begin{equation}
+\dd\ell^2=a^2\Bigl[\frac{\dd\bar r^2}{1-K(\bar r)\bar r^2}+\bar r^2\dd\Omega^2\Bigr],
+\qquad K(\bar r)\,\bar r^2=1-\Gamma^2=-r\zeta'(2+r\zeta'),\qquad
+\mathcal C=f_w\,K(\bar r)\,\bar r^2 .
+\label{coll:eq:K}
+\end{equation}
+The middle relation follows from $\dd\bar r=e^\zeta\Gamma\,\dd r$, which turns
+$e^{2\zeta}\dd r^2$ into $\dd\bar r^2/\Gamma^2$. The coordinate $\bar r$ exists only for type-I data.
+
+\emph{Volume average.} Escriv\`a, Germani and Sheth~\cite{coll:Escriva:2019phb} average the compaction
+function over the areal volume inside the radius of its first maximum,
+\begin{equation}
+\bar{\mathcal C}(r_{\rm m})\equiv\frac{3}{\bar r_{\rm m}^3}\int_0^{\bar r_{\rm m}}\mathcal C\,\bar r^2\dd\bar r
+=\frac{3}{R_{\rm m}^3}\int_0^{r_{\rm m}}\mathcal C(r)\,R^2\,\frac{\partial R}{\partial r}\,\dd r .
+\label{coll:eq:Cbar}
+\end{equation}
+The radius $r_{\rm m}$ is defined by $\mathcal C'(r_{\rm m})=0$, which in terms of $\zeta$ is
+$\zeta'+r\zeta''=0$, the same condition as $\Cl'(r_{\rm m})=0$.
+
+\emph{Shape parameter.} The width of the maximum is measured by
+\begin{equation}
+q\equiv-\frac{\bar r_{\rm m}^2}{4\,\mathcal C(r_{\rm m})}\,
+\frac{\dd^2\mathcal C}{\dd\bar r^2}\Big|_{\bar r_{\rm m}}
+\label{coll:eq:q}
+\end{equation}
+with the derivative taken in the areal coordinate~\cite{coll:Escriva:2019phb}; the same quantity is
+called $\alpha$ in Refs.~\cite{coll:Musco:2018rwt,coll:Musco:2020jjb}. At the maximum the first
+derivative vanishes, so $\dd^2\mathcal C/\dd r^2=(\dd\bar r/\dd r)^2\,\dd^2\mathcal C/\dd\bar r^2
+=(\bar r\,\Gamma/r)^2\,\dd^2\mathcal C/\dd\bar r^2$, and with $\Gamma^2=1-\mathcal C/f_w$,
+\begin{equation}
+q=-\frac{r_{\rm m}^2\,\mathcal C''(r_{\rm m})}{4\,\mathcal C(r_{\rm m})\,[1-\mathcal C(r_{\rm m})/f_w]}
+\ \overset{w=1/3}{=}\
+-\frac{r_{\rm m}^2\,\mathcal C''(r_{\rm m})}{4\,\mathcal C(r_{\rm m})\,[1-\tfrac32\mathcal C(r_{\rm m})]}
+\label{coll:eq:qzeta}
+\end{equation}
+in the coordinate $r$ of Eq.~\eqref{coll:eq:metric}. In terms of the linear compaction,
+$\mathcal C''=\Gamma\,\Cl''$ at $r_{\rm m}$ and $\mathcal C=\Cl(1-\Cl/4f_w)$, so
+\begin{equation}
+q=\frac{q_{\rm l}}{\bigl(1-\tfrac{\Cl}{4f_w}\bigr)\bigl(1-\tfrac{\Cl}{2f_w}\bigr)}
+\ \overset{w=1/3}{=}\ \frac{q_{\rm l}}{(1-\tfrac38\Cl)(1-\tfrac34\Cl)},
+\qquad
+q_{\rm l}\equiv-\frac{r_{\rm m}^2\,\Cl''(r_{\rm m})}{4\,\Cl(r_{\rm m})} .
+\label{coll:eq:qnl}
+\end{equation}
+The linear shape parameter $q_{\rm l}$ is fixed by the shape of $\zeta(r)$ and does not depend on its
+amplitude. The shape parameter $q$ that enters the threshold grows with the amplitude and diverges at
+the type-II boundary. Equation~\eqref{coll:eq:qnl} is the relation between the ``Gaussian'' and the
+full shape parameter of Ref.~\cite{coll:Musco:2020jjb}.
+
+\emph{The basis profile and the analytic threshold.} The one-parameter family
+\begin{equation}
+K_{\rm b}(\bar r)=\frac{\mathcal C(r_{\rm m})}{f_w\,\bar r_{\rm m}^2}\,
+\exp\Bigl\{\frac1q\Bigl[1-\Bigl(\frac{\bar r}{\bar r_{\rm m}}\Bigr)^{2q}\Bigr]\Bigr\},
+\qquad
+\mathcal C_{\rm b}=\mathcal C(r_{\rm m})\,x^2\exp\Bigl[\frac{1-x^{2q}}{q}\Bigr],\quad
+x\equiv\frac{\bar r}{\bar r_{\rm m}},
+\label{coll:eq:basis}
+\end{equation}
+has its maximum at $x=1$ and, since
+$\dd^2\ln\mathcal C_{\rm b}/\dd x^2|_{x=1}=-2-2(2q-1)=-4q$, shape parameter $q$ in the sense of
+Eq.~\eqref{coll:eq:q}~\cite{coll:Escriva:2019phb}. Its volume average is, with
+$s=x^{2q}/q$,
+\begin{align}
+\frac{\bar{\mathcal C}_{\rm b}}{\mathcal C(r_{\rm m})}
+&=3\int_0^1x^4\exp\Bigl[\frac{1-x^{2q}}{q}\Bigr]\dd x
+=\frac{3\,e^{1/q}}{2q}\,q^{5/(2q)}\int_0^{1/q}s^{\frac{5}{2q}-1}e^{-s}\,\dd s\nonumber\\
+&=\frac32\,e^{1/q}\,q^{\frac{5}{2q}-1}\,
+\Bigl[\Gamma\bigl(\tfrac{5}{2q}\bigr)-\Gamma\bigl(\tfrac{5}{2q},\tfrac1q\bigr)\Bigr]\equiv g(q).
+\label{coll:eq:g}
+\end{align}
+The limits are $g\to1$ for $q\to0$, where $\mathcal C_{\rm b}\to$~const, and $g\to3/5$ for
+$q\to\infty$, where $\mathcal C_{\rm b}\to\mathcal C(r_{\rm m})x^2$ inside $r_{\rm m}$: a homogeneous
+overdensity with a sharp edge. If collapse occurs when the average \eqref{coll:eq:Cbar} exceeds a
+universal value $\bar{\mathcal C}_{\rm c}$, the threshold on the maximum is
+\begin{equation}
+\delta_{\rm c}(q)=\frac{\bar{\mathcal C}_{\rm c}}{g(q)}
+\ \overset{\bar{\mathcal C}_{\rm c}=2/5}{=}\
+\frac{4}{15}\,e^{-1/q}\,\frac{q^{1-\frac{5}{2q}}}{\Gamma\bigl(\frac{5}{2q}\bigr)-\Gamma\bigl(\frac{5}{2q},\frac1q\bigr)},
+\qquad
+\frac25\le\delta_{\rm c}\le\frac23 ,
+\label{coll:eq:dcq}
+\end{equation}
+which is the formula of Ref.~\cite{coll:Escriva:2019phb}. The value $2/5$ is the only one for which the
+limit $q\to\infty$ reproduces the upper bound $f_{1/3}=2/3$.
+
+\subsection{Thresholds from spherical simulations}\label{coll:sec:thresholds}
+
+\emph{Shibata and Sasaki}~\cite{coll:Shibata:1999zs} evolved radiation with a constant-mean-curvature
+slicing and the minimal-distortion gauge in spherical symmetry, with initial data from the
+long-wavelength solution at lowest order iterated with the constraints, for the density profile
+$\delta\,\psi^6\propto\exp(-r^2/r_0^2)-\sigma^{-3}\exp(-r^2/\sigma^2r_0^2)$. They found that the maximum
+of their compaction function at threshold ``is about $0.4$ irrespective of $\sigma$'', while the central
+conformal factor at threshold ranges from about $1.4$ to about $1.8$. By Table~\ref{coll:tab:conv} this
+corresponds to $\delta_{\rm c}\simeq0.53$ in the normalization of this note. No error is stated.
+Harada \emph{et al.}~\cite{coll:Harada:2015yda} repeated two of these profiles with a Misner--Sharp code
+and give $\mathcal C_{\rm SS,max}=0.43$ and $0.38$ for $\sigma=1.25$ and $20$, that is $0.57$ and $0.51$
+here.
+
+\emph{The analytic estimate of Harada, Yoo and Kohri}~\cite{coll:Harada:2013epa} models the overdensity
+as a piece of a closed Friedmann universe, $0\le\chi\le\chi_a$ in
+$\dd\ell^2=a_{\rm c}^2(\dd\chi^2+\sin^2\!\chi\,\dd\Omega^2)$, joined to the flat background through an
+underdense layer. On the uniform-Hubble slice the two Friedmann equations
+$H^2=\tfrac{8\pi}{3}\rho_{\rm c}-a_{\rm c}^{-2}$ and $H^2=\tfrac{8\pi}{3}\rho_{\rm b}$ give
+$\delta^{\rm UH}=1/(a_{\rm c}H)^2$, and with the areal radius of the edge $R_a=a_{\rm c}\sin\chi_a$,
+\begin{equation}
+\delta^{\rm UH}\,(HR_a)^2=\sin^2\!\chi_a ,
+\end{equation}
+which is $1-\Gamma^2$ at the edge, since $\Gamma=\cos\chi$ for this geometry. The closed region has
+$a_{\rm c}(\eta)\propto[\sin(\tfrac{1+3w}{2}\eta)]^{2/(1+3w)}$ in its conformal time and reaches its
+maximum expansion at $\eta_{\max}=\pi/(1+3w)$. A sound wave covers $\Delta\chi=\sqrt w\,\Delta\eta$.
+The criterion is that the region collapses if a sound wave cannot cross it before maximum expansion,
+$\chi_a>\pi\sqrt w/(1+3w)$, which gives
+\begin{equation}
+\delta^{\rm UH}_{H\rm c}=\sin^2\Bigl(\frac{\pi\sqrt w}{1+3w}\Bigr),\qquad
+\tilde\delta_{\rm c}=f_w\,\sin^2\Bigl(\frac{\pi\sqrt w}{1+3w}\Bigr)\ \overset{w=1/3}{=}\ 0.4135 .
+\label{coll:eq:hyk}
+\end{equation}
+The second form is on the comoving slice and is the value of $\mathcal C$ of this note at the edge of
+the homogeneous region. The type-I range is $\chi_a<\pi/2$, the maximum $\tilde\delta_{\max}=f_w$ is
+reached at $\chi_a=\pi/2$, and the model is exact only for dust. The authors state agreement with the
+simulations of Musco and Miller within about 20 per cent for $0.01\le w\le0.6$. Escriv\`a, Germani and
+Sheth later attribute that agreement to numerical coincidence, with discrepancies up to 50 per cent at
+small $w$ for broad profiles~\cite{coll:Escriva:2020tak}.
+
+\emph{Musco}~\cite{coll:Musco:2018rwt} showed with a Lagrangian Misner--Sharp--Hernandez code
+(Sec.~\ref{sec:collapse}) that the threshold $\delta_{\rm c}$ on $\delta_{\rm m}=\mathcal C(r_{\rm m})$
+depends on the profile mainly through the shape parameter \eqref{coll:eq:q}, for the families
+$K\propto(r/\Delta)^{2\lambda}\exp[-\tfrac12(r/\Delta)^{2\alpha}]$ with $\lambda=0,\dots,3$, for the
+profiles of Shibata and Sasaki, and for a Gaussian $\zeta$. The range found is
+$0.41\lesssim\delta_{\rm c}\le2/3$, the lower end for broad profiles and the upper end for a
+homogeneous overdensity with a sharp edge. The paper gives the thresholds in figures; the values in the
+text are $\delta_{\rm c}\simeq0.5$ for a Gaussian $K$ and $\simeq0.55$ for a Gaussian $\zeta$, without
+a stated numerical error. The effect of the tail beyond $r_{\rm m}$ is stated as a few per cent.
+
+\emph{Escriv\`a, Germani and Sheth}~\cite{coll:Escriva:2019phb} found that for radiation the average
+\eqref{coll:eq:Cbar} at threshold is $2/5$ ``within 2\%'' of their simulations, for the basis family
+\eqref{coll:eq:basis}, a polynomial family, Musco's family with $\alpha=1$ and several $\lambda$, and
+an oscillating profile, and that the basis profile with the same $q$ reproduces the threshold of an
+arbitrary profile to 1--2 per cent. Equation~\eqref{coll:eq:dcq} follows. The paper contains no table
+of simulated thresholds and does not state a range of $q$. The extension to other equations of
+state~\cite{coll:Escriva:2020tak} replaces the average over the ball by an average over a shell
+$r_{\rm m}[1-\alpha(w)]<r<r_{\rm m}$, uses a different basis profile, and fits
+$\bar{\mathcal C}_{\rm c}(w)$ and $\alpha(w)$; it is stated to be accurate for $w\in[1/3,1]$ at better
+than 6 per cent, calibrated on $q\in[0.1,30]$, and for $w<1/3$ the two functions ``depend strongly on
+the family of profiles''. For radiation that paper quotes $\alpha\sim0.6$ and
+$\bar{\mathcal C}_{\rm c}\sim0.4$: the shell between $0.4\,r_{\rm m}$ and $r_{\rm m}$ rather than the
+ball. Two averaged criteria therefore exist for radiation, and they agree only to the accuracy of
+either.
+
+\emph{Germani and Musco}~\cite{coll:Germani:2018jgr} and \emph{Musco et al.}~\cite{coll:Musco:2020jjb}
+connect the threshold to the power spectrum. For a Gaussian $\zeta$ the mean profile around a high peak
+is proportional to the correlation function, which fixes $r_{\rm m}$ and the linear shape parameter
+$q_{\rm l}$ of Eq.~\eqref{coll:eq:qnl}; the full $q$ follows from Eq.~\eqref{coll:eq:qnl} evaluated at
+the threshold, and $\delta_{\rm c}$ from a fit to the simulations,
+\begin{equation}
+\delta_{\rm c}=
+\begin{cases}
+q^{0.047}-0.50, & 0.1\lesssim q\lesssim7,\\
+q^{0.035}-0.475, & 7\lesssim q\lesssim13,\\
+q^{0.026}-0.45, & 13\lesssim q\lesssim30 .
+\end{cases}
+\label{coll:eq:muscofit}
+\end{equation}
+The accuracy of the fit is not stated; the analytic formula \eqref{coll:eq:dcq} is quoted there as
+holding to a few per cent. For a monochromatic spectrum the paper gives $k_*r_{\rm m}\simeq2.74$,
+$q\simeq6.33$ and $\delta_{\rm c}\simeq0.59$; for a broad flat spectrum $k_{\max}r_{\rm m}\simeq4.49$,
+$q\simeq3.14$ and $\delta_{\rm c}\simeq0.56$. The approximations flagged by the authors are that
+$\zeta$ is Gaussian, that the threshold is that of the mean profile and not of individual realizations,
+and that the extrapolation to $\epsilon=1$ is not accurate.
+
+\emph{Simulated thresholds against $q$.} Table~\ref{coll:tab:dcq} collects every threshold for
+radiation that the sources in the corpus state in numbers, with the error each states, and compares the
+two published formulae. Only one simulated value carries a stated numerical error: the
+pseudo-spectral code of Escriv\`a~\cite{coll:Escriva:2019nsa} gives
+$\delta_{\rm c}=0.49774\pm2\times10^{-5}$ for the basis profile with $q=1$, with the remark that the
+initial data at finite $\epsilon$ limit the physical accuracy of a threshold to $O(10^{-3})$.
+
+\begin{table}[t]
+\caption{Thresholds on $\delta_{\rm m}=\mathcal C(r_{\rm m})$ for radiation. Upper part: values stated
+in the sources, with the stated error. Lower part: the analytic formula \eqref{coll:eq:dcq} against the
+fit \eqref{coll:eq:muscofit} to simulations; the last column is the ratio $g(q)$ of
+Eq.~\eqref{coll:eq:g}. The entries of the lower part are evaluations of the two formulae.
+\label{coll:tab:dcq}}
+\begin{tabular}{lllll}
+\toprule
+Profile & $q$ & $\delta_{\rm c}$ (simulated) & Stated error & Source \\
+\midrule
+basis, Eq.~\eqref{coll:eq:basis} & $1$ & $0.49774$ & $2\times10^{-5}$ (numerical); $O(10^{-3})$ (finite $\epsilon$)
+      & \cite{coll:Escriva:2019nsa} \\
+Gaussian $K$ & $1$ & $\simeq0.5$ & none & \cite{coll:Musco:2018rwt} \\
+Gaussian $\zeta$ & -- & $\simeq0.55$ & none & \cite{coll:Musco:2018rwt} \\
+mean profile, monochromatic spectrum & $\simeq6.33$ & $\simeq0.59$ & none & \cite{coll:Musco:2020jjb} \\
+mean profile, broad flat spectrum & $\simeq3.14$ & $\simeq0.56$ & none & \cite{coll:Musco:2020jjb} \\
+broad limit & $\to0$ & $\simeq0.41$; ``not below $0.4$'' & none
+      & \cite{coll:Musco:2018rwt,coll:Escriva:2019phb} \\
+homogeneous with sharp edge & $\to\infty$ & $2/3$ & exact bound & \cite{coll:Musco:2018rwt} \\
+Shibata--Sasaki profile, $\sigma=1.25$; $20$ & -- & $0.57$; $0.51$ (converted) & none
+      & \cite{coll:Harada:2015yda} \\
+\midrule
+ & $q$ & Eq.~\eqref{coll:eq:dcq} & Eq.~\eqref{coll:eq:muscofit} & difference; $g(q)$ \\
+\midrule
+ & $0.1$ & $0.4156$ & $0.3974$ & $+4.6\%$; $0.962$ \\
+ & $0.5$ & $0.4569$ & $0.4679$ & $-2.4\%$; $0.875$ \\
+ & $1$   & $0.4892$ & $0.5000$ & $-2.2\%$; $0.818$ \\
+ & $2$   & $0.5287$ & $0.5331$ & $-0.8\%$; $0.757$ \\
+ & $3$   & $0.5532$ & $0.5530$ & $\phantom{+}0.0\%$; $0.723$ \\
+ & $5$   & $0.5824$ & $0.5786$ & $+0.7\%$; $0.687$ \\
+ & $10$  & $0.6152$ & $0.6089$ & $+1.0\%$; $0.650$ \\
+ & $20$  & $0.6376$ & $0.6310$ & $+1.1\%$; $0.627$ \\
+ & $30$  & $0.6465$ & $0.6425$ & $+0.6\%$; $0.619$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three conclusions follow for the program. First, the reference thresholds of the collapse leg, taken
+from Eq.~\eqref{coll:eq:dcq}, are $0.4569$, $0.4892$, $0.5532$ and $0.6152$ at $q=0.5$, $1$, $3$ and
+$10$. They differ from the fit to simulations by $-2.4$, $-2.2$, $0.0$ and $+1.0$ per cent, and at
+$q=1$ the formula lies $1.7$ per cent below the simulated value $0.49774$. A test of the program's
+collapse code ``to one per cent'' must therefore aim at $0.4977$ at $q=1$ and cannot be made at the
+other three values of $q$ with the numbers in the corpus: there the two published formulae differ by
+more than the target. Second, no source states a threshold to better than $10^{-3}$, and the one that
+does attributes that floor to the initial data at $\epsilon=0.1$; a three-dimensional code started from
+second-order gradient-expansion data inherits the same floor unless it starts earlier. Third, all the
+numbers of Table~\ref{coll:tab:dcq} are for profiles with a single central peak, isolated in a flat
+background, of type I.
