@@ -1,0 +1,97 @@
+# nrpic-run orch-20261205-010334-99ef62b start=2026-12-05T01:03:39Z host=delta cwd=/work/hdd/bfvt/hwang57/nrpic
+# cmd: python3 /work/hdd/bfvt/hwang57/nrpic/wt/pbh-criterion/tracks/orch/delta/pbh/criterion/scripts/run_weightings.py $NRPIC_RUN_DIR --C /work/hdd/bfvt/hwang57/nrpic/scratch/orch/orch-20261205-002931-5979f6b --nproc 16
+# argv after $NRPIC_RUN_DIR/$NRPIC_RUN_ID: python3 /work/hdd/bfvt/hwang57/nrpic/wt/pbh-criterion/tracks/orch/delta/pbh/criterion/scripts/run_weightings.py /work/hdd/bfvt/hwang57/nrpic/scratch/orch/orch-20261205-010334-99ef62b --C /work/hdd/bfvt/hwang57/nrpic/scratch/orch/orch-20261205-002931-5979f6b --nproc 16
+384 members; sigma_c 0.105376
+  64 members, 39 s
+  128 members, 77 s
+  192 members, 115 s
+  256 members, 155 s
+  320 members, 193 s
+  384 members, 226 s
+max |zg0 - run C| = 0.0e+00
+
+R0: identities: mean(R)/mean(e^-2z |grad z|^2) in [-10.0000, -10.0000]; mean(e^3z R)/mean(e^z |grad z|^2) in [2.0000, 2.0000]; box <|grad z|^2> 1.5401 +- 0.0117; shell D(r_sh) 1.4767 +- 0.1120; closed form against quadrature (max) 1.8e-04; reader's averages against run C (max) 1.2e-05
+   C_X - C_R at rsh: G -0.0660 +- 0.0183; Gp +0.1243 +- 0.0316; S -0.3331 +- 0.0876; Sp +0.6665 +- 0.1611
+   C_X - C_R at rbar: G -0.0864 +- 0.0213; Gp +0.1234 +- 0.0321; S -0.4203 +- 0.1058; Sp +0.6773 +- 0.1641
+   A_R inside rsh : mean +0.3784 sd 0.0344; bins of nu_t +0.355 +0.367 +0.376 +0.387 +0.392 +0.393; slope against X +0.106; >= 2/5: 106 of 384; probit nu_c 8.919 +- 0.264 w_c 2.453
+   A_R inside rbar: mean +0.4058 sd 0.0273; bins of nu_t +0.385 +0.400 +0.408 +0.414 +0.418 +0.411; slope against X +0.073; >= 2/5: 237 of 384; probit nu_c 6.098 +- 0.320 w_c 3.688
+   A_R inside own : mean +0.3784 sd 0.0344; bins of nu_t +0.356 +0.367 +0.376 +0.387 +0.392 +0.393; slope against X +0.106; >= 2/5: 109 of 384; probit nu_c 8.840 +- 0.252 w_c 2.422
+   A_G inside rsh : mean +0.3482 sd 0.0386; bins of nu_t +0.316 +0.332 +0.343 +0.358 +0.368 +0.373; slope against X +0.158; >= 2/5: 31 of 384; probit nu_c 10.640 +- 0.553 w_c 2.030
+   A_G inside rbar: mean +0.3704 sd 0.0336; bins of nu_t +0.337 +0.356 +0.368 +0.382 +0.391 +0.389; slope against X +0.146; >= 2/5: 77 of 384; probit nu_c 9.315 +- 0.268 w_c 2.043
+   A_G inside own : mean +0.3411 sd 0.0407; bins of nu_t +0.306 +0.321 +0.333 +0.352 +0.364 +0.370; slope against X +0.182; >= 2/5: 23 of 384; probit nu_c 10.676 +- 0.576 w_c 1.774
+   A_Gp inside rsh : mean +0.4624 sd 0.0457; bins of nu_t +0.418 +0.438 +0.455 +0.477 +0.488 +0.498; slope against X +0.219; >= 2/5: 347 of 384; probit nu_c 4.695 +- 0.291 w_c 1.437
+   A_Gp inside rbar: mean +0.4963 sd 0.0387; bins of nu_t +0.452 +0.478 +0.494 +0.512 +0.520 +0.521; slope against X +0.187; >= 2/5: 382 of 384; probit nu_c -2.536 +- 7.843 w_c 3.603
+   A_Gp inside own : mean +0.4647 sd 0.0452; bins of nu_t +0.419 +0.442 +0.460 +0.479 +0.490 +0.499; slope against X +0.216; >= 2/5: 351 of 384; probit nu_c 4.572 +- 0.320 w_c 1.443
+   A_S inside rsh : mean +0.2192 sd 0.0672; bins of nu_t +0.152 +0.185 +0.202 +0.235 +0.261 +0.279; slope against X +0.347; >= 2/5: 0 of 384; probit nu_c nan +- nan w_c nan
+   A_S inside rbar: mean +0.2172 sd 0.0725; bins of nu_t +0.139 +0.175 +0.200 +0.237 +0.267 +0.286; slope against X +0.404; >= 2/5: 0 of 384; probit nu_c nan +- nan w_c nan
+   A_S inside own : mean +0.2035 sd 0.0652; bins of nu_t +0.145 +0.168 +0.182 +0.215 +0.243 +0.267; slope against X +0.334; >= 2/5: 0 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside rsh : mean +0.8190 sd 0.1164; bins of nu_t +0.689 +0.742 +0.792 +0.859 +0.890 +0.941; slope against X +0.671; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside rbar: mean +0.8757 sd 0.1122; bins of nu_t +0.746 +0.809 +0.856 +0.918 +0.946 +0.979; slope against X +0.619; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside own : mean +0.8324 sd 0.1171; bins of nu_t +0.699 +0.759 +0.809 +0.873 +0.905 +0.949; slope against X +0.663; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   own radius (largest C_X on 0.3 to 1.6 rbar): R r/rbar 0.855 +- 0.046, C 0.612 +- 0.042, at the edge 0; G r/rbar 0.820 +- 0.068, C 0.548 +- 0.053, at the edge 0; Gp r/rbar 0.863 +- 0.038, C 0.737 +- 0.069, at the edge 0; S r/rbar 0.661 +- 0.115, C 0.329 +- 0.084, at the edge 0; Sp r/rbar 0.887 +- 0.028, C 1.283 +- 0.194, at the edge 0
+   members whose areal radius R_A is not monotone inside 1.6 rbar: 1
+
+R3: identities: mean(R)/mean(e^-2z |grad z|^2) in [-10.0000, -10.0000]; mean(e^3z R)/mean(e^z |grad z|^2) in [2.0000, 2.0000]; box <|grad z|^2> 1.5664 +- 0.0135; shell D(r_sh) 1.9510 +- 0.2575; closed form against quadrature (max) 3.8e-04; reader's averages against run C (max) 2.4e-05
+   C_X - C_R at rsh: G -0.0896 +- 0.0244; Gp +0.1042 +- 0.0380; S -0.4318 +- 0.1107; Sp +0.5428 +- 0.1865
+   C_X - C_R at rbar: G -0.1025 +- 0.0286; Gp +0.1039 +- 0.0378; S -0.4891 +- 0.1347; Sp +0.5474 +- 0.1831
+   A_R inside rsh : mean +0.3879 sd 0.0446; bins of nu_t +0.375 +0.385 +0.392 +0.394 +0.399 +0.382; slope against X +0.022; >= 2/5: 168 of 384; probit nu_c 8.473 +- 0.671 w_c 7.642
+   A_R inside rbar: mean +0.4075 sd 0.0421; bins of nu_t +0.404 +0.417 +0.420 +0.415 +0.409 +0.379; slope against X -0.043; >= 2/5: 243 of 384; probit nu_c -89199817.036 +- 17832796.227 w_c 262884365.124
+   A_R inside own : mean +0.3879 sd 0.0448; bins of nu_t +0.375 +0.385 +0.392 +0.394 +0.399 +0.382; slope against X +0.023; >= 2/5: 167 of 384; probit nu_c 8.611 +- 0.757 w_c 8.174
+   A_G inside rsh : mean +0.3416 sd 0.0490; bins of nu_t +0.324 +0.334 +0.342 +0.349 +0.357 +0.344; slope against X +0.051; >= 2/5: 34 of 384; probit nu_c 13.877 +- 2.292 w_c 4.733
+   A_G inside rbar: mean +0.3565 sd 0.0460; bins of nu_t +0.344 +0.358 +0.363 +0.366 +0.366 +0.342; slope against X +0.005; >= 2/5: 50 of 384; probit nu_c 14.755 +- 3.206 w_c 6.537
+   A_G inside own : mean +0.3347 sd 0.0501; bins of nu_t +0.310 +0.326 +0.337 +0.343 +0.353 +0.339; slope against X +0.064; >= 2/5: 29 of 384; probit nu_c 12.483 +- 1.406 w_c 3.402
+   A_Gp inside rsh : mean +0.4579 sd 0.0540; bins of nu_t +0.422 +0.440 +0.454 +0.470 +0.483 +0.478; slope against X +0.121; >= 2/5: 324 of 384; probit nu_c 2.907 +- 1.080 w_c 4.097
+   A_Gp inside rbar: mean +0.4804 sd 0.0469; bins of nu_t +0.455 +0.476 +0.486 +0.495 +0.495 +0.475; slope against X +0.049; >= 2/5: 368 of 384; probit nu_c -24548357.176 +- 16776.320 w_c 14176206.333
+   A_Gp inside own : mean +0.4606 sd 0.0531; bins of nu_t +0.424 +0.441 +0.458 +0.472 +0.483 +0.485; slope against X +0.129; >= 2/5: 328 of 384; probit nu_c 2.957 +- 1.025 w_c 3.855
+   A_S inside rsh : mean +0.1651 sd 0.0843; bins of nu_t +0.122 +0.138 +0.147 +0.173 +0.202 +0.209; slope against X +0.186; >= 2/5: 0 of 384; probit nu_c nan +- nan w_c nan
+   A_S inside rbar: mean +0.1606 sd 0.0876; bins of nu_t +0.108 +0.127 +0.143 +0.174 +0.204 +0.207; slope against X +0.214; >= 2/5: 0 of 384; probit nu_c nan +- nan w_c nan
+   A_S inside own : mean +0.1534 sd 0.0800; bins of nu_t +0.125 +0.127 +0.130 +0.154 +0.188 +0.196; slope against X +0.163; >= 2/5: 0 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside rsh : mean +0.7499 sd 0.1295; bins of nu_t +0.618 +0.670 +0.713 +0.785 +0.831 +0.883; slope against X +0.539; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside rbar: mean +0.7825 sd 0.1141; bins of nu_t +0.664 +0.721 +0.760 +0.822 +0.850 +0.878; slope against X +0.436; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside own : mean +0.7589 sd 0.1291; bins of nu_t +0.626 +0.680 +0.724 +0.792 +0.834 +0.897; slope against X +0.542; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   own radius (largest C_X on 0.3 to 1.6 rbar): R r/rbar 0.842 +- 0.070, C 0.635 +- 0.036, at the edge 0; G r/rbar 0.821 +- 0.094, C 0.548 +- 0.047, at the edge 0; Gp r/rbar 0.836 +- 0.073, C 0.740 +- 0.069, at the edge 0; S r/rbar 0.582 +- 0.182, C 0.269 +- 0.095, at the edge 0; Sp r/rbar 0.851 +- 0.073, C 1.181 +- 0.214, at the edge 0
+   members whose areal radius R_A is not monotone inside 1.6 rbar: 82
+
+R0_8: identities: mean(R)/mean(e^-2z |grad z|^2) in [-10.0000, -10.0000]; mean(e^3z R)/mean(e^z |grad z|^2) in [2.0000, 2.0000]; box <|grad z|^2> 0.2596 +- 0.0093; shell D(r_sh) 0.2067 +- 0.0567; closed form against quadrature (max) 1.8e-05; reader's averages against run C (max) 1.5e-05
+   C_X - C_R at rsh: G -0.0045 +- 0.0030; Gp +0.0260 +- 0.0061; S -0.0260 +- 0.0141; Sp +0.1310 +- 0.0282
+   C_X - C_R at rbar: G -0.0102 +- 0.0045; Gp +0.0258 +- 0.0065; S -0.0478 +- 0.0215; Sp +0.1369 +- 0.0311
+   A_R inside rsh : mean +0.3961 sd 0.0229; bins of nu_t +0.359 +0.379 +0.395 +0.408 +0.416 +0.419; slope against X +0.163; >= 2/5: 207 of 384; probit nu_c 7.062 +- 0.047 w_c 0.326
+   A_R inside rbar: mean +0.4293 sd 0.0234; bins of nu_t +0.391 +0.414 +0.430 +0.443 +0.449 +0.449; slope against X +0.153; >= 2/5: 333 of 384; probit nu_c 5.580 +- 0.054 w_c 0.398
+   A_R inside own : mean +0.3961 sd 0.0229; bins of nu_t +0.359 +0.379 +0.395 +0.408 +0.416 +0.419; slope against X +0.163; >= 2/5: 208 of 384; probit nu_c 7.051 +- 0.047 w_c 0.327
+   A_G inside rsh : mean +0.3964 sd 0.0242; bins of nu_t +0.357 +0.378 +0.395 +0.409 +0.418 +0.421; slope against X +0.172; >= 2/5: 207 of 384; probit nu_c 7.065 +- 0.047 w_c 0.334
+   A_G inside rbar: mean +0.4288 sd 0.0253; bins of nu_t +0.388 +0.412 +0.428 +0.443 +0.450 +0.451; slope against X +0.169; >= 2/5: 327 of 384; probit nu_c 5.645 +- 0.064 w_c 0.507
+   A_G inside own : mean +0.3945 sd 0.0246; bins of nu_t +0.355 +0.376 +0.392 +0.407 +0.416 +0.420; slope against X +0.176; >= 2/5: 197 of 384; probit nu_c 7.194 +- 0.043 w_c 0.287
+   A_Gp inside rsh : mean +0.4148 sd 0.0259; bins of nu_t +0.373 +0.395 +0.413 +0.428 +0.438 +0.442; slope against X +0.186; >= 2/5: 272 of 384; probit nu_c 6.299 +- 0.054 w_c 0.443
+   A_Gp inside rbar: mean +0.4505 sd 0.0264; bins of nu_t +0.408 +0.432 +0.450 +0.465 +0.473 +0.475; slope against X +0.178; >= 2/5: 365 of 384; probit nu_c 5.126 +- 0.085 w_c 0.371
+   A_Gp inside own : mean +0.4157 sd 0.0259; bins of nu_t +0.374 +0.396 +0.414 +0.429 +0.438 +0.443; slope against X +0.185; >= 2/5: 277 of 384; probit nu_c 6.245 +- 0.053 w_c 0.430
+   A_S inside rsh : mean +0.3870 sd 0.0260; bins of nu_t +0.347 +0.368 +0.384 +0.400 +0.409 +0.414; slope against X +0.182; >= 2/5: 159 of 384; probit nu_c 7.644 +- 0.049 w_c 0.370
+   A_S inside rbar: mean +0.4139 sd 0.0289; bins of nu_t +0.370 +0.394 +0.411 +0.429 +0.438 +0.441; slope against X +0.192; >= 2/5: 272 of 384; probit nu_c 6.305 +- 0.062 w_c 0.586
+   A_S inside own : mean +0.3796 sd 0.0280; bins of nu_t +0.338 +0.359 +0.375 +0.392 +0.403 +0.410; slope against X +0.195; >= 2/5: 119 of 384; probit nu_c 8.119 +- 0.056 w_c 0.476
+   A_Sp inside rsh : mean +0.4811 sd 0.0359; bins of nu_t +0.427 +0.455 +0.476 +0.498 +0.510 +0.521; slope against X +0.250; >= 2/5: 380 of 384; probit nu_c 4.786 +- 0.238 w_c 0.316
+   A_Sp inside rbar: mean +0.5248 sd 0.0358; bins of nu_t +0.471 +0.500 +0.522 +0.544 +0.553 +0.559; slope against X +0.234; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside own : mean +0.4876 sd 0.0362; bins of nu_t +0.434 +0.462 +0.483 +0.505 +0.516 +0.526; slope against X +0.245; >= 2/5: 381 of 384; probit nu_c 4.721 +- 0.301 w_c 0.325
+   own radius (largest C_X on 0.3 to 1.6 rbar): R r/rbar 0.806 +- 0.043, C 0.575 +- 0.052, at the edge 0; G r/rbar 0.798 +- 0.042, C 0.570 +- 0.054, at the edge 0; Gp r/rbar 0.810 +- 0.043, C 0.601 +- 0.057, at the edge 0; S r/rbar 0.772 +- 0.040, C 0.550 +- 0.058, at the edge 0; Sp r/rbar 0.830 +- 0.044, C 0.707 +- 0.075, at the edge 0
+   members whose areal radius R_A is not monotone inside 1.6 rbar: 0
+
+R3_8: identities: mean(R)/mean(e^-2z |grad z|^2) in [-10.0000, -10.0000]; mean(e^3z R)/mean(e^z |grad z|^2) in [2.0000, 2.0000]; box <|grad z|^2> 0.2661 +- 0.0104; shell D(r_sh) 0.2350 +- 0.0689; closed form against quadrature (max) 1.9e-05; reader's averages against run C (max) 1.4e-05
+   C_X - C_R at rsh: G -0.0027 +- 0.0038; Gp +0.0296 +- 0.0084; S -0.0232 +- 0.0153; Sp +0.1382 +- 0.0350
+   C_X - C_R at rbar: G -0.0068 +- 0.0056; Gp +0.0290 +- 0.0083; S -0.0381 +- 0.0244; Sp +0.1405 +- 0.0357
+   A_R inside rsh : mean +0.4046 sd 0.0156; bins of nu_t +0.380 +0.400 +0.413 +0.419 +0.415 +0.401; slope against X +0.041; >= 2/5: 268 of 384; probit nu_c 5.847 +- 0.241 w_c 2.468
+   A_R inside rbar: mean +0.4289 sd 0.0202; bins of nu_t +0.409 +0.432 +0.444 +0.446 +0.433 +0.409; slope against X -0.007; >= 2/5: 346 of 384; probit nu_c -36.570 +- 90.675 w_c 34.011
+   A_R inside own : mean +0.4047 sd 0.0155; bins of nu_t +0.380 +0.400 +0.413 +0.419 +0.415 +0.402; slope against X +0.042; >= 2/5: 266 of 384; probit nu_c 5.907 +- 0.232 w_c 2.427
+   A_G inside rsh : mean +0.4062 sd 0.0167; bins of nu_t +0.379 +0.400 +0.414 +0.421 +0.418 +0.405; slope against X +0.050; >= 2/5: 273 of 384; probit nu_c 6.052 +- 0.165 w_c 1.788
+   A_G inside rbar: mean +0.4304 sd 0.0203; bins of nu_t +0.408 +0.431 +0.444 +0.449 +0.437 +0.413; slope against X +0.007; >= 2/5: 349 of 384; probit nu_c -2.557 +- 4.462 w_c 7.239
+   A_G inside own : mean +0.4046 sd 0.0173; bins of nu_t +0.377 +0.398 +0.412 +0.420 +0.417 +0.404; slope against X +0.052; >= 2/5: 265 of 384; probit nu_c 6.209 +- 0.153 w_c 1.740
+   A_Gp inside rsh : mean +0.4256 sd 0.0185; bins of nu_t +0.395 +0.417 +0.432 +0.442 +0.439 +0.428; slope against X +0.065; >= 2/5: 333 of 384; probit nu_c 5.579 +- 0.051 w_c 0.360
+   A_Gp inside rbar: mean +0.4519 sd 0.0211; bins of nu_t +0.426 +0.451 +0.465 +0.471 +0.460 +0.437; slope against X +0.017; >= 2/5: 377 of 384; probit nu_c 1.232 +- 1.949 w_c 2.568
+   A_Gp inside own : mean +0.4262 sd 0.0183; bins of nu_t +0.396 +0.418 +0.433 +0.442 +0.440 +0.429; slope against X +0.065; >= 2/5: 334 of 384; probit nu_c 5.567 +- 0.049 w_c 0.346
+   A_S inside rsh : mean +0.3967 sd 0.0181; bins of nu_t +0.368 +0.389 +0.402 +0.412 +0.410 +0.398; slope against X +0.057; >= 2/5: 206 of 384; probit nu_c 7.082 +- 0.151 w_c 2.159
+   A_S inside rbar: mean +0.4170 sd 0.0214; bins of nu_t +0.391 +0.415 +0.428 +0.436 +0.427 +0.405; slope against X +0.024; >= 2/5: 314 of 384; probit nu_c 2.492 +- 1.334 w_c 5.101
+   A_S inside own : mean +0.3910 sd 0.0205; bins of nu_t +0.360 +0.381 +0.395 +0.407 +0.407 +0.396; slope against X +0.072; >= 2/5: 174 of 384; probit nu_c 7.591 +- 0.129 w_c 1.843
+   A_Sp inside rsh : mean +0.4935 sd 0.0295; bins of nu_t +0.447 +0.476 +0.496 +0.514 +0.516 +0.513; slope against X +0.128; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside rbar: mean +0.5242 sd 0.0282; bins of nu_t +0.485 +0.517 +0.534 +0.548 +0.539 +0.522; slope against X +0.067; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   A_Sp inside own : mean +0.4972 sd 0.0292; bins of nu_t +0.452 +0.481 +0.500 +0.517 +0.518 +0.515; slope against X +0.123; >= 2/5: 384 of 384; probit nu_c nan +- nan w_c nan
+   own radius (largest C_X on 0.3 to 1.6 rbar): R r/rbar 0.817 +- 0.060, C 0.613 +- 0.050, at the edge 0; G r/rbar 0.818 +- 0.059, C 0.611 +- 0.052, at the edge 0; Gp r/rbar 0.819 +- 0.058, C 0.643 +- 0.057, at the edge 0; S r/rbar 0.796 +- 0.063, C 0.592 +- 0.057, at the edge 0; Sp r/rbar 0.829 +- 0.063, C 0.752 +- 0.080, at the edge 0
+   members whose areal radius R_A is not monotone inside 1.6 rbar: 29
+wall 230 s
+# exit=0 end=2026-12-05T01:07:29Z

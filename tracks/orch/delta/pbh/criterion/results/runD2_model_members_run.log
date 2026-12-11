@@ -1,0 +1,9 @@
+128 members, set screen, bands [32], rungs ['R3'], sigma_c 0.105376
+  32 members, 105 s
+  64 members, 212 s
+  96 members, 307 s
+  128 members, 414 s
+R3_b32: X 0.588..0.938; A_rbar mean 0.4252 sd 0.0301; A_rsh mean 0.3952 sd 0.0407; A_rbar >= 0.4: 99 of 128; not converged 0; mean time 46.9 s
+R3_b32 multi-start 0.03: starts 3.0 (mean), distinct maxima 1.55 (mean), members with more than one: 49; X above the single start by more than 1e-6: 4 (largest 0.0121); below by more than 1e-6: 0 (largest -0.00e+00); single start not converged 3
+wall 414 s
+# exit=0 end=2026-12-11T23:42:50Z
