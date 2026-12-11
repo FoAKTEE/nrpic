@@ -1153,3 +1153,30 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   - E, a model with a cubic vertex (the user's decision);
   - F, the abundance; G, induced waves.
   It also states what the paper can claim after each phase.
+
+## 2026-12-11 21:10 CST, entry 53: criterion agent merged; pilot list ready
+
+- delta/pbh-criterion merged (head c96e19700). Its journal entries 5-14 were finished on 12-04 and 12-11;
+  my entry 50 wrongly said it had stopped after run C.
+- The weighting coefficients -10, -2, +2 now have three independent derivations that agree: the collapse
+  leg; the collapse-theory agent (roadmap section 06); and the criterion agent, entry 5, derived before
+  reading the others and exact to 1e-4 on 384 members. Citable.
+- TH-2's finding (no sharp threshold for the averaged criterion on lattice peaks) is reproduced on the same
+  86 members and holds on 128 NR members. It survives every weighting: no construction gives a transition
+  narrower than 1.4 sigma on the full field. Cause: the short modes 8 < |n| <= 32 make C_l(r) sharp, and
+  the areal average is not monotone in amplitude.
+- Proposed criterion: X = max over centre and radius of the linear averaged compaction >= X_c = 0.77,
+  provisional, to be measured by the collapse runs. It is linear in zeta, so it is independent of the
+  construction. On 384 lattice members (R3) it gives nu_c = 6.05 with width 0.38. The sharp, cutoff-safe
+  candidates agree within +-4 per cent in the f_PBH = 1 amplitude.
+- The NR member's zeta equals the map of the same seed to 3e-4 to 7e-4 of its rms (half-cell shift),
+  consistent with Case I being linear (entry 51).
+- Pilot list: 16 peaks from 16 NR members in four bins of X/X_c. As-is runs discriminate between the smooth
+  and full-profile criteria (8 against 2 predicted collapses). One replacement is named.
+  Path: wt/pbh-criterion/.../criterion/results/pilot_peaks_nr.txt, now on delta/port.
+- Figures fig_weightings and fig_candidates looked at: consistent with the report.
+- Order (roadmap phase B before C):
+  1. merge the C1 fixes;
+  2. the spherical benchmarks in amplitude: Gaussian mu_c = 0.79579, q = 1 delta_c = 0.4977, plus q = 5 and
+     the |n| <= 8 Gaussian mean profile requested by the criterion agent;
+  3. then the pilot.
