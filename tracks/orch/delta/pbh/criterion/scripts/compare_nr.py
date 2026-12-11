@@ -32,10 +32,16 @@ def rows_of(mem, const):
                    rbar=o["rbar"], rsh8=o["rsh_m64"], rsh=o["rsh"], cm8=float(cl.c_of_cl(o["clm_m64"])),
                    A_rbar=o["A_rbar"], A_rsh=o["A_rsh"], A_rsh8=o["A_rsh_m64"], clm=o["clm"], clm8=o["clm_m64"],
                    qlin=o["qlin"], qlin8=o["qlin_m64"], cross8=bool(o["crossA_sh_0.4_m64"]),
-                   cross=bool(o["crossA_sh_0.4"]), dump=m.get("dump"))
+                   cross=bool(o["crossA_sh_0.4"]), dump=rel(m.get("dump")))
         row["lam"] = {c: float(an.lam_c(o, c, const)) for c in an.CANDS}
         rows.append(row)
     return rows
+
+
+def rel(path):
+    """The dump's path from the root of the main checkout."""
+    k = path.find("scratch/orch/") if path else -1
+    return path[k:] if k >= 0 else path
 
 
 def wrap(d):
@@ -118,6 +124,32 @@ def main():
     print(f"   the same, members converged in both ({int(cs.sum())}): ln X largest {np.abs(lx[cs]).max():.2e}; "
           f"ln r_m largest {np.abs(lr[cs]).max():.2e}; ln rbar largest {np.abs(lb[cs]).max():.2e}; distance after the "
           f"half cell largest {disth[cs].max():.2e}")
+    strict = disth < 0.05
+    res["P25a"] = dict(same_strict=int(strict.sum()), lnX_maxabs=float(np.abs(lx[strict]).max()),
+                       lnX_mean=float(lx[strict].mean()), lnrbar_maxabs=float(np.abs(lb[strict]).max()),
+                       lnrm_maxabs=float(np.abs(lr[strict]).max()))
+    q = res["P25a"]
+    print(f"   the same maximum (distance below 0.05 cell after the half cell): {q['same_strict']} of {len(rn)}; on those "
+          f"ln X: mean {q['lnX_mean']:+.2e}, largest {q['lnX_maxabs']:.2e}; ln rbar largest {q['lnrbar_maxabs']:.2e}; "
+          f"ln r_m largest {q['lnrm_maxabs']:.2e}")
+    for r, dd, a_, b_ in zip(rn, disth, lx, lb):
+        if 0.05 <= dd and np.sqrt(((wrap(np.array(r["x"]) - np.array(rm[r["seed"]]["x"]))) ** 2).sum()) < 2.0:
+            print(f"   not the same point: s{r['stratum']:02d}_{r['seed']} distance {dd:.3f} cells, ln X {a_:+.2e}, ln rbar "
+                  f"{b_:+.2e}, converged NR {r['conv']} model {rm[r['seed']]['conv']}")
+    for nm_, mem in (("NR", memN), ("model", memM)):
+        oo = [m["R3_b32"] for m in mem]
+        if "X_single" in oo[0]:
+            up = np.array([np.log(x["X"] / x["X_single"]) for x in oo])
+            res["P25b_" + nm_] = dict(up=int((up > 1e-6).sum()), up_max=float(up.max()), down=int((up < -1e-6).sum()),
+                                      distinct=int(sum(x["n_distinct"] > 1 for x in oo)),
+                                      not_conv=int(sum(not x["conv"] for x in oo)),
+                                      single_not_conv=int(sum(not x["conv_single"] for x in oo)))
+            q = res["P25b_" + nm_]
+            sec = np.array([x["X_second"] / x["X"] for x in oo if x.get("X_second")])
+            print(f"   multi-start, {nm_}: X above the single start for {q['up']} members (largest {q['up_max']:.4f} in ln), "
+                  f"below for {q['down']}; members with more than one maximum among the starts {q['distinct']} "
+                  f"(runner-up at {sec.min() if sec.size else float('nan'):.3f} to {sec.max() if sec.size else float('nan'):.3f} "
+                  f"of X); not converged {q['not_conv']} (single start: {q['single_not_conv']})")
     if (~same).any():
         for r, dd in zip(rn, dist):
             if dd >= 2.0:
@@ -222,7 +254,8 @@ def main():
                  "# profile restricted to |n| <= 8; rbar = arg-max radius of Cbar_l; both in cells of the 128^3 mesh\n"
                  "# (r/box = cells/128). lambda_c: predicted critical scale of zeta -> lambda zeta per candidate.\n"
                  "# Rule of selection: analyse.pilot (in each bin of X/X_c the extremes of ln[lam(A2,8)/lam(L1)] and of\n"
-                 "# ln[lam(A2,full)/lam(A2,8)], in turn).\n" % (res["dump"], an.X_PROP))
+                 "# ln[lam(A2,full)/lam(A2,8)], in turn). Dump paths from the root of the main checkout.\n"
+                 % (res["dump"], an.X_PROP))
         fh.write("# stage bin rule member X X/X_c cx cy cz r_m_cells rbar_cells r_m_over_box C(r_m) lam_L1 lam_A2_8 lam_B_8 "
                  "lam_S587_8 lam_A2_full lam_T2_8 dump\n")
         for stage in ("stage1", "stage2"):
@@ -231,6 +264,12 @@ def main():
                          f"{r['X'] / an.X_PROP:.4f} {r['x'][0]:.4f} {r['x'][1]:.4f} {r['x'][2]:.4f} "
                          f"{r['rsh8'] * CELL:.3f} {r['rbar'] * CELL:.3f} {r['rsh8'] / cl.TWO_PI:.5f} {r['cm8']:.4f} "
                          + " ".join(f"{r['lam'][c]:.4f}" for c in SHOW) + f" {r['dump']}\n")
+    selm = an.pilot(list(rm.values()))
+    for stage in ("stage1", "stage2"):
+        place = sum(x["seed"] == y["seed"] for x, y in zip(sel[stage], selm[stage]))
+        res["P25d_" + stage] = int(place)
+        print(f"\nthe pilot rule on the NR fields against the same rule on the model fields of THIS comparison, {stage}: "
+              f"the same member in {place} of {len(sel[stage])} places")
     for stage in ("stage1", "stage2"):
         new = [(stage, r["seed"]) for r in sel[stage]]
         print(f"\nPILOT on the NR fields, {stage}: {sum(k in oldkey for k in new)} of {len(new)} are the peaks of entry 9's "
