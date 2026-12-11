@@ -4,6 +4,10 @@ and analysed with crit_lib (nothing of analysis/{peaks,compaction,threshold}.py)
     python run_members.py OUT --set th2            TH-2's own 86 members (seed, nu_t of its member file; its Lattice)
     python run_members.py OUT --set grid --n 384 --lo 5.0 --hi 9.5 [--bands 32,16]
     python run_members.py OUT --set screen --strata 5,6,7,8 [--per 32]     screened seeds (the code's own draws)
+    python run_members.py OUT --set nr --strata 5,6,7,8 [--per 32] [--dump 7]
+                                                   the NR members of the same seeds: the reader's zeta of a dump
+                                                   (collapse/nr_member_id.reader_zeta), stored under the key R3_b32
+                                                   so that analyse.py --D reads it; the model field beside it
 
 Per member and per map (rung R0: zeta = zeta_g; R3: zeta = -2 ln(1 - zeta_g/2); band: the Gaussian field with all
 shells |n| <= 32 or truncated to |n| <= 16 before the map): crit_lib.study_map.
@@ -122,10 +126,74 @@ def w_screen(arg):
     return _finish(rec, _maps(zg, bands, rungs, g.lowpass), keep, sphere)
 
 
+def w_nr(arg):
+    i, seed, stratum, s_full, dump, bands, rungs, keep, sphere = arg
+    g = _G["gauss"]
+    S = _G["screen"]
+    import weights as wt
+    import nr_member_id as nm
+    t0 = time.time()
+    zr, z1, info = nm.reader_zeta(dump, _G["deck"], _G["ovr"])
+    zr = np.asarray(zr, float)
+    amp_a, amp_b = wt.draws_twin(int(seed), S["n"], os.path.join(REPO, "python"))
+    c = (S["xr"] * amp_a + 1j * S["xi"] * amp_b) * cl.TWO_PI ** -1.5
+    zg = np.fft.ifftn(wt._fill(c, S["n"], N)).real * N ** 3
+    cmap = np.fft.ifftn(np.fft.fftn(zg) * g.w).real
+    zm, nb = cl.fmap(zg)
+    zm = zm - zm.mean()
+    # the same comparison after a half-cell shift of the model field (cell-centred against node-centred meshes)
+    kx = np.fft.fftfreq(N, 1.0 / N)
+    ph = np.exp(1j * np.pi * kx / N)
+    zmh = np.fft.ifftn(np.fft.fftn(zm) * ph[:, None, None] * ph[None, :, None] * ph[None, None, :]).real
+    zrk, zmk = np.fft.fftn(zr), np.fft.fftn(zm)
+    m2 = (kx[:, None, None] ** 2 + kx[None, :, None] ** 2 + kx[None, None, :] ** 2)
+    low = m2 <= 64
+
+    def lp(fk):
+        return np.fft.ifftn(np.where(low, fk, 0.0)).real
+
+    zr8, zm8 = lp(zrk), lp(zmk)
+    rec = dict(i=i, seed=int(seed), stratum=int(stratum), s_full_file=float(s_full),
+               nu_max=float(cmap.max() / g.sig_c), sig_z_member=float(zg.std()), dump=dump,
+               nr=dict(time=info["time"], hubble=info["hubble"], phi_e=info["phi_e"], mean_reader=info["mean_reader"],
+                       rms_nr=float(zr.std()), rms_model=float(zm.std()), rms_zeta1=info["rms_zeta1"],
+                       corr=float(np.corrcoef(zr.ravel(), zm.ravel())[0, 1]),
+                       corr_halfcell=float(np.corrcoef(zr.ravel(), zmh.ravel())[0, 1]),
+                       corr_gauss=float(np.corrcoef(zr.ravel(), (zg - zg.mean()).ravel())[0, 1]),
+                       corr8=float(np.corrcoef(zr8.ravel(), zm8.ravel())[0, 1]),
+                       rms_diff=float((zr - zm).std()), rms_diff_halfcell=float((zr - zmh).std()),
+                       max_diff_halfcell=float(np.abs(zr - zmh).max()),
+                       max_diff_halfcell_at_peak=float(abs(zr.max() - zmh.max())),
+                       rms8_nr=float(zr8.std()), rms8_model=float(zm8.std()),
+                       rms8_diff=float((zr8 - zm8).std()), max_nr=float(zr.max()), max_model=float(zm.max()),
+                       min_nr=float(zr.min()), min_model=float(zm.min()), trapped_model=int(nb),
+                       t_read=time.time() - t0))
+    t1 = time.time()
+    o, fld, (mm, s) = cl.study_map(zr, R0, extra_mcut=(64, 256))
+    o["trapped"] = 0
+    o["t"] = time.time() - t1
+    return _finish(rec, {"R3_b32": (_clean(o), fld, mm, s, zr)}, keep, sphere)
+
+
+def nr_dump(stratum, seed, k, root):
+    """The dump k of the member s<stratum>_<seed>: the newest registered run directory that holds it with
+    exit_status 0 in member.json."""
+    import glob
+    best = None
+    for d in sorted(glob.glob(os.path.join(root, "orch-*", f"s{stratum:02d}_{seed}"))):
+        f = os.path.join(d, f"pbh.sf.{k:05d}.dump")
+        mj = os.path.join(d, "member.json")
+        if os.path.isfile(f) and os.path.isfile(mj) and json.load(open(mj)).get("exit_status") == 0:
+            best = f
+    return best
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
-    ap.add_argument("--set", required=True, choices=["th2", "grid", "screen"])
+    ap.add_argument("--set", required=True, choices=["th2", "grid", "screen", "nr"])
+    ap.add_argument("--dump", type=int, default=7)
+    ap.add_argument("--runs-root", default=os.path.join(REPO, "..", "..", "scratch", "orch"))
     ap.add_argument("--n", type=int, default=384)
     ap.add_argument("--lo", type=float, default=5.0)
     ap.add_argument("--hi", type=float, default=9.5)
@@ -182,9 +250,26 @@ def main():
                 seeds = row["seeds"][:a.per]
                 sf = row.get("s_full", [np.nan] * len(seeds))
                 for k, sd in enumerate(seeds):
-                    args.append((len(args), sd, row["stratum"], sf[k] if k < len(sf) else np.nan, bands, rungs,
-                                 False, False))
+                    if a.set == "nr":
+                        f = nr_dump(row["stratum"], sd, a.dump, a.runs_root)
+                        if f is None:
+                            print(f"no dump {a.dump} for s{row['stratum']:02d}_{sd}", flush=True)
+                            continue
+                        args.append((len(args), sd, row["stratum"], sf[k] if k < len(sf) else np.nan, f, bands,
+                                     rungs, False, False))
+                    else:
+                        args.append((len(args), sd, row["stratum"], sf[k] if k < len(sf) else np.nan, bands, rungs,
+                                     False, False))
             work = w_screen
+            if a.set == "nr":
+                work = w_nr
+                sys.path.insert(0, os.path.join(PBH, "collapse"))
+                _G["deck"] = os.path.join(PBH, "m1", "inputs", "pbh_caseI_p1e-2_n128.athinput")
+                _G["ovr"] = ["scalar_field/table_file=" + os.path.join(PBH, "m1", "inputs", "p1e-2", "table_caseI_p1e-2.txt"),
+                             "scalar_field/noise_mode_file="
+                             + os.path.join(PBH, "m1", "inputs", "p1e-2", "modes_caseI_p1e-2_n1024.txt")]
+                bands, rungs = [32], ["R3"]
+                meta.update(bands=bands, rungs=rungs, dump=a.dump, field="reader zeta of the NR dump, stored as R3_b32")
             meta["strata_keys"] = sorted(st["strata"][0].keys())
     if a.limit:
         args = args[:a.limit]
@@ -197,7 +282,17 @@ def main():
                 print(f"  {k + 1} members, {time.time() - t0:.0f} s", flush=True)
     mem.sort(key=lambda r: r["i"])
     meta["wall_s"] = time.time() - t0
-    json.dump(dict(meta=meta, members=mem), open(os.path.join(a.out, f"members_{a.set}.json"), "w"))
+    json.dump(dict(meta=meta, members=mem),
+              open(os.path.join(a.out, "members_screen.json" if a.set == "nr" else f"members_{a.set}.json"), "w"))
+    if a.set == "nr":
+        nr = {k: np.array([m["nr"][k] for m in mem]) for k in mem[0]["nr"]}
+        print("NR against the model field: " + "; ".join(
+            f"{k} {nr[k].min():.4f}..{nr[k].max():.4f} (mean {nr[k].mean():.4f})" for k in (
+                "corr", "corr_halfcell", "corr_gauss", "corr8", "rms_nr", "rms_model", "rms_diff", "rms8_diff", "time",
+                "t_read")), flush=True)
+        print("after a half-cell shift of the model field: " + "; ".join(
+            f"{k} {nr[k].min():.3e}..{nr[k].max():.3e}" for k in (
+                "rms_diff_halfcell", "max_diff_halfcell", "max_diff_halfcell_at_peak")), flush=True)
     # a short table on the log
     for key in [f"{r}_b{b}" for b in bands for r in rungs]:
         x = np.array([m[key]["X"] for m in mem])

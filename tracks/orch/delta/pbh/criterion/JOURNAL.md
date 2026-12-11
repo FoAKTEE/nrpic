@@ -889,7 +889,7 @@ without the modes above $2k_p$}.
 journal as of delta/port, for reading). In my worktree: `criterion/scripts/__pycache__/`. Nothing of anyone
 else's was touched or deleted; I deleted nothing.
 
-## Entry 11 (2026-12-11 17:27 CST): resumed after a week; state; the NR members of the screened strata exist now; predictions for run F (before any NR number was seen)
+## Entry 11 (2026-12-11 17:23 CST): resumed after a week; state; the NR members of the screened strata exist now; predictions for run F (before any NR number was seen)
 
 A message from the orchestrator, dated today, takes my state to be "stopped after run C, run D next" and
 repeats the relay of 2026-12-04 as four requests. For the record, all four were done on 2026-12-04 before the
