@@ -1,4 +1,634 @@
 % Owner: inflation agent.
 \section{The curvature perturbation beyond separate universes}\label{sec:beyond-su}
 \owner{inflation agent}
-\tbd{to be written}
+
+The abundance of primordial black holes is set by the statistics of the curvature perturbation $\zeta$ at
+the end of inflation. Most calculations obtain $\zeta$ from the separate-universe approximation: each region
+larger than the Hubble radius is treated as a homogeneous universe, and $\zeta$ is the perturbation $\delta N$
+of its number of e-folds. This section derives that approximation from the 3+1 equations, derives its first
+corrections, and reviews stochastic inflation, which is the separate-universe approximation with a source.
+It then states where each approximation fails and estimates, for the reference model Case~I
+[Eq.~\eqref{infl:caseI}], the size of what a simulation in full general relativity adds.
+
+\subsection{Conventions and the background of Case~I}\label{infl:su-conv}
+
+The signature is $(-,+,+,+)$, $\Mpl^{-2}=8\pi G$, and $c=\hbar=1$. $N=\ln a$ is the number of e-folds and a
+subscript $N$ is a derivative with respect to it. The Hubble-flow functions are
+$\epsilon_1\equiv-\dot H/H^2$, $\epsilon_2\equiv\epsilon_{1,N}/\epsilon_1$, and
+$\eta_H\equiv-\ddot\phi/(H\dot\phi)$, related by $\epsilon_2=2(\epsilon_1-\eta_H)$; also
+$\phi_N^2=2\epsilon_1\Mpl^2$. The spatial metric is written $\gamma_{ij}=a^2e^{2\psi}\tilde\gamma_{ij}$ with
+$\det\tilde\gamma_{ij}=1$. $\mathcal R$ is the curvature perturbation on comoving slices ($\delta\phi=0$) and
+$\zeta$ that on slices of uniform density, both with the sign of $\psi$; in the spatially flat gauge
+$\mathcal R=-\delta\phi/\phi_N$ at linear order. $\mathcal P_X=k^3P_X/(2\pi^2)$.
+
+Table~\ref{infl:tab:eps} gives the background of Case~I. Three features recur below. (i) $\epsilon_1$ is
+never larger than $6\times10^{-3}$ and falls below $10^{-5}$ one e-fold after the first join. (ii) The two
+joins overlap: $\eta_H$ peaks at $3.4$ and never settles at $7/2$. (iii) The modes of the program's box
+cross the Hubble radius between $N=0.06$ and $N=3.5$, the peak mode at $N=1.45$, in the middle of the
+non-attractor phase.
+
+\begin{table}[t]
+\caption{Background of Case~I for $\Pz^{\max}=10^{-2}$ ($\Delta N=2.02$), from the integration of
+$\dd\ln\epsilon_1/\dd N=2(\epsilon_1-\eta_H)$; the minimum of $\epsilon_1$ is $9.5\times10^{-9}$ at $N=2.5$. The
+last line gives the mode of the program's box that crosses the Hubble radius near that time ($k_p$ is the
+peak; the crossings are at $N=0.06$, $0.76$, $1.45$, $2.14$, $2.84$ and $3.53$).}
+\label{infl:tab:eps}
+\begin{ruledtabular}
+\begin{tabular}{lccccccccccc}
+$N$ & $-2$ & $0$ & $0.5$ & $1$ & $1.5$ & $2.02$ & $2.5$ & $3$ & $4$ & $5$ & $7.2$\\
+\hline
+$\epsilon_1$ & $6.1\!\times\!10^{-3}$ & $1.8\!\times\!10^{-3}$ & $1.5\!\times\!10^{-4}$ & $5.7\!\times\!10^{-6}$ &
+$2.2\!\times\!10^{-7}$ & $1.8\!\times\!10^{-8}$ & $9.5\!\times\!10^{-9}$ & $1.2\!\times\!10^{-8}$ & $3.2\!\times\!10^{-8}$ &
+$8.8\!\times\!10^{-8}$ & $8.0\!\times\!10^{-7}$\\
+$\eta_H$ & $0.00$ & $1.75$ & $3.07$ & $3.37$ & $3.05$ & $1.50$ & $0.01$ & $-0.42$ & $-0.50$ & $-0.50$ & $-0.50$\\
+$k=aH$ & & $k_p/4$ & & $k_p/2$ & $k_p$ & $2k_p$ & & $4k_p$ & $8k_p$ & & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{The 3+1 equations for a scalar field}\label{infl:su-adm}
+
+Write the metric as $\dd s^2=-\alpha^2\dd t^2+\gamma_{ij}(\dd x^i+\beta^i\dd t)(\dd x^j+\beta^j\dd t)$, and
+split the extrinsic curvature into trace and traceless parts,
+$K_{ij}=\tfrac13\gamma_{ij}K+A_{ij}$. For $\beta^i=0$,
+\begin{equation}\label{infl:K-def}
+ K_{ij}=-\frac{1}{2\alpha}\partial_t\gamma_{ij}\quad\Longrightarrow\quad
+ H_{\rm loc}\equiv-\frac K3=\frac{1}{\alpha}\Bigl(\frac{\dot a}{a}+\dot\psi\Bigr),\qquad
+ \partial_t\tilde\gamma_{ij}=-2\alpha\tilde A_{ij},\quad\tilde A_{ij}\equiv\frac{A_{ij}}{a^2e^{2\psi}} .
+\end{equation}
+$H_{\rm loc}$ is the local expansion rate per unit proper time of the observers normal to the slices, and
+$\tilde A_{ij}$ is their shear. For a scalar field with $\Pi\equiv(\dot\phi-\beta^i\partial_i\phi)/\alpha$,
+the energy density, momentum density and stress measured by these observers are
+\begin{equation}\label{infl:matter}
+ E=\tfrac12\Pi^2+\tfrac12\gamma^{ij}\partial_i\phi\partial_j\phi+V,\qquad J_i=-\Pi\,\partial_i\phi,\qquad
+ S_{ij}=\partial_i\phi\partial_j\phi+\gamma_{ij}\bigl[\tfrac12\Pi^2-\tfrac12(\partial\phi)^2-V\bigr].
+\end{equation}
+The constraints are
+\begin{align}
+ R+\tfrac23K^2-A_{ij}A^{ij}&=2\Mpl^{-2}E,\label{infl:ham}\\
+ D_jA^j{}_i-\tfrac23\partial_iK&=\Mpl^{-2}J_i=-\Mpl^{-2}\Pi\,\partial_i\phi,\label{infl:mom}
+\end{align}
+with $R$ and $D_i$ the Ricci scalar and covariant derivative of $\gamma_{ij}$. The evolution equations, for
+$\beta^i=0$, are
+\begin{align}
+ \partial_tK&=-D^2\alpha+\alpha\bigl[A_{ij}A^{ij}+\tfrac13K^2+\Mpl^{-2}(\Pi^2-V)\bigr],\label{infl:Kdot}\\
+ \partial_tA^i{}_j&=\alpha KA^i{}_j+\bigl[\alpha R^i{}_j-D^iD_j\alpha-\alpha\Mpl^{-2}\partial^i\phi\,\partial_j\phi\bigr]^{\rm TF},\label{infl:Adot}\\
+ \partial_t\Pi&=\alpha K\Pi+D^i(\alpha D_i\phi)-\alpha V_{,\phi},\label{infl:KG}
+\end{align}
+where TF denotes the traceless part and we used $E+\gamma^{ij}S_{ij}=2\Pi^2-2V$ in Eq.~\eqref{infl:Kdot}.
+
+\subsection{The non-linear curvature perturbation and its conservation}\label{infl:su-zeta}
+
+\paragraph*{Definition and $\delta N$.} Local conservation of energy for a fluid with density $\rho$ and
+pressure $P$, at leading order in spatial gradients, reads $\partial_\tau\rho=-3H_{\rm loc}(\rho+P)$ along
+each world line, with $\dd\tau=\alpha\,\dd t$. With Eq.~\eqref{infl:K-def},
+\begin{equation}\label{infl:lms1}
+ \partial_t\bigl(\ln a+\psi\bigr)=\alpha H_{\rm loc}=-\frac{\partial_t\rho}{3(\rho+P)} .
+\end{equation}
+The local number of e-folds between two slices is $N(t_1,t_2;\bm x)\equiv\int_{t_1}^{t_2}\alpha H_{\rm loc}\dd t$,
+so that $\psi(t_2,\bm x)-\psi(t_1,\bm x)=N(t_1,t_2;\bm x)-\ln[a(t_2)/a(t_1)]$. Choosing the first slice flat
+($\psi=0$) and the second of uniform density gives the $\delta N$
+formula~\cite{Sasaki:1995aw,Lyth:2004gb,Lyth:2005fi}
+\begin{equation}\label{infl:deltaN}
+ \zeta(\bm x)=\delta N(\bm x)\equiv N(\bm x)-\bar N .
+\end{equation}
+If $P=P(\rho)$, the right-hand side of Eq.~\eqref{infl:lms1} is a total derivative and
+\begin{equation}\label{infl:zeta-nl}
+ \zeta\equiv\psi+\frac13\int_{\bar\rho(t)}^{\rho(t,\bm x)}\frac{\dd\rho'}{\rho'+P(\rho')},\qquad \dot\zeta=0
+\end{equation}
+on any slicing, at leading order in gradients~\cite{Lyth:2004gb} (that paper defines $-\zeta$ by the same
+expression). On slices of uniform density $\zeta=\psi$. The proof uses only energy conservation, not the
+Einstein equations~\cite{Wands:2000dp}.
+
+\paragraph*{Conditions.} (C1) Gradients are negligible: terms of order $(k/aH)^2$ are dropped. (C2) The
+shear is negligible, $\partial_t\tilde\gamma_{ij}=O(k^2)$; this is an assumption in
+Refs.~\cite{Lyth:2004gb,Tanaka:2006zp,Tanaka:2007gh,Takamizu:2010xy,Naruko:2012fe}, equivalent to the absence of
+a decaying anisotropic mode at leading order. (C3) The pressure is a function of the density alone. For a
+single field, $P-\rho=-2V(\phi)$, and $P=P(\rho)$ holds if the field velocity is a function of the field
+value, that is, on an attractor. At linear order, without assuming (C3)~\cite{Wands:2000dp},
+\begin{equation}\label{infl:zetadot}
+ \dot\zeta=-\frac{H}{\rho+P}\,\delta P_{\rm nad}+O(k^2),\qquad
+ \delta P_{\rm nad}\equiv\delta P-\frac{\dot P}{\dot\rho}\delta\rho .
+\end{equation}
+
+\paragraph*{Failure in a non-attractor phase.} In a phase with $\eta_H>3/2$ the velocity is not a function
+of the field value: neighbouring patches carry independent $(\phi,\Pi)$ and $\delta P_{\rm nad}\ne0$.
+$\mathcal R$ then grows as $a^{2\eta_H-3}$ outside the Hubble radius (Sec.~\ref{infl:ng-quad}): by a factor
+$e^{4\Delta N}$ in amplitude in Case~I. The two curvature perturbations also differ. In comoving gauge the
+lapse perturbation is $\dot{\mathcal R}/H$ by the momentum constraint and $\delta\rho=-\dot\phi^2\dot{\mathcal R}/H$,
+so that, exactly at linear order,
+\begin{equation}\label{infl:zeta-R}
+ \zeta=\mathcal R-\frac{H\,\delta\rho|_{\delta\phi=0}}{\dot\rho}=\mathcal R-\frac13\mathcal R_N .
+\end{equation}
+On an attractor $\mathcal R_N=O(k^2)$ and the two agree; in exact USR, $\mathcal R_N=3\mathcal R$ and $\zeta=0$;
+in the phase $\eta_H=7/2$, $\zeta=-\mathcal R/3$. They agree again once the system is back on an attractor,
+and $\delta N$ to a late slice of uniform density gives their common value. The non-linear generalisation
+of this statement is that $N$ depends on both $\phi$ and $\Pi$ of the patch
+(Sec.~\ref{infl:ng-logmap}).
+
+\subsection{Leading order in gradients: separate universes and the momentum constraint}\label{infl:su-leading}
+
+\paragraph*{Equations.} Drop every term with two spatial derivatives in
+Eqs.~\eqref{infl:ham}--\eqref{infl:KG}, and assume (C2), so that $A_{ij}$, which by Eq.~\eqref{infl:Adot}
+then decays as $e^{-3N}$, is zero. With $\dd\tau=\alpha\dd t$ at each point,
+\begin{equation}\label{infl:su-eqs}
+ 3\Mpl^2H_{\rm loc}^2=\tfrac12\Pi^2+V(\phi),\qquad\partial_\tau H_{\rm loc}=-\frac{\Pi^2}{2\Mpl^2},\qquad
+ \partial_\tau\phi=\Pi,\qquad\partial_\tau\Pi=-3H_{\rm loc}\Pi-V_{,\phi} .
+\end{equation}
+The second equation follows from Eq.~\eqref{infl:Kdot} and the first. These are the Friedmann and
+Klein--Gordon equations at each point: the separate-universe
+approximation~\cite{Wands:2000dp,Rigopoulos:2003ak}. In e-fold time they combine into
+Eq.~\eqref{infl:su-ode}. They contain no information on how neighbouring points are related. That
+information is in the momentum constraint~\eqref{infl:mom}, which at this order is
+\begin{equation}\label{infl:mom-lo}
+ \partial_iH_{\rm loc}=-\frac{\Pi\,\partial_i\phi}{2\Mpl^2}-\frac12D_jA^j{}_i .
+\end{equation}
+
+\paragraph*{Without shear: only time shifts are allowed.} Set $A_{ij}=0$ in Eq.~\eqref{infl:mom-lo} and
+take the gradient of the first of Eqs.~\eqref{infl:su-eqs}:
+$6\Mpl^2H_{\rm loc}\partial_iH_{\rm loc}=\Pi\partial_i\Pi+V_{,\phi}\partial_i\phi$. Eliminating
+$\partial_iH_{\rm loc}$,
+\begin{equation}\label{infl:timeshift}
+ \Pi\,\partial_i\Pi=-(3H_{\rm loc}\Pi+V_{,\phi})\,\partial_i\phi=\partial_\tau\Pi\;\partial_i\phi
+ \qquad\Longleftrightarrow\qquad\frac{\partial_i\Pi}{\partial_\tau\Pi}=\frac{\partial_i\phi}{\partial_\tau\phi} .
+\end{equation}
+The spatial variation of $(\phi,\Pi)$ is along the phase-space trajectory: every point follows the same
+solution, shifted in time. Equivalently $H_{\rm loc}=H(\phi)$ with $\dd H/\dd\phi=-\Pi/(2\Mpl^2)$, the
+Hamilton--Jacobi form of Salopek and Bond \verify{Salopek and Bond, Phys.\ Rev.\ D 42, 3936 (1990): no TeX source in the corpus},
+\begin{equation}\label{infl:HJ}
+ \Bigl(\frac{\dd H}{\dd\phi}\Bigr)^2=\frac{3H^2}{2\Mpl^2}-\frac{V}{2\Mpl^4} .
+\end{equation}
+A shear-free separate-universe description is therefore consistent only for adiabatic perturbations. This
+is the content of the statement that the Hamilton--Jacobi approach discards the non-adiabatic
+mode~\cite{Artigas:2025nbm}; Ref.~\cite{Prokopec:2025uvz} argues that it survives through a USR transition
+if one switches between two Hamilton--Jacobi branches, a step that those equations do not themselves
+contain.
+
+\paragraph*{With independent momenta: the shear required.} If the patches carry independent $(\phi,\Pi)$,
+as in a non-attractor phase or in stochastic inflation with momentum noise, Eq.~\eqref{infl:mom-lo}
+requires a shear. At linear order, with $\delta H_{\rm loc}$ from the first of Eqs.~\eqref{infl:su-eqs},
+\begin{equation}\label{infl:shear-needed}
+ \delta H_{\rm loc}+\frac{\dot\phi\,\delta\phi}{2\Mpl^2}
+ =\frac{\dot\phi\,\delta\dot\phi-\ddot\phi\,\delta\phi}{6\Mpl^2H}
+ =\frac{\dot\phi^2}{6\Mpl^2H}\frac{\dd}{\dd t}\Bigl(\frac{\delta\phi}{\dot\phi}\Bigr)=-\frac{\epsilon_1}{3}\dot{\mathcal R},
+\end{equation}
+where $\mathcal R=-H\delta\phi/\dot\phi$ and $H$ is treated as constant. The left-hand side vanishes for a
+time shift. Otherwise Eq.~\eqref{infl:mom-lo} gives, in Fourier space,
+\begin{equation}\label{infl:shear-lo}
+ \tilde A_{ij}=\epsilon_1H\,\mathcal R_N\Bigl(\hat k_i\hat k_j-\tfrac13\delta_{ij}\Bigr) .
+\end{equation}
+This shear is of zeroth order in $k/aH$: it does not vanish on large scales. It is suppressed instead by
+$\epsilon_1$, and it is non-local in real space. (In a gauge with a shift, it appears as the shift: in the
+flat gauge $k^2B/a=-\epsilon_1\dot{\mathcal R}$; we checked this symbolically from the difference of the
+energy and momentum constraints.) The same structure appears as the source of $\tilde A_{ij}$ in the
+stochastic formulation of Ref.~\cite{Launay:2025lnc}, $\propto\epsilon_1(\tfrac13\delta_{ij}-k_ik_j/k^2)$.
+
+This settles a disagreement in the literature. Pattison et al.~\cite{Pattison:2019hef} show that the
+separate-universe equation for $\delta\phi$ equals the $k\to0$ limit of the equation of cosmological
+perturbation theory, in the flat and uniform-$N$ gauges and without slow roll, provided the lapse is
+perturbed; in the flat gauge the lapse follows from the momentum constraint,
+$\delta\alpha=\dot\phi\,\delta\phi/(2\Mpl^2H)$. Cruces, Germani and
+Prokopec~\cite{Cruces:2018cvq,Cruces:2021iwq} object that the momentum constraint contains terms of zeroth
+order in gradients and that the shift is non-local, so that the approximation is valid only at leading
+order in $\epsilon_1$; Artigas, Grain and Vennin~\cite{Artigas:2021zdk,Artigas:2023kyo} find that the
+separate-universe version of the constraint coincides with the full one only when the anisotropic
+variables vanish, and that gauges with vanishing perturbed shift are the healthy ones. Equations
+\eqref{infl:shear-needed} and~\eqref{infl:shear-lo} show both sides to be right: the field equation is
+correct at leading order in gradients, and the price of independent momenta is a shear, or shift, of order
+$\epsilon_1\mathcal R_N$, which the separate-universe equations do not track. For Case~I this is at most
+$3\times10^{-3}\,\mathcal R$ when the lowest modes of the box cross the Hubble radius and
+$2\times10^{-5}\,\mathcal R$ at $N=1$.
+
+\subsection{Linear theory through the transition: the $k^2$ correction}\label{infl:su-linear}
+
+\paragraph*{Solution outside the Hubble radius.} In conformal time the mode
+equation~\eqref{infl:MS-N} is $(z^2\mathcal R_k')'=-k^2z^2\mathcal R_k$ with $z=a\sqrt{2\epsilon_1}\Mpl$.
+Integrating twice from a time $\tau_*$ and iterating once in $k^2$,
+\begin{equation}\label{infl:k2}
+ \mathcal R_k(\tau)=\mathcal R_k(\tau_*)\Bigl[1-k^2\!\int_{\tau_*}^{\tau}\!\frac{\dd\tau'}{z^2(\tau')}
+ \int_{\tau_*}^{\tau'}\!\!z^2(\tau'')\dd\tau''\Bigr]
+ +z^2(\tau_*)\mathcal R_k'(\tau_*)\!\int_{\tau_*}^{\tau}\!\frac{\dd\tau'}{z^2(\tau')}+O(k^4).
+\end{equation}
+The last term is the homogeneous ``decaying'' mode; the square bracket is the constant mode with its first
+gradient correction. This is the solution of Leach et al.~\cite{Leach:2001zf}, who write
+$\mathcal R_k(\infty)=\alpha_k\mathcal R_k(\tau_*)$ with $\alpha_k=1+D_k\mathcal R_k'/(3\mathcal H\mathcal R_k)-F_k$,
+$D=3\mathcal H_*\int\dd\tau\,z_*^2/z^2$ and $F=k^2\int\dd\tau\,z^{-2}\int z^2\dd\tau$. On an attractor $z$ grows,
+both integrals converge quickly, and $\mathcal R_k$ freezes at Hubble crossing up to $O(k^2/a^2H^2)$. When
+$z$ decreases, $1/z^2\propto a^{2\eta_H-2}$ grows: the ``decaying'' mode grows as $a^{2\eta_H-3}$, and the
+coefficient of $k^2$ grows too. Setting $\tau_*\to-\infty$ in the bracket (the inner integral converges)
+gives the constant mode of a mode that left the Hubble radius on the first attractor,
+\begin{equation}\label{infl:c-def}
+ \mathcal R_k(\infty)=\mathcal R_k^{(0)}\bigl[1-c\,k^2\bigr],\qquad
+ c=\int\!\frac{\dd N}{a^3\epsilon_1H}\int^{N}\!\dd N'\,\frac{a\,\epsilon_1}{H}.
+\end{equation}
+
+\paragraph*{The dip and the rise are gradient effects.} For modes far outside the Hubble radius before the
+feature, Eq.~\eqref{infl:c-def} applies and the spectrum is
+$\mathcal P_{\mathcal R}\propto(1-ck^2)^2$: unchanged for $k\ll c^{-1/2}$, zero at $k_{\rm dip}=c^{-1/2}$,
+and rising as $k^4$ above~\cite{Leach:2001zf,Byrnes:2018txb}. For Case~I at $\Pz^{\max}=10^{-2}$ we find, from
+the part of the outer integral after the onset of the first join, $c=695\,k_{\rm ref}^{-2}$, hence
+$k_{\rm dip}=0.0379\,k_{\rm ref}$; the Mukhanov--Sasaki spectrum has its dip at $0.0383\,k_{\rm ref}$
+(for $10^{-3}$: $0.0678$ against $0.0681$). The full spectrum then rises with slope $3.9$ to the peak at
+$k_p=4.26\,k_{\rm ref}$ and falls as $k^{-1}$ above it; the dip is $5\times10^{-10}$ of the peak and lies at
+$9\times10^{-3}k_p$. So the dip, and the whole rise between it and the peak, are effects of order $k^2$
+amplified by the non-attractor phase. A calculation that drops gradients for these modes is wrong at
+order one, however far outside the Hubble radius they are when the feature begins. The integrand of $c$
+peaks at the second join, so the gradient term matters throughout the non-attractor phase and not only at
+its onset.
+
+\paragraph*{Matching to separate universes.} A separate-universe calculation takes over the linear mode at
+$k=\sigma aH$ and continues it with the $k\to0$ equation (``homogeneous matching''; this is what
+$\delta N$ and stochastic inflation do at linear order~\cite{Jackson:2023obv}). Table~\ref{infl:tab:su-err}
+gives the error in the final power for Case~I. For the modes of the box the error is $\sigma^2/4$: $31\%$ at
+$\sigma=1$ and $0.25\%$ at $\sigma=0.1$. This is the $k^2$ term of the growing mode: for $z^2\propto a^n$ its
+relative size in amplitude is $-\sigma^2/[2(n+1)]$~\cite{Briaud:2025ayt}, that is $+\sigma^2/8$ for the
+phase $\eta_H=7/2$ ($n=-5$). For modes that are taken over before the feature the error is of order one to
+ten, and it stays so for $\sigma$ as small as $0.1$. Keeping the bracket of Eq.~\eqref{infl:k2}
+(``$k^2$-corrected matching'') removes most of it.
+
+\begin{table}[t]
+\caption{Relative error of the final power when a linear mode of Case~I ($\Pz^{\max}=10^{-2}$) is continued
+from $k=\sigma aH$ with the $k\to0$ equation; in brackets, with the first gradient correction of
+Eq.~\eqref{infl:k2}. The first three modes are outside the program's box. Our calculation.}
+\label{infl:tab:su-err}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Mode (Hubble crossing) & $\sigma=1$ & $\sigma=0.5$ & $\sigma=0.3$ & $\sigma=0.1$ & $\sigma=0.03$\\
+\hline
+$0.01\,k_p$ ($N=-3.2$) & $+17.7$ [$+2.5$] & $+11.1$ [$+0.34$] & $+8.3$ [$+0.09$] & $+1.25$ [$+4\!\times\!10^{-3}$] & $-0.16$\\
+$0.05\,k_p$ ($N=-1.6$) & $-0.95$ [$+0.23$] & $-0.78$ [$+0.02$] & $-0.44$ [$+3\!\times\!10^{-3}$] & $-1.3\!\times\!10^{-3}$ & $+2\!\times\!10^{-4}$\\
+$0.25\,k_p$ ($N=+0.06$) & $+0.15$ [$-2\!\times\!10^{-3}$] & $+0.066$ & $+0.023$ & $+2.5\!\times\!10^{-3}$ & $+2\!\times\!10^{-4}$\\
+$0.5$ to $8\,k_p$ ($N=0.8$ to $3.5$) & $+0.31$ [$-1.2\!\times\!10^{-2}$] & $+0.066$ [$-7\!\times\!10^{-4}$] & $+0.023$ [$-9\!\times\!10^{-5}$] & $+2.5\!\times\!10^{-3}$ & $+2\!\times\!10^{-4}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Literature.} Jackson et al.~\cite{Jackson:2023obv} show for Starobinsky's piecewise-linear
+potential that the separate-universe approach fails on a finite range of scales outside the Hubble radius
+at a sudden transition to USR: the homogeneous solution after the transition is not the continuation of
+the one before, and a discontinuity of relative size $(k/k_{\rm T})^2$ times the ratio of slopes is needed.
+Their criterion is $\sigma\ll e^{-3N_{\rm USR}/2}$; homogeneous matching needs $\sigma<0.05$ where the
+$k^2$-corrected one reaches $1\%$ at $\sigma=0.1$. Raveendran~\cite{Raveendran:2025pnz} finds that the
+homogeneous solution fails for $\mathcal R$ at the first transition and for its conjugate momentum at the
+second. Artigas, Pi and Tanaka~\cite{Artigas:2024ajh} absorb the $k^2$ term in a spatial curvature assigned
+to each patch (Sec.~\ref{infl:su-gradients}). Table~\ref{infl:tab:su-err} agrees with these findings and
+extends them to Case~I, whose transition is smooth: the failure does not need a sharp feature, only a
+non-attractor phase long enough for $ck^2$ to reach order one.
+
+\subsection{First gradient corrections in the non-linear theory}\label{infl:su-gradients}
+
+\paragraph*{Order counting.} Let $\varepsilon\equiv k/(aH)$. At order $\varepsilon^2$ the equations keep
+terms with two spatial derivatives. On a slice with $\tilde\gamma_{ij}=\delta_{ij}+O(\varepsilon^2)$ the Ricci
+tensor of $\gamma_{ij}=a^2e^{2\psi}\delta_{ij}$ is
+\begin{equation}\label{infl:ricci}
+ R_{ij}=-\partial_i\partial_j\psi-\delta_{ij}\nabla^2\psi+\partial_i\psi\,\partial_j\psi-\delta_{ij}(\partial\psi)^2,
+ \qquad R=-\frac{4\nabla^2\psi+2(\partial\psi)^2}{a^2e^{2\psi}} .
+\end{equation}
+
+\paragraph*{Hamiltonian constraint: a curvature term in the local Friedmann equation.}
+Equation~\eqref{infl:ham} with $A_{ij}A^{ij}=O(\varepsilon^4)$ gives
+\begin{equation}\label{infl:friedmann-k2}
+ 3\Mpl^2H_{\rm loc}^2=\tfrac12\Pi^2+V+\frac{(\partial\phi)^2}{2a^2e^{2\psi}}
+ +\frac{\Mpl^2}{a^2e^{2\psi}}\bigl[2\nabla^2\psi+(\partial\psi)^2\bigr] .
+\end{equation}
+Each patch is a Friedmann universe with spatial curvature $\mathcal K=-\tfrac23\nabla^2\psi$ (at linear
+order, $H^2=H_0^2-\mathcal K/a^2$). This is the ``extended $\delta N$'' of Ref.~\cite{Artigas:2024ajh}, which
+assigns $e^{2N_j}\mathcal K=\tfrac23k^2\mathcal R$ to the patch and finds that the $k^2$ correction, which is
+as large as the leading term for a mode taken at Hubble crossing before a USR phase, is then mostly
+recovered. Raveendran~\cite{Raveendran:2025pnz} notes that the curvature interpretation holds only while
+$\epsilon_1$ is constant.
+
+\paragraph*{Field equation and shear.} Equation~\eqref{infl:KG} gives, for $\alpha=1$,
+\begin{equation}\label{infl:KG-k2}
+ \partial_t\Pi+3H_{\rm loc}\Pi+V_{,\phi}=\frac{\nabla^2\phi+\partial\psi\cdot\partial\phi}{a^2e^{2\psi}},
+\end{equation}
+and Eq.~\eqref{infl:Adot} gives the shear generated by gradients,
+\begin{equation}\label{infl:shear-k2}
+ \partial_t\tilde A^i{}_j+3H_{\rm loc}\tilde A^i{}_j
+ =\frac{1}{a^2e^{2\psi}}\Bigl[-\partial_i\partial_j\psi+\partial_i\psi\,\partial_j\psi
+ -\Mpl^{-2}\partial_i\phi\,\partial_j\phi\Bigr]^{\rm TF} .
+\end{equation}
+The shear is thus the sum of the part~\eqref{infl:shear-lo}, of order $\varepsilon^0\epsilon_1$, and a part
+of order $\varepsilon^2$ with a source linear in $\psi$. It feeds back through
+$\partial_t\tilde\gamma_{ij}=-2\tilde A_{ij}$ into the curvature and the Laplacian, and through
+$A_{ij}A^{ij}$ into Eqs.~\eqref{infl:ham} and~\eqref{infl:Kdot}. The momentum constraint at this order
+relates the divergence of the shear to the integration functions of the solution; it is the equation that
+ties the gradient corrections of neighbouring patches together~\cite{Tanaka:2007gh,Naruko:2012fe}.
+
+\paragraph*{The closed equation.} Takamizu et al.~\cite{Takamizu:2010xy} solve the system to order
+$\varepsilon^2$ on slices of uniform expansion with $\beta^i=O(\varepsilon^3)$ and find that a non-linear
+comoving curvature perturbation obeys
+\begin{equation}\label{infl:takamizu}
+ \mathcal R^{\rm NL\,\prime\prime}+2\frac{z'}{z}\mathcal R^{\rm NL\,\prime}
+ +\frac14K^{(2)}\bigl[\mathcal R^{\rm NL}\bigr]=O(\varepsilon^4),\qquad
+ K^{(2)}[\ell]=-2\bigl(2\nabla^2\ell+(\partial\ell)^2\bigr)e^{-2\ell},
+\end{equation}
+for a canonical field. $K^{(2)}$ is the Ricci scalar~\eqref{infl:ricci} of the conformally flat metric
+$e^{2\ell}\delta_{ij}$, and Eq.~\eqref{infl:takamizu} reduces to the linear mode equation for small $\ell$.
+The first gradient correction is thus the linear one with the Laplacian replaced by the curvature of the
+slice. Two cautions are stated in the sources: the assumption (C2) on the shear ``cannot be justified
+within the context of gradient expansion''~\cite{Tanaka:2007gh}, and a decaying-mode solution of
+Eq.~\eqref{infl:takamizu} with $O(\varepsilon^2)$ corrections cannot be
+justified~\cite{Takamizu:2010xy}. For a non-attractor phase, where the ``decaying'' mode is the dominant
+one, the second caution means that Eq.~\eqref{infl:takamizu} has not been derived for the case that
+matters here. \tbd{Derive the non-linear $O(\varepsilon^2)$ equation in a phase with $\eta_H>3/2$,
+including the shear~(\ref{infl:shear-lo}); or test Eq.~(\ref{infl:takamizu}) against the simulation.}
+
+\subsection{The shear-free lattice as a truncation}\label{infl:su-shearfree}
+
+Setting $\tilde A_{ij}=0$ and $\tilde\gamma_{ij}=\delta_{ij}$ in synchronous gauge ($\alpha=1$, $\beta^i=0$)
+turns Eqs.~\eqref{infl:K-def}, \eqref{infl:friedmann-k2} and~\eqref{infl:KG-k2} into the system~\eqref{infl:stu}
+of Saha, Tada and Urakawa~\cite{Saha:2026cay}: $\dot\psi=H_{\rm loc}-\bar H$, the local Friedmann equation
+with curvature, and the field equation with $\partial\psi\cdot\partial\phi$. The momentum
+constraint~\eqref{infl:mom-lo} is then an identity only for adiabatic data; its residual
+$\mathfrak R_i=\partial_iH_{\rm loc}+\Pi\partial_i\phi/(2\Mpl^2)=-\tfrac12D_jA^j{}_i$ is the divergence of the
+shear that the scheme does not evolve.
+
+How large is the error? At linear order in synchronous gauge, write
+$\gamma_{ij}=a^2[(1+2\psi)\delta_{ij}+2\partial_i\partial_jE]$. The constraints~\eqref{infl:mom}
+and~\eqref{infl:ham} read
+\begin{equation}\label{infl:sync-lin}
+ \dot\psi=-\frac{\dot\phi\,\delta\phi}{2\Mpl^2},\qquad
+ \delta H_{\rm loc}=\dot\psi+\tfrac13\nabla^2\dot E=\frac{\delta\rho}{6\Mpl^2H}+\frac{\nabla^2\psi}{3a^2H},
+\end{equation}
+and the field equation depends on the metric only through $\delta H_{\rm loc}$. The shear-free scheme
+evolves one metric variable $\psi_{\rm S}$ with $\dot\psi_{\rm S}=\delta H_{\rm loc}$, so that
+$\psi_{\rm S}=\psi+\tfrac13\nabla^2E$, and uses it in the curvature term in place of $\psi$. The error is
+the term $\nabla^2\nabla^2E/(9a^2H)$ in $\delta H_{\rm loc}$. Now in synchronous gauge during inflation all
+metric perturbations are small: by the first of Eqs.~\eqref{infl:sync-lin},
+$\psi=\int\epsilon_1\mathcal R\,\dd N$, and $\nabla^2E$ is of the same order. The curvature terms are
+therefore of relative order $\epsilon_1(k/aH)^2$ in the field equation, and the error of the shear-free
+scheme is a fraction of that. At second order the neglected terms are $A_{ij}A^{ij}$ and the change of
+$\tilde\gamma_{ij}$ in the Laplacian, both products of the small shear with a perturbation. During
+inflation with $\epsilon_1\ll1$ the shear-free lattice is thus an excellent approximation to general
+relativity, and so is the fixed-metric lattice, to order $\epsilon_1$. This will not remain true after
+inflation: once the perturbation is carried by the metric, $\psi=O(\zeta)$, and the shear
+source~\eqref{infl:shear-k2} is of order $(k/aH)^2\zeta$ with no small factor.
+
+\subsection{Stochastic inflation}\label{infl:stoch}
+
+\subsubsection{Derivation of the Langevin equations}
+
+\paragraph*{Split.} Write the field and its momentum $\pi\equiv\phi_N$ as
+$\phi=\phi_{\rm IR}+\phi_{\rm UV}$, with~\cite{Grain:2017dqa,Vennin:2024yzl}
+\begin{equation}\label{infl:split}
+ \phi_{\rm UV}(N,\bm x)=\int\!\frac{\dd^3k}{(2\pi)^3}\,\theta\bigl(k-k_\sigma(N)\bigr)
+ \bigl[a_{\bm k}\phi_k(N)e^{i\bm k\cdot\bm x}+{\rm h.c.}\bigr],\qquad k_\sigma=\sigma aH,
+\end{equation}
+and the same for $\pi_{\rm UV}$ with $\pi_k=\phi_{k,N}$. \verify{Starobinsky's original paper (1986) and Starobinsky and Yokoyama (1994) have no
+TeX source in the corpus; the split is given here in the form of the later references.}
+The assumptions are: (S1) the UV modes obey the linear equations of Sec.~\ref{infl:ng-quad}, on the
+unperturbed background or on the local IR background; (S2) the IR part obeys the separate-universe
+equations~\eqref{infl:su-eqs}, that is, gradients of the IR fields are dropped; (S3) the modes that join
+the IR part at $k_\sigma$ are classical; (S4) the window is sharp in $k$.
+
+\paragraph*{Equations.} In e-fold time Eqs.~\eqref{infl:su-eqs} are $\phi_N=\pi$ and
+$\pi_N=-(3-\epsilon_1)\pi-V_{,\phi}/H^2$. Differentiate $\phi_{\rm IR}=\phi-\phi_{\rm UV}$: the time derivative
+acts on the mode functions, which reproduces $\pi_{\rm UV}$, and on the window, which gives a new term.
+Linearising the drift about the IR fields (S1),
+\begin{align}\label{infl:langevin}
+ \frac{\dd\phi_{\rm IR}}{\dd N}&=\pi_{\rm IR}+\xi_\phi,\qquad
+ \frac{\dd\pi_{\rm IR}}{\dd N}=-(3-\epsilon_1)\pi_{\rm IR}-\frac{V_{,\phi}(\phi_{\rm IR})}{H^2}+\xi_\pi,\qquad
+ 3\Mpl^2H^2=\frac{V(\phi_{\rm IR})}{1-\pi_{\rm IR}^2/(6\Mpl^2)},\\
+ \xi_\phi(N,\bm x)&=\frac{\dd k_\sigma}{\dd N}\int\!\frac{\dd^3k}{(2\pi)^3}\,\delta\bigl(k-k_\sigma\bigr)
+ \bigl[a_{\bm k}\phi_k(N)e^{i\bm k\cdot\bm x}+{\rm h.c.}\bigr],\nonumber
+\end{align}
+and $\xi_\pi$ likewise with $\pi_k$. Each e-fold the shell of modes at $k_\sigma$ is added to the IR
+fields.
+
+\paragraph*{Noise from the mode functions.} Using
+$\delta(k_\sigma(N)-k_\sigma(N'))=\delta(N-N')/k_{\sigma,N}$ and the angular integral
+$\int\dd\Omega\,e^{i\bm k\cdot\bm r}=4\pi\sin(kr)/(kr)$,
+\begin{equation}\label{infl:noise}
+ \bigl\langle\xi_X(N,\bm x)\xi_Y(N',\bm x')\bigr\rangle
+ =\frac{\dd\ln k_\sigma}{\dd N}\,\mathcal P_{XY}\bigl(k_\sigma(N),N\bigr)\,
+ \frac{\sin k_\sigma r}{k_\sigma r}\,\delta(N-N'),\qquad
+ \mathcal P_{XY}=\frac{k^3}{2\pi^2}\,\mathrm{Re}\bigl(X_kY_k^*\bigr),
+\end{equation}
+with $X,Y\in\{\phi,\pi\}$, $r=|\bm x-\bm x'|$ and $\dd\ln k_\sigma/\dd N=1-\epsilon_1$. The antisymmetric
+part of $\langle\xi_\phi\xi_\pi\rangle$ is the Wronskian~\eqref{infl:wronskian}, which decays as $a^{-3}$
+relative to the symmetric part; (S3) is the statement that it is negligible at
+$k_\sigma$~\cite{Grain:2017dqa}. The noise is white because of (S4); it is Gaussian because of (S1).
+
+For a massless field in de Sitter space,
+$\phi_k=H(2k^3)^{-1/2}(1+ik\tau)e^{-ik\tau}$ and $\pi_k=-\tau\partial_\tau\phi_k=-H(2k^3)^{-1/2}(k\tau)^2e^{-ik\tau}$,
+so at $k=\sigma aH$
+\begin{equation}\label{infl:noise-dS}
+ \mathcal P_{\phi\phi}=\Bigl(\frac{H}{2\pi}\Bigr)^2(1+\sigma^2),\qquad
+ \mathcal P_{\phi\pi}=-\Bigl(\frac{H}{2\pi}\Bigr)^2\sigma^2,\qquad
+ \mathcal P_{\pi\pi}=\Bigl(\frac{H}{2\pi}\Bigr)^2\sigma^4 .
+\end{equation}
+For $\sigma\ll1$ only $\xi_\phi$ survives, with amplitude $H/2\pi$; with the slow-roll drift this is
+Starobinsky's equation $\dd\phi/\dd N=-V_{,\phi}/(3H^2)+(H/2\pi)\xi$~\cite{Vennin:2015hra}.
+
+\paragraph*{Momentum noise beyond slow roll.} For a field with constant index $\nu$
+[Eq.~\eqref{infl:zpp}; in the limit $\epsilon_1\to0$, $\nu^2=9/4-V_{,\phi\phi}/H^2$], the mode outside the
+Hubble radius is the growing solution $\phi_k\propto a^{\nu-3/2}$, so $\pi_k=(\nu-\tfrac32)\phi_k$ and
+\begin{equation}\label{infl:noise-nu}
+ \begin{pmatrix}\mathcal P_{\phi\phi}&\mathcal P_{\phi\pi}\\ \mathcal P_{\phi\pi}&\mathcal P_{\pi\pi}\end{pmatrix}
+ =\Bigl(\frac{H}{2\pi}\Bigr)^2\Bigl[\frac{\Gamma(\nu)}{\Gamma(3/2)}\Bigr]^2\Bigl(\frac\sigma2\Bigr)^{3-2\nu}
+ \begin{pmatrix}1&\nu-\tfrac32\\ \nu-\tfrac32&(\nu-\tfrac32)^2\end{pmatrix}\qquad(\sigma\ll1),
+\end{equation}
+as in Ref.~\cite{Jackson:2024aoo}. The matrix has rank one: the two noises are fully correlated and the
+kick has a fixed direction in phase space. The amplitude depends on $\sigma$ unless $\nu=3/2$. In slow roll
+and in exact USR, $\nu=3/2$ and the momentum noise vanishes at this order; in any other phase it does not,
+and a code that drops $\xi_\pi$ (Sec.~\ref{infl:lat-stoch}) kicks in the wrong direction.
+
+\subsubsection{It\^o and Stratonovich; Fokker--Planck; first passage}
+
+\paragraph*{Discretisation.} Write Eq.~\eqref{infl:langevin} as
+$\dd\Phi^i=F^i(\Phi)\dd N+G^i{}_a(\Phi)\dd W^a$ with independent Wiener increments. If $G$ depends on $\Phi$
+the equation is defined only with a rule for where $G$ is evaluated in a step: at its start (It\^o) or at
+its midpoint (Stratonovich). A Stratonovich equation equals an It\^o equation with the extra drift
+$\tfrac12G^j{}_a\partial_jG^i{}_a$. For the slow-roll equation with $G=H(\phi)/2\pi$,
+\begin{equation}\label{infl:ito-drift}
+ \tfrac12GG_{,\phi}=\frac{HH_{,\phi}}{8\pi^2}=\frac{V_{,\phi}}{48\pi^2\Mpl^2},\qquad
+ \frac{\tfrac12GG_{,\phi}}{|F|}=\frac{V}{48\pi^2\Mpl^4}=\Bigl(\frac{H}{4\pi\Mpl}\Bigr)^2 ,
+\end{equation}
+which is $7\times10^{-12}$ for the potential of Case~I. Tomberg~\cite{Tomberg:2024evi} shows that the It\^o
+rule is the one that corresponds to adding each new shell after the patch has evolved, that the
+Stratonovich drift is an artifact of the Markovian approximation, and that the difference vanishes when
+the noise amplitude is computed from mode functions that are not kicked in the same step. The choice is
+immaterial here.
+
+\paragraph*{Fokker--Planck equation.} For the It\^o process the density $P(\Phi,N)$ obeys
+\begin{equation}\label{infl:FP}
+ \frac{\partial P}{\partial N}=-\frac{\partial}{\partial\Phi^i}\bigl(F^iP\bigr)
+ +\frac12\frac{\partial^2}{\partial\Phi^i\partial\Phi^j}\bigl(D^{ij}P\bigr),\qquad D^{ij}=G^i{}_aG^j{}_a ,
+\end{equation}
+which follows from averaging $f(\Phi+\dd\Phi)-f(\Phi)=f_{,i}\dd\Phi^i+\tfrac12f_{,ij}\dd\Phi^i\dd\Phi^j$ with
+$\langle\dd W^a\dd W^b\rangle=\delta^{ab}\dd N$ over $P$ and integrating by parts.
+
+\paragraph*{First-passage time and stochastic $\delta N$.} Let $\mathcal N(\Phi)$ be the number of e-folds
+that a realisation starting at $\Phi$ takes to reach the end surface. It is a random variable, and the
+curvature perturbation coarse-grained at the scale that leaves the Hubble radius at $\Phi$ is
+$\zeta_{\rm cg}=\mathcal N-\langle\mathcal N\rangle$~\cite{Fujita:2013cna,Vennin:2015hra}. After one step,
+$\mathcal N(\Phi)=\dd N+\mathcal N(\Phi+\dd\Phi)$. Averaging $e^{it\mathcal N}$ over the step with the same
+expansion as above gives, for the characteristic function $\chi(t,\Phi)\equiv\langle e^{it\mathcal N}\rangle$,
+\begin{equation}\label{infl:adjoint}
+ \bigl(\mathcal L^\dagger+it\bigr)\chi=0,\qquad
+ \mathcal L^\dagger\equiv F^i\frac{\partial}{\partial\Phi^i}+\frac12D^{ij}\frac{\partial^2}{\partial\Phi^i\partial\Phi^j},
+ \qquad\chi=1\ \text{on the end surface},
+\end{equation}
+where $\mathcal L^\dagger$ is the adjoint of the operator in Eq.~\eqref{infl:FP}. Expanding in $t$,
+$\mathcal L^\dagger\langle\mathcal N^n\rangle=-n\langle\mathcal N^{n-1}\rangle$; inverting the Fourier
+transform, $\partial_{\mathcal N}P(\mathcal N;\Phi)=\mathcal L^\dagger P(\mathcal N;\Phi)$
+\cite{Pattison:2017mbe,Vennin:2024yzl}.
+
+\paragraph*{Tail.} If $\chi$ has simple poles at $t=-i\Lambda_n$, then
+$P(\mathcal N;\Phi)=\sum_na_n(\Phi)e^{-\Lambda_n\mathcal N}$: the tail is exponential, with a decay rate
+$\Lambda_0$ that is an eigenvalue of $\mathcal L^\dagger$ and does not depend on the starting
+point~\cite{Pattison:2017mbe,Ezquiaga:2019ftu}. Example: a flat well of width $\Delta\phi$ with
+$V=24\pi^2\Mpl^4v_0$, absorbing at $x=0$ and reflecting at $x=1$ ($x$ is the field in units of $\Delta\phi$).
+Then $F=0$, $\mathcal L^\dagger=\mu^{-2}\partial_x^2$ with $\mu^2=\Delta\phi^2/(v_0\Mpl^2)$, and
+\begin{equation}\label{infl:flatwell}
+ \chi=\frac{\cos[\omega(1-x)]}{\cos\omega},\quad\omega^2=it\mu^2\qquad\Longrightarrow\qquad
+ \Lambda_n=\frac{\pi^2}{\mu^2}\Bigl(n+\frac12\Bigr)^2 .
+\end{equation}
+With a USR velocity the same lowest rate is found, with a smaller amplitude~\cite{Pattison:2021oen}.
+The perturbative expansion about the classical limit gives a Gaussian at next-to-leading order and fails
+in the tail~\cite{Pattison:2017mbe}.
+
+\subsubsection{Case~I as an exactly solvable stochastic system}\label{infl:stoch-caseI}
+
+After the first join the potential of Case~I is quadratic (to $28e^{-4N}$, Eq.~\eqref{infl:m-dev}) and
+$\epsilon_1\to0$, so the drift of Eq.~\eqref{infl:langevin} is linear. In the coordinates
+$U,D$ of Eq.~\eqref{infl:normal}, and with the noise~\eqref{infl:noise-nu}, for which
+$\xi_\pi=(\nu-\tfrac32)\xi_\phi=s_1\xi_\phi$,
+\begin{equation}\label{infl:langevin-UD}
+ \frac{\dd U}{\dd N}=s_1U+\frac{\xi_\pi-s_2\xi_\phi}{s_1-s_2}=s_1U+\xi_\phi,\qquad
+ \frac{\dd D}{\dd N}=s_2D+\frac{s_1\xi_\phi-\xi_\pi}{s_1-s_2}=s_2D .
+\end{equation}
+The noise acts on the growing coordinate alone. The solution is
+$U(N)e^{-s_1N}=U_0+\int^N e^{-s_1N'}\xi_\phi(N')\dd N'$, a Gaussian variable whose variance is the integral
+over $\ln k$ of $e^{-2s_1N}\mathcal P_{\phi\phi}(k_\sigma,N)$; since $e^{-s_1N}\phi_k$ is constant outside the
+Hubble radius, this is the integral of the frozen spectrum and is independent of $\sigma$. The first
+passage to $U=U_e$ on the attractor takes $\mathcal N=s_1^{-1}\ln[U_e/(Ue^{-s_1N})]$, so that
+\begin{equation}\label{infl:stoch-map}
+ \zeta=\mathcal N-\bar{\mathcal N}=-\frac{1}{s_1}\ln\bigl(1-s_1\zeta_g\bigr),\qquad
+ \langle\zeta_g^2\rangle=\int\!\dd\ln k\,\mathcal P_{\mathcal R}(k) ,
+\end{equation}
+which is the classical map~\eqref{infl:logmap}. For this system stochastic $\delta N$ and classical
+$\delta N$ are the same calculation, the process is Markovian, the It\^o and Stratonovich rules coincide
+(the noise is additive), and the decay rate of the tail is $\Lambda_0=s_1=\lambda=1/2$. This is the result
+of Tomberg~\cite{Tomberg:2023kli} for constant roll, where ``all $\sigma$ dependence is lost'', and of
+Ballesteros et al.~\cite{Ballesteros:2024pwn}, who obtain the tail from $\delta N$ without stochastic
+inflation, provided the momentum perturbation is included; Ref.~\cite{Tomberg:2024evi} remarks that
+constant roll at a hilltop is the one case where the Markovian approximation is exact. What stochastic
+inflation adds to the map are the trajectories that cross the maximum backwards
+(Sec.~\ref{infl:ng-tail}), at the per-cent level in the model of Ref.~\cite{Ballesteros:2024pwn} and
+negligible in Case~I. The corrections to Eq.~\eqref{infl:stoch-map} are those of the previous subsections:
+$O(\sigma^2)$ from gradients and the departure of the potential from a parabola before $N\simeq2$.
+
+\subsubsection{Extensions and their status}
+
+\paragraph*{Gradient interactions.} Briaud, Kawaguchi and Vennin~\cite{Briaud:2025ayt} keep the Laplacian
+of the IR field in the Klein--Gordon equation, $\pi_N=\dots+\nabla^2\phi_{\rm IR}/(aH)^2$, but not in the
+constraints: the momentum constraint is discarded and the treatment is in the decoupling limit. The
+Laplacian is represented as a coloured noise built from earlier kicks, and the system is made Markovian by
+adding variables, for instance $\dd\xi_\Delta/\dd N=-2\xi_\Delta-\sigma^2\xi_\phi$ for a linear potential.
+Gradients act as a restoring force that pulls rare regions back and reduce the tails of the first-passage
+time; no factor is quoted, and the effect on the abundance is left open. The $k^2$ truncation is stated not
+to be sufficient near the dip.
+
+\paragraph*{Non-Markovian effects.} If the UV modes are evolved on the stochastic IR background, the noise
+amplitude depends on the history of each realisation. Figueroa et
+al.~\cite{Figueroa:2020jkf,Figueroa:2021zah} do this numerically for inflection-point models
+($\sigma=0.01$, more than $10^{11}$ realisations): the tail is fitted by $e^{A-B\mathcal N}$ with $B=32.7$ in
+their asteroid-mass model, and the abundance exceeds the Gaussian estimate by a factor $10^5$; the simple
+$H/2\pi$ noise is wrong by orders of magnitude in either direction; one iteration of the background
+suffices, and the dependence on $\sigma$ is weak. Kawasaki and Kuroda~\cite{Kawasaki:2026hnx} find
+quantitative differences from the Markovian approximation for spectator fields. Cruces and
+Kuroda~\cite{Cruces:2026yvs,Cruces:2026yoo} argue that beyond linear order two effects of the same order are
+missing from the usual equations, the non-Markovian one and terms quadratic in the noise; that with them
+the stochastic result reproduces the in-in three-point function; and that claims of non-perturbative
+tails from the usual equations are extrapolations. The small-noise expansion of
+Ref.~\cite{Cruces:2024pni} likewise recovers linear theory at leading order only if the momentum constraint
+is kept, and finds non-Gaussianity at next order equal to that of classical $\delta N$.
+
+\paragraph*{Momentum noise and sudden transitions.} Beyond Eq.~\eqref{infl:noise-nu}, Jackson et
+al.~\cite{Jackson:2024aoo} match the noise to numerical mode functions and conclude that a full stochastic
+model of modes outside the Hubble radius through a sudden transition is an unsolved problem; the tail
+depends on $\sigma$. The review of Vennin and Wands~\cite{Vennin:2024yzl} lists as open: the
+higher-dimensional first-passage problem, non-Markovian noise, gradients at sudden transitions, and the
+statistics of the compaction function.
+
+\paragraph*{Quantum stochastic inflation.} Christie et al.~\cite{Christie:2026dwx} formulate the
+coarse-graining as an open quantum system for a free spectator field in de Sitter space: the shell that
+crosses the cut-off is traced out, the reduced state obeys a Lindblad equation, and Starobinsky's Langevin
+equation appears as one unravelling of it in the overdamped limit outside the Hubble radius. No difference
+in the statistics of $\zeta$ is derived. For the non-Gaussian states of an interacting field the
+stochastic and quantum descriptions are not equivalent~\cite{Vennin:2024yzl}, and
+Ref.~\cite{Ballesteros:2026evr} quantifies the failure of classical evolution for modes near Hubble
+crossing (Sec.~\ref{infl:lat-limits}).
+
+\paragraph*{In general relativity.} All of the above is formulated for the field with, at most, a local
+Friedmann constraint. The formulation with the full metric, including the sources for $K$ and
+$\tilde A_{ij}$ that Eqs.~\eqref{infl:shear-needed} and~\eqref{infl:shear-lo} require, is that of Launay,
+Rigopoulos and Shellard~\cite{Launay:2024qsm,Launay:2025lnc,Launay:2026tae}, the subject of
+Secs.~\ref{sec:sigr} and~\ref{sec:sigr-status}. Because it keeps the gradients of the IR fields, $\sigma$
+need not be small there, and the injection at $\sigma=1$ is not a separate-universe approximation: the
+$31\%$ of Table~\ref{infl:tab:su-err} does not apply to it.
+
+\subsection{Where each approximation fails, and what full relativity adds for Case~I}\label{infl:su-sizes}
+
+Table~\ref{infl:tab:sizes} collects the estimates. Its message is that for Case~I the dynamics during
+inflation is that of a nearly free field on a nearly fixed background: the gravitational terms are of
+order $\epsilon_1\le6\times10^{-3}$, and they have fallen to $10^{-5}$ before the peak mode crosses the
+Hubble radius. A simulation in full general relativity therefore adds, for this model and during
+inflation, corrections of at most a few times $10^{-3}$ to what a lattice with gradients on a fixed
+background gives. What it adds in kind is: a metric that satisfies the constraints at the end of inflation,
+needed to continue into the radiation era and the collapse (Sec.~\ref{sec:collapse});
+the gravitational dynamics of trapped regions; and validity for models where $\epsilon_1$ is not small at
+the feature or near the end of inflation, where Eq.~\eqref{infl:barker} shows fixed-metric methods to fail.
+The large corrections to separate universes in Case~I are gradient effects, not gravitational ones, and
+they are confined to modes that are outside the Hubble radius before the non-attractor phase.
+
+\begin{table*}[t]
+\caption{Approximations and the size of what they omit for Case~I at $\Pz^{\max}=10^{-2}$. ``SU'':
+separate universes. Sizes are relative to the quantity named. Our estimates unless a reference is given.}
+\label{infl:tab:sizes}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{p{4.6cm}p{4.6cm}p{6.6cm}}
+Effect & Omitted by & Size for Case~I \\
+\hline
+Gradients of modes taken over at $k=\sigma aH$, box modes & SU, stochastic $\delta N$, STOLAS
+ & power: $\sigma^2/4$ ($31\%$ at $\sigma=1$, $0.25\%$ at $0.1$); Table~\ref{infl:tab:su-err}\\
+Gradients of modes outside the Hubble radius before the feature ($k\lesssim0.1k_p$) & the same
+ & power: order one to ten for $\sigma\ge0.1$; these modes carry $<10^{-3}$ of the variance\\
+Metric perturbations in the field equation (lapse, shift) & fixed-metric lattices
+ & mass term $O(\epsilon_1)$; accumulated drift of $\mathcal R$ about $10^{-3}$, Eq.~\eqref{infl:barker}\\
+Shear required by independent momenta, Eq.~\eqref{infl:shear-lo} & SU, shear-free lattice
+ & $\tilde A/H=\epsilon_1\mathcal R_N$: $\le3\times10^{-3}\mathcal R$ at $N\simeq0$; $2\times10^{-5}\mathcal R$ at $N=1$\\
+Shear from gradients, Eq.~\eqref{infl:shear-k2} & shear-free lattice
+ & $O(\epsilon_1(k/aH)^2)$ in the field equation during inflation; order $(k/aH)^2\zeta$ after it\\
+Non-linear gravitational coupling of the field & all but NR & $O(\epsilon_1\zeta)$:
+ $\le1.5\times10^{-3}\sigma_\zeta$ (program's estimate)\\
+Gradient correction to the $\delta N$ reader at $N=7.2$ & any $\delta N$ reader
+ & $(k/aH)^2=6\times10^{-7}$ (lowest mode), $9\times10^{-6}$ (peak), $6\times10^{-4}$ (highest mode of $128^3$)\\
+Non-Gaussianity of the field generated before injection & stochastic schemes with linear noise, incl.\ this program
+ & $\Delta\fnl=-0.010$ of $0.417$ at the peak ($-0.028$ at $\Pz^{\max}=10^{-3}$); about $-17\%$ in the abundance; Sec.~\ref{infl:ng-bulk}\\
+Cubic term of the potential after injection & the map alone; kept by any lattice
+ & potential quadratic to $28e^{-4N}$; mean-field shift $2\times10^{-5}$, Table~\ref{infl:tab:mf}\\
+Vacuum modes inside the Hubble radius & stochastic schemes (by design)
+ & if kept classically: cut-off dependent, $0.4\%$ to order one~\cite{Braglia:2026fzp}; after subtraction $\le10^{-3}$\\
+Modes above the band ($k>8k_p$) & this program at $128^3$ & about $7\%$ of the variance of $\zeta_g$
+ ($\mathcal P\propto k^{-1}$ above the peak)\\
+Trapped regions ($\zeta_g>2$) & maps of the field & $14.7\sigma$: negligible at this amplitude\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\paragraph*{What makes Case~I special, and what would change.} Four properties of Case~I make every entry
+of Table~\ref{infl:tab:sizes} small, and none is generic. (i) $\epsilon_1$ is tiny throughout the feature.
+(ii) The exit is Wands-dual, so the potential is quadratic and the field free. (iii) The coefficient of the
+map is small, $\lambda=1/2$: a sharp end of USR has $\lambda=3$, with $\fnl$ six times larger and the pole
+at $\zeta_g=1/3$, inside the range that matters for collapse. (iv) The cubic term of the potential acts mostly
+while the modes are near or outside the Hubble radius, so that injecting linear modes at $\sigma=1$ loses little. A model without (ii), such
+as Case~II or III of Ref.~\cite{Caravano:2024moy} or an inflection-point potential, has a cubic vertex at
+the exit and a field that does not stay Gaussian; the lattice finds skewed fields and a map that needs a
+fitted parameter or fails~\cite{Caravano:2025diq}. The statement that the simulation reproduces linear
+theory and the map should therefore be read as a validation of the code and of the reader on a solvable
+model, not as a result about USR models in general. \tbd{Run Case~III, or a model with a sharp exit, as
+the first case where the simulation is expected to differ from the map.}

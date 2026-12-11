@@ -1,4 +1,438 @@
 % Owner: inflation agent.
 \section{Lattice and numerical-relativity simulations of inflation}\label{sec:lattice}
 \owner{inflation agent}
-\tbd{to be written}
+
+This section reviews the simulations of inflation that exist, in four groups: lattice simulations of the
+inflaton on a fixed expanding background (Sec.~\ref{infl:lat-fixed}), the limits of that approximation
+(Sec.~\ref{infl:lat-limits}), lattices of separate universes with noise and their relatives
+(Sec.~\ref{infl:lat-stoch}), and simulations in full general relativity (Sec.~\ref{infl:lat-nr}). For each
+work we state what is evolved, the gauge, the initial conditions, the resolution, the observables, what was
+found and what was not done. Section~\ref{infl:lat-table} compares them with the set-up of this program.
+Statements about a paper were checked in its source; the few that could not be are marked.
+
+The reference model of the program, ``Case~I'', is taken from Ref.~\cite{Caravano:2024moy}. Its background
+is defined by the second Hubble-flow function,
+\begin{equation}\label{infl:caseI}
+ \eta_H(N)\equiv-\frac{\ddot\phi}{H\dot\phi}
+ =\frac{7}{4}\Bigl[1+\tanh\frac{N}{w}\Bigr]-2\Bigl[1+\tanh\frac{N-\Delta N}{w}\Bigr],\qquad
+ w=\tfrac12,\qquad \Delta N=2.6+0.29\log_{10}\Pz^{\max},
+\end{equation}
+so that $\eta_H$ goes from $0$ (slow roll) to $7/2$ (the phase of ultra-slow roll, USR) to $-1/2$ (constant
+roll). Here $N$ is the number of e-folds, $N=0$ is the first join, and $\Pz^{\max}$ is the peak of the
+tree-level power spectrum. The first slow-roll parameter follows from
+$\dd\ln\epsilon_1/\dd N=2(\epsilon_1-\eta_H)$ with $\epsilon_1(N=-2)=\tfrac12(0.11)^2$, and the potential
+is reconstructed from the background. We write $k_{\rm ref}=aH$ at $N=0$ and $k_p$ for the peak wave number;
+$k_p=4.26\,k_{\rm ref}$ (our integration of the Mukhanov--Sasaki equation for $\Pz^{\max}=10^{-2}$ and
+$10^{-3}$, Sec.~\ref{infl:su-linear}).
+
+\subsection{The inflaton on a fixed expanding background}\label{infl:lat-fixed}
+
+\paragraph*{Equations.} All the lattice codes of this group solve the Klein--Gordon equation on an
+unperturbed Friedmann--Lema\^{\i}tre--Robertson--Walker (FLRW) metric whose scale factor is driven by the
+box average of the energy density and pressure. In conformal time $\tau$~\cite{Caravano:2021pgc,Caravano:2024moy},
+\begin{equation}\label{infl:lat-eom}
+ \phi''+2\frac{a'}{a}\phi'-\nabla^2\phi+a^2V_{,\phi}=0,\qquad
+ a''=\frac{a^3}{6\Mpl^2}\bigl\langle\rho-3p\bigr\rangle,
+\end{equation}
+where $\langle\cdot\rangle$ is the average over the box. The gauge is the spatially flat one with the lapse
+and shift perturbations set to zero. This is a truncation and not a gauge choice: in the flat gauge the
+constraints of general relativity fix the lapse and the shift in terms of $\delta\phi$
+(Sec.~\ref{infl:su-leading}), and dropping them changes the mass term of the linear equation for
+$\delta\phi$. Reference~\cite{Caravano:2024moy} writes the full effective mass as
+\begin{equation}\label{infl:meff}
+ \frac{m_{\rm eff}^2}{H^2}=\eta_H(3-\eta_H)+\frac{\dd\eta_H}{\dd N}+3\epsilon_1\eta_H-2\epsilon_1-2\epsilon_1^2
+\end{equation}
+and notes that the part dropped by the lattice is
+$4\epsilon_1\eta_H-6\epsilon_1-2\epsilon_1^2$, negligible while $|3-\eta_H|\gg\epsilon_1$. For Case~I,
+$\epsilon_1\le6.1\times10^{-3}$ before the first join and $\epsilon_1<10^{-5}$ for $N>1$
+(Table~\ref{infl:tab:eps}), so the truncation is harmless there; Sec.~\ref{infl:lat-limits} shows where it is not.
+
+\paragraph*{Caravano, Komatsu, Lozanov and Weller (2021)~\cite{Caravano:2021pgc}.} \emph{Evolved:}
+Eq.~\eqref{infl:lat-eom}, staggered leapfrog, with a prescription for the effective lattice momentum
+$k_{\rm eff}$ that makes the discrete Laplacian consistent with the continuum dispersion relation.
+\emph{Initial conditions:} Bunch--Davies vacuum modes drawn as a classical random field (Rayleigh amplitudes
+and uniform phases). \emph{Resolution:} $128^3$, box $L=1.4/m$, wave numbers from $0.76$ to $84.5$ times the
+initial Hubble rate, evolved to $a=10^3$ (about $6.9$ e-folds). \emph{Observables:} the power spectrum of
+$\phi$; a step in the potential was used as a test. \emph{Not done:} no curvature perturbation was
+constructed and no non-linear regime was studied.
+
+\paragraph*{Caravano, Inomata and Renaux-Petel (2024)~\cite{Caravano:2024tlp}.} \emph{Evolved:} the same
+system for a potential with an oscillatory feature, at $\epsilon_1\simeq10^{-6}$. \emph{Resolution:} $512^3$,
+$L=12/(a_0H_0)$, $0.52\le k/k_0\le147$, about $5$ e-folds. \emph{Found:} in the mildest of three set-ups the
+lattice agrees with perturbation theory including one loop for $k<4k_0$; in the strongest the whole box is
+trapped in a minimum of the potential after $1.5$ e-folds; in the intermediate one a fraction of about
+$20\%$ of the volume is trapped. The trapped fraction is read as the mass fraction of primordial black
+holes (PBHs), and the paper states this as first evidence of effects beyond one loop. \emph{Not done:} the
+curvature perturbation $\zeta$ is not computed, so no threshold enters.
+
+\paragraph*{Caravano, Franciolini and Renaux-Petel I (2024)~\cite{Caravano:2024moy}.} This is the paper
+that defines the program's reference model. \emph{Evolved:} Eq.~\eqref{infl:lat-eom}, fourth-order
+Runge--Kutta with second-order differences. \emph{Models:} the template~\eqref{infl:caseI} with three
+values of $\eta_H$ in the USR phase: Case~I ($7/2$, which the authors call the case of Wands duality),
+Case~II ($3$, ``repulsive'') and Case~III ($9/2$, ``attractive''); the duration $\Delta N$ is tuned to the
+target $\Pz^{\max}$ between $10^{-4}$ and $1$. The potential is reconstructed with the anchor $\phi=3.5\,\Mpl$,
+$V=3.2\times10^{-9}\Mpl^4$, $\dd\phi/\dd N=-0.11\,\Mpl$ at the start. \emph{Initial conditions:} Bunch--Davies at
+$N=-2$, all modes inside the Hubble radius. \emph{Resolution:} $512^3$, $0.22\le k/k_{\rm ref}\le45$;
+fifteen models with one simulation each. \emph{Observable:} the linear $\zeta=-H\delta\phi/\dot\phi$ and
+its power spectrum. \emph{Found:} agreement with linear theory at $\Pz^{\max}=10^{-4}$; corrections of 5 to
+$20\%$ for $10^{-3}$ to $10^{-2}$; departures of order one above $0.1$. For Case~I the spectrum of
+$\delta\phi$ stays at its linear value and the whole effect is a shift of the mean field velocity, fitted by
+\begin{equation}\label{infl:caravano-fit}
+ \langle\dot\phi\rangle=\dot\phi_{\rm tree}\Bigl(1+\sqrt{\Pz^{\max}}\Bigr),\qquad
+ \Pz=\frac{\Pz^{\rm tree}}{\bigl(1+\sqrt{\Pz^{\max}}\bigr)^2},
+\end{equation}
+the first relation at the minimum of $|\dot\phi|$. The paper explains the shift by the mean-field equation
+\begin{equation}\label{infl:meanfield}
+ \delta\ddot\phi_B+3H\delta\dot\phi_B+V''\delta\phi_B\simeq-\tfrac12V'''\bigl\langle\delta\phi^2\bigr\rangle ,
+\end{equation}
+and notes that the kinetic and gradient energies of the fluctuations are comparable to the background
+kinetic energy both in the USR phase and at the start, where the fluctuations are vacuum modes inside the
+Hubble radius. \emph{Not done:} the non-linear map from $\delta\phi$ to $\zeta$, and a comparison with the
+in-in, $\delta N$ or stochastic calculations. Equation~\eqref{infl:caravano-fit} is the largest effect
+reported for Case~I in the literature and bears directly on this program; it is examined in Sec.~\ref{infl:lat-uv}.
+
+\paragraph*{Caravano, Franciolini and Renaux-Petel II (2025)~\cite{Caravano:2025diq}.} \emph{Added:} the
+non-linear $\zeta$ by the $\delta N$ method. From the lattice fields $(\phi,\phi_N)$ at $N=5$ each site is
+evolved as a separate universe,
+\begin{equation}\label{infl:su-ode}
+ \frac{\dd^2\phi}{\dd N^2}+\Bigl[3-\frac{1}{2\Mpl^2}\Bigl(\frac{\dd\phi}{\dd N}\Bigr)^2\Bigr]
+ \Bigl[\frac{\dd\phi}{\dd N}+\Mpl^2\frac{V_{,\phi}}{V}\Bigr]=0 ,
+\end{equation}
+to a fixed field value on the slow-roll part of the potential, and $\zeta=N-\langle N\rangle$. \emph{Found:}
+the analytic map $\zeta=(1/\eta)\ln(1+\eta\,\zeta_{\rm lin})$ with $\zeta_{\rm lin}=-\delta\phi/\bar\phi_N$ and
+$\eta=-1/2$ reproduces the full one-point distribution of Case~I even at $\Pz^{\max}=1$. This is the map
+$\zeta=-2\ln(1-\zeta_g/2)$ that the program uses (Sec.~\ref{infl:ng-logmap}); the two agree. Case~III needs a
+fitted $\eta=-1/1.9$, and for Case~II the formula fails at large positive $\zeta_{\rm lin}$. The map changes
+the power spectrum by less than about $10\%$ except at $\Pz^{\max}=1$. Sites where the field does not reach
+the end surface (trapped patches) have no $\zeta$. \emph{Not done:} no value of $\fnl$ and no PBH abundance
+is quoted; the statement that the fixed-metric results are expected to be indistinguishable from numerical
+relativity is an expectation, not a test.
+
+\paragraph*{Induced gravitational waves, the public code, and later lattices.}
+Reference~\cite{Caravano:2026hca} adds a linear evolution of the Bardeen potential through the radiation
+era and the tensor equation $h''+2\mathcal{H}h'-\nabla^2h=-4\mathcal{S}$ sourced by the lattice field; the
+potential is linear by construction and exceeds unity near trapped patches, which the paper lists as a
+limitation. InflationEasy~\cite{Caravano:2025klk} is the public code: one field, a second-order Laplacian,
+no option for gravity, tabulated potentials, a $\delta N$ module, and a default input that is Case~I near
+$\Pz^{\max}\sim10^{-2}$. Two later codes keep the fixed FLRW metric but add a linear metric correction to
+the mass term and a zoom-in refinement~\cite{Wang:2026xmk}, or a Gauss--Bonnet coupling~\cite{Chen:2026hdv}.
+None of the nine lattice papers we read quotes a PBH mass fraction from a curvature threshold.
+
+\subsection{Limits of the fixed-metric lattice}\label{infl:lat-limits}
+
+\paragraph*{The missing metric term (Barker, Gladwyn and Zell~\cite{Barker:2026yyg}).} Write the linear
+equation for the Mukhanov--Sasaki variable $f_k=z\mathcal{R}_k$ with a switch $s$ that multiplies the
+metric perturbations ($s=1$: general relativity; $s=0$: fixed metric). The result is
+\begin{equation}\label{infl:barker}
+ f_k''+\Bigl(k^2-\frac{z''}{z}\Bigr)f_k=(s-1)\,2\epsilon_1\,(3+\epsilon_1-2\eta)\,\mathcal{H}^2f_k ,
+\end{equation}
+with $\eta\equiv1-\bar\phi''/(\mathcal{H}\bar\phi')$ in that paper's convention. For $s=0$ and outside the
+Hubble radius the right-hand side is $-6\epsilon_1\mathcal{H}^2f_k$ at leading order, so $\mathcal{R}_k$ no
+longer freezes: it drifts as a power of $H$, and the error accumulates over the e-folds that a mode spends
+outside the Hubble radius. A scale-invariant spectrum acquires a spurious tilt
+$\Delta n_s=4[\epsilon_1(N_{\rm CMB})-\epsilon_1(N_{\rm CMB}+\Delta N_{\rm exit})]$. The paper stresses that
+$\epsilon_1\ll1$ is not sufficient: an engineered history with $\epsilon_1<1.62\times10^{-3}$ moves the
+first peak by a decade in $k$ and the power by up to five decades (in the linear equation, not in a lattice
+run). The paper names the fixed-metric lattices above as its targets and concedes that their $\epsilon_1$
+is much smaller. Its remedy is to keep the first-order metric term in the kernel; beyond that it lists a
+hierarchy that ends with full numerical relativity.
+
+For Case~I the accumulated error is small. With Eq.~\eqref{infl:barker}, the fractional change of
+$\mathcal{R}_k$ per e-fold outside the Hubble radius is of order $2\epsilon_1$, and the integral of
+$2\epsilon_1$ over the seven e-folds after the first join is about $10^{-3}$ (dominated by the first half
+e-fold; Table~\ref{infl:tab:eps}). A code in full general relativity has no such term to drop.
+
+\paragraph*{Classical evolution of vacuum modes (Ballesteros et al.~\cite{Ballesteros:2026evr}).} A lattice
+evolves a classical random field. Its statistics agree with those of the quantum field at tree level only
+if the modes that interact have $\mathrm{Re}[s_k(\tau)s_k^*(\tau')]\gg\mathrm{Im}[s_k(\tau)s_k^*(\tau')]$,
+that is, outside the Hubble radius. The paper computes the classical bispectrum of a cubic interaction when
+the classical evolution starts $\Delta N$ e-folds before Hubble crossing and finds that it differs from the
+in-in result by an amount that grows exponentially with $\Delta N$ (a relative error of about 50 at
+$\Delta N=1$ for its example), and it notes that the condition fails for the modes around the transitions
+of a USR phase. A lattice that starts all modes inside the Hubble radius is therefore not a controlled
+approximation for the non-Gaussianity generated near Hubble crossing. The program avoids part of this by
+construction: its modes enter the grid when $k=aH$ with their linear quantum amplitudes
+(Sec.~\ref{infl:lat-table}). What it then misses is treated in Sec.~\ref{infl:ng-bulk}.
+
+\subsubsection{The ultraviolet sensitivity of the back-reaction}\label{infl:lat-uv}
+
+Braglia, Franciolini, Ijaz and Peloso~\cite{Braglia:2026fzp} repeat the Case~I lattice with InflationEasy and
+compare it with a mean-field calculation in which the background obeys
+\begin{align}\label{infl:braglia}
+ \ddot\varphi+3H\dot\varphi+V_{,\varphi}+\tfrac12V_{,\varphi\varphi\varphi}\langle\delta\phi^2\rangle&\simeq0,\\
+ 3\Mpl^2H^2&\simeq\tfrac12\dot\varphi^2+V+\Bigl\langle\tfrac12\delta\dot\phi^2+\frac{(\partial\delta\phi)^2}{2a^2}
+ +\tfrac12V_{,\varphi\varphi}\delta\phi^2\Bigr\rangle ,\nonumber
+\end{align}
+and the modes obey the linear equation on this background. The paper identifies these terms with the
+one-loop tadpole and states that this is not the Hartree approximation. Its findings for Case~I, at
+$\Pz^{\max}=1$ and box $L\simeq39.4/k_{\rm ref}$ with $N_{\rm g}^3$ points, $N_{\rm g}=64$ to $512$
+($k_{\max}=5.6$ to $45\,k_{\rm ref}$), are:
+\begin{enumerate}
+\item The mean-field calculation with the sums restricted to the lattice modes reproduces the lattice at
+all sizes to better than one per cent.
+\item The bare variance $\langle\delta\phi^2\rangle$ grows as $k_{\max}^2$ and the energy of the
+fluctuations as $k_{\max}^4$: both are dominated by the vacuum modes inside the Hubble radius.
+\item The two channels have opposite signs. The force $\propto V'''\langle\delta\phi^2\rangle$ accelerates the
+field and lowers the peak (by less than one per cent on the two smaller lattices). The energy of the
+fluctuations raises $H$, slows the field and raises the peak; it dominates on the larger lattices. At
+$N_{\rm g}=512$ the peak more than doubles, and at $N_{\rm g}=1024$ the field velocity changes sign.
+\item After adiabatic subtraction of the vacuum contribution the back-reaction in the USR models is at
+most of order $10^{-3}$ for $\Pz^{\max}$ up to $6\times10^{-3}$, and the spectrum is indistinguishable from
+tree level.
+\end{enumerate}
+The paper concludes that the back-reaction seen on the lattice in this model is set by the unsubtracted
+vacuum energy and changes with the lattice spacing. Two remarks follow. First, the sign found at
+$N_{\rm g}=512$ in Ref.~\cite{Braglia:2026fzp} (a higher peak) is opposite to that of
+Eq.~\eqref{infl:caravano-fit} (a lower peak) at a nominally equal cut-off; the two papers differ at least in
+the lowest wave number ($0.16$ against $0.22\,k_{\rm ref}$), and Ref.~\cite{Braglia:2026fzp} notes that the
+Hubble rate of the lattice is initialised with the variance of the fluctuations included. We have not
+resolved this difference. \verify{sign of the lattice effect in Case I: Eq.~(\ref{infl:caravano-fit}) against Fig.~5 of Braglia et al.}
+Second, the conclusion that the effect is an artifact of the cut-off does not depend on that sign.
+
+We checked the force channel independently. In the limit $\epsilon_1\to0$ the potential obeys
+$V_{,\phi\phi}/H^2=m(N)\equiv\eta_{H,N}-\eta_H(\eta_H-3)$ and $V_{,\phi\phi\phi}/H^2=m_N/\phi_N$
+(Sec.~\ref{infl:ng-flat}), so the shift $y\equiv\langle\phi\rangle-\phi_{\rm tree}$ obeys
+\begin{equation}\label{infl:mf-check}
+ y_{NN}+3y_N+m(N)\,y=-\tfrac12\,m_N(N)\,\phi_N(N)\,\Sigma(N),\qquad
+ \Sigma(N)\equiv\int\!\dd\ln k\;\mathcal{P}_{\mathcal R}(k,N),
+\end{equation}
+with $\langle\delta\phi^2\rangle=\phi_N^2\Sigma$ and the integral taken over the modes on the grid. The
+source decays as $e^{-4N}$ after the first join (Sec.~\ref{infl:ng-quad}), and the homogeneous solution
+then grows like the field perturbations, so that $y_N/\phi_N$ tends to a constant. Table~\ref{infl:tab:mf}
+gives the result for $\Pz^{\max}=10^{-2}$. With all the lattice modes classical from $N=-2$ the shift of the
+velocity is $+0.37\%$ at $k_{\max}=45\,k_{\rm ref}$ and scales as $k_{\max}^2$, as item~2 above requires. It is
+positive (a faster field, a lower peak), as in item~3. It is $27$ times smaller than the $10\%$ of
+Eq.~\eqref{infl:caravano-fit}, so the force channel cannot be the origin of that fit at $\Pz^{\max}=10^{-2}$.
+With the program's band and with each mode counted only once it is outside the Hubble radius, the shift is
+$2\times10^{-5}$.
+
+\begin{table}[t]
+\caption{Shift of the mean field velocity in Case~I at $\Pz^{\max}=10^{-2}$ from the cubic term of the
+potential, Eq.~\eqref{infl:mf-check} (our calculation; force channel only, decoupling limit). The
+tree-level spectrum is normalised to $\Pz^{\max}$. The velocity is evaluated at its minimum, $N=2.51$.}
+\label{infl:tab:mf}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Modes that contribute to $\langle\delta\phi^2\rangle$ & $\Sigma(N=0)$ & $\delta\langle\phi_N\rangle/\phi_N$ \\
+\hline
+$0.22\le k/k_{\rm ref}\le22$, all classical from $N=-2$ & $1.8\times10^{-6}$ & $+9.3\times10^{-4}$\\
+$0.22\le k/k_{\rm ref}\le45$, all classical from $N=-2$ (lattice of Ref.~\cite{Caravano:2024moy}) & $7.6\times10^{-6}$ & $+3.7\times10^{-3}$\\
+$0.22\le k/k_{\rm ref}\le90$, all classical from $N=-2$ & $3.1\times10^{-5}$ & $+1.5\times10^{-2}$\\
+$k_p/4\le k\le8k_p$, each mode entering at $k=aH$ (this program) & $5.6\times10^{-11}$ & $+2.5\times10^{-5}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The lesson for this program is twofold. (i) The program's result that the field in Case~I stays linear to
+$3\times10^{-3}$ agrees with the subtracted mean-field result and with the stochastic simulation of
+Ref.~\cite{Launay:2025lnc}, and does not contradict the lattice once the origin of
+Eq.~\eqref{infl:caravano-fit} is understood. (ii) Any scheme that puts vacuum modes on the grid while they
+are inside the Hubble radius, including the Bunch--Davies initial data of Ref.~\cite{Launay:2025kef} with
+$\sigma=3$ to $4.5$, has this sensitivity in general relativity too, because the vacuum energy of the modes
+gravitates. Raising the injection scale $\sigma$ above one in this program would bring it in as $\sigma^2$
+in the variance and $\sigma^4$ in the energy.
+
+\subsection{Lattices of separate universes, with and without noise}\label{infl:lat-stoch}
+
+\paragraph*{STOLAS (Mizuguchi, Murata and Tada~\cite{Mizuguchi:2024kbl}).} \emph{Evolved:} at each site of a
+$64^3$ lattice the Langevin equations of stochastic inflation (Sec.~\ref{infl:stoch}) in e-fold time,
+\begin{equation}\label{infl:stolas}
+ \frac{\dd\varphi}{\dd N}=\frac{\varpi}{H}+\xi_\phi,\qquad
+ \frac{\dd\varpi}{\dd N}=-3\varpi-\frac{V'(\varphi)}{H}+\xi_\pi,\qquad
+ 3\Mpl^2H^2=\tfrac12\varpi^2+V(\varphi),
+\end{equation}
+with no gradient term: the sites interact only through the spatial correlation of the noise,
+$\langle\xi_X(N,\bm{x})\xi_Y(N',\bm{x}')\rangle=\mathcal{P}_{XY}(N,k_\sigma)\,
+[\sin k_\sigma r/(k_\sigma r)]\,\delta(N-N')$, which on the lattice is non-zero in one Fourier shell at
+$k_\sigma=\sigma a\mathsf{H}$, with $\sigma=0.1$ and a fixed global $\mathsf{H}$. \emph{Gauge:} spatially flat
+with a rigid metric $a^2(N)\delta_{ij}$. The momentum noise $\xi_\pi$ is dropped; a footnote says that it
+can matter in USR and near the dip of the spectrum. The noise amplitude is a slow-roll formula evaluated
+with the local field (chaotic model) or an analytic mode function on a fixed background (Starobinsky's
+piecewise-linear model). \emph{Observable:} after the lattice stage each site is evolved without noise to
+the end surface, $\zeta=N-\overline{N}$; then the compaction function of the spherically averaged profile
+about the box centre, with the criterion that its volume average exceeds $2/5$. \emph{Importance sampling:}
+a bias $\mathcal{B}(N,\bm{x})=B(N)\,\mathrm{sinc}(k_\sigma|\bm{x}|)$, Gaussian in time and centred on the
+box origin, is added to the noise increment of $\varphi$, with weight
+$\ln w=-\sum_N[B\,\Delta W(N,\bm{0})+\tfrac12B^2\Delta N]$. Of $10^4$ biased realisations $6396$ exceed the
+threshold. \emph{Found:} $\sigma_\zeta=0.095$ and $\fnl$ consistent with zero for the Starobinsky model, and a
+mass function shown in figures and described as roughly consistent with peak theory. \emph{Not done:} no
+gradients, no metric perturbations beyond the local Friedmann constraint, no momentum noise, Gaussian noise
+only (the paper notes that non-Gaussianity of equilateral type is not captured), and low resolution, which
+the paper names as a possible cause of the mismatch with peak theory. STOLAS is the closest prior work to
+this program in its statistical design: a three-dimensional box, one biased patch at the origin, and a
+compaction criterion.
+
+\paragraph*{STOLAS for hybrid inflation (Murata and Tada~\cite{Murata:2026yqb}).} The same scheme with
+several waterfall fields, $256^3$, $\sigma=1/16$, noise amplitude $H/2\pi$ with the local $H$ and no
+momentum noise. After the lattice stage uncorrelated noise continues at each site and $\zeta$ is averaged
+over 20 realisations per site. The power spectrum agrees with the analytic stochastic-$\delta N$ formula;
+results are insensitive to $\sigma$ between $2^{-5}$ and $2^{-3}$. No compaction function, no abundance and
+no importance sampling.
+
+\paragraph*{Saha, Tada and Urakawa~\cite{Saha:2026cay}.} Despite its title this is not a stochastic
+lattice: there is no noise term. \emph{Evolved:} vacuum modes are placed on the grid inside the Hubble
+radius and evolved deterministically on a shear-free, locally FLRW geometry in synchronous gauge,
+$\dd s^2=-\dd t^2+a^2(t)e^{2\psi(t,\bm{x})}\delta_{ij}\dd x^i\dd x^j$, with a local Hubble rate from the
+Hamiltonian constraint including the spatial curvature,
+\begin{align}\label{infl:stu}
+ H^2&=\frac{\rho}{3\Mpl^2}+\frac{2}{3a^2e^{2\psi}}\Bigl[\nabla^2\psi+\tfrac12(\nabla\psi)^2\Bigr],\qquad
+ \rho=\tfrac12\dot\phi^2+\frac{(\nabla\phi)^2}{2a^2e^{2\psi}}+V,\nonumber\\
+ 0&=\ddot\phi+3H\dot\phi-\frac{1}{a^2e^{2\psi}}\bigl[\nabla^2\phi+\nabla\phi\cdot\nabla\psi\bigr]+V_{,\phi},\qquad
+ \dot\psi=H-\bar H ,
+\end{align}
+where $\bar H$ is the volume average of $H$. We derive this system in Sec.~\ref{infl:su-shearfree} as the
+truncation of the 3+1 equations with the traceless extrinsic curvature set to zero. \emph{Constraints:} the
+momentum constraint is not imposed; its residual
+$\mathfrak{R}_i\equiv\partial_iH+\dot\phi\,\partial_i\phi/(2\Mpl^2)$, which equals minus one half of the
+divergence of the neglected shear, is monitored. The paper says that the shear-free ansatz is not guaranteed
+a priori and reports that the normalised residual grows through the USR phase, with a transient enhancement
+of order $0.5$. \emph{Observable:} the non-linear $\zeta=\delta N=\psi$ on a final slice of uniform density.
+\emph{Found:} agreement with linear theory for a quadratic potential; for Starobinsky's three-piece linear
+potential the one-point distribution gives $\fnl\to5/2$, read as showing that modes near the Hubble scale
+play no important role in that model. \emph{Not done:} grid size, box and number of realisations are not
+stated; no compaction function and no abundance; the paper calls for benchmarks against fully relativistic
+simulations.
+
+\paragraph*{One-patch codes with importance sampling.} PyFPT~\cite{Jackson:2022unc} solves the slow-roll
+Langevin equation for one patch with a bias on the drift and reaches probabilities of $10^{-39}$
+($13.8$ standard deviations) for a quadratic potential. Its extension beyond slow
+roll~\cite{Jackson:2024aoo} evolves $(\phi,\pi)$ with a $2\times2$ noise matrix built from the mode functions
+at $k_\sigma$; it finds that matching the noise directly to numerical mode functions requires
+$\sigma\le0.01$, smaller through a sudden transition, that the plain $H/2\pi$ noise gives errors from $10\%$
+to $100\%$, and that the tail of the distribution depends on $\sigma$. The path weight in its notation is
+$w=\exp(-\sum_i\Delta A^{(i)})$ with
+$\Delta A^{(i)}=(\tfrac12\bm{\mathcal{B}}\Delta N+S\hat{\bm\xi}\sqrt{\Delta N})^{\rm T}\Xi^{-1}\bm{\mathcal{B}}$,
+the same form as that of STOLAS. The paper states that a full stochastic model of modes outside the Hubble
+radius through a sudden transition remains unsolved.
+
+\paragraph*{Stochastic trees and radial profiles.} FOREST~\cite{Animali:2025pyf,Animali:2026rvi} replaces
+the lattice by a binary tree of patches that split every $\ln2/3$ e-folds and never interact; it computes
+volume-weighted $\delta N$ and, in the second paper, the compaction function from ratios of volumes, with
+type-I and type-II criteria. It is restricted to slow roll and to toy potentials, and states that USR would
+require the leading gradient effects at the transitions. Raatikainen, R\"as\"anen and
+Tomberg~\cite{Raatikainen:2023bzk,Raatikainen:2025gpd} draw radial profiles of $\zeta$ from the constant-roll
+stochastic solution, shell by shell in $k$ and under spherical symmetry, and apply compaction thresholds;
+they find abundances many orders of magnitude above the estimate from a Gaussian mean profile, strong
+dependence on the criterion (maximum against average compaction), and unconverged mass functions, and they
+ask for a check in three dimensions.
+
+\subsection{Simulations in full general relativity}\label{infl:lat-nr}
+
+\paragraph*{Robustness of inflation to inhomogeneous initial data.} Most numerical-relativity (NR) work on
+inflation asks whether inflation starts from inhomogeneous classical data, not how its quantum
+perturbations evolve. East et al.~\cite{East:2015ggf} use the generalized-harmonic formulation with a damped
+harmonic gauge and excision; Clough et al.~\cite{Clough:2016ymm,Clough:2017efm} and Aurrekoetxea et
+al.~\cite{Aurrekoetxea:2019fhr} use BSSN with the moving-puncture gauge in GRChombo; Joana~\cite{Joana:2024ltg}
+uses BSSN with a lapse driven by $K-\langle K\rangle$. The initial data are a few classical cosine modes with
+wavelengths near the Hubble radius and amplitudes up to $\Delta\phi\sim\Mpl$, on a conformally flat slice
+with constant $K$ and $\tilde A_{ij}=0$, so that the momentum constraint is trivially satisfied and only the
+Hamiltonian constraint is solved; Refs.~\cite{Clough:2017efm,Joana:2024ltg} depart from this ansatz.
+Resolutions are $128^3$ to $512^3$, some with mesh refinement, over 10 to 40 e-folds. The findings are
+criteria for inflation to begin (for instance, small-field models fail when gradients carry $10^{-4}$ of the
+potential energy, while large-field models survive ratios above $10^2$ and form black holes for
+$\Delta\phi\gtrsim0.25\,\Mpl$). None of these papers evolves vacuum-normalised fluctuations or computes a power
+spectrum of the curvature perturbation; Ref.~\cite{Joana:2024ltg} tracks the r.m.s.\ of the local number of
+e-folds. Reference~\cite{Cheng:2025eas} simulates a single classical mode during kination after inflation,
+with CCZ4 and the gauge $\partial_t\alpha=-2\alpha(K-\langle K\rangle-2\Theta)+\beta^i\partial_i\alpha$, and
+estimates the abundance analytically from an extrapolated threshold; no inflationary phase is evolved.
+
+\paragraph*{The review of Aurrekoetxea, Clough and Lim~\cite{Aurrekoetxea:2024ypv}.} Three points matter
+here. (i) Gauge: geodesic slicing is usable while overdensities are small; the standard puncture lapse grows
+when $K<0$; lapse conditions adapted to expansion exist, among them
+$\partial_t\alpha=-2\alpha(K-\langle K\rangle)$, and the review regards gauges in cosmology as insufficiently
+studied. (ii) Initial data: most works use a conformally flat metric with constant $K$ and $\tilde A_{ij}=0$;
+the review notes the lack of a general public solver for periodic cosmological data. (iii) Diagnostics: the
+review asks whether spatial averages can be trusted or geodesic observers are needed. Quantum-sourced
+perturbations appear in the review only in a footnote that cites the first work of Launay et al.\ and of
+Florio and Shellard; the extraction of $\zeta$ or $\delta N$ from an inflationary NR run is not discussed,
+and the list of open problems does not include the PBH abundance from inflation.
+
+\paragraph*{Florio and Shellard~\cite{Florio:2024pgm}.} \emph{Evolved:} BSSN (GRChombo), a homogeneous
+inflaton with a quadratic potential, and vacuum tensor fluctuations; scalar perturbations are neglected.
+\emph{Gauge:} geodesic slicing in cosmic time. \emph{Initial data:} $\tilde\gamma_{ij}=\delta_{ij}+h_{ij}$,
+$\tilde A_{ij}=-\tfrac12\dot h_{ij}$, with $h_{ij}$ a Gaussian random field with the Mukhanov--Sasaki
+spectrum; no constraint solve, the constraints hold to $O(h^2)$. A finding on method: the phase of each
+mode must be the phase of its mode function (correlating field and velocity); independent draws give
+oscillating power. \emph{Resolution:} $128^3$, seven e-folds, convergence tested at $64^3$ to $256^3$,
+dissipation disabled. \emph{Found:} the tensor spectrum follows linear theory through Hubble crossing; the
+skewness departs from zero only when the amplitude is scaled up by more than 100. \emph{Not done:} scalars,
+USR, PBHs; all three are listed as next steps.
+
+\paragraph*{Launay, Rigopoulos and Shellard~\cite{Launay:2024qsm,Launay:2025kef,Launay:2025lnc,Launay:2026tae}.}
+These are the only NR simulations of inflation with vacuum-normalised scalar fluctuations; their formalism
+is the subject of Secs.~\ref{sec:sigr} and~\ref{sec:sigr-status}, and we record only what the comparison
+table needs. \emph{Bunch--Davies initial data}~\cite{Launay:2025kef}: BSSN in GRChombo, geodesic slicing,
+$256^3$, no mesh refinement and no constraint damping; all modes below $k_{\max}=\sigma/R_H$ with
+$\sigma=3$ to $4.5$ are placed on one initial slice from the linear solution, with the linearised
+constraints solved analytically, so that the constraints are violated at second order; boxes of 16 to 64
+Hubble radii; one realisation per model; seven to ten e-folds. For the inflection-point (USR) model the
+spectrum shows a small deviation from linear theory at low $k$. \emph{Stochastic sources}~\cite{Launay:2025lnc}:
+BSSN in GRTeclyn, geodesic slicing, $256^3$; the modes enter continuously through the window
+$W_k=\tfrac12\{1+\tanh[s\ln(k_\sigma/k)]\}$ with $s=5$ and $\sigma=1$, as source terms for $K$,
+$\tilde A_{ij}$ and the field momentum, with amplitudes from the linear mode functions on the unperturbed
+background; the constraints receive no source and are satisfied to second order in the noise; the box is
+$2\pi$ Hubble radii at the start and modes enter for about four e-folds. For the USR model the spectrum
+agrees with linear theory at amplitudes $\Delta[\mathcal{R}]\sim0.1$ to $1$, the non-linear variable shows no
+difference from the linear one, and the paper remarks that the departure from linear theory seems weaker
+than in Ref.~\cite{Caravano:2024moy}. \emph{Not done in either paper:} ensembles, tail statistics,
+non-Gaussianity, collapse and abundance, which are listed as future work.
+
+\subsection{Comparison with the set-up of this program}\label{infl:lat-table}
+
+The program evolves Case~I in full general relativity (Z4c in AthenaK, geodesic slicing) with stochastic
+sources of the type of Ref.~\cite{Launay:2025lnc}: window sharpness $s=5$, injection at $\sigma=1$, modes
+$|\bm{n}|=1$ to $32$ of a $128^3$ box (pilot) or to $64$ of a $256^3$ box (production), with the peak at
+$|\bm{n}|=4$, so that the band is $k_p/4$ to $8k_p$ (or $16k_p$), and $7.2$ e-folds after the start. It adds
+what none of the works above has together: ensembles with importance sampling of the amplitudes, a
+non-linear reader of $\zeta$, and a compaction criterion. Table~\ref{infl:tab:compare} sets the approaches
+side by side. Three differences deserve a comment.
+
+\emph{(a) What gravitates.} The fixed-metric lattices drop the metric perturbations altogether; the lattice
+of Ref.~\cite{Saha:2026cay} keeps the local expansion and spatial curvature but not the shear, and does not
+impose the momentum constraint; only the NR codes evolve the full metric. For Case~I the terms dropped are
+small (Sec.~\ref{infl:su-sizes}), which is why all three agree on its power spectrum; the differences
+should appear in models with larger $\epsilon_1$ during the feature and in the collapse phase.
+
+\emph{(b) Which modes are on the grid while inside the Hubble radius.} The lattices of
+Sec.~\ref{infl:lat-fixed}, Ref.~\cite{Saha:2026cay} and Ref.~\cite{Launay:2025kef} evolve classical vacuum
+modes from inside the Hubble radius. This captures the interactions around Hubble crossing, but classically
+(Ref.~\cite{Ballesteros:2026evr}), and it brings the sensitivity to the cut-off of Sec.~\ref{infl:lat-uv}. The
+stochastic schemes (STOLAS, Ref.~\cite{Launay:2025lnc}, this program) inject modes at $k=\sigma aH$ with
+linear amplitudes. They have no vacuum energy on the grid, but they treat everything before injection as
+linear and Gaussian. For Case~I the price is the part of the bispectrum of the field that is generated before
+injection, $\Delta\fnl=-0.010$ at the peak for $\Pz^{\max}=10^{-2}$ (Sec.~\ref{infl:ng-bulk}).
+
+\emph{(c) Statistics.} Only STOLAS and the one-patch codes sample rare events. Every simulation with
+dynamical gravity so far is a single realisation.
+
+\begin{table*}[t]
+\caption{Simulations of inflation with vacuum-normalised fluctuations, compared with this program.
+``SU'' is the separate-universe approximation; ``MS'' the linear Mukhanov--Sasaki solution.}
+\label{infl:tab:compare}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{p{2.1cm}p{2.5cm}p{2.5cm}p{2.5cm}p{2.5cm}p{2.9cm}}
+ & Fixed-metric lattice~\cite{Caravano:2024moy,Caravano:2025diq} & Shear-free lattice~\cite{Saha:2026cay}
+ & STOLAS~\cite{Mizuguchi:2024kbl} & Stochastic NR~\cite{Launay:2025lnc} & This program \\
+\hline
+Gravity & background $a(t)$ from box averages & local $H$ and $\psi$ with spatial curvature; no shear
+ & local Friedmann constraint per site & full (BSSN) & full (Z4c) \\
+Gradients of $\phi$ & yes & yes & no (SU) & yes & yes \\
+Momentum constraint & absent & monitored & absent & evolved; holds to second order in the noise & evolved and monitored \\
+Slicing & flat, $\delta\alpha=\beta^i=0$ & synchronous & flat, rigid metric & geodesic & geodesic \\
+Fluctuations & classical vacuum modes from $N=-2$ & classical vacuum modes from inside the Hubble radius
+ & white noise at $k=0.1\,aH$; no $\xi_\pi$ & sources at $k=aH$ ($s=5$) from MS on the unperturbed background
+ & as Ref.~\cite{Launay:2025lnc}, amplitudes drawn once per member \\
+Resolution & $512^3$; $0.22$ to $45\,k_{\rm ref}$ & not stated & $64^3$ & $256^3$; band of $64\,k_{\min}$ & $128^3$ and $256^3$; $k_p/4$ to $8$ or $16\,k_p$\\
+Realisations & one per model & not stated & $10^3$; $10^4$ biased & one & ensembles, stratified importance sampling \\
+$\zeta$ & linear; $\delta N$ from $N=5$ by Eq.~\eqref{infl:su-ode} & $\delta N=\psi$ on uniform density
+ & $\delta N$ per site after the lattice stage & linear $\mathcal{R}$ and a non-linear variable & non-linear reader on the NR slices \\
+Model & Case~I, II, III & Starobinsky three-piece & chaotic; Starobinsky & quadratic; inflection point & Case~I \\
+PBH criterion & none & none & average compaction $2/5$ & none & compaction (Sec.~\ref{sec:threshold}) \\
+Main result & Eq.~\eqref{infl:caravano-fit}; log map exact for Case~I & $\fnl\to5/2$ & mass function (figures)
+ & spectrum linear up to $\Delta[\mathcal{R}]\sim1$ & see Sec.~\ref{sec:roadmap} \\
+Known weakness & no metric perturbation; cut-off sensitivity & no shear; constraint residual grows in USR
+ & no gradients; no momentum noise; $64^3$ & one realisation; no tail statistics & linear, Gaussian injection; band limits \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
