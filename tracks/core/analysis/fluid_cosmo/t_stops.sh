@@ -149,7 +149,7 @@ runm floor             1 "dfloor*dthreshold = 1.000000e-11 is not below" "$fdeck
 runm floor_ok          0 "smallest D meets <mhd> dfloor*dthreshold" "$fdeck" time/nlim=2 mhd/dfloor=1.0e-13
 runm rho_below_tracer  1 "the internal energy density rho - D is" "$fdeck" problem/fluid_tracer=0.05968310365946075 problem/id=file problem/id_file="$out/flrw32_lowrho.nrcosmo2"
 runm tracer_warn       0 "is not much smaller than 1/a_end" "$fdeck" time/nlim=2 problem/fluid_tracer=1.0e-4
-runm interp_rho        1 "0 with psi <= 0, 1024 with rho <= 0" "$fdeck" mesh/nx1=16 mesh/nx2=16 mesh/nx3=16 problem/id=file problem/id_file="$out/flrw32_spike.nrcosmo2"
+runm interp_rho        1 "0 with psi <= 0, 576 with rho <= 0" "$fdeck" mesh/nx1=16 mesh/nx2=16 mesh/nx3=16 problem/id=file problem/id_file="$out/flrw32_spike.nrcosmo2"
 runm det_gt            1 "with det(gt) <= 0" "$fdeck" problem/id=file problem/id_file="$out/flrw32_detneg.nrcosmo2"
 runm alpha_zero        1 "with alpha <= 0" "$fdeck" problem/id=file problem/id_file="$out/flrw32_alpha0.nrcosmo2"
 runm nan_field         1 "cells with a value that is not finite" "$fdeck" problem/id=file problem/id_file="$out/flrw32_nan.nrcosmo2"
