@@ -33,7 +33,7 @@ UV_CACHE_DIR=${NRPIC_HOME}/cache/uv
 # --- release executables, built on Delta from main at or after the tag core-v0.14 (HANDOFF-DELTA.md section 5).
 # Kept at the v13 builds at the merge of core-v0.14 (Delta journal entry 36) until the v14 builds exist
 # and hold their port check; switched then in a commit of its own.
-NRPIC_GPU_EXE=${NRPIC_HOME}/.work/build_gpu_v13/src/athena
+NRPIC_GPU_EXE=${NRPIC_HOME}/.work/build_gpu_v14/src/athena   # v14 since P-v14 held on a card (orch-20261205-003037-ee52306); M1 ensembles stay on v13 via run_member.sh
 # Processor default moved to v14 after P-v14 held (Delta journal entry 46, run orch-20261204-182123-eaa6a8c);
 # the card default moves after the same check on a card (queue task 13-port-p-v14-card).
 NRPIC_CPU_EXE=${NRPIC_HOME}/.work/build_cpu_v14/src/athena
