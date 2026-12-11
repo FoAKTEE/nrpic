@@ -937,3 +937,50 @@ expectation from that and from the slope of the map at a high peak (d zeta/d zet
   0.79 (model R3: 0.765); at most 2 members without a first crossing on |n| <= 8.
 - **P-CR-24 (the pilot peaks).** Of the 16 first-stage peaks of entry 9, at least 12 are still inside
   X/X_c = 0.85 to 1.15 on the NR field and at least 8 are in the same bin.
+
+## Entry 12 (2026-12-11 17:35 CST): outcome of runs F and G (P-CR-19 to 24); a defect of my peak search found; prediction P-CR-25 before the repeat
+
+Run F `orch-20261211-232546-3fa6bd9` (16 cores, 231 s; the reader's zeta of dump 7 of all 128 members, dump
+time 7.1609) and run G `orch-20261211-233003-1cbdc95` (`scripts/compare_nr.py`).
+
+**The NR member IS the model field, on a mesh shifted by half a cell.** With the model field
+zeta = -2 ln(1 - zeta_g/2) of the same seed evaluated at the cell centres (a shift of +1/2 cell on each axis:
+the draws live on the nodes, the dump on the cell centres) the reader's zeta of the dump differs from it by
+3.2e-4 to 6.7e-4 of its rms (largest point difference 5e-4 to 3.7e-3, at the peak), correlation 1.000000 for
+all 128, rms ratio 0.99978 to 0.99997. So everything run D found on the model fields holds for the NR
+members, with centres moved by -1/2 cell on each axis in the index units of the dump.
+
+| Clause | Outcome |
+|---|---|
+| P-CR-19 correlation above 0.97 for every member, rms ratio in [0.93, 1.07] | HOLDS as written (0.9738 to 0.9785 on the meshes as stored; rms ratio 0.9998 to 1.0000), for a reason I had not written down: the whole deficit from 1 is the half-cell offset. I had put that shift into the script as a diagnostic, not into the prediction. |
+| P-CR-20 same peak for at least 102 of 128 | HOLDS: 125. ln(X_NR/X_model): mean -0.15 per cent, sd 0.09: HOLDS (far inside). Median displacement below 0.5 cell: **FAILS** as written (0.866 = the half cell on three axes; after adding it, 0.003). ln(r_m ratio): mean -0.03 per cent, sd 0.4: HOLDS. |
+| P-CR-21 X >= 0.77 by stratum: 0-3, 0-9, 12-27, 29-32 | HOLDS: 0, 3, 18, 32 (model: 0, 3, 20, 32). |
+| P-CR-22 plateau of the areal average inside rbar: stratum means in [0.37, 0.45], spread below 0.04, share above 2/5 between 30 and 90 per cent in each stratum | Means 0.403, 0.422, 0.439, 0.440: inside the band, spread 0.037: HOLDS. Shares 17, 28, 27, 28 of 32 = 53, 88, 84, 88 per cent: HOLDS, and not refuted (53 to 88 is no step; the refutation needed below 20 to above 90). Slope against X +0.17. On the profile restricted to \|n\| <= 8 the same average gives 0, 3, 27, 32 of 32: a step. |
+| P-CR-23 sd of ln[lambda_c(A2,8)/lambda_c(L1)] in 2.5 to 5.5 per cent; X_c of A2(8) in 0.74 to 0.79; at most 2 without a crossing | HOLDS: 3.70 per cent; 0.759 (B(8): 0.770; S587(8): 0.793); none. |
+| P-CR-24 at least 12 of the 16 peaks still inside the range, at least 8 in the same bin | HOLDS: 16 and 16. |
+
+So TH-2's finding is a property of the real NR members too (reader's construction, areal average inside rbar:
+no step across strata 5 to 8), and the proposed variable is a step on them: 0, 3, 18, 32 of 32.
+
+**A defect of my search, found by this comparison.** The same field on two meshes half a cell apart should
+give the same maximum of Cbar_l over (x, r). It does for 120 members (ln X within 0.26 per cent, mean -0.15),
+but for 3 members the two searches end on different local maxima (2.0, 2.8 and 3.4 cells apart, X different
+by up to 1.2 per cent), on a few more the radius differs (ln rbar up to 14 per cent at nearly the same X:
+the maximum is a flat ridge in r), and 3 (model) and 4 (NR) Newton searches did not converge. Cause:
+`crit_lib.study_map` starts ONE Newton iteration from the best cell of a ladder of 13 radii; two maxima of
+nearly equal height can swap order between the two samplings. Consequences: X of runs C and D can be low
+by up to about 1 per cent for a few per cent of the members (far below the 3 per cent scatter of X_c, but
+part of the 1.2 per cent rms of the cutoff test may be this); and the pilot rule, which picks extremes,
+changed 3 of 16 picks in each stage between the model and the NR fields. Also wrong in entry 9, note (iv):
+`study_map` has a `start` argument that it does not use; refining "from the listed centre" was not possible
+with it. Repair (before the list goes out): Newton from the best cell of EVERY ladder radius whose grid
+maximum is within 3 per cent of the best one, itmax 80, the largest converged value wins (`multi=0.03`).
+
+**P-CR-25 (before the repeat: run D2 on the model fields and run F2 on the NR dumps, both with `multi`).**
+(a) NR and model end on the same maximum for at least 126 of 128 (distance below 0.05 cell after the half
+cell) with |ln(X_NR/X_model)| below 0.4 per cent for all of those; (b) against the single-start search X
+rises for at most 10 of 128 members, by at most 1.5 per cent, and falls for none by more than 1e-6;
+(c) at most 2 searches not converged in each set; (d) the pilot rule then picks the same peak on the NR and
+the model fields for at least 15 of the 16 first-stage places; (e) no candidate's decision differs between
+NR and model for more than 1 member. Refuted, and the centre and rbar declared ill-conditioned (X itself is
+not), if more than 4 members still end on different maxima.
