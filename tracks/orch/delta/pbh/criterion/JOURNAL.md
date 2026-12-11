@@ -984,3 +984,79 @@ rises for at most 10 of 128 members, by at most 1.5 per cent, and falls for none
 the model fields for at least 15 of the 16 first-stage places; (e) no candidate's decision differs between
 NR and model for more than 1 member. Refuted, and the centre and rbar declared ill-conditioned (X itself is
 not), if more than 4 members still end on different maxima.
+
+## Entry 13 (2026-12-11 17:55 CST): outcome of P-CR-25; the pilot list on the NR dumps (this one replaces the list of entry 9)
+
+Run D2 `orch-20261211-233415-887dfa1` (model fields, 414 s), run F2 `orch-20261211-234252-8e66647` (NR dumps,
+496 s), run G2 `orch-20261211-235144-aed259e` (comparison and pilot); all with the multi-start search
+(`multi = 0.03`: 3.0 starts per member on average). Tables: `results/runG2_compare_nr_run.log`,
+`results/compare_nr.json`; the list: `results/pilot_peaks_nr.txt`.
+
+| Clause of P-CR-25 | Outcome |
+|---|---|
+| (a) NR and model on the same maximum for at least 126 of 128, \|ln X ratio\| below 0.4 per cent | HOLDS: 128 of 128 (largest distance after the half cell 0.014 cell, median 0.003); ln(X_NR/X_model) mean -0.136 per cent, sd 0.041, largest 0.256; ln rbar and ln r_m ratios below 7e-4. |
+| (b) X rises against the single start for at most 10 members by at most 1.5 per cent, falls for none | HOLDS: 9 (NR, largest 0.75 per cent) and 4 (model, largest 1.2 per cent); none fell. |
+| (c) at most 2 searches not converged per set | HOLDS: none (the single start left 4 and 3). |
+| (d) the pilot rule picks the same member on NR and model fields in at least 15 of 16 first-stage places | HOLDS: 15 (second stage: 12 of 16). |
+| (e) no candidate's decision differs between NR and model for more than 1 member | **FAILS** for L1 with 0.77: 2 members (stratum 7: 18 on the NR fields, 20 on the model fields). X_NR is 0.14 per cent below the model's, and two members sit within 0.3 per cent of 0.77. One member each for A2 full, S587(8) and L1 with 0.883; none for A2(8), B(8), A1, K0. |
+
+What the repair changed: 49 (model) and 55 (NR) of the 128 members have more than one maximum of Cbar_l among
+the starts, the runner-up at 0.97 to 1.00 of X. The single start missed the larger one in 3 to 7 per cent
+of the members, by at most 1.2 per cent in X. Runs C and D (single start) carry that error; I have not
+repeated run C (it would be about 40 minutes of 16 cores) because it is well below the 3 per cent scatter
+of X_c and cannot move a row of the candidate table by more than its quoted error. The centre and rbar are
+now reproducible to 0.014 cell and 7e-4 under a half-cell shift of the mesh.
+
+**On the NR members** (128, strata 5 to 8, reader's zeta of dump 7, robust search): X >= 0.77 for 0, 3, 18, 32
+of 32; areal average inside rbar at the member's own amplitude (the pipeline's rule, reader's construction):
+16, 28, 27, 28 of 32, stratum means 0.402, 0.421, 0.438, 0.439 (no step); the same average on |n| <= 8 inside
+r_sh(8): 0, 3, 27, 32; shell criterion on |n| <= 8: 0, 2, 24, 32; C(r_sh) = 0.587 on |n| <= 8: 0, 0, 10, 32; the
+pipeline's constant 0.883: 0, 0, 0, 7; type II: none. X_c of the smooth candidates on these members: 0.759
+(areal, sd 3.7 per cent), 0.770 (shell, 3.6), 0.793 (C = 0.587, 3.4).
+
+### The pilot list (first stage): NR members, dump 7, reader's construction
+
+X = max over centre and radius of Cbar_l of the reader's zeta; X_c = 0.77. Centre in index units of the dump's
+128^3 array (what `nr_member_id.recentre` takes); r_m = r_sh(8) and rbar in cells of that mesh. The dump of
+each member (`scratch/orch/<run>/<member>/pbh.sf.00007.dump`) is in the last column of
+`results/pilot_peaks_nr.txt`, which also holds the 16 peaks of the second stage.
+
+| bin | rule | member | X | X/X_c | centre (index units of the dump) | r_m cells | rbar cells | r_m/box | C(r_m) | lambda_c: L1 | A2(8) | B(8) | S587(8) | A2 full | type II (8) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | shape+ | s05_20000072127864 | 0.7057 | 0.916 | (14.553, 108.743, 85.919) | 10.45 | 9.13 | 0.0816 | 0.520 | 1.091 | 1.169 | 1.183 | 1.231 | 1.469 | 1.881 |
+| 0 | shape- | s07_20000096356729 | 0.7294 | 0.947 | (126.423, 46.099, 4.437) | 10.30 | 14.52 | 0.0804 | 0.583 | 1.056 | 0.973 | 0.989 | 1.015 | 0.804 | 1.551 |
+| 0 | short+ | s06_20000073810202 | 0.6789 | 0.882 | (27.368, 23.810, 29.327) | 10.57 | 10.64 | 0.0826 | 0.559 | 1.134 | 1.060 | 1.081 | 1.094 | 1.656 | 1.673 |
+| 0 | short- | s05_20000007931501 | 0.7288 | 0.946 | (61.208, 88.069, 127.128) | 10.03 | 12.13 | 0.0783 | 0.555 | 1.057 | 1.054 | 1.069 | 1.106 | 0.809 | 1.690 |
+| 1 | shape+ | s05_20000007830243 | 0.7347 | 0.954 | (9.781, 75.811, 60.016) | 10.06 | 9.95 | 0.0786 | 0.535 | 1.048 | 1.125 | 1.142 | 1.176 | 1.318 | 1.797 |
+| 1 | shape- | s07_20000096100255 | 0.7460 | 0.969 | (35.523, 61.293, 25.192) | 12.21 | 13.04 | 0.0954 | 0.584 | 1.032 | 0.966 | 0.980 | 1.009 | 1.449 | 1.542 |
+| 1 | short+ | s07_20000027710379 | 0.7537 | 0.979 | (43.115, 43.849, 25.444) | 10.90 | 12.42 | 0.0852 | 0.576 | 1.022 | 0.992 | 1.009 | 1.037 | 1.450 | 1.585 |
+| 1 | short- | s07_20000018274622 | 0.7694 | 0.999 | (119.467, 30.816, 122.245) | 11.03 | 14.22 | 0.0862 | 0.582 | 1.001 | 0.964 | 0.977 | 1.016 | 0.784 | 1.552 |
+| 2 | shape+ | s06_20000092706040 | 0.7781 | 1.011 | (6.484, 25.723, 20.865) | 14.47 | 17.19 | 0.1131 | 0.580 | 0.990 | 1.096 | 1.078 | 1.023 | 1.290 | 1.563 |
+| 2 | shape- | s07_20000009358316 | 0.7863 | 1.021 | (32.799, 92.062, 114.638) | 11.09 | 14.00 | 0.0867 | 0.594 | 0.979 | 0.911 | 0.916 | 0.976 | 0.752 | 1.491 |
+| 2 | short+ | s07_20000034637066 | 0.7819 | 1.015 | (26.644, 80.595, 116.462) | 11.28 | 13.27 | 0.0881 | 0.576 | 0.985 | 0.984 | 0.999 | 1.037 | 1.357 | 1.585 |
+| 2 | short- | s07_20000015871921 | 0.7972 | 1.035 | (59.287, 113.008, 40.258) | 10.26 | 13.35 | 0.0802 | 0.594 | 0.966 | 0.931 | 0.945 | 0.976 | 0.720 | 1.492 |
+| 3 | shape+ | s07_20000064084449 | 0.8509 | 1.105 | (16.062, 7.221, 103.321) | 10.40 | 11.05 | 0.0812 | 0.587 | 0.905 | 0.950 | 0.963 | 0.999 | 0.890 | 1.526 |
+| 3 | shape- | s08_20000056887361 | 0.8187 | 1.063 | (125.679, 14.573, 17.666) | 11.19 | 13.51 | 0.0874 | 0.613 | 0.940 | 0.864 | 0.875 | 0.913 | 0.694 | 1.395 |
+| 3 | short+ | s08_20000047574783 | 0.8481 | 1.101 | (104.192, 87.021, 114.979) | 10.38 | 12.61 | 0.0811 | 0.613 | 0.908 | 0.874 | 0.887 | 0.914 | 1.379 | 1.396 |
+| 3 | short- | s07_20000068667162 | 0.8342 | 1.083 | (120.912, 4.747, 14.666) | 10.20 | 11.14 | 0.0797 | 0.595 | 0.923 | 0.939 | 0.957 | 0.974 | 0.749 | 1.488 |
+
+16 peaks, one per member, 16 members, four per bin (the bins hold 40, 22, 17 and 29 of the 128). Against
+entry 9: the same 16 members but one (bin 1, "short-": s07_20000018274622 in place of s06_20000017908085,
+whose X/X_c of 1.001 on the model field is 0.999 on the NR field), and every centre lower by half a cell.
+The remarks of entry 9 hold with that one change: across the four smooth candidates 10 peaks are unanimous
+(4 "no": 72127864, 73810202, 07931501, 07830243; 6 "yes": 09358316, 15871921, 64084449, 56887361, 47574783,
+68667162) and 6 split them (A2(8) yes, L1 no: 96356729, 96100255, 27710379, 18274622; L1 yes, A2(8) no:
+92706040; S587(8) alone no: 34637066); the full profile contradicts the smooth one on 07931501 and
+47574783. **Bisection in lambda: the eight "shape" peaks.** s06_20000092706040 has box = 8.85 r_m (below the
+README's 9): if that is a limit, its replacement is s06_20000016146265 (second stage; X 0.7705, r_m 10.40 cells).
+A remark for the collapse leg: since the dump's zeta is the model field at the cell centres to 3e-4 to 7e-4 of
+its rms, a member's zeta can also be made from its seed without the dump.
+
+### Additions to the lists of entry 10
+
+Failed predictions: P-CR-20, the clause on the displacement (0.87 cell: the half-cell offset of the dump's
+mesh, which I had not predicted); P-CR-25 (e) (two members flip for L1 with 0.77). An error of mine in entry
+9, note (iv): `study_map` does not use its `start` argument. A defect found and repaired: the single-start
+search (entry 12). No prediction was scored for runs D2/F2/G2 beyond P-CR-25.
+Temporary files added under `scratch/orch/tmp/pbh-criterion/`: `dbg_nr/`, `dbg_nr2/`, `dbg_nr.log`,
+`dbg_nr2.log`, `runF.log`, `runG.log`, `runD2.log`, `runF2.log`, `runG2.log`. Nothing deleted.

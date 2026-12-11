@@ -1,0 +1,11 @@
+128 members, set nr, bands [32], rungs ['R3'], sigma_c 0.105376
+  32 members, 174 s
+  64 members, 288 s
+  96 members, 403 s
+  128 members, 496 s
+NR against the model field: corr 0.9738..0.9785 (mean 0.9764); corr_halfcell 1.0000..1.0000 (mean 1.0000); corr_gauss 0.9724..0.9771 (mean 0.9751); corr8 0.9938..0.9951 (mean 0.9945); rms_nr 0.1318..0.1453 (mean 0.1388); rms_model 0.1318..0.1453 (mean 0.1389); rms_diff 0.0297..0.0306 (mean 0.0302); rms8_diff 0.0118..0.0132 (mean 0.0125); time 7.1609..7.1609 (mean 7.1609); t_read 8.9313..14.1611 (mean 11.1908)
+after a half-cell shift of the model field: rms_diff_halfcell 4.250e-05..9.460e-05; max_diff_halfcell 4.932e-04..3.677e-03; max_diff_halfcell_at_peak 2.375e-04..3.480e-03
+R3_b32: X 0.588..0.935; A_rbar mean 0.4250 sd 0.0300; A_rsh mean 0.3949 sd 0.0407; A_rbar >= 0.4: 99 of 128; not converged 0; mean time 45.1 s
+R3_b32 multi-start 0.03: starts 3.0 (mean), distinct maxima 1.59 (mean), members with more than one: 55; X above the single start by more than 1e-6: 9 (largest 0.0075); below by more than 1e-6: 0 (largest -0.00e+00); single start not converged 4
+wall 496 s
+# exit=0 end=2026-12-11T23:51:16Z

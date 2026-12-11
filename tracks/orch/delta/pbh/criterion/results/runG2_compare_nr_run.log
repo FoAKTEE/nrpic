@@ -1,0 +1,123 @@
+128 NR members (dump 7), 128 model members; strata [5, 6, 7, 8]; X_c = 0.77
+
+P-CR-19 the same field (mesh as stored, no shift):
+   correlation NR against model: 0.9738 to 0.9785; against the Gaussian field: 0.9724 to 0.9771; on |n| <= 8: 0.9938 to 0.9951
+   rms(NR)/rms(model): 0.99978 to 0.99997; rms of the difference / rms: 0.2074 to 0.2289
+   after a half-cell shift of the model field (+1/2 cell on each axis): correlation 1.000000 to 1.000000; rms of the difference / rms 3.19e-04 to 6.74e-04; largest |difference| 4.93e-04 to 3.68e-03; |max(NR) - max(model)| up to 3.48e-03
+   dump time 7.1609 to 7.1609; max zeta NR 0.672 to 1.344; model cells beyond the pole: 0
+
+P-CR-20 the main peak, NR against model:
+   centres within 2 cells: 128 of 128; mean displacement (NR - model, cells) (-0.4999, -0.5000, -0.5001); median distance 0.8659; after adding the half cell: median 2.90e-03, largest 1.44e-02
+   ln(X_NR/X_model): mean -1.36e-03, sd 4.10e-04, largest 2.56e-03; ln(r_m ratio), r_m = r_sh(8): mean +2.39e-04, sd 1.56e-04, largest 6.99e-04; ln(rbar ratio): sd 1.33e-04, largest 7.13e-04
+   the same, members converged in both (128): ln X largest 2.56e-03; ln r_m largest 6.99e-04; ln rbar largest 7.13e-04; distance after the half cell largest 1.44e-02
+   the same maximum (distance below 0.05 cell after the half cell): 128 of 128; on those ln X: mean -1.36e-03, largest 2.56e-03; ln rbar largest 7.13e-04; ln r_m largest 6.99e-04
+   multi-start, NR: X above the single start for 9 members (largest 0.0075 in ln), below for 0; members with more than one maximum among the starts 55 (runner-up at 0.969 to 1.000 of X); not converged 0 (single start: 4)
+   multi-start, model: X above the single start for 4 members (largest 0.0121 in ln), below for 0; members with more than one maximum among the starts 49 (runner-up at 0.966 to 1.000 of X); not converged 0 (single start: 3)
+   Newton search not converged: NR 0, model 0
+
+P-CR-21 members with X >= X_c by stratum, NR (model):
+   s05: 0 (0) of 32; X from 0.5879 to 0.7420
+   s06: 3 (3) of 32; X from 0.6158 to 0.7805
+   s07: 18 (20) of 32; X from 0.7294 to 0.8636
+   s08: 32 (32) of 32; X from 0.7774 to 0.9351
+
+P-CR-22 the areal average of C (reader's construction) at the member's own amplitude, by stratum:
+   s05 (mean X 0.665): inside rbar mean 0.4022 sd 0.0250, >= 2/5: 16 of 32; pipeline rule K0: 16; inside r_sh (all modes) mean 0.3689, >= 2/5: 7; inside r_sh(8) on |n| <= 8 mean 0.3753, >= 2/5: 0
+   s06 (mean X 0.713): inside rbar mean 0.4207 sd 0.0206, >= 2/5: 28 of 32; pipeline rule K0: 28; inside r_sh (all modes) mean 0.3913, >= 2/5: 8; inside r_sh(8) on |n| <= 8 mean 0.3903, >= 2/5: 3
+   s07 (mean X 0.784): inside rbar mean 0.4377 sd 0.0291, >= 2/5: 27 of 32; pipeline rule K0: 27; inside r_sh (all modes) mean 0.4112, >= 2/5: 21; inside r_sh(8) on |n| <= 8 mean 0.4046, >= 2/5: 27
+   s08 (mean X 0.851): inside rbar mean 0.4393 sd 0.0300, >= 2/5: 28 of 32; pipeline rule K0: 28; inside r_sh (all modes) mean 0.4083, >= 2/5: 19; inside r_sh(8) on |n| <= 8 mean 0.4141, >= 2/5: 32
+   all 128: slope of the average inside rbar against X +0.176; mean 0.4250, sd 0.0302
+
+collapse (lambda_c <= 1) by stratum on the NR fields (model in brackets); decisions that differ:
+   K0      16 (16)  28 (28)  27 (27)  28 (28)   differ 0; largest |d ln lambda_c| 0.00e+00
+   A1      16 (16)  28 (28)  27 (27)  29 (29)   differ 0; largest |d ln lambda_c| 2.41e-01
+   A2      7 (7)  8 (9)  21 (21)  19 (19)   differ 1; largest |d ln lambda_c| 1.03e-02
+   A2_8    0 (0)  3 (3)  27 (27)  32 (32)   differ 0; largest |d ln lambda_c| 2.74e-03
+   B8      0 (0)  2 (2)  24 (24)  32 (32)   differ 0; largest |d ln lambda_c| 2.50e-03
+   S587_8  0 (0)  0 (0)  10 (11)  32 (32)   differ 1; largest |d ln lambda_c| 2.56e-03
+   L1p     0 (0)  3 (3)  18 (20)  32 (32)   differ 2; largest |d ln lambda_c| 2.56e-03
+   L1g     0 (0)  0 (0)  0 (0)  7 (8)   differ 1; largest |d ln lambda_c| 2.56e-03
+   T2_8    0 (0)  0 (0)  0 (0)  0 (0)   differ 0; largest |d ln lambda_c| 2.56e-03
+
+P-CR-23 ln[lambda_c(A2 on |n| <= 8)/lambda_c(L1)]: mean -0.0140, sd 0.0369; X_c of A2 on |n| <= 8: geometric mean 0.7593, sd of ln 0.0369; members without a first crossing: 0
+   X_c of B8: geometric mean 0.7703, sd of ln 0.0364
+   X_c of S587_8: geometric mean 0.7933, sd of ln 0.0339
+
+P-CR-24 the pilot peaks of entry 9 (selected on the model field) on the NR field:
+   stage  bin rule    member              X model  X NR     X/X_c  bin NR  centre NR (index units of the dump)   r_m NR cells  rbar NR cells
+   stage1 0   shape+  s05_20000072127864  0.7068   0.7057   0.916   0      ( 14.553, 108.743,  85.919)           10.45          9.13
+   stage1 0   shape-  s07_20000096356729  0.7301   0.7294   0.947   0      (126.423,  46.099,   4.437)           10.30         14.52
+   stage1 0   short+  s06_20000073810202  0.6796   0.6789   0.882   0      ( 27.368,  23.810,  29.327)           10.57         10.64
+   stage1 0   short-  s05_20000007931501  0.7298   0.7288   0.946   0      ( 61.208,  88.069, 127.128)           10.03         12.13
+   stage1 1   shape+  s05_20000007830243  0.7354   0.7347   0.954   1      (  9.781,  75.811,  60.016)           10.06          9.95
+   stage1 1   shape-  s07_20000096100255  0.7475   0.7460   0.969   1      ( 35.523,  61.293,  25.192)           12.21         13.04
+   stage1 1   short+  s07_20000027710379  0.7547   0.7537   0.979   1      ( 43.115,  43.849,  25.444)           10.90         12.42
+   stage1 1   short-  s06_20000017908085  0.7455   0.7442   0.966   1      (  0.222,  44.665,  85.614)           10.62         10.55
+   stage1 2   shape+  s06_20000092706040  0.7792   0.7781   1.011   2      (  6.484,  25.723,  20.865)           14.47         17.19
+   stage1 2   shape-  s07_20000009358316  0.7878   0.7863   1.021   2      ( 32.799,  92.062, 114.638)           11.09         14.00
+   stage1 2   short+  s07_20000034637066  0.7831   0.7819   1.015   2      ( 26.644,  80.595, 116.462)           11.28         13.27
+   stage1 2   short-  s07_20000015871921  0.7982   0.7972   1.035   2      ( 59.287, 113.008,  40.258)           10.26         13.35
+   stage1 3   shape+  s07_20000064084449  0.8521   0.8509   1.105   3      ( 16.062,   7.221, 103.321)           10.40         11.05
+   stage1 3   shape-  s08_20000056887361  0.8202   0.8187   1.063   3      (125.679,  14.573,  17.666)           11.19         13.51
+   stage1 3   short+  s08_20000047574783  0.8494   0.8481   1.101   3      (104.192,  87.021, 114.979)           10.38         12.61
+   stage1 3   short-  s07_20000068667162  0.8353   0.8342   1.083   3      (120.912,   4.747,  14.666)           10.20         11.14
+   stage2 1   shape+  s06_20000009275469  0.7560   0.7548   0.980   1      ( 14.983, 125.962,  13.594)           13.84         16.57
+   stage2 1   shape-  s07_20000041166855  0.7612   0.7600   0.987   1      ( 64.390,  79.793,  20.392)           12.14         14.71
+   stage2 1   short+  s07_20000026385877  0.7668   0.7658   0.995   1      ( 10.495,  76.484,  32.597)           11.99         15.13
+   stage2 1   short-  s07_20000094819205  0.7587   0.7576   0.984   1      ( 38.543,  90.069,  93.978)           12.15         16.09
+   stage2 1   shape+  s05_20000013198488  0.7431   0.7420   0.964   1      (120.498,  76.622, 122.220)           10.70         12.59
+   stage2 1   shape-  s07_20000029789930  0.7340   0.7332   0.952   1      ( 24.517,  90.147, 123.311)           11.44         14.01
+   stage2 1   short+  s06_20000087341985  0.7451   0.7442   0.967   1      ( 41.047, 123.220,  53.788)           13.56         16.21
+   stage2 1   short-  s07_20000041071203  0.7622   0.7610   0.988   1      (122.650,  55.738,  85.036)           12.29         13.61
+   stage2 2   shape+  s06_20000016146265  0.7714   0.7705   1.001   2      ( 89.667,  67.794,  63.145)           10.40         12.39
+   stage2 2   shape-  s08_20000039808518  0.8051   0.8037   1.044   2      ( 26.529,  98.425,  79.103)           10.69         11.58
+   stage2 2   short+  s07_20000011791165  0.7719   0.7709   1.001   2      ( 25.021,  93.526, 114.446)           10.71         12.14
+   stage2 2   short-  s07_20000018274622  0.7705   0.7694   0.999   1      (119.467,  30.816, 122.245)           11.03         14.22
+   stage2 2   shape+  s07_20000065547431  0.7982   0.7973   1.035   2      ( 82.564,  72.355, 105.345)           10.71         11.61
+   stage2 2   shape-  s08_20000024672486  0.7784   0.7774   1.010   2      ( 74.609,  98.541, 115.946)           11.35         12.60
+   stage2 2   short+  s07_20000097936930  0.7981   0.7968   1.035   2      ( 65.394,  55.384, 126.442)           12.32         15.08
+   stage2 2   short-  s07_20000099444519  0.7903   0.7887   1.024   2      ( 18.151,  50.691,   9.277)           12.28         15.01
+   first stage: inside X/X_c 0.85 to 1.15 on the NR field: 16 of 16; in the same bin: 16 of 16
+
+the pilot rule on the NR fields against the same rule on the model fields of THIS comparison, stage1: the same member in 15 of 16 places
+
+the pilot rule on the NR fields against the same rule on the model fields of THIS comparison, stage2: the same member in 12 of 16 places
+
+PILOT on the NR fields, stage1: 15 of 16 are the peaks of entry 9's stage1
+   bin rule    member              X       X/X_c  centre (index units of the dump)   r_m    rbar   r_m/box  C(r_m)  lam_c: L1    A2(8)  B(8)   S587(8) A2full T2(8)  in entry 9
+   0   shape+  s05_20000072127864  0.7057  0.916  ( 14.553, 108.743,  85.919)      10.45   9.13  0.0816   0.520        1.091  1.169  1.183  1.231  1.469  1.881   yes   (bin holds 40)
+   0   shape-  s07_20000096356729  0.7294  0.947  (126.423,  46.099,   4.437)      10.30  14.52  0.0804   0.583        1.056  0.973  0.989  1.015  0.804  1.551   yes   (bin holds 40)
+   0   short+  s06_20000073810202  0.6789  0.882  ( 27.368,  23.810,  29.327)      10.57  10.64  0.0826   0.559        1.134  1.060  1.081  1.094  1.656  1.673   yes   (bin holds 40)
+   0   short-  s05_20000007931501  0.7288  0.946  ( 61.208,  88.069, 127.128)      10.03  12.13  0.0783   0.555        1.057  1.054  1.069  1.106  0.809  1.690   yes   (bin holds 40)
+   1   shape+  s05_20000007830243  0.7347  0.954  (  9.781,  75.811,  60.016)      10.06   9.95  0.0786   0.535        1.048  1.125  1.142  1.176  1.318  1.797   yes   (bin holds 22)
+   1   shape-  s07_20000096100255  0.7460  0.969  ( 35.523,  61.293,  25.192)      12.21  13.04  0.0954   0.584        1.032  0.966  0.980  1.009  1.449  1.542   yes   (bin holds 22)
+   1   short+  s07_20000027710379  0.7537  0.979  ( 43.115,  43.849,  25.444)      10.90  12.42  0.0852   0.576        1.022  0.992  1.009  1.037  1.450  1.585   yes   (bin holds 22)
+   1   short-  s07_20000018274622  0.7694  0.999  (119.467,  30.816, 122.245)      11.03  14.22  0.0862   0.582        1.001  0.964  0.977  1.016  0.784  1.552   no   (bin holds 22)
+   2   shape+  s06_20000092706040  0.7781  1.011  (  6.484,  25.723,  20.865)      14.47  17.19  0.1131   0.580        0.990  1.096  1.078  1.023  1.290  1.563   yes   (bin holds 17)
+   2   shape-  s07_20000009358316  0.7863  1.021  ( 32.799,  92.062, 114.638)      11.09  14.00  0.0867   0.594        0.979  0.911  0.916  0.976  0.752  1.491   yes   (bin holds 17)
+   2   short+  s07_20000034637066  0.7819  1.015  ( 26.644,  80.595, 116.462)      11.28  13.27  0.0881   0.576        0.985  0.984  0.999  1.037  1.357  1.585   yes   (bin holds 17)
+   2   short-  s07_20000015871921  0.7972  1.035  ( 59.287, 113.008,  40.258)      10.26  13.35  0.0802   0.594        0.966  0.931  0.945  0.976  0.720  1.492   yes   (bin holds 17)
+   3   shape+  s07_20000064084449  0.8509  1.105  ( 16.062,   7.221, 103.321)      10.40  11.05  0.0812   0.587        0.905  0.950  0.963  0.999  0.890  1.526   yes   (bin holds 29)
+   3   shape-  s08_20000056887361  0.8187  1.063  (125.679,  14.573,  17.666)      11.19  13.51  0.0874   0.613        0.940  0.864  0.875  0.913  0.694  1.395   yes   (bin holds 29)
+   3   short+  s08_20000047574783  0.8481  1.101  (104.192,  87.021, 114.979)      10.38  12.61  0.0811   0.613        0.908  0.874  0.887  0.914  1.379  1.396   yes   (bin holds 29)
+   3   short-  s07_20000068667162  0.8342  1.083  (120.912,   4.747,  14.666)      10.20  11.14  0.0797   0.595        0.923  0.939  0.957  0.974  0.749  1.488   yes   (bin holds 29)
+
+PILOT on the NR fields, stage2: 14 of 16 are the peaks of entry 9's stage2
+   bin rule    member              X       X/X_c  centre (index units of the dump)   r_m    rbar   r_m/box  C(r_m)  lam_c: L1    A2(8)  B(8)   S587(8) A2full T2(8)  in entry 9
+   1   shape+  s06_20000009275469  0.7548  0.980  ( 14.983, 125.962,  13.594)      13.84  16.57  0.1081   0.580        1.020  1.094  1.071  1.022  1.453  1.562   yes   (bin holds 22)
+   1   shape-  s07_20000041166855  0.7600  0.987  ( 64.390,  79.793,  20.392)      12.14  14.71  0.0949   0.586        1.013  0.959  0.975  1.003  0.802  1.533   yes   (bin holds 22)
+   1   short+  s07_20000026385877  0.7658  0.995  ( 10.495,  76.484,  32.597)      11.99  15.13  0.0936   0.576        1.005  1.003  1.021  1.038  1.409  1.587   yes   (bin holds 22)
+   1   short-  s06_20000017908085  0.7442  0.966  (  0.222,  44.665,  85.614)      10.62  10.55  0.0830   0.575        1.035  0.993  1.008  1.040  0.820  1.589   no   (bin holds 22)
+   1   shape+  s05_20000013198488  0.7420  0.964  (120.498,  76.622, 122.220)      10.70  12.59  0.0836   0.544        1.038  1.099  1.116  1.147  1.369  1.753   yes   (bin holds 22)
+   1   shape-  s07_20000029789930  0.7332  0.952  ( 24.517,  90.147, 123.311)      11.44  14.01  0.0893   0.573        1.050  1.001  1.019  1.048  1.069  1.601   yes   (bin holds 22)
+   1   short+  s06_20000087341985  0.7442  0.967  ( 41.047, 123.220,  53.788)      13.56  16.21  0.1059   0.565        1.035  1.056  1.072  1.073  1.474  1.640   yes   (bin holds 22)
+   1   short-  s07_20000094819205  0.7576  0.984  ( 38.543,  90.069,  93.978)      12.15  16.09  0.0949   0.578        1.016  0.976  0.988  1.031  0.814  1.576   yes   (bin holds 22)
+   2   shape+  s06_20000016146265  0.7705  1.001  ( 89.667,  67.794,  63.145)      10.40  12.39  0.0813   0.562        0.999  1.031  1.045  1.085  1.332  1.659   yes   (bin holds 17)
+   2   shape-  s08_20000039808518  0.8037  1.044  ( 26.529,  98.425,  79.103)      10.69  11.58  0.0835   0.606        0.958  0.901  0.917  0.938  0.878  1.433   yes   (bin holds 17)
+   2   short+  s07_20000011791165  0.7709  1.001  ( 25.021,  93.526, 114.446)      10.71  12.14  0.0837   0.572        0.999  1.005  1.022  1.049  1.331  1.604   yes   (bin holds 17)
+   2   short-  s07_20000099444519  0.7887  1.024  ( 18.151,  50.691,   9.277)      12.28  15.01  0.0959   0.585        0.976  0.957  0.968  1.006  0.792  1.537   yes   (bin holds 17)
+   2   shape+  s07_20000065547431  0.7973  1.035  ( 82.564,  72.355, 105.345)      10.71  11.61  0.0837   0.579        0.966  0.991  1.010  1.025  0.871  1.567   yes   (bin holds 17)
+   2   shape-  s08_20000024672486  0.7774  1.010  ( 74.609,  98.541, 115.946)      11.35  12.60  0.0887   0.591        0.990  0.944  0.961  0.987  0.903  1.508   yes   (bin holds 17)
+   2   short+  s07_20000097936930  0.7968  1.035  ( 65.394,  55.384, 126.442)      12.32  15.08  0.0963   0.587        0.966  0.965  0.983  1.001  1.090  1.530   yes   (bin holds 17)
+   2   short-  s07_20000032878125  0.7735  1.004  ( 63.389,  90.801, 110.663)      11.85  14.84  0.0926   0.575        0.996  0.969  0.977  1.040  0.807  1.590   no   (bin holds 17)
+# exit=0 end=2026-12-11T23:52:37Z
