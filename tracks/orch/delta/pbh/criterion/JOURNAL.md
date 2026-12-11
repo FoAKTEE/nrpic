@@ -1060,3 +1060,60 @@ mesh, which I had not predicted); P-CR-25 (e) (two members flip for L1 with 0.77
 search (entry 12). No prediction was scored for runs D2/F2/G2 beyond P-CR-25.
 Temporary files added under `scratch/orch/tmp/pbh-criterion/`: `dbg_nr/`, `dbg_nr2/`, `dbg_nr.log`,
 `dbg_nr2.log`, `runF.log`, `runG.log`, `runD2.log`, `runF2.log`, `runG2.log`. Nothing deleted.
+
+## Entry 14 (2026-12-11 18:01 CST): the roadmap's section on thresholds, read after the merge; one claim of entry 9 withdrawn; the full-profile shell rule on the pilot peaks
+
+delta/port (b5cbee7a7, merged into this branch) brought `roadmap/sections/06-compaction-threshold.tex`
+(owner: the collapse agent; it says its statements about papers were checked in the papers' sources). I
+read its subsections on the volume average, on non-spherical data and "Where the literature stops". I have
+checked none of its literature statements myself; where I lean on them below I say "per roadmap 06".
+
+**Agreements** (independent work, same results): the general weight identity (4p - 10) of entry 5; the
+deficit of the Hawking/area-weighted compaction, -(2/9) sigma_s^2 r^2, and of the coordinate-weighted one,
+-(10/9) sigma_s^2 r^2 (entries 5, 6); q = q_l / ((1 - 3 C_l/8)(1 - 3 C_l/4)) (entry 3); 2/5 as the only
+value that gives 2/3 for q to infinity; the averaged criterion touching 2/5 on the mean profile (its 0.4007,
+my 0.4006) and never reaching it for q_l above about 2; the pipeline's radius against the literature's
+(its "18 per cent larger", my r_sh/rbar = 0.84 to 0.86); the need for a variable monotonic in amplitude
+whose critical value comes from the collapse runs.
+
+**What it adds, per roadmap 06.** (1) The literature's radius is the FIRST maximum of C; mine is the largest
+C_l of the |n| <= 8 profile inside 1.6 rbar (the same thing where that profile has one maximum, which I
+have seen in the eight members of `fig/fig_profiles.png` and not counted over all). (2) Spherical simulations
+of profiles with a sharp maximum (zeta proportional to exp[-(r/r_m)^(2p)], q_l = p^2 up to 4) collapse at
+type-I thresholds 0.44 to 0.66 that follow delta_c(q) with the non-linear q, while the averaged rule fails
+there; the threshold enters type II only for q_l above about 6. (3) Unsmoothed stochastic profiles in the
+literature show the same disease (several maxima, q of 1e3 to 1e4), and their authors say smooth-profile
+criteria cannot be applied to them. (4) C-bar_l, my X, has no threshold in the literature.
+
+**Consequences for my proposal.**
+- Point (4) is how the proposal is already framed (X_c = 0.77 is provisional and set by mapping the areal
+  rule through the |n| <= 8 profile); the report says so in the first line.
+- Point (2) makes the **shell rule on the full profile (B full)** the literature-backed alternative for a
+  COHERENT sharp profile, not a strawman: X_c about 0.91 with 10 per cent scatter from peak to peak and a
+  16 per cent dependence on the cutoff, P_f1 higher by 14 per cent. Whether incoherent, non-spherical short
+  modes act on the collapse like a coherent sharp spherical profile, or are gone by horizon entry, is the
+  one question, and only the three-dimensional pilot answers it.
+- **Withdrawn**: entry 9's "(c) is the cheapest decisive test of point 1". A spherical run of the full-band
+  mean profile (q_l = 2.45) is a coherent sharp profile; per roadmap 06 it should collapse at the shell
+  value (8.28 sigma), and it tests the solver in the sharp regime, not the lattice question. Items (a) and
+  (b) stand.
+
+**B full on the first-stage pilot peaks** (not in `pilot_peaks_nr.txt`; every candidate's lambda_c of all 32
+peaks is in `results/compare_nr.json` under `pilot_nr`; q_l of the full profile runs from 0.6 to 11.4 on
+these 16 peaks, against 1.02 to 1.51 on |n| <= 8):
+
+| bin | member | lambda_c (B full) | q_l full | | bin | member | lambda_c (B full) | q_l full |
+|---|---|---|---|---|---|---|---|---|
+| 0 | s05_20000072127864 | 1.209 | 3.02 | | 2 | s06_20000092706040 | 1.232 | 11.39 |
+| 0 | s07_20000096356729 | 1.272 | 2.46 | | 2 | s07_20000009358316 | 1.361 | 7.88 |
+| 0 | s06_20000073810202 | 1.265 | 2.19 | | 2 | s07_20000034637066 | 1.098 | 2.78 |
+| 0 | s05_20000007931501 | 1.369 | 3.63 | | 2 | s07_20000015871921 | 1.342 | 7.51 |
+| 1 | s05_20000007830243 | 1.214 | 4.08 | | 3 | s07_20000064084449 | 0.741 | 0.62 |
+| 1 | s07_20000096100255 | 1.212 | 3.27 | | 3 | s08_20000056887361 | 1.303 | 6.26 |
+| 1 | s07_20000027710379 | 1.041 | 1.74 | | 3 | s08_20000047574783 | 0.973 | 1.64 |
+| 1 | s07_20000018274622 | 1.260 | 3.36 | | 3 | s07_20000068667162 | 1.123 | 2.91 |
+
+So the as-is runs of the first stage separate the hypotheses by a count: peaks predicted to collapse, of 16:
+A2(8) 11, B(8) 10, L1 with 0.77: 8 (all of bins 2 and 3), S587(8) 6, **B full 2** (64084449 and 47574783,
+both in bin 3), X_c = 0.883: 0, type II: 0 (A2 full: 8, S587 full: 13, for completeness). And the eight
+bisections reach every B-full prediction (largest lambda_c 1.37).
