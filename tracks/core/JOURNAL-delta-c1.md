@@ -565,3 +565,63 @@ on the axis stays and widens: smallest Theta R/2 below -0.3 at t = 90, outer zer
 12 with areal radius 450 to 800 (R/2 between 225 and 400). The finder still accepts nothing, its
 trial surface staying within 0.05 of radius 8. Refuted if AthenaK stops before t = 90 (then the fluid
 needs the excision the deck's comment foresees), if the shell closes again, or if the finder accepts.
+
+## 2026-12-11 17:52 CST, entry 13: the independent review; what I changed; predictions P-R1 to P-R4
+
+The review of 4aa4b7c80 said "merge after the listed fixes": 1 to 4 required, 5 to 9 recommended, and
+three questions. I did all nine; none proved wrong on inspection. Every change is in
+`athenak/src/pgen/nrpic/nrpic_cosmo.cpp`; `z4c_tasks.cpp` is not touched (answer (a), entry 14).
+Read for them: `eos/primitive_solver_hyd.hpp:136-138`, `eos/primitive-solver/eos.hpp:420-440`,
+`reset_floor.hpp:35-70` (a cell whose D is below dfloor*dthreshold is set to the floor with zero velocity,
+`fail_conserved_floor` false: no message); `coordinates/coordinates.cpp:45-112` and `excision.cpp:30-60`
+(with `excise = true` the default scheme `fixed` masks the Kerr-Schild ball r <= 1 at construction);
+`mesh/mesh_refinement.cpp:69-71`, `bvals/prolong_prims.cpp:303-554` (only `is_gr` and `is_sr` branches:
+a dynamical metric falls to the Newtonian conversion); `particles/nrpic_refine.cpp:225-252, 292-393`
+(without particles `use_ppc` is false and a block no ladder keeps gets -1); `scalar_field_diag.cpp:126`;
+`driver/driver.cpp:105` (the Driver's default integrator `rk2`, read after the generator); `main.cpp:362-381`
+(`pmr` exists before the generator runs, on a restart too).
+
+What changed (the path without `<mhd>` is textually the release's but for the line that names the pack,
+which now stands above the restart return):
+- **Above the restart return, with `<mhd>`** (fixes 8, 9, 2, 3, 4 and question (c)): the stops on
+  particles, rk4, dyn_eos and gamma as before, and new ones: `<scalar_field>` with the fluid; `<z4c>
+  chi_psi_power` not -4; `<coord> excise = true` with `excision_scheme = fixed`, or with `lapse`/`horizon`
+  unless `<problem> fluid_excision = true`; `<mesh_refinement> prolong_primitives = true` on a refined
+  mesh; `<particles_amr> ppc_refine > 0`. The integrator is read with the Driver's default (fix 7).
+- **File size** (question (b)): with the fluid the reader stops before allocating when 152 bytes per file
+  cell exceed `<problem> fluid_file_max_gb` (default 4: 256^3 = 2.55 GB passes, 512^3 = 20.4 GB stops).
+- **Every MeshBlock cell** (fix 6): the fill kernel is a reduction now (same arithmetic, flattened index)
+  that counts cells with a non-finite value among the 19, det(gt) <= 0 before the normalisation, alpha,
+  psi or rho not positive; summed over ranks; one message from rank 0 with the five counts.
+- **Tracer** (fixes 5 and 1): after the primitives kernel a reduction of min(rho - D) and min D over all
+  cells and ranks. Stop if rho - D is not positive; stop if dfloor*dthreshold >= 1e-3 min D. Otherwise one
+  line: the a at which the smallest D, falling as a^-3, meets the floor, and the a at which D/(rho - D)
+  ~ s a^(3(gamma-1)) reaches 1e-3; a WARNING for either when 1 + hubble tlim (a at the end in conformal
+  time, the lapse of every deck here) reaches it.
+
+Build: serial processor build `.work/build_cpu_c1`, 119 s, no compiler message. The executable of
+4aa4b7c80 is kept as `.work/prereview_4aa4b7c80/athena_cpu` (my temporary copy, to be deleted).
+
+**P-R1 (stops, `t_stops.sh`, 37 cases).** The sixteen cases of entry 5 end as then, with the same first
+message lines; their history files (smoke, file, file_finer, any_gamma, nofluid_flrw, nofluid_file1)
+have the bytes of run orch-20261204-184353-44b61a9 (the same source in the cases that run). The 21 new
+cases: each stop ends with status 1 and its own message (floor, rho_below_tracer, interp_rho, det_gt,
+alpha_zero, nan_field, file_cap, excise_fixed, excise_lapse, prolong_prims, ppc_refine, chi_psi_power,
+scalar_field, restart_rk4), each passing case with status 0 (floor_ok and tracer_warn with their
+WARNING; excise_lapse_optin, smr, no_integrator, restart_write, restart_ok). Numbers: interp_rho counts
+exactly 576 cells with rho <= 0 and none in the other four classes (the spike plane i = 10 of the 32^3
+file is the outer point of the stencil of the root plane I = 4 alone, weight -1/16, value -83/16 of the
+mean; 24 x 24 cells of that plane with ghosts); floor_ok gives a = 22.86 for the floor of 1e-13; the
+smoke case prints a = 2.29e10 and 1e5 and no warning. Refuted by any other status, a missing message,
+another count, or a changed history byte.
+
+**P-R2 (bytes without `<mhd>`).** As P-B of entry 4: the nine release cases REGRESSION PASS with 46
+items and none "other"; `byte_file_cases.py` east 12/12 and east_smr 9/9 identical. Refuted by one byte.
+
+**P-R3 (F1, 8^3, processors).** `t_f1.sh` c1 and c2 with the new build: the three history files of each
+have the bytes of run orch-20261205-002553-560a55e (built from the same source as 4aa4b7c80), and the
+log has the tracer line and no warning. Refuted by one byte.
+
+**P-R4 (file path with varying data).** The F4 deck (the 32-cell wave, a static level, every refined
+cell interpolated) for 4 steps on one rank with the kept executable and the new one: every output file
+identical (the fill kernel's arithmetic did not move when it became a reduction). Refuted by one byte.

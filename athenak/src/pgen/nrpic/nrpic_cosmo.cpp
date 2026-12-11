@@ -72,6 +72,8 @@
 #include "mesh/mesh.hpp"
 #include "coordinates/adm.hpp"
 #include "coordinates/cell_locations.hpp"
+#include "coordinates/coordinates.hpp"
+#include "mesh/mesh_refinement.hpp"
 #include "z4c/z4c.hpp"
 #include "eos/eos.hpp"
 #include "mhd/mhd.hpp"
@@ -84,6 +86,15 @@ namespace {
 
 void CosmoFatal(const std::string &msg) {
   std::cout << "### FATAL ERROR in nrpic_cosmo.cpp" << std::endl << msg << std::endl;
+  std::exit(EXIT_FAILURE);
+}
+
+//! the same for a decision every rank has reached from values summed over all ranks:
+//! the message once, from rank 0
+void CosmoFatalRoot(const std::string &msg) {
+  if (global_variable::my_rank == 0) {
+    std::cout << "### FATAL ERROR in nrpic_cosmo.cpp" << std::endl << msg << std::endl;
+  }
   std::exit(EXIT_FAILURE);
 }
 
@@ -228,36 +239,31 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
   // radiation fluid (source item C1): present exactly when the input has <mhd>.  The
   // record of <problem> user_hist = true is enrolled on a fresh start and on a restart.
   const bool fluid = (pmy_mesh_->pmb_pack->pdyngr != nullptr);
+  MeshBlockPack *pmbp = pmy_mesh_->pmb_pack;
+  // ---- the fluid: stops on the combination of modules and options, read only with
+  // <mhd> (the parameter dump of an input without the block does not change).  They
+  // stand before the return of a restart, which could otherwise switch to one of them.
+  Real fl_gamma = 4.0/3.0, fl_nexp = 0.75;
   if (fluid) {
     cosmo_fluid_gm1 = pin->GetReal("mhd", "gamma") - 1.0;
     user_hist_func = CosmoFluidHistory;
-  }
-  if (restart) return;
-
-  MeshBlockPack *pmbp = pmy_mesh_->pmb_pack;
-  auto &indcs = pmy_mesh_->mb_indcs;
-  if (pmbp->pz4c == nullptr) {
-    CosmoFatal("nrpic_cosmo requires a <z4c> block");
-  }
-
-  const std::string id = pin->GetOrAddString("problem", "id", "flrw");
-  const Real hubble = pin->GetOrAddReal("problem", "hubble", 1.0);
-  const bool from_file = (id.compare("file") == 0);
-  if (!from_file && id.compare("flrw") != 0) {
-    CosmoFatal("<problem> id = '" + id + "' not recognized (flrw or file)");
-  }
-  // ---- the fluid: stops and keys, read only with <mhd> (the parameter dump of an input
-  // without the block does not change)
-  Real fl_gamma = 4.0/3.0, fl_rho_ref = 1.0, fl_tracer = 0.0, fl_nexp = 0.75;
-  if (fluid) {
+    if (pmbp->pz4c == nullptr) {
+      CosmoFatal("nrpic_cosmo requires a <z4c> block");
+    }
     if (pmbp->ppart != nullptr) {
       CosmoFatal("<mhd> and <particles> together: nrpic_cosmo starts either the fluid or "
                  "the particles; the combination is not implemented and was never run");
     }
+    if (pmbp->pscalar != nullptr) {
+      CosmoFatal("<mhd> and <scalar_field> together: nrpic_cosmo starts the fluid alone; "
+                 "the combination is not implemented and was never run (the constraint "
+                 "diagnostic of z4c_tasks.cpp leaves its source half a step old)");
+    }
     // the update of the fluid (mhd/mhd_tasks.cpp CopyCons, mhd/mhd_update.cpp) has no
     // second register for the four-stage scheme, which Z4c has: with rk4 the fluid would
-    // be advanced with coefficients that do not form a Runge-Kutta scheme
-    if (pin->GetString("time", "integrator").compare("rk4") == 0) {
+    // be advanced with coefficients that do not form a Runge-Kutta scheme.  The default
+    // is the Driver's, which reads the key after this function.
+    if (pin->GetOrAddString("time", "integrator", "rk2").compare("rk4") == 0) {
       CosmoFatal("<time> integrator = rk4 with <mhd>: the fluid module implements rk1, "
                  "rk2 and rk3 only (no register for the 2S four-stage scheme); use rk3");
     }
@@ -277,6 +283,63 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
       CosmoFatal("<mhd> gamma must lie between 1 and 2");
     }
     fl_nexp = rad_gamma ? 0.75 : 1.0/fl_gamma;
+    // the record of CosmoFluidHistory reads chi as a^-2 (rho/chi^2 = rho a^4)
+    if (pmbp->pz4c->opt.chi_psi_power != -4.0) {
+      CosmoFatal("<z4c> chi_psi_power = " + std::to_string(pmbp->pz4c->opt.chi_psi_power)
+                 + " with <mhd>: the fluid of nrpic_cosmo and its history record are "
+                 "written for chi = psi^-4 (chi_psi_power = -4)");
+    }
+    // excision of the fluid: the scheme `fixed` masks the Kerr-Schild ball r <= 1 about
+    // the origin from the first step (coordinates/excision.cpp), whatever the data; the
+    // schemes `lapse` and `horizon` follow the spacetime and are taken on request only
+    if (pmbp->pcoord != nullptr && pmbp->pcoord->coord_data.bh_excise) {
+      if (pmbp->pcoord->coord_data.excision_scheme == ExcisionScheme::fixed) {
+        CosmoFatal("<coord> excise = true with excision_scheme = fixed and <mhd>: that "
+                   "scheme resets the fluid in the ball r <= 1 about the origin from the "
+                   "first step, a black hole's excision; set excise = false, or "
+                   "excision_scheme = lapse (or horizon) with <problem> fluid_excision = "
+                   "true");
+      }
+      if (!pin->GetOrAddBoolean("problem", "fluid_excision", false)) {
+        CosmoFatal("<coord> excise = true with <mhd>: the fluid is reset where the "
+                   "excision scheme (lapse or horizon) says so; nrpic_cosmo takes that "
+                   "only with <problem> fluid_excision = true in the input file (or set "
+                   "excise = false)");
+      }
+    }
+    // prolongation of primitive variables (bvals/prolong_prims.cpp) has no branch for a
+    // dynamical metric and would convert with the Newtonian SingleC2P/P2C
+    if (pmy_mesh_->pmr != nullptr && pmy_mesh_->pmr->prolong_prims) {
+      CosmoFatal("<mesh_refinement> prolong_primitives = true with <mhd>: the "
+                 "prolongation of primitive variables has no branch for the fluid on a "
+                 "dynamical metric (it would use the Newtonian conversion); leave it false");
+    }
+    // the criterion on particles per cell (particles/nrpic_refine.cpp) finds no particle
+    // with the fluid and flags every MeshBlock for derefinement
+    if (pin->DoesParameterExist("particles_amr", "ppc_refine") &&
+        pin->GetReal("particles_amr", "ppc_refine") > 0.0) {
+      CosmoFatal("<particles_amr> ppc_refine > 0 with <mhd>: the criterion counts "
+                 "particles, which a fluid run has none of, and would flag every "
+                 "MeshBlock for derefinement; use the lapse_ratio or chi_ratio ladders or "
+                 "<z4c_amr>");
+    }
+  }
+  if (restart) return;
+
+  auto &indcs = pmy_mesh_->mb_indcs;
+  if (pmbp->pz4c == nullptr) {
+    CosmoFatal("nrpic_cosmo requires a <z4c> block");
+  }
+
+  const std::string id = pin->GetOrAddString("problem", "id", "flrw");
+  const Real hubble = pin->GetOrAddReal("problem", "hubble", 1.0);
+  const bool from_file = (id.compare("file") == 0);
+  if (!from_file && id.compare("flrw") != 0) {
+    CosmoFatal("<problem> id = '" + id + "' not recognized (flrw or file)");
+  }
+  // ---- the fluid: keys of the data
+  Real fl_rho_ref = 1.0, fl_tracer = 0.0;
+  if (fluid) {
     fl_rho_ref = pin->GetOrAddReal("problem", "fluid_rho_ref",
                                    3.0*hubble*hubble/(8.0*M_PI));
     fl_tracer = pin->GetOrAddReal("problem", "fluid_tracer", 1.0e-8*fl_rho_ref);
@@ -363,6 +426,21 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
       f1 = static_cast<int>(n[0]);
       f2 = static_cast<int>(n[1]);
       f3 = static_cast<int>(n[2]);
+      // every rank holds the 19 arrays on its device (and as much again in host memory)
+      // while the data are filled in: 152 bytes per file cell, 2.55 GB for 256^3 and
+      // 20.4 GB for 512^3
+      const Real fgb = 152.0e-9*static_cast<Real>(f1)*f2*f3;
+      const Real capgb = pin->GetOrAddReal("problem", "fluid_file_max_gb", 4.0);
+      if (fgb > capgb) {
+        char gb[64];
+        std::snprintf(gb, sizeof(gb), "%.3g GB", fgb);
+        CosmoFatal(fname + " has " + std::to_string(f1) + " x " + std::to_string(f2) + " x "
+                   + std::to_string(f3) + " cells: every rank keeps its 19 arrays on its "
+                   "device during the initialisation, " + gb + " (152 bytes per file "
+                   "cell), and as much in host memory; that is above <problem> "
+                   "fluid_file_max_gb = " + std::to_string(capgb) + ". Raise the key in "
+                   "the input file if each rank's device holds that beside the mesh");
+      }
       Kokkos::realloc(fld, nfv, static_cast<size_t>(f1)*f2*f3);
     }
     const size_t fcell = static_cast<size_t>(f1)*f2*f3;
@@ -481,10 +559,22 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
     // (NRCOSMO2), and the fluid's energy density rho and covariant velocity u_i.  rho and
     // u_i of every cell wait in the primitive array (slots IEN and IVX..IVZ) until the
     // metric of the evolved variables is back (below).
+    // Every cell (ghost cells included) is checked as it is filled: the 19 values
+    // finite, det(gt) > 0 before the normalisation, alpha, psi and rho positive (the cubic
+    // interpolation can overshoot where the file's values change steeply); the counts
+    // are summed over all ranks and the run stops below if one is not zero.
     auto w0f = pmbp->pmhd->w0;
     const Real rho_b = 3.0*hubble*hubble/(8.0*M_PI);
-    par_for("nrpic_cosmo_fluid_adm", DevExeSpace(), 0, nmb-1, 0, n3-1, 0, n2-1, 0, n1-1,
-    KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+    const int nc3 = n3*n2*n1, nc2 = n2*n1;
+    int nbad[5] = {0, 0, 0, 0, 0};    // not finite, det(gt), alpha, psi, rho
+    Kokkos::parallel_reduce("nrpic_cosmo_fluid_adm",
+    Kokkos::RangePolicy<>(DevExeSpace(), 0, nmb*nc3),
+    KOKKOS_LAMBDA(const int idx, int &l_fin, int &l_det, int &l_alp, int &l_psi,
+                  int &l_rho) {
+      const int m = idx/nc3;
+      const int k = (idx - m*nc3)/nc2;
+      const int j = (idx - m*nc3 - k*nc2)/n1;
+      const int i = idx - m*nc3 - k*nc2 - j*n1;
       Real psi = 1.0, trk = -3.0*hubble, alp = 1.0;
       Real ah[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
       Real gt[6] = {1.0, 0.0, 0.0, 1.0, 0.0, 1.0};
@@ -547,10 +637,14 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
         for (int v=0; v<6; ++v) { gt[v] = val[9+v]; }
         rho = val[15];
         for (int a=0; a<3; ++a) { ud[a] = val[16+a]; }
+        bool fin = true;
+        for (int v=0; v<19; ++v) { fin = fin && Kokkos::isfinite(val[v]); }
+        if (!fin) { l_fin += 1; }
         // unit determinant of the conformal metric, so that the volume element is
         // psi^6; then Ahat_ij without its trace with respect to it, so that the trace
         // of K_ij is K
         const Real det = adm::SpatialDet(gt[0], gt[1], gt[2], gt[3], gt[4], gt[5]);
+        if (!(det > 0.0)) { l_det += 1; }
         const Real cb = 1.0/cbrt(det);
         for (int v=0; v<6; ++v) { gt[v] *= cb; }
         Real gu[6];
@@ -561,6 +655,9 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
                         + 2.0*(gu[1]*ah[1] + gu[2]*ah[2] + gu[4]*ah[4]);
         for (int v=0; v<6; ++v) { ah[v] -= gt[v]*tr/3.0; }
       }
+      if (!(alp > 0.0)) { l_alp += 1; }
+      if (!(psi > 0.0)) { l_psi += 1; }
+      if (!(rho > 0.0)) { l_rho += 1; }
       const Real psi2 = psi*psi;
       const Real psi4 = psi2*psi2;
       adm.psi4(m,k,j,i) = psi4;
@@ -579,7 +676,24 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
       w0f(m,IVX,k,j,i) = ud[0];
       w0f(m,IVY,k,j,i) = ud[1];
       w0f(m,IVZ,k,j,i) = ud[2];
-    });
+    }, Kokkos::Sum<int>(nbad[0]), Kokkos::Sum<int>(nbad[1]), Kokkos::Sum<int>(nbad[2]),
+       Kokkos::Sum<int>(nbad[3]), Kokkos::Sum<int>(nbad[4]));
+#if MPI_PARALLEL_ENABLED
+    MPI_Allreduce(MPI_IN_PLACE, nbad, 5, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+#endif
+    if (nbad[0] + nbad[1] + nbad[2] + nbad[3] + nbad[4] > 0) {
+      const std::string src = from_file ? pin->GetString("problem", "id_file")
+                                        : std::string("id = flrw");
+      CosmoFatalRoot("the data of " + src + " on the "
+                     "cells of the MeshBlocks (ghost cells included) are not valid: "
+                     + std::to_string(nbad[0]) + " cells with a value that is not finite, "
+                     + std::to_string(nbad[1]) + " with det(gt) <= 0, "
+                     + std::to_string(nbad[2]) + " with alpha <= 0, "
+                     + std::to_string(nbad[3]) + " with psi <= 0, "
+                     + std::to_string(nbad[4]) + " with rho <= 0. Where the file's own "
+                     "values are valid, the cubic interpolation overshoots a steep change: "
+                     "give the file on a finer mesh or smooth it");
+    }
   }
 
   // ---- Z4c variables and constraints (the matter sources are deposited later)
@@ -654,6 +768,79 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
       w0_(m,IVZ,k,j,i) = gu[2]*ud[0] + gu[4]*ud[1] + gu[5]*ud[2];
       w0_(m,IEN,k,j,i) = rho - dn;
     });
+    // ---- the tracer against the pressure and against the density floor of <mhd>:
+    // smallest internal energy density rho - D (negative where rho/fluid_rho_ref is
+    // below (fluid_tracer/fluid_rho_ref)^(gamma/(gamma-1))) and smallest D, every cell
+    {
+      const int nc3 = n3*n2*n1, nc2 = n2*n1;
+      const Real big = std::numeric_limits<Real>::max();
+      Real emin = big, dmin = big;
+      Kokkos::parallel_reduce("nrpic_cosmo_fluid_tracer",
+      Kokkos::RangePolicy<>(DevExeSpace(), 0, nmb*nc3),
+      KOKKOS_LAMBDA(const int idx, Real &l_emin, Real &l_dmin) {
+        const int m = idx/nc3;
+        const int k = (idx - m*nc3)/nc2;
+        const int j = (idx - m*nc3 - k*nc2)/n1;
+        const int i = idx - m*nc3 - k*nc2 - j*n1;
+        l_emin = fmin(l_emin, w0_(m,IEN,k,j,i));
+        l_dmin = fmin(l_dmin, w0_(m,IDN,k,j,i));
+      }, Kokkos::Min<Real>(emin), Kokkos::Min<Real>(dmin));
+#if MPI_PARALLEL_ENABLED
+      Real vmin[2] = {emin, dmin};
+      MPI_Allreduce(MPI_IN_PLACE, vmin, 2, MPI_ATHENA_REAL, MPI_MIN, MPI_COMM_WORLD);
+      emin = vmin[0];
+      dmin = vmin[1];
+#endif
+      char num[160];
+      if (!(emin > 0.0)) {
+        std::snprintf(num, sizeof(num), "%.6e", emin);
+        CosmoFatalRoot(std::string("<problem> fluid_tracer is too large for the energy "
+                       "density of the data: the internal energy density rho - D is ")
+                       + num + " in a cell, not positive (D = fluid_tracer (rho/"
+                       "fluid_rho_ref)^(1/gamma) reaches rho where rho/fluid_rho_ref <= "
+                       "(fluid_tracer/fluid_rho_ref)^(gamma/(gamma - 1)), the fourth power "
+                       "for radiation); lower fluid_tracer");
+      }
+      // <mhd> dyn_error = reset_floor resets a cell whose D is below dfloor*dthreshold
+      // to the floor (eos/primitive-solver/reset_floor.hpp) without a message
+      const Real dfl = pin->GetReal("mhd", "dfloor")*pin->GetReal("mhd", "dthreshold");
+      if (dfl >= 1.0e-3*dmin) {
+        std::snprintf(num, sizeof(num), "%.6e is not below 1e-3 of the smallest D, %.6e",
+                      dfl, dmin);
+        CosmoFatalRoot(std::string("<mhd> dfloor*dthreshold = ") + num + ": the "
+                       "primitive solver resets a cell whose rest-mass density falls below "
+                       "it to the floor (velocity zero) without a message, and the tracer's "
+                       "D falls as a^-3; lower <mhd> dfloor (1e-40 in the decks of this "
+                       "generator)");
+      }
+      if (global_variable::my_rank == 0) {
+        // the background: D a^3 constant, rho - D as a^(-3 gamma); a at the end of the
+        // run estimated as 1 + hubble tlim (conformal time, lapse alpha = a)
+        const Real gm1 = fl_gamma - 1.0;
+        const Real s = fl_tracer/fl_rho_ref;
+        const Real a_fl = cbrt(dmin/dfl);
+        const Real a_tr = pow(1.0e-3/s, 1.0/(3.0*gm1));
+        std::printf("NRPIC: fluid tracer: smallest D = %.6e reaches <mhd> dfloor*dthreshold "
+                    "= %.6e at a = %.4g (D a^3 constant); D/(rho - D) = s a^(3(gamma-1)), "
+                    "s = %.6e, reaches 1e-3 at a = %.4g\n", dmin, dfl, a_fl, s, a_tr);
+        if (pin->DoesParameterExist("time", "tlim")) {
+          const Real a_end = 1.0 + hubble*pin->GetReal("time", "tlim");
+          if (a_end >= a_tr) {
+            std::printf("### WARNING nrpic_cosmo: <time> tlim gives a = %.4g at the end "
+                        "(1 + hubble tlim, conformal time); the tracer's share of the "
+                        "energy density reaches %.3g there (rho a^4 departs from a "
+                        "constant by that much): fluid_tracer/fluid_rho_ref = %.3g is not "
+                        "much smaller than 1/a_end\n", a_end,
+                        s*pow(a_end, 3.0*gm1), s);
+          }
+          if (a_end >= a_fl) {
+            std::printf("### WARNING nrpic_cosmo: <time> tlim gives a = %.4g at the end "
+                        "(1 + hubble tlim, conformal time), beyond a = %.4g where the "
+                        "smallest D meets <mhd> dfloor*dthreshold\n", a_end, a_fl);
+          }
+        }
+      }
+    }
     pmbp->pdyngr->ConvertInternalEnergyToPressure(0, n1-1, 0, n2-1, 0, n3-1);
     // no magnetic field
     Kokkos::deep_copy(pmbp->pmhd->b0.x1f, 0.0);
