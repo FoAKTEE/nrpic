@@ -1257,3 +1257,22 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
     before any multi-card collapse run.
 - No card lane yet (A100 interactive projected 2026-12-12 20:57). The H200 lane needs a HOPPER90 build of the
   fluid executable.
+
+## 2026-12-12 03:30 CST, entry 57: the lapse driver is decomposition-independent; merged
+
+- delta/core-gauge (26b2dfbfa) merged. In z4c_calcrhs.cpp, the volume, the volume-weighted Khat and the
+  maximum lapse of the lapse_kdriver term are now reduced over all ranks (two MPI_Allreduce calls,
+  +19 lines). Tests, with predictions in tracks/core/JOURNAL-delta-gauge.md:
+  - one rank, bit-identical (70/70 and 10/10 files);
+  - release regression 46/46;
+  - before the fix, 2 and 8 ranks differed from 1 by 5e-4 and 3e-3 in the lapse;
+  - after the fix, agreement to 2-5e-14 (double-precision dumps).
+- Review by the orchestrator:
+  - CalcRHS is called only from the NR task list, once per stage on every rank;
+  - the values are global before the only branch that uses them;
+  - the Kokkos reduction into host scalars completes before the MPI calls.
+- Two of the author's first predictions were refuted by its own test design: single-precision dumps (the
+  default), and particle options that refuse several ranks. Lesson recorded in cosmo_gauge.md section 10:
+  field comparisons need <output> double_precision = true.
+- Collapse runs may now use several ranks. The bench runs queued with the old executable run on one
+  rank, where the fix changes nothing.
