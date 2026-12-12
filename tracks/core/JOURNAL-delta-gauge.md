@@ -164,7 +164,7 @@ the serial executables. The tail of `t_c.sh` printed an error of `tail` (an opti
 refuses with two files) after the work was done; fixed in the script (`tail -n 15`), no effect on the
 test.
 
-## 2026-12-11 20:41 CST, entry 4: outcome of test b, deck G; deck A did not run on several ranks; predictions P-b2, P-abs
+## 2026-12-11 20:37 CST, entry 4: outcome of test b, deck G; deck A did not run on several ranks; predictions P-b2, P-abs
 
 Run orch-20261212-022107-3b2f924 (`t_b.sh`, lane 25199646, 20:24 to 20:35; manifest status "failed"
 because of the A runs below). G: nine runs, all exit 0, 1:41 to 1:46 on one rank, about 1:00 on two,
