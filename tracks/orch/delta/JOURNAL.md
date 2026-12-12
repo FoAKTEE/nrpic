@@ -1180,3 +1180,31 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   2. the spherical benchmarks in amplitude: Gaussian mu_c = 0.79579, q = 1 delta_c = 0.4977, plus q = 5 and
      the |n| <= 8 Gaussian mean profile requested by the criterion agent;
   3. then the pilot.
+
+## 2026-12-11 22:30 CST, entry 54: C1 merged after two independent reviews; sections 01-02 and 06-08 reviewed
+
+- C1 (radiation fluid) merged into delta/port (delta/core-c1 at c966774f7).
+  - First review: physics and release path correct; nine missing input stops, four of them required.
+  - The stops were applied by an Opus core-role agent (journal-delta-c1 entries 13-14). 37 stop cases
+    behaved as predicted. Without <mhd>: release bytes 46/46 identical, file cases identical. F1 history
+    bytes are identical, and so are the F3/F4 data bytes.
+  - Second review: all fixes correct; nothing new on the release path; every rank reaches both new
+    MPI_Allreduce calls.
+  - Left for later, documented:
+    - a floor between Dmin/a_end^3 and 1e-3 Dmin only warns;
+    - CosmoFatalRoot could lose rank 0's message under srun (flush and barrier suggested);
+    - one shadowed name;
+    - no multi-rank test yet.
+  - No byte baseline covers dyn_grmhd + Z4c constraint outputs. Only the TOV smoke run's late number in
+    collisions.md section 12 moves.
+- Review of roadmap sections 01-02: all 18 errata of the sources confirmed. Item 18 (sign of the eps2 term
+  of the field redefinition in 2412 and the thesis) is resolved as a real error, and the note had carried
+  it. Applied in 577767530, along with corrections of the comparison tables. Level 2 cannot run with
+  independent draws, which is the production setting; roadmap D2 updated.
+- Review of 06-08: eight of nine claims confirmed by rederivation. Two corrections bear on phase B:
+  - mu_c = 0.79579 is a 1e-5 bracket; the 3D value moves by 5e-5 when resolution is doubled. Target set to
+    1e-4 with a resolution study.
+  - Ning et al.'s masses use aH r_m = 1 with the coordinate r_m; ours use aH r_m e^{zeta} = 1, a factor 1.80
+    at threshold.
+  Roadmap 09 B2 updated (6597ed8bb). The edits to 06-08 are being applied by an Opus agent. The review of
+  03-05 is still running.
