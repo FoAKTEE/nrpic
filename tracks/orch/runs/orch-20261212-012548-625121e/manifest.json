@@ -1,0 +1,92 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261212-012548-625121e",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "bench journal entry 1.2: the q = 1 Fourier-tail probe, registered (zeta-tilde of the q = 1 profile at delta_c from the spline and from an ODE solution)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "wt/pbh-bench/tracks/orch/delta/pbh/bench/scripts/probe_q1_smooth.py"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "625121efe82f811d5415012cd675417747ec8bad",
+    "branch": "delta/port",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "."
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "delta",
+    "env_hash": "c798339c393c90d664ab329814beef9e81de4b448c55aeb76e1f73addc0c3107",
+    "machine_file_sha256": "3296856fac2037c580d5a7f9ef9c4c26ba93220f15990f15c5c8f790497315eb",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 14.2.1",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.22 /work/hdd/bfvt/hwang57/nrpic/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "wt/pbh-bench/tracks/orch/delta/pbh/bench/scripts/probe_q1_smooth.py",
+      "role": "argv",
+      "sha256": "c3551aa9adbff76412462f0b4da0abbda857859d26ad0fd7c03e10ab1db49151",
+      "bytes": 1674,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261212-012548-625121e",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-12T01:25:52Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 512,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 3,
+    "runs": 669,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
+  }
+}
