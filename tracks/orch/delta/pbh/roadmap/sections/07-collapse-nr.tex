@@ -131,8 +131,12 @@ h_{ij}=-\frac{e^{-2\zeta}P_{ij}}{3\,(aH)^2}.
 Every coefficient of Eqs.~\eqref{coll:eq:dCMC}--\eqref{coll:eq:hij} agrees with
 Ref.~\cite{coll:Harada:2015yda}, whose expressions are in the same normal coordinates; those that
 Ref.~\cite{coll:Shibata:1999zs} gives in closed form (density, velocity, lapse) agree as well.
-Equations~\eqref{coll:eq:rad} are the formulae (C.1)--(C.5) of the program's generator
-\texttt{radiation\_id.py}.
+The program's generator \texttt{radiation\_id.py} uses Eqs.~\eqref{coll:eq:rad} for the metric data,
+its formulae (C.1)--(C.3), but not for the lapse and the fluid: it outputs $\alpha=1$, with zero shift,
+and takes $\rho$ and $u_i$ from the constraints [its (C.5), Sec.~\ref{coll:sec:idprog}] rather than from
+the expansion [its (C.4)]. The lapse does
+not enter the constraints, so this is harmless for the data on the initial slice; it sets only the
+initial value of the lapse that Eq.~\eqref{coll:eq:proglapse} then evolves.
 
 \emph{Other slicings.} The velocity \eqref{coll:eq:ui} is a gradient, $u_i=\partial_i\Delta t$ with
 \begin{equation}
@@ -271,11 +275,13 @@ and with $T_{\rm d}\simeq y^{-3}$, $xT_{{\rm d},x}\simeq-3y^{-3}$,
 \label{coll:eq:AB}
 \end{equation}
 The amplitude of the growing mode is right to $O(10^{-2})\,x_{\rm i}^4$. The error of the velocity is a
-decaying mode whose share of the potential is $\tfrac{2}{15}x_{\rm i}^2$ at the start and falls as the
-cube of the scale factor. For $x_{\rm i}=0.3$ these are $10^{-4}$ and $1.2$ per cent, the latter
-reduced to $3\times10^{-4}$ when the mode enters the Hubble radius. For $x_{\rm i}=1$ they are
-$10^{-2}$ and 13 per cent. For $x_{\rm i}\ge2$ the expansion has failed: Table~\ref{coll:tab:DV} gives
-$D=0.71$ where the second-order series gives $0.56$.
+decaying mode whose share of the potential is $-\tfrac{2}{15}x_{\rm i}^2$ at the start and falls as the
+cube of the scale factor. Solving the two conditions with the exact $T$ and $T_{\rm d}$ (done here)
+gives, for $x_{\rm i}=0.3$, an error of $1.1\times10^{-4}$ in the amplitude of the growing mode and a
+decaying admixture of $-1.2$ per cent at the start, which falls to $-3.8\times10^{-4}$ at $x=1$, when the
+mode enters the Hubble radius. For $x_{\rm i}=1$ the two numbers are $1.1\times10^{-2}$ and $-15$ per
+cent. For $x_{\rm i}\ge2$ the expansion has failed: Table~\ref{coll:tab:DV} gives $D=0.71$ where the
+second-order series gives $0.56$.
 
 \emph{The condition.} A field on a lattice contains modes up to some $k_{\max}$, and
 Eq.~\eqref{coll:eq:AB} must hold for each. The start time is therefore fixed by the shortest mode in
@@ -286,7 +292,10 @@ x_{\max}\equiv\frac{k_{\max}}{a_{\rm i}H_{\rm i}}\le0.3
 \frac{1}{a_{\rm i}H_{\rm i}\,r_{\rm m}}\le\frac{0.3}{k_{\max}r_{\rm m}},
 \label{coll:eq:start}
 \end{equation}
-for an accuracy of $10^{-3}$ in every mode at its Hubble crossing. There is a second reason to place
+for an accuracy of $10^{-3}$ in every mode at its Hubble crossing. This accuracy is one of linear theory,
+mode by mode. It does not bound the non-linear terms of order $\epsilon^4$ of a peak with
+$\zeta\approx0.8$, and it is not a bound on the error of $\delta_{\rm c}$, which has to be measured by
+moving the start (item 2 of Sec.~\ref{coll:sec:spec}). There is a second reason to place
 the condition on $k_{\max}$. Quantities of second order in $\zeta$ are dominated by the short modes:
 by Eq.~\eqref{coll:eq:weights} the coordinate mean of the density contrast on the initial slice is
 \begin{equation}
@@ -309,9 +318,13 @@ $O(10^{-3})$ on $\delta_{\rm c}$ to the initial data at this $\epsilon$, which i
 Polnarev and Musco~\cite{coll:Polnarev:2006aa} and Musco, Miller and
 Polnarev~\cite{coll:Musco:2008hv} state the same start in their convention
 $\epsilon\equiv(R_H/R_0)^2=10^{-2}$. Shibata and Sasaki start at $t=10^{-4}r_0$, which corresponds to a
-Hubble radius of $0.02\,ar_0$. Yoo, Harada and Okawa~\cite{coll:Yoo:2020lmg} and Escriv\`a and
-Yoo~\cite{coll:Escriva:2024lmm} start at $k/(aH)=0.2$, and Ning \emph{et al.}~\cite{coll:Ning:2026jkk}
-at $a_{\rm i}H_{\rm i}r_{\rm m}=12$, all with the expansion through $O(\epsilon^2)$. Joana and Yuwen
+Hubble radius of $0.02\,ar_0$. Yoo, Harada and Okawa~\cite{coll:Yoo:2020lmg} start at $k/(aH)=0.2$,
+with a wave number that is $\sqrt6/r_{\rm m}$ for their Gaussian, that is at
+$a_{\rm i}H_{\rm i}r_{\rm m}=12.25$; Ning \emph{et al.}~\cite{coll:Ning:2026jkk}, whose $k=1/r_{\rm m}$ is
+$1/\sqrt6$ of that one, start at the same $a_{\rm i}H_{\rm i}r_{\rm m}=12.25$; Escriv\`a and
+Yoo~\cite{coll:Escriva:2024lmm} start at $k_{\rm p}/(aH)=0.2$. All of these use the expansion through
+$O(\epsilon^2)$. The spherical run of Ref.~\cite{coll:Ning:2025yvj} starts at
+$a_{\rm i}H_{\rm i}r_{\rm m}=10$. Joana and Yuwen
 start at $10^{-2}$ and can then drop the velocity altogether. Polnarev, Nakama and
 Yokoyama~\cite{coll:Polnarev:2012bi} carry the expansion to seventh order in spherical symmetry and
 quantify the trade: with the first order alone an accuracy of $10^{-5}$ requires a start at
@@ -379,8 +392,9 @@ for the lapse and the shift at each step, on 3000 radial points. The spherical v
 for type-II data~\cite{coll:Uehara:2024yyp} evolves the BSSN equations.
 
 \emph{What the spherical codes have settled}: the threshold as a function of the shape of an isolated
-profile, to $10^{-3}$ for the basis profile and to $10^{-5}$ in amplitude for a Gaussian $\zeta$
-(Sec.~\ref{coll:sec:limits}); the scaling law and its exponent; the dependence on $w$; and, recently,
+profile, to $10^{-3}$ for the basis profile and, for a Gaussian $\zeta$, to a bracket of $10^{-5}$ in
+amplitude~\cite{coll:Ning:2025yvj}, which is the bracketing accuracy and not an estimate of the
+continuum error (Sec.~\ref{coll:sec:limits}); the scaling law and its exponent; the dependence on $w$; and, recently,
 type-II data and non-Gaussian templates (Sec.~\ref{coll:sec:ng}). \emph{What they cannot address}:
 anything that is not spherical.
 
@@ -412,10 +426,10 @@ Escriv\`a, Yoo~\cite{coll:Escriva:2024lmm} & $w=1/10$, $1/3$
  & $60^3$, $100^3$, no refinement
  & lapse at origin $\lesssim0.1$; no AH, no mass; Eq.~\eqref{coll:eq:ecrit} \\
 Ning \emph{et al.}~\cite{coll:Ning:2026jkk} & radiation
- & same; spherical Gaussian $\zeta$; $a_{\rm i}H_{\rm i}r_{\rm m}=12$
- & BSSN; $\partial_t\alpha=-2\alpha(K+3H)$, Gamma driver with coefficients scaled by $a_{\rm i}/a$
+ & same; spherical Gaussian $\zeta$; $a_{\rm i}H_{\rm i}r_{\rm m}=12.25$
+ & BSSN; $\partial_t\alpha=-2\alpha(K+3H)$, Gamma driver with $b=\tfrac34(a_{\rm i}/a)^2$, $\eta=a_{\rm i}/a$
  & octant, $64^3$ base, five or six levels on gradients of $\chi$ and $E$
- & AH; $M=\sqrt{A/16\pi}$; $\mu_{\rm c}$ to $2\times10^{-5}$; scaling law; accretion to $t/t_H\simeq267$ \\
+ & AH; $M=\sqrt{A/16\pi}$; $\mu_{\rm c}$ bracket $2\times10^{-5}$, moved by $5\times10^{-5}$ at doubled resolution; scaling law; accretion to $t/t_H\simeq267$ \\
 de Jong \emph{et al.}~\cite{coll:deJong:2021bbo,coll:deJong:2023gsx} & two scalar fields
  & conformally flat, $K=-3H_0$; spherical, later with angular momentum
  & CCZ4; $\partial_t\alpha=-\mu\alpha K+\beta^i\partial_i\alpha$, Gamma driver
@@ -431,17 +445,26 @@ Cheng \emph{et al.}~\cite{coll:Cheng:2025eas} & scalar, $w=1$
 \end{table}
 
 \emph{Ning et al.}~\cite{coll:Ning:2026jkk} is the reference for a radiation fluid in three dimensions.
-For $\zeta=\mu\exp(-r^2/r_{\rm m}^2)$ they bracket the threshold as $0.79578<\mu_{\rm c}<0.79580$
-($0.79583$ to $0.79585$ at higher resolution), against $0.79579\pm10^{-5}$ from a Misner--Sharp code
-and $0.795$ to $0.805$ from COSMOS. The masses at first detection of the horizon follow
-Eq.~\eqref{coll:eq:scaling} in the amplitude $\mu$ with $\mathcal K\simeq3.6$ and $\gamma\simeq0.356$
-($3.1$ and $0.339$ at higher resolution; the authors say this is not a precision measurement of the
-exponent). The late accretion fits Eq.~\eqref{coll:eq:accretion} with $F$ from $2.96$ to $3.61$ and
-asymptotic masses from $0.96$ to $2.77\,M_H$ for $\mu$ from $0.805$ to $0.9$; the authors note that
-$F$ depends on the foliation. The run with the standard Gamma driver needs about $10^5$ coarse steps
-where the scaled one needs $10^3$; a run with zero shift breaks down at $t/t_H\simeq75$, and a full
-box without a regularization of the interior at $t/t_H\simeq45$, because of steep and under-resolved
-fields inside the black hole. The data are spherical; ellipticity is named as future work, and no
+For $\zeta=\mu\exp(-r^2/r_{\rm m}^2)$, with $r$ the conformally flat coordinate and $r_{\rm m}=1/k$ the
+coordinate radius of the maximum of the leading-order compaction, they bracket the threshold as
+$0.79578<\mu_{\rm c}<0.79580$ at the baseline resolution and $0.79583<\mu_{\rm c}<0.79585$ at doubled
+resolution. The midpoints differ by $5\times10^{-5}$, more than the width of the bracket, and the
+authors state that the baseline bracket is not an estimate of the continuum accuracy. The spherical
+Misner--Sharp value of the same group is $\mu_{\rm c}\simeq0.79579$, with $10^{-5}$ stated as the
+bracketing accuracy~\cite{coll:Ning:2025yvj}; COSMOS, whose wave number is $\sqrt6\,k$, gives $0.795$ to
+$0.805$. The masses at first detection of the horizon follow Eq.~\eqref{coll:eq:scaling} in the
+amplitude, with $\mu-\mu_{\rm c}$ in place of $\delta_{\rm m}-\delta_{\rm c}$, with $\mathcal K\simeq3.6$
+and $\gamma\simeq0.356$ ($3.1$ and $0.339$ at higher resolution; the authors say this is not a precision
+measurement of the exponent). Their $M_H$ is the Hubble mass when $aHr_{\rm m}=1$ with the coordinate
+radius $r_{\rm m}$; Sec.~\ref{coll:sec:spec} converts it to the program's convention. The late accretion
+fits Eq.~\eqref{coll:eq:accretion} with $F$ from $2.96$ to $3.61$ and asymptotic masses from $0.96$ to
+$2.77\,M_H$ for $\mu$ from $0.805$ to $0.9$; the authors note that $F$ depends on the foliation. The run
+with the standard Gamma driver needs about $10^5$ coarse steps where the scaled one needs $10^3$. One run
+with zero shift, at $\mu=0.825$, agrees in horizon mass with the runs with a shift until
+$t/t_H=74.87$ and then breaks down, after a broad region of collapsed lapse and strong coordinate
+stretching and a growth of the constraint violation from $t/t_H\simeq60$. A full box without a
+regularization of the interior breaks down at $t/t_H\simeq45$, which the authors attribute to steep and
+under-resolved fields inside the black hole. The data are spherical; ellipticity is named as future work, and no
 compaction function is defined for non-spherical data.
 
 \emph{The other radiation runs} are those of the COSMOS group, on grids of at most $100^3$ points with
@@ -482,7 +505,9 @@ $\partial_t\beta^i=b\,B^i$, $\partial_tB^i=\partial_t\tilde\Gamma^i-\eta B^i$, c
 coefficients have dimensions. In cosmic time on a comoving grid the speed of light in coordinates is
 $1/a$, and Ning \emph{et al.} scale $b=\tfrac34(a_{\rm i}/a)^2$ and $\eta=a_{\rm i}/a$ so that the
 gauge speeds follow it; this is what removes the factor of about 100 in the number of steps quoted
-above. Their zero-shift run fails late.
+above. Their zero-shift run follows the horizon mass from its first detection and fails at
+$t/t_H=74.87$, before the late accretion, to $t/t_H\simeq267$, from which the asymptotic mass is
+fitted. Zero shift fails for the mass in that sense, not for the detection of the horizon.
 
 \emph{The program's choice.} The collapse runs use
 \begin{equation}
@@ -496,8 +521,9 @@ light-crossing time of a comoving cell is then constant. The second term is reme
 conformal time. The growth of the lapse in the background is therefore by construction, linear in
 conformal time, and is not the runaway of the moving-puncture lapse; the driver in addition raises the
 lapse above $a$ in underdense regions, where $K<\langle K\rangle$. The lapse condition is within what
-the literature uses. The zero shift is not adequate for a run that continues after the horizon forms:
-that is the experience of Ref.~\cite{coll:Ning:2026jkk} and of the run in Sec.~\ref{coll:sec:status}.
+the literature uses. The zero shift is not adequate for a run that must follow the late accretion after
+the horizon forms: that is the experience of Ref.~\cite{coll:Ning:2026jkk} and of the run in
+Sec.~\ref{coll:sec:status}.
 
 \subsection{Horizons in the radiation era}\label{coll:sec:horizon}
 
@@ -672,14 +698,21 @@ The literature has thresholds for smooth, isolated, nearly spherical profiles, a
 three dimensions for one spherical profile. To go beyond it the program's collapse simulations must
 meet the following, in this order.
 \begin{enumerate}
-\item \emph{Reproduce the benchmarks, in amplitude.} The critical amplitude
-$\mu_{\rm c}=0.79579\pm10^{-5}$ of $\zeta=\mu\exp(-r^2/r_{\rm m}^2)$, with $\mathcal K\simeq3.6$,
-$\gamma\simeq0.356$ and the asymptotic masses of Ref.~\cite{coll:Ning:2026jkk}; the threshold of the
-basis profile with $q=1$, $\delta_{\rm c}=0.4977\pm10^{-3}$~\cite{coll:Escriva:2019nsa}; the critical
-amplitude $\mu_{\rm c}=0.606$ of $\zeta=\mu\,{\rm sinc}(k_{\rm p}r)$~\cite{coll:Escriva:2024lmm}; and
-the shift \eqref{coll:eq:eshift} of $0.7$ per cent at $e=0.06$. The target accuracy is $0.5$ per cent
-in amplitude, a factor $e^{0.3}$ in $\beta$ at $\nu_{\rm c}=8$. The reference values of
-Eq.~\eqref{coll:eq:dcq} are not benchmarks at this accuracy (Table~\ref{coll:tab:dcq}).
+\item \emph{Reproduce the benchmarks, in amplitude.} (a) The critical amplitude of
+$\zeta=\mu\exp(-r^2/r_{\rm m}^2)$, with $r_{\rm m}$ the coordinate radius of the maximum of $\Cl$:
+$\mu_{\rm c}\simeq0.79579$ in spherical symmetry~\cite{coll:Ning:2025yvj}, and $0.79578$ to $0.79580$ in
+three dimensions, $0.79583$ to $0.79585$ at doubled resolution~\cite{coll:Ning:2026jkk}. The bracket is
+$10^{-5}$ and the resolution shift of the three-dimensional value is $5\times10^{-5}$; neither paper
+states a continuum accuracy. The program's target for this benchmark is $10^{-4}$ in $\mu_{\rm c}$, with
+a stated resolution study. (b) The constant $\mathcal K\simeq3.6$, the exponent $\gamma\simeq0.356$ and
+the asymptotic masses $0.96$ to $2.77\,M_H$ of Ref.~\cite{coll:Ning:2026jkk}, after the conversion of
+item 7. (c) The threshold of the basis profile with $q=1$,
+$\delta_{\rm c}=0.4977\pm10^{-3}$~\cite{coll:Escriva:2019nsa}; the critical amplitude $\mu_{\rm c}=0.606$
+of $\zeta=\mu\,{\rm sinc}(k_{\rm p}r)$~\cite{coll:Escriva:2024lmm}; and the shift \eqref{coll:eq:eshift}
+of $0.7$ per cent at $e=0.06$ and prolateness $p=0$, the only prolateness at which the fit
+\eqref{coll:eq:ecrit} was made. The target accuracy for (c) is $0.5$ per cent in amplitude, a factor
+$e^{0.3}$ in $\beta$ at $\nu_{\rm c}=8$. The reference values of Eq.~\eqref{coll:eq:dcq} are not
+benchmarks at this accuracy (Table~\ref{coll:tab:dcq}).
 \item \emph{Initial data.} Second-order growing-mode data, Eqs.~\eqref{coll:eq:rad}, with the fluid
 from the constraints, Eq.~\eqref{coll:eq:prim}; the field band-limited at a stated $k_{\max}$; the start
 at $k_{\max}/(a_{\rm i}H_{\rm i})\le0.3$, Eq.~\eqref{coll:eq:start}; a check that the threshold moves by
@@ -702,8 +735,17 @@ that needs refinement driven by the solution, as in Ref.~\cite{coll:Ning:2026jkk
 \item \emph{Mass.} From the area of the apparent horizon, Eq.~\eqref{coll:eq:mass}, followed until
 $\dot M/(HM)\lesssim0.1$ or extrapolated with Eq.~\eqref{coll:eq:accretion}; the constant $\mathcal K$
 and the exponent of Eq.~\eqref{coll:eq:scaling} measured on the program's own profiles, with $M_H$
-defined as the Hubble mass when $aHr_{\rm m}e^{\bar\zeta(r_{\rm m})}=1$. Table~\ref{coll:tab:scaling}
-shows that $\mathcal K$ cannot be taken from the literature.
+defined as the Hubble mass when $aHr_{\rm m}e^{\bar\zeta(r_{\rm m})}=1$, at the entry of the areal
+radius, as in Ref.~\cite{coll:Escriva:2019nsa}. Ref.~\cite{coll:Ning:2026jkk} defines $M_H$ at
+$aHr_{\rm m}=1$ with the coordinate radius. Since $M_H\propto a^2$, the two differ by the factor
+$e^{2\bar\zeta(r_{\rm m})}$, which for the Gaussian, $\bar\zeta(r_{\rm m})=\mu/e$, is $e^{2\mu_{\rm c}/e}=1.80$
+at the threshold, $1.81$ at $\mu=0.805$ and $1.94$ at $\mu=0.9$. In the program's convention the
+$\mathcal K\simeq3.6$ of that paper is $2.0$, and its asymptotic masses $0.96$ and $2.77\,M_H$ at
+$\mu=0.805$ and $0.9$ are $0.53$ and $1.43\,M_H$. That $\mathcal K$ is also defined in
+$\mu-\mu_{\rm c}$; written in $\delta_{\rm m}-\delta_{\rm c}$ it is multiplied by
+$(\dd\delta_{\rm m}/\dd\mu)^{-\gamma}=0.407^{-0.356}=1.38$ at the threshold, which gives $2.8$ in the
+program's convention (derived here). Table~\ref{coll:tab:scaling} shows that $\mathcal K$ cannot be
+taken from the literature.
 \item \emph{The runs that are new.} (a) The mean profile of Case I with the map
 $\zeta=-2\ln(1-\zeta_{\rm g}/2)$, spherical, against the figures of Ref.~\cite{coll:Shimada:2024eec}.
 (b) Members of the lattice ensemble, rescaled in amplitude through the threshold: this gives the

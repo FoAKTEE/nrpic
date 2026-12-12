@@ -2,6 +2,9 @@
 \section{The compaction function and the collapse threshold}\label{sec:threshold}
 \owner{collapse agent}
 
+\noindent Claims of Secs.~\ref{sec:threshold}--\ref{sec:abundance} checked by an independent reviewer
+(2026-12-11); corrections applied.
+
 This section derives the quantity on which the collapse criterion is placed, collects what is known about
 its critical value, and states where that knowledge stops. Units are $G=c=1$ in this section and the
 next. The fluid has $p=w\rho$ with constant $w$; radiation is $w=1/3$. Two combinations of $w$ recur,
@@ -481,9 +484,9 @@ $\delta\,\psi^6\propto\exp(-r^2/r_0^2)-\sigma^{-3}\exp(-r^2/\sigma^2r_0^2)$. The
 of their compaction function at threshold ``is about $0.4$ irrespective of $\sigma$'', while the central
 conformal factor at threshold ranges from about $1.4$ to about $1.8$. By Table~\ref{coll:tab:conv} this
 corresponds to $\delta_{\rm c}\simeq0.53$ in the normalization of this note. No error is stated.
-Harada \emph{et al.}~\cite{coll:Harada:2015yda} repeated two of these profiles with a Misner--Sharp code
-and give $\mathcal C_{\rm SS,max}=0.43$ and $0.38$ for $\sigma=1.25$ and $20$, that is $0.57$ and $0.51$
-here.
+Harada \emph{et al.}~\cite{coll:Harada:2015yda} repeated this family with a Misner--Sharp code and
+tabulate the threshold for eight values of $\sigma$ from $1.25$ to $20$: $\mathcal C_{\rm SS,max}$ falls
+from $0.43$ at $\sigma=1.25$ to $0.38$ at $\sigma=20$, that is from $0.57$ to $0.51$ here.
 
 \emph{The analytic estimate of Harada, Yoo and Kohri}~\cite{coll:Harada:2013epa} models the overdensity
 as a piece of a closed Friedmann universe, $0\le\chi\le\chi_a$ in
@@ -583,7 +586,7 @@ mean profile, broad flat & $\simeq3.14$ & $\simeq0.56$ & none & \cite{coll:Musco
 broad limit & $\to0$ & $\simeq0.41$; ``not below $0.4$'' & none
       & \cite{coll:Musco:2018rwt,coll:Escriva:2019phb} \\
 homogeneous with sharp edge & $\to\infty$ & $2/3$ & exact bound & \cite{coll:Musco:2018rwt} \\
-Shibata--Sasaki profile, $\sigma=1.25$; $20$ & -- & $0.57$; $0.51$ (converted) & none
+Shibata--Sasaki profile, $\sigma=1.25$--$20$ & -- & $0.57$--$0.51$ (converted) & none
       & \cite{coll:Harada:2015yda} \\
 \midrule
  & $q$ & Eq.~\eqref{coll:eq:dcq} & Eq.~\eqref{coll:eq:muscofit} & difference; $g(q)$ \\
@@ -685,7 +688,7 @@ amplitude as
 =\frac{1-\tfrac38\Cl}{1-\tfrac34\Cl}\ \ (w=1/3),
 \label{coll:eq:cond}
 \end{equation}
-which is $1.9$ at $\delta_{\rm c}=0.59$ ($\Cl=0.88$) and $1.5$ at $\delta_{\rm c}=0.50$ ($\Cl=0.67$).
+which is $1.97$ at $\delta_{\rm c}=0.59$ ($\Cl=0.88$) and $1.5$ at $\delta_{\rm c}=0.50$ ($\Cl=0.67$).
 The factor of about two between the 2 per cent accuracy in $\delta_{\rm c}$ and the 4.5 per cent in
 $\mu_{\rm c}$ of Ref.~\cite{coll:Escriva:2022pnz} is this number. The abundance depends on the
 amplitude, so thresholds should be measured and quoted in $\Cl(r_{\rm m})$ or in the peak amplitude.
@@ -720,9 +723,12 @@ Musco and Miller~\cite{coll:Musco:2012au} measure $\lambda_0=2.81$, $1/\lambda_0
 radiation, against $\gamma=0.3558$ from the perturbation analysis they cite and their own fitted
 $\gamma=0.357$; the exponent depends on $w$ and not on the profile.
 
-The measured constants are collected in Table~\ref{coll:tab:scaling}. The exponent is the same
-everywhere; the constant $\mathcal K$ is not. It depends on which $\delta$ is used, on the definition of
-$M_H$ and on the profile, and the values in use span $1$ to $16$. The law holds for
+The constants are collected in Table~\ref{coll:tab:scaling}. The exponent is the same everywhere; the
+constant $\mathcal K$ is not. It depends on the amplitude variable, on the definition of $M_H$ and on the
+profile. The values quoted span $1$ to $16$, but they are not in one convention: the last column of the
+table gives the horizon mass of each row, three rows are adopted from other work rather than measured,
+and the value $\simeq16$ of Ref.~\cite{coll:Escriva:2025ftp} is in the amplitude of a field profile and
+is not comparable with the others. The law holds for
 $\delta_{\rm m}-\delta_{\rm c}\lesssim2\times10^{-2}$~\cite{coll:Musco:2008hv}; at $\delta_{\rm m}=2/3$
 the deviation is 15 per cent and the mass is about $3.7\,M_H$~\cite{coll:Escriva:2019nsa}. No lower
 cutoff of the mass was found down to $\delta_{\rm m}-\delta_{\rm c}\sim10^{-11}$ with growing-mode
@@ -730,23 +736,44 @@ initial data~\cite{coll:Musco:2008hv}.
 
 \begin{table}[t]
 \caption{Constants of the scaling law \eqref{coll:eq:scaling} for radiation in the sources of the
-corpus. \label{coll:tab:scaling}}
-\begin{tabular}{llll}
+corpus. The last column gives the radius whose entry, $aH\times$radius$\,=1$, defines $M_H$, and
+whether it is the areal radius $re^{\zeta}$ or the coordinate radius $r$ of
+Eq.~\eqref{coll:eq:metric}; the program's convention is the areal $r_{\rm m}$
+(Sec.~\ref{coll:sec:spec}). Moving a row to another horizon mass divides $\mathcal K$ by the ratio of the
+two masses: by $e^{2\bar\zeta(r_{\rm m})}$ from the coordinate to the areal $r_{\rm m}$, and by
+$(k_*r_{\rm m})^2e^{2\bar\zeta(r_{\rm m})}$ from the entry of $k_*$ to that of the areal $r_{\rm m}$,
+Eq.~\eqref{coll:eq:MHrm}. A constant fitted in an amplitude $\mu$ is multiplied by
+$(\dd\delta_{\rm m}/\dd\mu)^{-\gamma}$ at the threshold when it is written in $\delta_{\rm m}$.
+\label{coll:tab:scaling}}
+\begin{tabular}{p{3.3cm}llp{5.6cm}p{3.6cm}}
 \toprule
-Source & $\gamma$ & $\mathcal K$ & Amplitude variable; remarks \\
+Source & $\gamma$ & $\mathcal K$ & Amplitude variable; remarks & $M_H$ at the entry of \\
 \midrule
 Musco, Miller, Polnarev~\cite{coll:Musco:2008hv} & $0.357$ & $4.02$
-   & $\delta$ averaged to the edge of the overdensity; $\delta_{\rm c}\simeq0.45$ \\
+   & $\delta$ averaged to the edge $r_0$ of the overdensity; $\delta_{\rm c}\simeq0.45$
+   & $r_0$, areal \\
 Escriv\`a~\cite{coll:Escriva:2019nsa} & $0.357$ (assumed) & $5.87$--$5.96$
-   & $\delta_{\rm m}$ at $r_{\rm m}$; $\delta_{\rm c}=0.4977$; fitted on $0.505\le\delta_{\rm m}\le0.51$ \\
+   & $\delta_{\rm m}$ at $r_{\rm m}$; $\delta_{\rm c}=0.4977$; fitted on $0.505\le\delta_{\rm m}\le0.51$
+   & $r_{\rm m}$, areal \\
+Ning \emph{et al.}~\cite{coll:Ning:2026jkk} & $0.356$ & $3.6$
+   & amplitude $\mu$ of $\zeta=\mu e^{-r^2/r_{\rm m}^2}$; $\mu_{\rm c}=0.7958$; mass at first detection
+   & $r_{\rm m}$, coordinate; $\mathcal K=2.0$ for the areal $r_{\rm m}$ \\
 Escriv\`a, Garriga, Pi~\cite{coll:Escriva:2025ftp} & $0.356$ & $\simeq16$
-   & $\mathcal C(r_{\rm m})$, profile of a plateau model; $\mathcal C_{\rm c}\simeq0.485$ \\
+   & amplitude $\mu$ of the field profile of a plateau model, $\mu_{\rm c}\simeq2.5\times10^{-5}$; not
+     comparable with the other rows ($\mathcal C_{\rm c}(r_{\rm m})\simeq0.485$)
+   & not stated \\
 Joana and Yuwen~\cite{coll:Joana:2025gqf} & $0.36$ & $8.44$
-   & amplitude $\mu$ of $\zeta=\mu\,{\rm sinc}$; $\mu_{\rm c}=0.60$ \\
+   & amplitude $\mu$ of $\zeta=\mu\,{\rm sinc}(k_*r)$; $\mu_{\rm c}=0.60$
+   & $1/k_*$, coordinate \\
 used by Ferrante \emph{et al.}~\cite{coll:Ferrante:2022mui} & $0.36$ & $3.3$; $4.36$
-   & log-normal; broad spectrum \\
-used by Raatikainen \emph{et al.}~\cite{coll:Raatikainen:2025gpd} & $0.36$ & $4$ & \\
-used by Gow \emph{et al.}~\cite{coll:Gow:2022jfb} & $0.36$ & $1$ & $\mathcal C_{\rm c}=0.587$ \\
+   & adopted from work cited as to appear; log-normal; broad spectrum
+   & $r_{\rm m}$, coordinate \\
+used by Raatikainen \emph{et al.}~\cite{coll:Raatikainen:2025gpd} & $0.36$ & $4$
+   & adopted from Ref.~\cite{coll:Escriva:2021aeh}
+   & none: $(1+\mathcal C_{\max})$ times the background mass inside the coordinate $r_{\max}$ \\
+used by Gow \emph{et al.}~\cite{coll:Gow:2022jfb} & $0.36$ & $1$
+   & adopted from another paper, not measured; $\mathcal C_{\rm c}=0.587$
+   & $1/k_*$, coordinate \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -787,8 +814,10 @@ e_{\rm c}(\mu)=\mathcal K_e\Bigl(\frac{\mu-\mu_{\rm c,sp}}{\mu_{\rm c,sp}}\Bigr)
 \qquad \mathcal K_e\simeq0.56,\ \ \gamma_e\simeq0.45,\ \ \mu_{\rm c,sp}\simeq0.6061\quad(w=1/3).
 \label{coll:eq:ecrit}
 \end{equation}
-The paper says in a footnote that the definition of a compaction function beyond spherical symmetry is
-outside its scope. Inverting Eq.~\eqref{coll:eq:ecrit}, the threshold on the amplitude rises by
+The fit was made at prolateness $p=0$ only, for
+$10^{-3}\lesssim(\mu-\mu_{\rm c,sp})/\mu_{\rm c,sp}\lesssim1$, and holds there only. The paper says in a
+footnote that the definition of a compaction function beyond spherical symmetry is outside its scope.
+Inverting Eq.~\eqref{coll:eq:ecrit} at $p=0$, the threshold on the amplitude rises by
 \begin{equation}
 \frac{\mu_{\rm c}(e)-\mu_{\rm c,sp}}{\mu_{\rm c,sp}}=\Bigl(\frac{e}{\mathcal K_e}\Bigr)^{1/\gamma_e}
 =7\times10^{-3}\quad\text{at}\ e=0.06,
@@ -809,9 +838,9 @@ spin at formation are $10^{-2}$ to $10^{-3}$~\cite{coll:Harada:2024jxl}. The rev
 Lim~\cite{coll:Aurrekoetxea:2024ypv} lists the effect of non-spherical perturbations on formation
 among the open questions.
 
-The thresholds of Eqs.~\eqref{coll:eq:ecrit} are therefore known for one family of profiles: a
-monochromatic mean profile with a quadrupole, Gaussian statistics of $(e,p)$, isolated in a flat
-background. For anything else a definition is needed. The rest of this subsection is derived here.
+The thresholds of Eqs.~\eqref{coll:eq:ecrit} are therefore known for one family of profiles, and in
+closed form only at $p=0$: a monochromatic mean profile with a quadrupole, Gaussian statistics of
+$(e,p)$, isolated in a flat background. For anything else a definition is needed. The rest of this subsection is derived here.
 
 \emph{A quasi-local mass.} For a closed surface $S$ in a slice, with outward unit normal $s^i$ in the
 slice, mean curvature $k=D_is^i$, and the trace of the extrinsic curvature of the slice on $S$,
@@ -964,15 +993,18 @@ g=\frac{\bar{\mathcal C}}{\mathcal C(r_{\rm m})}\ \ge\ \frac{2/5}{2/3}=\frac35 ,
 \end{equation}
 the value of a homogeneous overdensity. A profile whose compaction is more concentrated towards
 $r_{\rm m}$ than $\mathcal C\propto R^2$ cannot satisfy the criterion in the type-I range. Simulations
-contradict the criterion there. For $\zeta\propto\exp[-(r/r_{\rm m})^{2p}]$, which has $q_{\rm l}=p^2$,
-the review of Escriv\`a~\cite{coll:Escriva:2021aeh} quotes simulated thresholds
-$0.442<\delta_{\rm c}<0.656$ for $0.34\lesssim p\lesssim2$, all of type I, and
-Ref.~\cite{coll:Escriva:2025rja} finds that the threshold enters the type-II range only for
-$-r_{\rm m}^2\Cl''\gtrsim30$ to $40$, that is $q_{\rm l}\gtrsim6$ ($p\simeq2.5$). At $p=2$ the averaged
-compaction at the simulated threshold is $0.30$ by the quadrature of Table~\ref{coll:tab:cbarA}, a
-quarter below $2/5$, while Eq.~\eqref{coll:eq:dcq} with the $q$ of Eq.~\eqref{coll:eq:qnl}, here
-$q\simeq56$, gives $0.655$. For profiles that are flat at the centre the rule ``same $q$, same
-threshold'' holds and the rule ``$\bar{\mathcal C}=2/5$'' does not.
+contradict the criterion there. For $\zeta=\mathcal A\exp[-(r/r_{\rm m})^{2p}]$, which has
+$q_{\rm l}=p^2$ (the exponent is called $\alpha$ in the source), Young, Musco and
+Byrnes~\cite{coll:Young:2019yug} find simulated thresholds $0.442\lesssim\delta_{\rm c}\lesssim0.656$
+for $0.34\le p\le2$, with runs started at $\epsilon=0.1$, all of type I; the review of
+Escriv\`a~\cite{coll:Escriva:2021aeh} quotes the same range. Ref.~\cite{coll:Escriva:2025rja} finds that
+the threshold enters the type-II range only for $-r_{\rm m}^2\Cl''\gtrsim30$ to $40$, that is
+$q_{\rm l}\gtrsim6$ ($p\simeq2.5$). The source states the range and its end points in $p$, not a value
+for each $p$; assigning $0.656$ to $p=2$ is a reading of that end point, made here. With it, the
+averaged compaction at the simulated threshold at $p=2$ is $0.30$ by the quadrature of
+Table~\ref{coll:tab:cbarA}, a quarter below $2/5$, while Eq.~\eqref{coll:eq:dcq} with the $q$ of
+Eq.~\eqref{coll:eq:qnl}, here $q\simeq56$, gives $0.6554$. For profiles that are flat at the centre the
+rule ``same $q$, same threshold'' holds and the rule ``$\bar{\mathcal C}=2/5$'' does not.
 
 \begin{table}[t]
 \caption{Averaged compaction \eqref{coll:eq:Cbar} against amplitude for $\zeta=A\,g(r)$, radiation.
@@ -997,11 +1029,17 @@ $e^{-r^{4}}$ & $4.00$ & -- & -- & -- & $0.306$ & $0.288$ \\
 
 The two rows that can be compared with simulations agree with them at the stated 2 per cent: $0.563$
 against $\simeq0.55$ for a Gaussian $\zeta$~\cite{coll:Musco:2018rwt}, and $0.587$ against $\simeq0.59$
-for the monochromatic mean profile~\cite{coll:Musco:2020jjb}. For the Gaussian $\zeta$ the truth is
-known much better: the critical amplitude of $\zeta=\mu\exp(-r^2/r_{\rm m}^2)$ is
-$\mu_{\rm c}=0.79579\pm10^{-5}$ in spherical symmetry and in three
-dimensions~\cite{coll:Ning:2026jkk}, which is $\Cl(r_{\rm m})=(8/3e)\mu_{\rm c}=0.7807$ and
-$\mathcal C(r_{\rm m})=0.5521$. The averaged criterion gives $\Cl=0.808$, high by $3.4$ per cent in
+for the monochromatic mean profile~\cite{coll:Musco:2020jjb}. For the Gaussian $\zeta$ the threshold is
+known much better. For $\zeta=\mu\exp(-r^2/r_{\rm m}^2)$, with $r$ the coordinate of
+Eq.~\eqref{coll:eq:metric}, $\mu>0$ an overdensity and $r_{\rm m}$ the coordinate radius of the maximum
+of $\Cl$, a spherical Misner--Sharp code started at $a_{\rm i}H_{\rm i}r_{\rm m}=10$ gives
+$\mu_{\rm c}\simeq0.79579$, with $10^{-5}$ stated as the bracketing accuracy~\cite{coll:Ning:2025yvj}. A
+three-dimensional code started at $a_{\rm i}H_{\rm i}r_{\rm m}=12.25$ brackets the threshold between
+$0.79578$ and $0.79580$, and between $0.79583$ and $0.79585$ at doubled
+resolution~\cite{coll:Ning:2026jkk}; the authors state that the baseline bracket is not an estimate of
+the continuum accuracy. The bracket is therefore $10^{-5}$, and the resolution shift of the
+three-dimensional value is $5\times10^{-5}$. The value $0.79579$ is $\Cl(r_{\rm m})=8\mu_{\rm c}/(3e)=0.7807$
+and $\mathcal C(r_{\rm m})=0.5521$. The averaged criterion gives $\Cl=0.808$, high by $3.4$ per cent in
 amplitude; Eq.~\eqref{coll:eq:dcq} with Eq.~\eqref{coll:eq:qnl} solved self-consistently gives
 $\Cl\simeq0.81$, high by 4 per cent. At $\nu_{\rm c}=8$ a 3.4 per cent error in the critical amplitude
 is a factor $e^{-2.2}\simeq1/9$ in the abundance. The weakness of both criteria is their conditioning. An error $\delta\ln\bar{\mathcal C}_{\rm c}$ in the critical value moves
@@ -1041,13 +1079,14 @@ window~\cite{coll:Musco:2020jjb}. Whether that replacement is right is a questio
 \emph{Summary: what the literature cannot say about the program's peaks.}
 \begin{enumerate}
 \item It has no compaction function and no criterion for a non-spherical peak. The thresholds in three
-dimensions are for one profile family and are stated in amplitude and ellipticity
-[Eq.~\eqref{coll:eq:ecrit}].
+dimensions are for one profile family and are stated in amplitude and ellipticity, in closed form at
+prolateness $p=0$ [Eq.~\eqref{coll:eq:ecrit}].
 \item It has no simulation of a non-Gaussian peak that is also non-spherical, and none of a peak in a
 field with power on shorter scales. For neighbours there are two studies: overlapping spherical
 perturbations lower the threshold by a few per cent, at most 10~\cite{coll:Escriva:2023qnq}, and pairs
 of peaks in three dimensions can form no, one or two black holes~\cite{coll:Escriva:2026kov}.
-\item Its spherical thresholds are known to $10^{-3}$ for one profile and to 1--2 per cent otherwise
+\item Its spherical thresholds are known to $10^{-3}$ or better for two profiles (the basis profile with
+$q=1$ and the Gaussian $\zeta$) and to 1--2 per cent otherwise
 (Table~\ref{coll:tab:dcq}); by Eq.~\eqref{coll:eq:cond} this is 2--4 per cent in amplitude, a factor
 of 4 to 12 in $\beta$ at $\nu_{\rm c}=8$.
 \item Its averaged criterion is degenerate in amplitude near the type-II boundary
