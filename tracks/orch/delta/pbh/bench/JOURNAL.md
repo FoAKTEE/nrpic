@@ -306,7 +306,7 @@ falls to 0.027, the density over the mean rises to 545, the smallest Theta+ R/2 
 below threshold the ratio dips to 0.594 near t = 23 and returns to 0.92, the density peaks at 10.2 near
 t = 31, Theta+ R/2 stays above 1.
 
-## 2026-12-11 19:35 CST, entry 7: outcomes of P-T3b, P-T5, P-F; state at the stopping point
+## 2026-12-11 19:33 CST, entry 7: outcomes of P-T3b, P-T5, P-F; state at the stopping point
 
 **P-T3b: HOLDS** (orch-20261212-012107-b0c84aa). (a), (b), (c) as in P-T3; b1/rst is empty (the t = 0
 restart file was removed while the run went on); c1/rst keeps only the file of the cut, bench.00001.rst,
