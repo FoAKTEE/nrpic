@@ -77,4 +77,4 @@ card-hours per run, 3 to 6 card-hours per bench to 1e-3. Device memory: 11 GiB, 
 
 `scripts/test_decide_f6.py` (the rule on the F6 runs), `scripts/test_start.sh` (two steps of the deck on
 processors, initial residual per level), `scripts/test_plumbing.sh` (the run, session and state scripts on
-the 32^3 deck with forced decisions). Outcomes in JOURNAL entries 3 and 4.
+the 32^3 deck with forced decisions). `scripts/test_worker.sh` (a card task's path: worker.sh registering a session through nrpic-run). Outcomes in JOURNAL entries 3, 4 and 7.

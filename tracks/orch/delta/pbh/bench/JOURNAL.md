@@ -84,7 +84,7 @@ script's docstring.
   Escriva. (F6 started at eps_zeta = 0.1, eps_areal = 0.07.)
 - **A finding about this profile.** Its zeta(r) has an exponential, not a Gaussian, Fourier tail:
   zeta-tilde(k r_m = 2, 5, 10, 15, 20, 25) = 1.53, 3.6e-2, 7.4e-4, 3.1e-5, 1.8e-6, 1.2e-7, the same from the
-  spline and from an ODE solution (probe `scripts/probe_q1_smooth.py`, run unregistered). The core is
+  spline and from an ODE solution (probe `scripts/probe_q1_smooth.py`, registered afterwards as orch-20261212-012548-625121e with the same digits). The core is
   compressed by e^{zeta(0)} = 2.57 in the conformally flat coordinate (zeta ~ 0.94 - 1.6 (r/r_m)^2 near the
   centre) and the map (1 - 1.5 C)^(-1/2) has a singularity near the real axis (1.5 delta_m = 0.75). The
   weight in the central density has its median at k r_m = 5.1 and 99.9 per cent below 23.6. Consequences:
@@ -305,3 +305,29 @@ and ends with status 0.
 falls to 0.027, the density over the mean rises to 545, the smallest Theta+ R/2 crosses zero near t = 58;
 below threshold the ratio dips to 0.594 near t = 23 and returns to 0.92, the density peaks at 10.2 near
 t = 31, Theta+ R/2 stays above 1.
+
+## 2026-12-11 19:35 CST, entry 7: outcomes of P-T3b, P-T5, P-F; state at the stopping point
+
+**P-T3b: HOLDS** (orch-20261212-012107-b0c84aa). (a), (b), (c) as in P-T3; b1/rst is empty (the t = 0
+restart file was removed while the run went on); c1/rst keeps only the file of the cut, bench.00001.rst,
+which segment c2 resumed from; (d) three segments, then "max_runs 3 spent".
+**P-T5: HOLDS.** worker.sh registered one session from wt/prod (orch-20261212-012425-ffe1c89; registration took
+5.4 minutes, 19:20:24 to 19:25:47, behind three other registrations: on the card lane the fourth card of a
+lane will wait as long); the session's wall limit came from the lane job (`-t 00:49:50`); TW-01 at 0.8 was
+UNDECIDED after its extension; "max_runs 1 spent"; the session completed; a second worker found nothing and
+ended with status 0 without registering.
+**P-F: HOLDS** (orch-20261212-012401-a737ca5, `fig_f6_test.png`, looked at): above threshold the lapse ratio
+falls to 0.027 without a turn, the density over the mean rises to 545, the smallest Theta+ R/2 on the axes
+falls in a straight line from t = 18 and is first negative in the slice 58.02; below, the ratio dips to
+0.594 at t = 23 and is back at 0.918, the density peaks at 10.2 at t = 30.8 and falls to 1.80, Theta+ R/2
+stays at 1.006 or more. The lapse ratio of the run below threshold crosses 0.9 near t = 53, where the
+monitor would have stopped it.
+**Probe of entry 1.2** registered: orch-20261212-012548-625121e (same digits).
+**Gauge step (remark to entry 1.5).** No step-limit warning of the gauge at start in the M16 runs of P-T2
+(`z4c_newdt_gauge.cpp` prints one when the step the cfl allows exceeds the gauge's stability bound): the cfl
+0.2 step lies inside it.
+
+**State at the stopping point.** No card lane has run: the A100 lane (job 25195567) is now projected for
+2026-12-12 17:16. Queued: 11-bench-1-w01..w08-G16 and 11-bench-1-w01..w08-Q16 (entry 5), states
+`scratch/orch/bench/state/G16` and `Q16` initialised and empty. No bracket exists yet; predictions P-G16-1,
+P-G16-2, P-Q16-1, P-Q16-2, P-R and P-C (entry 5) await the runs.
