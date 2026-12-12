@@ -132,7 +132,7 @@ executable writes the same files as the serial one there.
 `libmpi_gtl_cuda`. Only an MPI card build compiles the new statements (without MPI they are removed by the
 preprocessor), so that is the one built. No card run.
 
-## 2026-12-11 20:10 CST, entry 2: outcomes of P-a and P-d
+## 2026-12-11 20:08 CST, entry 2: outcomes of P-a and P-d
 
 **Data** (run orch-20261212-020014-edb356d): `g32.nrcosmo2` (sha256 ef03dad4..., hubble 1.0, rho_b 0.1194,
 psi_max 1.455), `g32_off.nrcosmo2` moved by (5, 11, 3) cells (eb829bc1...; the inverse roll gives the
@@ -152,3 +152,14 @@ the build log) and linked without an error; 41 compiler warnings in the log, non
 `ldd` shows `libmpi_gnu.so.12` and `libmpi_gtl_cuda.so.0`. Copy `.work/exe/athena_gpu_mpi_new`, sha256
 d2ab6703...; its `.info` names edb356d14, the HEAD at the time of the copy, which differs from 46650797c
 only outside `athenak/` (journal and scripts). Not run on a card.
+
+## 2026-12-11 20:14 CST, entry 3: outcome of P-c
+
+**P-c HOLDS, 46 of 46** (run orch-20261212-020759-0923158, `t_c.sh`, 20:08 to 20:13; base and new each one
+MPI rank through a wrapper that starts `srun -n 1 --mpi=cray_shasta` pinned to a free core of the pool):
+eight set-ups two at a time, REGRESSION PASS: geo 2/2, boris 2/2, jeans 5/5, c1 5/5, c2 3/3, c3 14/14, c4
+4/4, c5 10/10 identical; binary alone (60 GB a step; 43 s and 42 s), REGRESSION PASS, 1/1 identical. No
+item of class a, b or other; every run exit 0. The same 46 items as `JOURNAL-delta-c1.md` entry 7 with
+the serial executables. The tail of `t_c.sh` printed an error of `tail` (an option form that GNU tail
+refuses with two files) after the work was done; fixed in the script (`tail -n 15`), no effect on the
+test.

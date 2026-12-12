@@ -39,5 +39,5 @@ fail=0
     --out "$out/r8" --cases geo,boris,jeans,c1,c2,c3,c4,c5 --cores 2 > "$out/r8.txt" 2>&1 || fail=1
 MEMG=60 "$PY" "$WT/tracks/core/analysis/release/regress_v04.py" --base "$out/athena_base" \
     --new "$out/athena_new" --out "$out/rbin" --cases binary --cores 1 > "$out/rbin.txt" 2>&1 || fail=1
-tail -15 "$out/r8.txt" "$out/rbin.txt"
+tail -n 15 "$out/r8.txt" "$out/rbin.txt"
 exit $fail
