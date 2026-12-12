@@ -208,3 +208,86 @@ left; `worker.sh` registers the session only if the state has work. `test_plumbi
 max_runs 2, forced decision at t >= 1) runs two segments, TC-01 at 0.8 and TC-02 at 0.9 (0.7 lies below the
 verified lower end 0.8), both recorded DISPERSAL, then logs "max_runs 2 spent" and ends with status 0.
 Refuted by another sequence.
+
+## 2026-12-11 19:15 CST, entry 4: outcomes of P-T2, P-T3, P-T4
+
+**P-T2: HOLDS** (run orch-20261212-005943-202b021; the second attempt orch-20261212-005804-7ec4edf failed
+because my script gave AthenaK the deck by a path relative to the run directory). All three cases start with
+288 MeshBlocks and no stop and write the three Z4c axis series, the density and constraint slices and the
+histories; decide.py reads them and answers UNDECIDED ("no history yet"). Initial Hamiltonian residual on
+the x axis in units of 16 pi rho_b (rms, largest), level by level from the root to level 4:
+
+| Case | root | 1 | 2 | 3 | 4 | history rms (code units) | host memory |
+|---|---|---|---|---|---|---|---|
+| G, mu = 0.80, 64^3 file | 5.7e-10 | 9.0e-6 | 1.8e-4 | 1.6e-4 | 2.2e-4, 3.2e-4 | 1.5e-4 | 11.3 GB |
+| Q1, delta_m = 0.50, 256^3 file | 2.4e-7 | 6.6e-9 | 1.1e-8 | 1.5e-6 | 1.2e-4, 2.0e-4 | 8.6e-6 | 13.0 GB |
+| Q1, delta_m = 0.50, 64^3 file | 1.2e-5 | 1.1e-5 | 3.5e-4 | 1.0e-3 | 1.5e-3, 2.4e-3 | 3.2e-4 | 11.3 GB |
+
+Against the clauses: G-64 level 4 2.2e-4 < 1e-3; Q1-256 1.2e-4 < 2e-4; Q1-64 is 13 times Q1-256 on level 4
+(>= 3). Serial speed 1.33e4 to 1.36e4 cell updates per second, as C1 measured. Two remarks. (1) Measured
+against the local source rather than 16 pi rho_b, the G-64 residual is not small: the central density
+contrast of G at mu = 0.8 on the initial slice is about 6.5e-3, so 2.2e-4 is 3 per cent of it (Q1-256: about
+0.6 per cent; Q1-64: 7 per cent). F6 found the 64^3 file harmless for a yes or no at 20 per cent; near the
+threshold this is untested, so the G bracket at 1e-3 is to be checked at its two ends with 256^3 files
+(entry 5). (2) Host memory of the serial run, 11.3 GB for 1.18e6 cells, agrees with C1's 10.9 GiB on the card.
+
+**P-T3: HOLDS** (run orch-20261212-005757-d3adba3). (a) TA-01 undecided at tlim 0.5, extended once from its
+restart file to 1.0, recorded UNDECIDED. (b) TB-01 stopped while running at t = 3.45 by the forced decision
+(SIGKILL, status 137), recorded DISPERSAL. (c) TB-02's first segment ended on the wall limit at t = 13.885
+with bench.00001.rst linked into the chain; worker wC.r1 got the run back, segment 2 started with `-r` from
+that file and was decided at t = 15.44. One thing I had not foreseen: AthenaK writes every output at a
+fresh start, a restart file at t = 0 included (b1/rst/bench.00000.rst; 2.4 GB on M16). bench_run.sh now
+removes that file once the run has written its second axis slice (it is never needed: the data file is
+kept). Label format fixed ("a1." -> "a1").
+
+**P-T4: FAILS as written, the mechanism behaved as designed.** The session ran three segments, TC-01 (0.8),
+TC-02 (0.9), TC-03 (1.0), all DISPERSAL, then logged "max_runs 3 spent" and ended with status 0. I predicted
+two runs and "max_runs 2": the test's state used the common configuration of the script, max_runs 3, which
+I misread; with the lower end at 0.9 and no collapse the third amplitude is one step (0.1) above, as the rule
+says.
+
+## 2026-12-11 19:20 CST, entry 5: predictions for steps 1 and 2 (1e-2, then 1e-3) of G and Q1; what is queued
+
+Both benchmarks are bisected on the coarse mesh M16 by the card queue (README section 4): one state per
+benchmark, the 1e-2 bracket being the stage the bisection passes on its way to 1e-3 (same mesh, files and
+start, so the second step refines the first). Benches: **G16** (G, 64^3 files as the brief says, eps = 0.1;
+initial amplitudes 0.795, 0.775, 0.815, then steps of 0.02 outward while an end is missing, then midpoints;
+target 1e-3 in mu; at most 14 runs) and **Q16** (Q1, 256^3 files, eps_areal = 0.1; 0.4975, 0.4775, 0.5175;
+target 1e-3 in delta_m; at most 14 runs). Executable `athena_gpu_a100`, deck `bench_m16.athinput`.
+
+**P-G16-1 (1e-2).** 0.775 and 0.795 disperse, 0.815 and 0.805 collapse: the 1e-2 bracket is [0.795, 0.805].
+**P-G16-2 (1e-3).** The final bracket's midpoint is 0.799 +- 0.003; refuted if the bracket lies outside
+[0.795, 0.805]. Why: the profile and the start are those of the 1D source; the difference is resolution.
+Ning et al.'s 3D bracket moved up by 5e-5 when they halved a finest spacing of r_m/1000; ours is r_m/111 at
+the centre and r_m/28 to r_m/56 where the horizon forms, a factor 9 to 36 coarser, which extrapolates to an
+upward shift of 5e-4 (linear) to 4e-3 (quadratic, over the factor 9); I take the threshold to rise with
+coarseness (numerical diffusion in the fluid and the Kreiss-Oliger term work against the collapse), and add
+the unknown effect of the 64^3 file's start residual (entry 4) as +-1e-3.
+**P-Q16-1 (1e-2).** 0.4775 and 0.4975 disperse, 0.5175 and 0.5075 collapse: [0.4975, 0.5075].
+**P-Q16-2 (1e-3).** Midpoint 0.501 +- 0.004 in delta_m (C_l(r_m) = 0.669); refuted if the bracket lies outside
+[0.4975, 0.506]. Why: Escriva's 0.49774 at the same eps, shifted up by the same mechanism as G but more,
+because the Q1 core is narrower in our coordinate (entry 1.2) and is resolved by fewer cells; plus Escriva's
+own O(1e-3) floor from eps = 0.1, since our data differ from his at O(eps^2) (second-order growing mode with
+the fluid from the constraints, against his first-order quasi-homogeneous solution).
+**P-R (every run of both).** Collapses have their first trapped slice between t = 55 and 120 (F6 at +18 per
+cent: 58.0; nearer the threshold, later); dispersals are decided between t = 45 and 120; at most two runs
+per bench end UNDECIDED; the horizon finder accepts nothing; device memory at most 13 GiB (G) and 15 GiB
+(Q1, with the 256^3 file); on average at most 0.35 card-hours per run.
+**P-C (cost).** Each bench reaches 1e-3 within its 14 runs and 5 card-hours, 10 card-hours for both, a third
+of the 30 card-hours of this pass. Estimate: F6's 0.204 s per step; a run decided near t = 70 is 3900 steps,
+13 minutes, plus start (data: 1 s for 64^3, about 50 s for 256^3 on 8 cores) and the session's registration
+(about 2 minutes, once per card and lane).
+
+**Afterwards (not queued; written here so that the plan is on record).** (i) G16's two final bracket ends
+again from 256^3 files (2 runs), which tests the brief's premise that the 64^3 file gives the same yes/no near
+the threshold. (ii) Step 3, 1e-4 for G at three resolutions: M16, M20, M24 (same level boundaries, every
+spacing 1, 0.8, 0.67 times; cfl 0.2 so the step scales with the spacing; files at twice the root: 128^3,
+160^3, 192^3), each started from the 1e-3 bracket widened to +-2e-3, target 1e-4. Cost at 5.8e6 cell updates
+per second, a run decided near t = 70: M16 0.25, M20 0.6, M24 1.2 card-hours (M24 needs two lanes per run;
+the scripts continue a cut run from its restart file); about 5 runs each: 10 card-hours. (iii) The start
+check of the specification (07 item 2) at the final ends: eps halved.
+
+**Queued at the end of this entry:** `enqueue_bench.sh enqueue G16 8` and `enqueue_bench.sh enqueue Q16 8`:
+tasks 11-bench-1-w01-G16 ... w08-G16 and 11-bench-1-w01-Q16 ... w08-Q16, --gpu a100, walltime header
+1500 s, sorted so that the two benches alternate. The A100 lane (job 25195567) is projected to start
+2026-12-12 20:57; no card lane is open now.

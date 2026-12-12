@@ -87,6 +87,11 @@ while :; do
   dec=undecided
   while kill -0 "$apid" 2>/dev/null; do
     sleep 30
+    # AthenaK writes every output at a fresh start, the restart file too (rst/<base>.00000.rst, 2.4 GB on
+    # M16); it is never needed (the data file is kept), so it goes once the run has left t = 0
+    if [[ -z $last && -e $run/rst/bench.00000.rst ]] && [[ -n $(ls "$run"/tab/*.z4cx.00001.tab 2>/dev/null) ]]; then
+      rm -f "$run/rst/bench.00000.rst"
+    fi
     "$PY" "$S/decide.py" "$runs" --tlim "$T" --box "$box" --json "$run/decision.json" ${BENCH_FORCE_AT:+--force-at $BENCH_FORCE_AT} > /dev/null 2>> "$run/decide.err"
     dec=$("$PY" -c "import json; print(json.load(open('$run/decision.json'))['decision'])" 2>/dev/null || echo undecided)
     if [[ $dec == collapse || $dec == dispersal ]]; then

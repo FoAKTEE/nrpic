@@ -82,7 +82,7 @@ def task_alive(worker):
 def new_run(s, amp, worker):
     c = s["config"]
     k = len(s["runs"]) + 1
-    label = "%s-%02d-a%s" % (c["bench"], k, ("%.6f" % amp).rstrip("0"))
+    label = "%s-%02d-a%s" % (c["bench"], k, ("%.6f" % amp).rstrip("0").rstrip("."))
     chain = os.path.join(c["chains"], label)
     s["runs"][label] = dict(label=label, amp=amp, worker=worker, status="inflight", chain=chain,
                             started=time.time(), beat=time.time(), segments=0)
