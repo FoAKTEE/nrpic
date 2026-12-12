@@ -220,3 +220,45 @@ run, per variable).** For the new runs of G: A <= 1e-13 for every Z4c variable (
 H_i = 1, where Khat is about -3 and alpha up to about 7) and A <= 1e-13 for the fluid velocities; so
 A/S large only where S is small. For base: A(alpha) >= 1e-4. Refuted by an absolute difference above
 1e-13 in the new runs, which would point to more than rounding of Khat_ref.
+
+## 2026-12-11 20:49 CST, entry 5: outcome of P-abs; the dumps were single precision; deck A stopped again; predictions P-b3
+
+Run orch-20261212-023855-89ec09a (`t_b2.sh`, 20:41 to 20:47, manifest "failed").
+
+**Deck A stopped again on several ranks**, now at `<particles> region_dcycle (region norms) has not been
+ported to more than one MPI rank` (the deck sets `region_dcycle = 1`). The list of options the port
+refuses is in `particles/nrpic_mpi.cpp` lines 175-202; of the deck's options only `deposit_fine_shape` and
+`region_dcycle` are in it. I should have read that list before entry 4. The one-rank runs ended
+normally.
+
+**P-abs as written is REFUTED, and the measure was coarser than I thought.** `analyse_b.py` on the G sets
+of entry 4: new, largest absolute differences over all cells and dumps: Theta 1.46e-11 (= 2^-36),
+g_yz and Gamma_y 3.64e-12 (2^-38), A_xz, A_yz 9.1e-13 (2^-40), velocities 1.4e-14 to 5.7e-14 (2^-46 to
+2^-44); alpha, Khat, chi, g_xx, g_yy, g_zz, density, pressure 0. I had predicted <= 1e-13 for every Z4c
+variable. Every one of these differences is a power of two, and the dump header says `size of
+variable=4`: AthenaK writes binary dumps in single precision unless `double_precision = true`. So the
+numbers above are one-float-rounding flips where the double values differ in their low bits, and "alpha
+identical" in entry 4 means identical to float precision, not bit-identical. The base numbers (alpha
+3.6e-3 and 2.1e-2 absolute for 2 and 8 ranks; P-abs said >= 1e-4: holds) and the control (no flip
+anywhere) stand at that precision. A mistake of the test design: the dumps should have been double.
+
+The tables of Z4c along the three axes (`data_format = %.13e`, 14 digits, same run) give a finer view
+for the new runs, d per column over all 13 tables: alpha 6.5e-14 (2 ranks) and 5.0e-14 (8 ranks), Khat
+8.4e-14, chi 9.1e-14, g_xx 1.0e-13; the small variables 1e-11 to 8e-10 of their largest value on the
+lines (Gamma_z 8.0e-10, A_xx 2.7e-10). The control: 0 in every column. Base, 8 ranks: alpha 1.3e-3,
+Khat 2.2e-3, off-diagonal and A_ij of order 10 (relative to a value on the axis that is nearly zero).
+
+**P-b3 (`t_b3.sh`: binary dumps in double precision; G sets new and ctl on 1, 2, 8 ranks; deck A with
+`deposit_fine_shape = false` and `region_dcycle = 0`, base on 1 and 8, new on 1, 2, 8 ranks).**
+Written after seeing the tables above, so the numbers here are informed by them.
+- All runs exit 0, deck A included (refinement, tracker crossing the face, particles on 2 and 8 ranks).
+- ctl: every variable of every dump identical, now in double precision (d = 0).
+- new, G: A/S <= 1e-12 for alpha, Khat, chi, g_xx, g_yy, g_zz, density, pressure (expected about 1e-13,
+  as on the axes); absolute A <= 1e-10 for every other Z4c variable and the velocities (expected up to
+  about 2e-11 for Gamma, whose equation takes derivatives of the lapse's low-bit noise); the per-dump A
+  of alpha not growing by more than a factor 10 from cycle 10 to cycle 40.
+- A: a_base/np1 and a_new/np1 identical bytes; base 8 ranks against 1: A(alpha) > 1e-8 by cycle 60;
+  new: the same bounds as for G (the particle deposit adds its own reordered sums).
+The criterion for "agree to rounding" is the line for new, G and A: A/S <= 1e-12 in the O(1) fields
+and A <= 1e-10 in units G = c = 1, H_i = 1 elsewhere, against differences of 1e-3 to 1e-1 before the
+change.
