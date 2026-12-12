@@ -263,10 +263,50 @@ The criterion for "agree to rounding" is the line for new, G and A: A/S <= 1e-12
 and A <= 1e-10 in units G = c = 1, H_i = 1 elsewhere, against differences of 1e-3 to 1e-1 before the
 change.
 
-## 2026-12-11 20:53 CST, entry 6: the first start of P-b3 stopped on a command-line parameter
+## 2026-12-11 20:50 CST, entry 6: the first start of P-b3 stopped on a command-line parameter
 
 Run orch-20261212-024859-f1feaa7 (manifest "failed"): every AthenaK run stopped at start-up with
 `Parameter 'double_precision' in block 'output8' on command line not found`: AthenaK takes a command-line
 value only for a parameter that the deck already has. `t_b3.sh` now writes `double_precision = true`
 into the two decks after `file_type = bin` (the only binary blocks are the dumps that `decks.sh`
 appends). Nothing else changed; P-b3 of entry 5 stands as written.
+
+## 2026-12-11 21:06 CST, entry 7: outcome of P-b3 (double-precision dumps): holds in every line
+
+Run orch-20261212-025046-36466df (`t_b3.sh`, lane 25199646, 20:51 to 21:01, manifest "completed").
+All 16 AthenaK runs exit 0: G 1:47 / 1:05 / 0:37 on 1 / 2 / 8 ranks; A 2:30 to 2:35 on one rank, 1:38 on
+two, 0:58 to 1:11 on eight, each to cycle 60, t = 1.33, with 14 MeshBlocks created by refinement (27 to
+41) and the tracker carried across the face x = 3 (x = -2.835 at the end, `flrw.co_0.txt`). A
+(absolute) and S (largest |x|) from `analyse_b.py` over all cells of all dumps (`abs.txt`, `abs.json`).
+
+**ctl (lapse_kdriver = 0), G: HOLDS.** Every variable of every dump identical in double precision between
+1, 2 and 8 ranks (A = 0).
+
+**new, G: HOLDS.**
+
+| pair | A/S alpha | A/S Khat | A/S chi, g_ii | A/S dens, press | largest A elsewhere |
+|---|---|---|---|---|---|
+| 2 against 1 | 3.4e-14 | 2.3e-15 | 2.2e-15, 4.4e-15 | 1.4e-15, 7.8e-16 | g_xz 4.1e-15, Gamma_z 3.3e-15, Theta 8.4e-16, velocities 5.1e-16 |
+| 8 against 1 | 2.3e-14 | 1.1e-15 | 1.1e-15, 4.0e-15 | 7.1e-16, 4.0e-16 | g_yz 3.9e-15, Gamma_z 3.0e-15, Theta 6.7e-16, velocities 4.5e-16 |
+| 8 against 2 | 4.9e-14 | 1.5e-15 | 1.5e-15, 4.0e-15 | 9.2e-16, 4.9e-16 | g_xz 3.9e-15, Gamma_z 3.3e-15, Theta 7.5e-16, velocities 5.4e-16 |
+
+Bounds: A/S <= 1e-12 in the O(1) fields, A <= 1e-10 elsewhere: met with a margin of 20 to 1e5. The
+lapse's A by cycle 10/20/30/40 (8 against 1): 1.8e-14, 3.3e-14, 6.3e-14, 1.6e-13, a factor 8.8 (2
+against 1: 3.0; 8 against 2: 4.9), inside the factor 10 of the prediction; it grows with the lapse itself
+(alpha_max 1 to 6.8) and with the number of stages. So in double precision every variable, not only
+alpha, agrees to rounding; the larger numbers of entries 4 and 5 were the float dumps.
+
+**Deck A: HOLDS.** a_base/np1 and a_new/np1: 9 of 9 files identical (one rank, this variant of the deck).
+base, 8 against 1: alpha A = 3.7e-4, 7.9e-4, 1.6e-3 at cycles 20, 40, 60 (> 1e-8: holds); Khat 9.6e-4,
+the small fields 5 to 27 per cent of their largest value. new, 2 and 8 against 1 and 8 against 2: A/S
+alpha 4.6e-15 to 6.1e-15, Khat 8.6e-15 to 9.2e-15, chi 1.1e-15 to 1.3e-15, g_ii <= 5.6e-15; A elsewhere <=
+5.8e-14 (Gamma_z); the particle histories `flrw.nrpic.hst`, `flrw.cstat.hst` within 2.6e-12 and 3.5e-12 of
+their columns' largest values, `flrw.z4c.user.hst` identical. Multi-rank runs write `flrw.mpi.hst`, which
+one rank does not (listed as missing by `cmp_fields.py`; not a difference).
+
+**Summary of test b.** On the program's deck G after 40 steps the decomposition changed the lapse by
+5e-4 (2 ranks) and 3e-3 (8 ranks) of its largest value before the change, and by 2e-14 to 5e-14 after
+it; with the driver off the decomposition changes nothing. The same holds with refinement, particles and
+a tracker (deck A: 6e-4 before, 6e-15 after). The tolerance I would state for any later check: A/S <=
+1e-12 in alpha, Khat, chi, g_ii, density and pressure, and A <= 1e-10 in the other fields (units
+G = c = 1, H_i = 1), on double-precision dumps; the measured values are below 5e-14 and 6e-14.
