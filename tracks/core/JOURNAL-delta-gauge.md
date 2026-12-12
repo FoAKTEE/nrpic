@@ -271,7 +271,7 @@ value only for a parameter that the deck already has. `t_b3.sh` now writes `doub
 into the two decks after `file_type = bin` (the only binary blocks are the dumps that `decks.sh`
 appends). Nothing else changed; P-b3 of entry 5 stands as written.
 
-## 2026-12-11 21:06 CST, entry 7: outcome of P-b3 (double-precision dumps): holds in every line
+## 2026-12-11 21:02 CST, entry 7: outcome of P-b3 (double-precision dumps): holds in every line
 
 Run orch-20261212-025046-36466df (`t_b3.sh`, lane 25199646, 20:51 to 21:01, manifest "completed").
 All 16 AthenaK runs exit 0: G 1:47 / 1:05 / 0:37 on 1 / 2 / 8 ranks; A 2:30 to 2:35 on one rank, 1:38 on
@@ -298,7 +298,7 @@ alpha, agrees to rounding; the larger numbers of entries 4 and 5 were the float 
 
 **Deck A: HOLDS.** a_base/np1 and a_new/np1: 9 of 9 files identical (one rank, this variant of the deck).
 base, 8 against 1: alpha A = 3.7e-4, 7.9e-4, 1.6e-3 at cycles 20, 40, 60 (> 1e-8: holds); Khat 9.6e-4,
-the small fields 5 to 27 per cent of their largest value. new, 2 and 8 against 1 and 8 against 2: A/S
+the small fields 2 to 27 per cent of their largest value. new, 2 and 8 against 1 and 8 against 2: A/S
 alpha 4.6e-15 to 6.1e-15, Khat 8.6e-15 to 9.2e-15, chi 1.1e-15 to 1.3e-15, g_ii <= 5.6e-15; A elsewhere <=
 5.8e-14 (Gamma_z); the particle histories `flrw.nrpic.hst`, `flrw.cstat.hst` within 2.6e-12 and 3.5e-12 of
 their columns' largest values, `flrw.z4c.user.hst` identical. Multi-rank runs write `flrw.mpi.hst`, which
