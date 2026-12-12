@@ -153,7 +153,7 @@ the build log) and linked without an error; 41 compiler warnings in the log, non
 d2ab6703...; its `.info` names edb356d14, the HEAD at the time of the copy, which differs from 46650797c
 only outside `athenak/` (journal and scripts). Not run on a card.
 
-## 2026-12-11 20:14 CST, entry 3: outcome of P-c
+## 2026-12-11 20:13 CST, entry 3: outcome of P-c
 
 **P-c HOLDS, 46 of 46** (run orch-20261212-020759-0923158, `t_c.sh`, 20:08 to 20:13; base and new each one
 MPI rank through a wrapper that starts `srun -n 1 --mpi=cray_shasta` pinned to a free core of the pool):
