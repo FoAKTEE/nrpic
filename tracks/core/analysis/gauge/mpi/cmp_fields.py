@@ -62,7 +62,7 @@ def table(path):
     with open(path) as f:
         for ln in f:
             if ln.startswith("#"):
-                if "[" in ln or "x1v" in ln or "time" in ln:
+                if not rows:            # the last comment line before the data names the columns
                     names = ln.lstrip("#").split()
                 continue
             if ln.strip():
