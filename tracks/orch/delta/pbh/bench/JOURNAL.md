@@ -182,3 +182,29 @@ in the run), recorded DISPERSAL with 2 <= t_decision <= 8; (c) the first segment
 a restart file linked into the chain, the same worker (as `wC.r1`) gets the run back, the second segment
 starts with `-r` from that file and is decided. The state then holds one run in TA and two in TB, all done.
 Refuted by any other path.
+
+## 2026-12-11 19:08 CST, entry 3: outcomes of P-T1; P-T2 and P-T3 failed on a script name; one registration per session; prediction P-T4
+
+**P-T1: HOLDS.** Run orch-20261212-005408-5375a72. Above threshold: COLLAPSE; first trapped slice t = 58.017
+(three neighbouring cells, +x, s = 7.008, R = 319.4, Theta+ R/2 = -0.0073), confirmed by the slice at
+t = 59.005 (predicted [58.0, 59.1]). Below: DISPERSAL at the last record t = 60 (lapse ratio 0.9176, minimum
+0.5941 at t = 23.0; density over the mean 1.797, maximum 10.23 at t = 30.8; smallest Theta+ R/2 on the axes
+1.006). The rule reproduces F6's reading.
+
+**P-T2 and P-T3: first attempts void.** Runs orch-20261212-005612-c44e902 (P-T2) and
+orch-20261212-005620-2479631 (P-T3) failed before AthenaK started: my bisection controller was named
+`bisect.py`, which shadows the standard-library module `bisect` for every script in the same directory
+(scipy imports random, which imports bisect). Renamed `bench_state.py`; nothing else changed in the tested
+scripts. Both are rerun as written in entry 2.
+
+**Change: one registration per session.** A registration through nrpic-run took about two minutes on the
+processor lane (run directory 00:54:08Z, command start 00:56:11Z), serialised over all agents by one lock.
+With one registration per bisection run, four cards opening together would wait 2, 4, 6 and 8 minutes and
+pay it again for every run. `scripts/session.sh` now runs inside one registered run per card task and takes
+bisection runs one after another (each in `<label>.s<segment>`) while the lane has at least 20 minutes
+left; `worker.sh` registers the session only if the state has work. `test_plumbing.sh` gains a part (d).
+
+**P-T4 (part (d) of `test_plumbing.sh`).** A session on a fresh state TC (initial amplitudes 0.8, 0.7, 0.9,
+max_runs 2, forced decision at t >= 1) runs two segments, TC-01 at 0.8 and TC-02 at 0.9 (0.7 lies below the
+verified lower end 0.8), both recorded DISPERSAL, then logs "max_runs 2 spent" and ends with status 0.
+Refuted by another sequence.

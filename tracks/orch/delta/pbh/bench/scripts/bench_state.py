@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Shared bisection of one benchmark across card tasks (bench/README.md, section 4). Standard library only.
 
-    bisect.py init   STATE_DIR --config CONFIG.json     (refuses an existing state)
-    bisect.py assign STATE_DIR --worker W [--peek]        -> JSON {action: run|resume|none, ...}
-    bisect.py record STATE_DIR --label L --decision DECISION.json
-    bisect.py beat   STATE_DIR --label L
-    bisect.py status STATE_DIR
+    bench_state.py init   STATE_DIR --config CONFIG.json     (refuses an existing state)
+    bench_state.py assign STATE_DIR --worker W [--peek]        -> JSON {action: run|resume|none, ...}
+    bench_state.py record STATE_DIR --label L --decision DECISION.json
+    bench_state.py beat   STATE_DIR --label L
+    bench_state.py status STATE_DIR
 
 STATE_DIR/state.json holds the configuration and every run: label, amplitude, worker (the queue task name
 without its ".rN" suffix), status inflight|done, decision collapse|dispersal|undecided|failed. Under an
@@ -182,6 +182,7 @@ def main():
                                                               "tlim_ext", "eps", "box", "rm", "extra")})
             else:
                 out["why"] = v
+                out["transient"] = v.startswith("waiting") or v.startswith("the runs in flight")
             lo, hi = bracket(s)
             out.update(lo=lo, hi=hi)
             if not a.peek:

@@ -37,7 +37,7 @@ if ! mkdir "$chain/lock" 2>/dev/null; then
 fi
 touch "$chain/lock/beat"
 ( while sleep 60; do touch "$chain/lock/beat" 2>/dev/null || exit 0
-    "$PY" "$S/bisect.py" beat "$state" --label "$label" >/dev/null 2>&1; done ) &
+    "$PY" "$S/bench_state.py" beat "$state" --label "$label" >/dev/null 2>&1; done ) &
 beat=$!
 apid=; mon=; killed=0; termed=0
 cleanup() { kill $beat 2>/dev/null; [[ -n $mon ]] && kill "$mon" 2>/dev/null; rm -f "$chain/lock/beat"; rmdir "$chain/lock" 2>/dev/null; }
@@ -103,7 +103,7 @@ while :; do
   log "athena ended rc=$rc decision=$dec reason=$reason $(grep -h '^time=.*cycle=' "$run/athena.log" | tail -1)"
   if [[ $dec == collapse || $dec == dispersal ]]; then
     cp "$run/decision.json" "$chain/final.json"
-    "$PY" "$S/bisect.py" record "$state" --label "$label" --decision "$chain/final.json" | tee -a "$run/bench_run.log"
+    "$PY" "$S/bench_state.py" record "$state" --label "$label" --decision "$chain/final.json" | tee -a "$run/bench_run.log"
     exit 0
   fi
   [[ -n $newest ]] && ln -f "$newest" "$chain/$(basename "$newest")"
@@ -116,11 +116,11 @@ while :; do
       touch "$chain/extended"; log "undecided at tlim = $T: extended once to $tlim_ext"; continue
     fi
     cp "$run/decision.json" "$chain/final.json"
-    "$PY" "$S/bisect.py" record "$state" --label "$label" --decision "$chain/final.json" | tee -a "$run/bench_run.log"
+    "$PY" "$S/bench_state.py" record "$state" --label "$label" --decision "$chain/final.json" | tee -a "$run/bench_run.log"
     exit 0
   fi
   log "AthenaK failed (rc=$rc); recorded as failed"
   "$PY" -c "import json; d=json.load(open('$run/decision.json')); d['decision']='failed'; d['rc']=$rc; json.dump(d,open('$chain/final.json','w'))"
-  "$PY" "$S/bisect.py" record "$state" --label "$label" --decision "$chain/final.json" | tee -a "$run/bench_run.log"
+  "$PY" "$S/bench_state.py" record "$state" --label "$label" --decision "$chain/final.json" | tee -a "$run/bench_run.log"
   exit 1
 done
