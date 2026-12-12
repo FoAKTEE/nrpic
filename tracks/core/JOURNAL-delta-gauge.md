@@ -131,3 +131,24 @@ executable writes the same files as the serial one there.
 `.work/build_gpu_mpi_v14`) of source 46650797c compiles and links without an error; `ldd` shows
 `libmpi_gtl_cuda`. Only an MPI card build compiles the new statements (without MPI they are removed by the
 preprocessor), so that is the one built. No card run.
+
+## 2026-12-11 20:10 CST, entry 2: outcomes of P-a and P-d
+
+**Data** (run orch-20261212-020014-edb356d): `g32.nrcosmo2` (sha256 ef03dad4..., hubble 1.0, rho_b 0.1194,
+psi_max 1.455), `g32_off.nrcosmo2` moved by (5, 11, 3) cells (eb829bc1...; the inverse roll gives the
+input back exactly, checked by `roll_data.py`), `lat/particles.nrp` (8c5476ed...).
+
+**P-a HOLDS** (run orch-20261212-020310-21cb108, `t_a.sh`, base and new each one MPI rank via `srun -n 1`
+on its own core; G 40 cycles to t = 5.75 in 99 s, A 60 cycles in 154 s, both "Terminating on cycle
+limit"): G 70 of 70 files identical (three history files, 54 tables, 6 + 5 binary dumps of Z4c and fluid,
+two restart files: these too are the same bytes, the 36 unset bytes included); A 10 of 10 identical (five
+binary dumps of Z4c at cycles 0 to 60 with refinement, the tracker file, four history files of Z4c and
+particles). No file in class a, b or other. So on one rank the reduction leaves every bit as it was,
+with the driver on, with a fluid, and with adaptive refinement, particles and a tracker.
+
+**P-d HOLDS** (`build.sh gpu`, `.work/build_gpu_mpi_gauge`, started 19:55:47 from 46650797c, 330 s on 16
+cores of lane 25198318): nvcc 13.2 (host g++ 14.2.1), A100, MPI on, compiled `z4c_calcrhs.cpp` (line 404 of
+the build log) and linked without an error; 41 compiler warnings in the log, none in `z4c_calcrhs.cpp`.
+`ldd` shows `libmpi_gnu.so.12` and `libmpi_gtl_cuda.so.0`. Copy `.work/exe/athena_gpu_mpi_new`, sha256
+d2ab6703...; its `.info` names edb356d14, the HEAD at the time of the copy, which differs from 46650797c
+only outside `athenak/` (journal and scripts). Not run on a card.
