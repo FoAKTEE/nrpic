@@ -25,6 +25,10 @@
 // after tmunu.hpp: the tracker header defines the macro NDIM
 #include "z4c/compact_object_tracker.hpp"
 
+#if MPI_PARALLEL_ENABLED
+#include <mpi.h>
+#endif
+
 namespace z4c {
 
 template <int NGHOST>
@@ -47,7 +51,9 @@ TaskStatus Z4c::CalcRHS(Driver *pdriver, int stage) {
 
   // Reference values of the driver towards constant mean curvature (lapse_kdriver):
   // the largest lapse and the proper-volume mean of Khat, taken from the state of this
-  // stage, so that the driver vanishes identically in a homogeneous universe.
+  // stage, so that the driver vanishes identically in a homogeneous universe. Both are
+  // those of the whole mesh: the sums and the maximum over this rank's MeshBlocks are
+  // reduced over all ranks before they are used.
   if (opt.lapse_kdriver != 0.0) {
     auto &u0_ = pmy_pack->pz4c->u0;
     const int ichi = I_Z4C_CHI, ikh = I_Z4C_KHAT, ial = I_Z4C_ALPHA;
@@ -65,6 +71,18 @@ TaskStatus Z4c::CalcRHS(Driver *pdriver, int stage) {
       lk += w*u0_(m,ikh,k,j,i);
       lamax = fmax(lamax, u0_(m,ial,k,j,i));
     }, Kokkos::Sum<Real>(vol), Kokkos::Sum<Real>(kvol), Kokkos::Max<Real>(amax));
+#if MPI_PARALLEL_ENABLED
+    // Every rank calls CalcRHS once per stage (one MeshBlockPack per rank; the task
+    // returns complete at once) and lapse_kdriver is an input value, the same on every
+    // rank, so every rank reaches both collectives, in the same order and outside any
+    // branch on its own data. On one rank both return their input unchanged, so the
+    // result is that of the rank's own sums, bit for bit.
+    Real vk[2] = {vol, kvol};
+    MPI_Allreduce(MPI_IN_PLACE, vk, 2, MPI_ATHENA_REAL, MPI_SUM, MPI_COMM_WORLD);
+    MPI_Allreduce(MPI_IN_PLACE, &amax, 1, MPI_ATHENA_REAL, MPI_MAX, MPI_COMM_WORLD);
+    vol = vk[0];
+    kvol = vk[1];
+#endif
     if (vol > 0.0 && Kokkos::isfinite(kvol) && Kokkos::isfinite(amax) && amax > 0.0) {
       opt.lapse_ref_alpha = amax;
       opt.lapse_ref_khat = kvol/vol;
