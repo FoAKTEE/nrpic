@@ -84,7 +84,7 @@ script's docstring.
   Escriva. (F6 started at eps_zeta = 0.1, eps_areal = 0.07.)
 - **A finding about this profile.** Its zeta(r) has an exponential, not a Gaussian, Fourier tail:
   zeta-tilde(k r_m = 2, 5, 10, 15, 20, 25) = 1.53, 3.6e-2, 7.4e-4, 3.1e-5, 1.8e-6, 1.2e-7, the same from the
-  spline and from an ODE solution (probe `scratch/orch/bench/probe/q1_smooth.py`, not registered). The core is
+  spline and from an ODE solution (probe `scripts/probe_q1_smooth.py`, run unregistered). The core is
   compressed by e^{zeta(0)} = 2.57 in the conformally flat coordinate (zeta ~ 0.94 - 1.6 (r/r_m)^2 near the
   centre) and the map (1 - 1.5 C)^(-1/2) has a singularity near the real axis (1.5 delta_m = 0.75). The
   weight in the central density has its median at k r_m = 5.1 and 99.9 per cent below 23.6. Consequences:
