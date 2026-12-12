@@ -67,6 +67,8 @@ def table(path):
                 continue
             if ln.strip():
                 rows.append([float(x) for x in ln.split()])
+    if len(set(len(r) for r in rows)) > 1:
+        raise ValueError("rows of different lengths")
     return names, np.array(rows)
 
 
@@ -92,7 +94,10 @@ def main():
             if f not in fa or f not in fb:
                 res[f] = {"error": "missing in one run"}
             else:
-                res[f] = fn(os.path.join(a, f), os.path.join(b, f))
+                try:
+                    res[f] = fn(os.path.join(a, f), os.path.join(b, f))
+                except (ValueError, KeyError, IndexError) as e:
+                    res[f] = {"error": "not compared: %s" % e}
     worst = 0.0
     for f, r in res.items():
         if "error" in r:
