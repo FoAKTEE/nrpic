@@ -163,3 +163,60 @@ item of class a, b or other; every run exit 0. The same 46 items as `JOURNAL-del
 the serial executables. The tail of `t_c.sh` printed an error of `tail` (an option form that GNU tail
 refuses with two files) after the work was done; fixed in the script (`tail -n 15`), no effect on the
 test.
+
+## 2026-12-11 20:41 CST, entry 4: outcome of test b, deck G; deck A did not run on several ranks; predictions P-b2, P-abs
+
+Run orch-20261212-022107-3b2f924 (`t_b.sh`, lane 25199646, 20:24 to 20:35; manifest status "failed"
+because of the A runs below). G: nine runs, all exit 0, 1:41 to 1:46 on one rank, about 1:00 on two,
+0:28 to 0:36 on eight. d is max|x_np - x_1| / max|x_1| per variable over all cells (`cmp_fields.py`).
+
+**P-b, base, G: HOLDS.** Cycle-0 dumps identical. The lapse:
+
+| ranks | d(alpha) cycle 10 / 20 / 30 / 40 | d(Khat) cycle 40 | largest d at cycle 40 |
+|---|---|---|---|
+| 2 | 8.0e-5 / 2.0e-4 / 3.4e-4 / 5.2e-4 | 3.7e-4 | Theta 1.2e-2; fluid velz 3.4e-2 |
+| 8 | 4.5e-4 / 1.1e-3 / 2.0e-3 / 3.1e-3 | 2.3e-3 | Theta 9.9e-2; fluid velz 1.4e-1 |
+
+Predicted d(alpha) > 1e-6 at cycle 40, estimate 1e-4 to 1e-2: inside. The history shows it too
+(`bench.user.hst` alpha-max column d = 4.9e-4 and 3.1e-3). So before the change the result of the
+program's deck depends on the decomposition at the per-mille to per-cent level after 40 steps.
+
+**P-b, ctl (new, lapse_kdriver = 0): HOLDS.** Every variable of all 12 dumps (22 of Z4c, 6 of the fluid)
+identical between 1, 2 and 8 ranks, d = 0: the rest of this deck does not depend on the decomposition.
+The history files differ only in signed sums that cancel (`bench.mhd.hst` momentum columns, d = 0.47 of
+their own largest value, which is itself near zero); the Z4c and user histories are identical.
+
+**P-b, new, G: the criterion as written is REFUTED; the lapse is bit-identical.** Between 1, 2 and 8
+ranks the dumps of alpha, Khat, chi, gxx, gyy, gzz, beta and of the fluid's density, pressure and
+temperature are identical (d = 0) at every cycle. The other variables differ: at cycle 30 Theta
+d = 5.6e-8, Gamma_y 2.7e-10, g_yz 7.1e-11, A_ij 1.5e-12 to 2.4e-11; at cycle 40 Theta d = 0, A_yz 1.5e-10;
+fluid velocities 1.1e-11 to 4.9e-11; the 2- and 8-rank runs give the same d in most dumps. I had
+predicted d <= 1e-12 in every variable, with expected 1e-15 to 1e-13; the largest is 5.6e-8. The
+measure is the weak point of the prediction: these are the variables whose own largest value is small
+(Theta is a constraint, the off-diagonal metric, A_ij, Gamma and the velocities vanish on the
+homogeneous background), so d divides a difference of rounding size by a small number. The control
+shows where the difference comes from: with lapse_kdriver = 0 nothing differs, so it enters through
+Khat_ref, whose sums are added in another order on several ranks; the global values are now the same on
+every rank (else alpha would differ as in base). The absolute size is not yet measured; P-abs below
+says what I expect before measuring it.
+
+**Deck A did not run on more than one rank.** a_base np8 and a_new np8 were killed for memory in their
+8 GB steps (sacct MaxRSS 1.75 GB per rank at the kill; every rank allocates the MeshBlock arrays of
+`max_nmb_per_rank = 256`, the one-rank step had 3.2 GB); a_new np2 stopped at start-up:
+`<particles> deposit_fine_shape ... has not been ported to more than one MPI rank` (`nrpic_mpi.cpp`,
+`tracks/core/interfaces/mpi.md` section 6). The deck sets `deposit_fine_shape = true`. The one-rank runs
+ended normally. A mistake of my test design (I did not check the deck against the MPI port's list); no
+statement about the reduction follows from it.
+
+**P-b2 (`t_b2.sh`, deck A with `particles/deposit_fine_shape = false` on every rank count, steps of 8,
+16 and 40 GB for 1, 2 and 8 ranks).** All runs exit 0 (no hang, refinement and the tracker crossing the
+face included). a_base/np1 and a_new/np1 identical bytes (one rank, this variant). base: d(alpha) of 8
+ranks against 1 above 1e-8 at cycle 40 or 60. new: alpha and Khat identical between 1, 2 and 8 ranks, as
+for G, or else within d <= 1e-13 (the particle deposit adds its own sums across ranks, which G does not
+have).
+
+**P-abs (`analyse_b.py`: A = largest absolute difference over all dumps, S = largest |x| of the one-rank
+run, per variable).** For the new runs of G: A <= 1e-13 for every Z4c variable (units G = c = 1,
+H_i = 1, where Khat is about -3 and alpha up to about 7) and A <= 1e-13 for the fluid velocities; so
+A/S large only where S is small. For base: A(alpha) >= 1e-4. Refuted by an absolute difference above
+1e-13 in the new runs, which would point to more than rounding of Khat_ref.
