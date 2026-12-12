@@ -1,0 +1,93 @@
+# Homogeneous, flat, radiation-dominated universe in conformal time with the radiation
+# fluid of nrpic_cosmo (source item C1, test F1; tracks/core/interfaces/fluid_cosmo.md).
+# Units G = c = 1 and Hubble rate H_0 = 1 at a = 1; periodic box of side 1.
+# Lapse condition d_t alpha = -(1/3) alpha^2 K: alpha = a, t is conformal time and
+# a = 1 + H_0 t (a^2 H is constant in a radiation universe). Zero shift.
+# The fluid is the ideal gas of dyn_grmhd with gamma = 4/3 and a tracer rest mass
+# (<problem> fluid_tracer, default 1e-8 of the energy density at the start).
+# The fluid module has no rk4: the integrator is rk3 (the generator stops on rk4).
+# The same deck with <problem> id = file, id_file = <NRCOSMO2 file of the homogeneous
+# solution> is test F2.
+
+<comment>
+problem   = homogeneous radiation universe (fluid)
+
+<job>
+basename  = flrwrad
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 1.0
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = 0.0
+x2max     = 1.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = 0.0
+x3max     = 1.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<time>
+evolution  = dynamic
+integrator = rk3
+cfl_number = 0.25
+nlim       = -1
+tlim       = 99.0                      # a = 100
+ndiag      = 500
+
+<coord>
+a           = 0.0                      # read by the coordinates of dyn_grmhd; no meaning here
+excise      = false
+
+<mhd>
+eos         = ideal
+dyn_eos     = ideal
+dyn_error   = reset_floor
+reconstruct = wenoz
+rsolver     = hlle
+gamma       = 1.3333333333333333
+dfloor      = 1.0e-40
+tfloor      = 1.0e-40
+dthreshold  = 1.0
+dyn_scratch = 0
+fofc        = false
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.3333333333333333   # d_t alpha = -(1/3) alpha^2 K
+lapse_volume    = 0.0
+lapse_kdriver   = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0                  # zero shift
+shift_alpha2Gamma = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.5
+chi_div_floor   = 1.0e-12
+damp_kappa1     = 0.02
+damp_kappa1_over_alpha = true          # damping rate per unit of conformal time
+damp_kappa2     = 0.0
+excise_chi      = 0.0                  # constraint norms over the whole box (chi = 1/a^2 falls)
+
+<problem>
+pgen_name  = nrpic_cosmo
+id         = flrw
+hubble     = 1.0
+user_hist  = true                      # flrwrad.user.hst: lapse, chi, energy density
+
+<output1>
+file_type   = hst
+dt          = 0.5
+data_format = %24.16e

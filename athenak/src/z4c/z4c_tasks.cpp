@@ -24,6 +24,7 @@
 #include "z4c/horizon_dump.hpp"
 #include "z4c/z4c.hpp"
 #include "particles/particles.hpp"
+#include "dyn_grmhd/dyn_grmhd.hpp"
 #include "tasklist/numerical_relativity.hpp"
 #include "z4c/cce/cce.hpp"
 
@@ -249,6 +250,16 @@ TaskStatus Z4c::ADMConstraints_(Driver *pdrive, int stage) {
     return TaskStatus::complete;
   }
   if (stage == pdrive->nexp_stages) {
+    // with the fluid of dyn_grmhd the matter source in memory is the one the last stage
+    // started from (DynGRMHD::SetTmunu runs at the head of every stage: half a step
+    // back for rk3), while the geometry is at the new time level; bring the source to
+    // the new time level before the constraints are evaluated.  The next step computes
+    // the same source again at its head, so the evolution is not changed.  (Not with a
+    // scalar field or particles present, whose sources are added to the fluid's.)
+    if (pmy_pack->pdyngr != nullptr && pmy_pack->ptmunu != nullptr &&
+        pmy_pack->pscalar == nullptr && pmy_pack->ppart == nullptr) {
+      (void) pmy_pack->pdyngr->SetTmunu(pdrive, stage);
+    }
     switch (indcs.ng) {
       case 2: ADMConstraints<2>(pmy_pack);
               break;
