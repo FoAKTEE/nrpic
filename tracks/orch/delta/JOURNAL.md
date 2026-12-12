@@ -1208,3 +1208,26 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
     at threshold.
   Roadmap 09 B2 updated (6597ed8bb). The edits to 06-08 are being applied by an Opus agent. The review of
   03-05 is still running.
+
+## 2026-12-11 23:50 CST, entry 55: roadmap note reviewed and revised (93 pages)
+
+- All three independent reviews have been applied:
+  - 01-02 (577767530): 18 errata confirmed; item 18 resolved; the note's own sign carried from item 18
+    fixed; tables corrected.
+  - 03-05 (aabff0819): the corrections below.
+  - 06-08 (0cfa34f19): the Gaussian benchmark is a 1e-5 bracket with a 5e-5 resolution shift; the
+    horizon-mass convention conversion is 1.80 (Ning's K 3.6 becomes 2.0); the K spread is a factor up to
+    16 in beta; the start-condition numbers.
+- Section 09 was updated for each review (8a69bd53a, 6597ed8bb, 1b1328072).
+- Corrections to numbers given earlier (entries 51 and 52 stand as written; these supersede them):
+  - The missed bulk bispectrum is -0.010 in f_NL only in the equilateral configuration at k_p. Averaged
+    over the band it is -0.004, which is -6 to -8 per cent in the tail probability at zeta = 1, not -17.
+    The effect on the compaction-based abundance is not computed.
+  - The template's residual is (2 eta_W + 1) delta - (15/7) delta^2: 28 e^{-4N} only between the joins,
+    e^{-8N} after the second.
+  - The one-loop correction at the peak scale has been computed for other models (Franciolini et al.
+    2305.03491; Ballesteros-Egea): a few per cent except at the dip.
+  - The lattice back-reaction "cut-off artifact" is our inference; 2610.26669 does not discuss Caravano
+    I's fit.
+- Open markers: 5 \tbd (one is the user's decision on phase E) and 10 \verify.
+- Compiled 93 pages, no undefined reference. Copy: scratch/orch/roadmap-reviewed-20261211.pdf.
