@@ -6,7 +6,7 @@
 #   test_start.sh <outdir> <deck> <label>:<profile>:<amp>:<file n> ... [-- block/key=value ...]
 set -uo pipefail
 ulimit -c 0
-out=${1:?outdir}; deck=${2:?deck}; shift 2
+out=${1:?outdir}; deck=$(realpath "${2:?deck}"); shift 2
 S=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PY=/work/hdd/bfvt/hwang57/nrpic/.venv/bin/python3
 exe=/work/hdd/bfvt/hwang57/nrpic/scratch/orch/bench/bin/athena_cpu
