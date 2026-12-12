@@ -4,7 +4,8 @@
 #   t_b3.sh <outdir> <lane job id> <base exe> <new exe> <data dir>
 #
 # The binary dumps of t_b.sh were single precision (AthenaK's default, `size of variable=4`), so they
-# resolve differences only to the float's rounding. Here every binary dump has double_precision = true.
+# resolve differences only to the float's rounding. Here every binary dump has double_precision = true
+# (written into the decks: AthenaK refuses a command-line parameter that the deck does not have).
 # 1. Deck G: sets g_new (new, 1, 2, 8 ranks) and g_ctl (new, lapse_kdriver = 0, 1, 2, 8 ranks).
 # 2. Deck A with particles/deposit_fine_shape = false and particles/region_dcycle = 0 on every rank count
 #    (nrpic_mpi.cpp stops on more than one rank with either: not ported) and memory per step for the
@@ -19,10 +20,10 @@ S=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); WT=$(cd "$S/../../../../.." && 
 D0=$out; mkdir -p "$out"; PY=/work/hdd/bfvt/hwang57/nrpic/.venv/bin/python3
 source "$S/decks.sh"
 make_decks "$out"
+sed -i 's/^file_type = bin$/file_type = bin\ndouble_precision = true/' "$out/g.athinput" "$out/a.athinput"
 read -ra P <<< "$(pool)"; echo "pool ${P[*]}"
 c1=${P[0]}; c2="${P[1]},${P[2]}"; c8=$(IFS=,; echo "${P[*]:3:8}")
-DPG=(output8/double_precision=true output9/double_precision=true)
-X=(output8/double_precision=true particles/deposit_fine_shape=false particles/region_dcycle=0)
+X=(particles/deposit_fine_shape=false particles/region_dcycle=0)
 set3() {  # <set> <exe> <deck> [key=value ...]
   local s=$1 exe=$2 deck=$3; shift 3
   run "$out/$s/np1" "$exe" 1 "$c1" "$deck" "$@" &
@@ -30,8 +31,8 @@ set3() {  # <set> <exe> <deck> [key=value ...]
   run "$out/$s/np8" "$exe" 8 "$c8" "$deck" "$@" &
   wait
 }
-set3 g_new "$new" G "${DPG[@]}"
-set3 g_ctl "$new" G "${DPG[@]}" z4c/lapse_kdriver=0.0
+set3 g_new "$new" G
+set3 g_ctl "$new" G z4c/lapse_kdriver=0.0
 MEMG=8  run "$out/a_base/np1" "$base" 1 "$c1" A "${X[@]}" &
 MEMG=40 run "$out/a_base/np8" "$base" 8 "$c8" A "${X[@]}" &
 wait

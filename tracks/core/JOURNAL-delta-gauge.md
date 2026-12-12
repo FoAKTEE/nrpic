@@ -262,3 +262,11 @@ Written after seeing the tables above, so the numbers here are informed by them.
 The criterion for "agree to rounding" is the line for new, G and A: A/S <= 1e-12 in the O(1) fields
 and A <= 1e-10 in units G = c = 1, H_i = 1 elsewhere, against differences of 1e-3 to 1e-1 before the
 change.
+
+## 2026-12-11 20:53 CST, entry 6: the first start of P-b3 stopped on a command-line parameter
+
+Run orch-20261212-024859-f1feaa7 (manifest "failed"): every AthenaK run stopped at start-up with
+`Parameter 'double_precision' in block 'output8' on command line not found`: AthenaK takes a command-line
+value only for a parameter that the deck already has. `t_b3.sh` now writes `double_precision = true`
+into the two decks after `file_type = bin` (the only binary blocks are the dumps that `decks.sh`
+appends). Nothing else changed; P-b3 of entry 5 stands as written.
