@@ -33,7 +33,7 @@ As implemented (`z4c_calcrhs.cpp` lines 681-710), with `chi = gamma^(-1/3)`:
 | `lapse_harmonicf` | 1.0 | factor of the 1+log term | |
 | `lapse_harmonic` | 0.0 | `-c alpha^2 Khat`; c = 1/3 with zero shift gives alpha = a on a homogeneous universe: t is conformal time, `a = (1 + t/2)^2` for dust with H_0 = 1 | CT "C0, first test: homogeneous dust universe" (alpha = a to 1.9e-7 at a = 4); CT "C6 preparation" (with Lambda, 1.8e-6) |
 | `lapse_volume` | 0.0 | `-c gamma^(1/6) alpha Khat`; c = 1/3 (with `lapse_harmonic = 0`) also gives alpha = a, and keeps `alpha - gamma^(1/6)` constant, so the lapse reaches zero before the volume element where matter collapses | CT "E1, first step: a lapse condition for the collapsing overdensity" and its outcome |
-| `lapse_kdriver` | 0.0 | driver towards constant mean curvature, strength mu; `alpha_ref` = largest lapse, `Khat_ref` = proper-volume mean of Khat, both from the state of each Runge-Kutta stage; vanishes on a homogeneous universe | CT "E1, second step: driver towards constant mean curvature" and "E1, second step: outcome" |
+| `lapse_kdriver` | 0.0 | driver towards constant mean curvature, strength mu; `alpha_ref` = largest lapse, `Khat_ref` = proper-volume mean of Khat, both from the state of each Runge-Kutta stage, over the whole mesh (all MPI ranks, section 10); vanishes on a homogeneous universe | CT "E1, second step: driver towards constant mean curvature" and "E1, second step: outcome"; section 10 |
 | `lapse_advect` | 1.0 | advection of the lapse (0 in the cosmological inputs) | |
 | `lapse_leak` (wave 2) | absent = 0 | rate 1/T at which the excess of the lapse over `lapse_leak_alpha` relaxes; with 1+log the lapse of an expanding region tends to exp(-2 T Khat) = exp(6 T H) instead of 1 + 6 ln a; no effect where the lapse is at or below the reference (contraction, black holes). Read only if present in the input | section 7 |
 | `lapse_leak_alpha` (wave 2) | absent = 1.0 | reference lapse | section 7 (only 1 is tested) |
@@ -484,3 +484,39 @@ shift condition); the mechanism by which the stretching of the held zone reaches
 hole after about 100 M (the drift of the normal observers alone gives several hundred
 M). The outer faces: an outflow face at 64 M changes the horizon mass by 2e-3 to 3e-3
 after 53 M (plain 1+log) or 71 M (relaxed lapse).
+
+## 10. The reference values of `lapse_kdriver` are global (branch `delta/core-gauge`)
+
+Journal `tracks/core/JOURNAL-delta-gauge.md` (entries 0 to 7; predictions before every test, run ids
+there); scripts `tracks/core/analysis/gauge/mpi/`. Source: `athenak/src/z4c/z4c_calcrhs.cpp` only
+(commit 46650797c).
+
+Until that commit `alpha_ref` (largest lapse) and `Khat_ref` (proper-volume mean of Khat) of section 1
+were reduced over the MeshBlocks of each MPI rank alone, so a run on several ranks evolved a different
+lapse condition on each rank (and a different gauge step limit, `z4c_newdt_gauge.cpp` line 221). Now the
+rank's Kokkos sums `vol` = sum dx1 dx2 dx3 chi^(-3/2) and `kvol` = sum of the same weight times Khat are
+added over all ranks and the largest lapse is taken over all ranks (`MPI_Allreduce`, `MPI_ATHENA_REAL`,
+`MPI_SUM` and `MPI_MAX` on `MPI_COMM_WORLD`, under `MPI_PARALLEL_ENABLED`), before the test of `vol > 0` and
+before the values are stored. Both are computed at the top of `Z4c::CalcRHS`, i.e. from the state of every
+Runge-Kutta stage, on every rank, outside any branch on the rank's own data (`lapse_kdriver` is an input
+value); one MeshBlockPack per rank, so the pack's sums are the rank's. With refinement the stage sees
+the leaf MeshBlocks of the current mesh, each with its own cell volume. A build without MPI compiles the
+statements of before.
+
+Tests [VERIFIED; processor MPI builds of 09398b1f7 (before) and 46650797c (after), Cray MPICH 9.1.0]:
+
+| test | set-up | result | run |
+|---|---|---|---|
+| bytes, one rank | program deck `tracks/orch/delta/pbh/bench/decks/bench_test_cpu.athinput` (radiation fluid, `lapse_harmonic = 1/3`, `lapse_kdriver = 1`, 32^3 in 8 MeshBlocks, bench profile G of amplitude 0.8 moved off the block corner), 40 steps; `problems/cosmo_amr/flrw_tracker.athinput` with `lapse_kdriver = 1` (dust, adaptive refinement, tracker), 60 steps | 70 of 70 and 10 of 10 output files identical byte for byte (restart files included) | orch-20261212-020310-21cb108 |
+| release regression, one rank | `regress_v04.py`, geo, boris, jeans, binary, c1 to c5 (none uses the term) | 46 of 46 items identical | orch-20261212-020759-0923158 |
+| decomposition, before | the bench deck on 1, 2, 8 ranks | largest lapse difference 5.2e-4 (2 ranks) and 3.1e-3 (8 ranks) of the largest lapse after 40 steps; Khat 3.7e-4 and 2.3e-3 | orch-20261212-022107-3b2f924 |
+| decomposition, after | the bench deck on 1, 2, 8 ranks, double-precision dumps | lapse 2.3e-14 to 4.9e-14 of its largest value; Khat, chi, g_ii, density, pressure, temperature below 5e-15 relative; every other field below 5e-15 absolute | orch-20261212-025046-36466df |
+| control | the same with `lapse_kdriver = 0` | identical in every variable of every dump (double precision) | orch-20261212-025046-36466df |
+| refinement, particles, tracker | `flrw_tracker` deck with `lapse_kdriver = 1` (and `deposit_fine_shape = false`, `region_dcycle = 0`, which the particle module does not run on several ranks) on 1, 2, 8 ranks, 41 MeshBlocks at the end | before: lapse 5.8e-4 of its largest value on 8 ranks; after: 4.6e-15 to 6.1e-15, every field below 6e-14 absolute; no hang | orch-20261212-025046-36466df |
+| card build | `scripts/build_gpu.sh` with `MPI=1` (A100, card-aware MPICH) | compiles and links | build log in the journal, entry 2 |
+
+Tolerance for later checks [JUDGEMENT]: on double-precision dumps (`double_precision = true` in the
+`<output>` block; AthenaK's default is single precision), runs on different rank counts agree to
+A/S <= 1e-12 in alpha, Khat, chi, g_ii, density and pressure and to 1e-10 absolute elsewhere, in units
+G = c = 1, H_i = 1. Not tested: card runs, more than 8 ranks, runs longer than 60 steps, restarts across
+rank counts with the term on.

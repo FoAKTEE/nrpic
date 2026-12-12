@@ -1,0 +1,116 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261212-023855-89ec09a",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "core-gauge test b, second part (JOURNAL-delta-gauge.md P-b2, P-abs): deck A with deposit_fine_shape false on 1/8 ranks before and 1/2/8 after the reduction; absolute differences of the G runs",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "tracks/core/analysis/gauge/mpi/t_b2.sh",
+    "$NRPIC_RUN_DIR",
+    "25199646",
+    "/work/hdd/bfvt/hwang57/nrpic/wt/core-gauge/.work/exe/athena_cpu_mpi_base",
+    "/work/hdd/bfvt/hwang57/nrpic/wt/core-gauge/.work/exe/athena_cpu_mpi_new",
+    "/work/hdd/bfvt/hwang57/nrpic/scratch/orch/orch-20261212-020014-edb356d",
+    "/work/hdd/bfvt/hwang57/nrpic/scratch/orch/orch-20261212-022107-3b2f924"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "89ec09ad09fdcaf26ca299dd8f145766eccc200d",
+    "branch": "delta/core-gauge",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "wt/core-gauge"
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "delta",
+    "env_hash": "c798339c393c90d664ab329814beef9e81de4b448c55aeb76e1f73addc0c3107",
+    "machine_file_sha256": "3296856fac2037c580d5a7f9ef9c4c26ba93220f15990f15c5c8f790497315eb",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 14.2.1",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.9.21 /usr"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/gauge/mpi/t_b2.sh",
+      "role": "argv",
+      "sha256": "fd1cab2009fc62d2b95d5798ca206fda3c19081d46f0c89e76e332eb3fa34e01",
+      "bytes": 2350,
+      "tracked": true
+    },
+    {
+      "path": ".work/exe/athena_cpu_mpi_base",
+      "role": "argv",
+      "sha256": "cce7382fe0d496fbc551b7eb921a844c199bd693300f0a1342399b5eb626833e",
+      "bytes": 308973528,
+      "tracked": false
+    },
+    {
+      "path": ".work/exe/athena_cpu_mpi_new",
+      "role": "argv",
+      "sha256": "492e1ad551e0392258406622198f09b814db06a0f32e0f8ec1aaecea7dd98234",
+      "bytes": 308976696,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 11,
+    "walltime_s": 314.792,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261212-023855-89ec09a",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "9a402d228d9c4971d278347679b05a78960741250544c5d4c16fd75c6406f299",
+    "bytes": 17644710,
+    "files": 41
+  },
+  "status": "failed",
+  "exit_code": 1,
+  "registered": "2026-12-12T02:41:31Z",
+  "started": "2026-12-12T02:41:31Z",
+  "ended": "2026-12-12T02:46:46Z",
+  "parents": [
+    "orch-20261212-022107-3b2f924",
+    "orch-20261212-020014-edb356d"
+  ],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 512,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 675,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
+  },
+  "finished": "2026-12-12T02:46:47Z"
+}
