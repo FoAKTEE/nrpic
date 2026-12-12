@@ -291,3 +291,17 @@ check of the specification (07 item 2) at the final ends: eps halved.
 tasks 11-bench-1-w01-G16 ... w08-G16 and 11-bench-1-w01-Q16 ... w08-Q16, --gpu a100, walltime header
 1500 s, sorted so that the two benches alternate. The A100 lane (job 25195567) is projected to start
 2026-12-12 20:57; no card lane is open now.
+
+## 2026-12-11 19:17 CST, entry 6: predictions for the last processor tests (written before them)
+
+**P-T3b (`test_plumbing.sh` again, after the change of entry 4).** As P-T3, and b1/rst/bench.00000.rst no
+longer exists (removed while the run went on); the restart file of the cut segment c1 is kept.
+**P-T5 (`scripts/test_worker.sh`: worker.sh as a card task runs it, with a test state on the 32^3 deck).**
+worker.sh registers one session through nrpic-run from wt/prod (one run id, manifest committed there), the
+session runs TW-01 at 0.8, which is UNDECIDED after its extension (tlim 0.5, then 1.0), logs "max_runs 1
+spent" and ends; the run is recorded completed. A second worker afterwards finds nothing, registers nothing
+and ends with status 0.
+**P-F (`fig_bench.py` on the F6 runs as relabelled by P-T1).** Three panels: above threshold the lapse ratio
+falls to 0.027, the density over the mean rises to 545, the smallest Theta+ R/2 crosses zero near t = 58;
+below threshold the ratio dips to 0.594 near t = 23 and returns to 0.92, the density peaks at 10.2 near
+t = 31, Theta+ R/2 stays above 1.
