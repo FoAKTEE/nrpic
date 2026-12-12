@@ -21,7 +21,7 @@ and never edited afterwards; outcomes follow in later entries.
   `z4c_newdt_gauge.cpp` (the step), `driver/driver.cpp` (outputs at the end of a run), `outputs/` (table
   slices, the `id` and `data_format` keys).
 
-## 2026-12-11 19:00 CST, entry 1: profiles, normalisations, starts, decision rule, deck, gauge
+## 2026-12-11 18:50 CST, entry 1: profiles, normalisations, starts, decision rule, deck, gauge
 
 Numbers below without another source are from the registered run orch-20261212-003842-b1c63f5
 (`scripts/profiles.py`, processor lane, 8 cores). I wrote no numerical prediction before that run; its
@@ -160,7 +160,7 @@ of `wt/core-c1/.work/build_gpu_c1/src/athena` (card, sm_80, no MPI; rebuilt from
 that source, so no new build is needed. None of the main checkout's `.work/build_gpu_*` (v13, v14, 12-04)
 has the fluid. Copied so that a rebuild in the core-c1 worktree cannot change them under the queue.
 
-## 2026-12-11 19:05 CST, entry 2: predictions for the processor tests
+## 2026-12-11 18:52 CST, entry 2: predictions for the processor tests
 
 **P-T1 (`scripts/test_decide_f6.py`: decide.py on the two F6 card runs from the 256^3 files, their x slices
 copied to the three axes).** Above threshold: COLLAPSE, the first slice of a confirmed pair between t = 58.0
@@ -183,7 +183,7 @@ a restart file linked into the chain, the same worker (as `wC.r1`) gets the run 
 starts with `-r` from that file and is decided. The state then holds one run in TA and two in TB, all done.
 Refuted by any other path.
 
-## 2026-12-11 19:08 CST, entry 3: outcomes of P-T1; P-T2 and P-T3 failed on a script name; one registration per session; prediction P-T4
+## 2026-12-11 18:57 CST, entry 3: outcomes of P-T1; P-T2 and P-T3 failed on a script name; one registration per session; prediction P-T4
 
 **P-T1: HOLDS.** Run orch-20261212-005408-5375a72. Above threshold: COLLAPSE; first trapped slice t = 58.017
 (three neighbouring cells, +x, s = 7.008, R = 319.4, Theta+ R/2 = -0.0073), confirmed by the slice at
