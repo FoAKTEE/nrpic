@@ -22,9 +22,13 @@ one of core-v0.14, and the outputs keep its bytes (section 9).
 |---|---|---|
 | `<mhd> eos`, `dyn_eos` | `ideal` | the fluid is the ideal gas of the module; another `dyn_eos` stops |
 | `<mhd> gamma` | `1.3333333333333333` | radiation; anything farther than 1e-12 from 4/3 stops unless `<problem> fluid_any_gamma = true` |
-| `<time> integrator` | `rk3` (or rk2, rk1) | the fluid module has no second register for the four-stage scheme; `rk4` stops |
+| `<time> integrator` | `rk3` (or rk2, rk1; without the key rk2, the Driver's default) | the fluid module has no second register for the four-stage scheme; `rk4` stops |
 | `<coord> a` | `0.0` | `coordinates.cpp` reads it without a default when a fluid lives on a dynamical metric |
-| `<coord> excise` | `false` unless wanted | its default is `true` in that case |
+| `<coord> excise` | `false` | its default is `true` in that case. `true` stops with `excision_scheme = fixed` (the default: a black hole's ball r <= 1 about the origin); with `lapse` or `horizon` only together with `<problem> fluid_excision = true` |
+| `<mhd> dfloor`, `dthreshold` | far below the tracer (`dfloor = 1e-40` in the decks) | `dfloor*dthreshold` must be below 1e-3 of the smallest D at the start, else stop (section 4) |
+| `<z4c> chi_psi_power` | `-4` (the default) | another value stops: the history record reads chi as a^-2 |
+| `<mesh_refinement> prolong_primitives` | `false` (the default) | `true` on a refined mesh stops: that prolongation has no branch for a dynamical metric |
+| `<particles_amr> ppc_refine` | absent or 0 | > 0 stops: the criterion counts particles |
 | `<time> cfl_number` | chosen for the expansion | see section 8, "no step limit" |
 | `<problem> id` | `flrw` or `file` | as before |
 
@@ -35,10 +39,13 @@ New keys of `<problem>`, read only with `<mhd>`:
 | `fluid_rho_ref` | `3 hubble^2/(8 pi)` | reference energy density of the tracer law |
 | `fluid_tracer` | `1e-8 fluid_rho_ref` | rest-mass density of the tracer where rho = `fluid_rho_ref`; must be positive and below `fluid_rho_ref` |
 | `fluid_any_gamma` | `false` | accept an ideal gas with another `gamma` in (1, 2) |
+| `fluid_file_max_gb` | `4.0` | with `id = file`: largest file, in GB of its 19 arrays (152 bytes per file cell), each rank may hold on its device (section 8) |
+| `fluid_excision` | `false` | accept `<coord> excise = true` with `excision_scheme = lapse` or `horizon`; read only when `excise = true` |
 | `user_hist` | (AthenaK's) | `true` writes the record of section 6 to `<basename>.user.hst` |
 
 The command line can change a key of the input file but cannot add one (AthenaK's rule): `id_file`,
-`fluid_tracer`, `fluid_any_gamma` must stand in the file to be overridden.
+`fluid_tracer`, `fluid_any_gamma`, `fluid_file_max_gb`, `fluid_excision` must stand in the file to be
+overridden.
 
 ## 3. Initial data
 
@@ -77,7 +84,11 @@ file cells), so every cell is interpolated, at mid-points on the root.
 **After the interpolation, in every cell:** gt_ij is divided by det(gt)^(1/3); Ahat_ij loses its trace
 with respect to that gt (Ahat_ij -= gt_ij gt^kl Ahat_kl / 3); then the ADM variables are formed as
 above. The Z4c variables follow from the ADM variables by the module's own conversion. psi and rho
-must be positive in every file cell (stop otherwise).
+must be positive in every file cell (stop otherwise). Every MeshBlock cell, ghost cells included, is
+checked as it is filled (a reduction, summed over the ranks): the 19 values finite, det(gt) > 0 before
+the division, alpha, psi and rho positive. The cubic interpolation can overshoot where the file's values
+change steeply across a few cells (rho 100 times the mean on one plane gives -83/16 of the mean at the
+next mid-point); the run then stops with the count of each class.
 
 ## 4. The fluid variables
 
@@ -106,6 +117,17 @@ Consequences of the tracer the checker should expect:
   rho and u_i by -(D/3)(W^2 - 1) and -(D/3) W u_i: relative 2.5e-9 by default, zero for a fluid at rest.
 - The module's history column `tot-E` is the volume integral of the conserved tau = E sqrt(gamma) - D
   sqrt(gamma), not of rho.
+- rho - D, the internal energy density, is negative where rho/`fluid_rho_ref` < s^(gamma/(gamma-1))
+  (s^4 for radiation). The generator reduces its minimum over all cells after the primitives are formed
+  and stops if it is not positive.
+- The tracer must stay above the density floor of `<mhd>`: the primitive solver (`dyn_error =
+  reset_floor`) sets a cell whose D is below `dfloor*dthreshold` to the floor with zero velocity, without
+  a message (`fail_conserved_floor` is false), and D falls as a^-3. The generator stops if
+  `dfloor*dthreshold` >= 1e-3 of the smallest D at the start; otherwise it prints the a at which the
+  smallest D, at D a^3 constant, meets the floor (2.3e10 with the decks' `dfloor = 1e-40`), and the a at
+  which D/(rho - D) ~ s a^(3(gamma - 1)) reaches 1e-3 (1e5 by default). A WARNING follows for either
+  when 1 + `hubble` `tlim` (the a at the end if t is conformal time, alpha = a, as in every deck here)
+  reaches it. Neither check is repeated on a restart.
 
 ## 5. Stops (each: one message, status 1, before the first step)
 
@@ -122,8 +144,22 @@ Consequences of the tracer the checker should expect:
 | cell numbers not root times 2^p | `... each number must be that of the root mesh times a power of two` |
 | psi or rho not positive in a file cell | `... psi and rho must be positive in every cell` |
 | `fluid_tracer` >= `fluid_rho_ref`, or either not positive | `<problem> fluid_tracer must be below fluid_rho_ref` |
+| `<mhd>` and `<scalar_field>` | `<mhd> and <scalar_field> together` |
+| `<z4c> chi_psi_power` not -4 | `<z4c> chi_psi_power = ... with <mhd>` |
+| `<coord> excise = true`, `excision_scheme = fixed` | `<coord> excise = true with excision_scheme = fixed and <mhd>` |
+| `<coord> excise = true`, `lapse` or `horizon`, no `fluid_excision = true` | `<coord> excise = true with <mhd>: the fluid is reset where the excision scheme ...` |
+| `<mesh_refinement> prolong_primitives = true` on a refined mesh | `<mesh_refinement> prolong_primitives = true with <mhd>` |
+| `<particles_amr> ppc_refine > 0` | `<particles_amr> ppc_refine > 0 with <mhd>` |
+| file larger than `fluid_file_max_gb` | `... has n1 x n2 x n3 cells: every rank keeps its 19 arrays on its device ...` |
+| a MeshBlock cell with a value not finite, det(gt) <= 0, or alpha, psi, rho not positive | `the data of ... on the cells of the MeshBlocks (ghost cells included) are not valid: <five counts>` |
+| rho - D not positive in a cell | `<problem> fluid_tracer is too large for the energy density of the data` |
+| `dfloor*dthreshold` >= 1e-3 of the smallest D | `<mhd> dfloor*dthreshold = ... is not below 1e-3 of the smallest D` |
 
-The first four are the request's; the rest are additions.
+The first four are the request's; the rest are additions, the last ten from the review of
+2026-12-11 (section 11). The stops on modules and options (particles, scalar field, rk4, dyn_eos, gamma,
+chi_psi_power, excision, prolong_primitives, ppc_refine) are checked on a restart as well, so a restart
+cannot switch to one of them; the stops on the data, on a fresh start only. The last three report
+values reduced over all ranks and print once, from rank 0.
 
 ## 6. The history record (`<problem> user_hist = true`, file `<basename>.user.hst`)
 
@@ -155,10 +191,19 @@ constraint outputs and history norms change, their evolution does not.
 - **Particles with fluid.** Not implemented (stop).
 - **Magnetic field.** Zero; the generator has no key for one.
 - **Memory of the file.** Every rank reads the whole file and keeps it on its device during
-  initialisation: 152 bytes per file cell per rank (2.55 GB for 256^3).
+  initialisation: 152 bytes per file cell per rank (2.55 GB for 256^3, 20.4 GB for 512^3), and as much
+  again in host memory. Above `<problem> fluid_file_max_gb` (default 4) the run stops before allocating;
+  raise the key where the device holds the file beside the mesh (the F6 mesh with a 256^3 file took
+  13.3 GiB of a 40 GB card).
+- **Fluid excision.** `fixed` stops; `lapse` and `horizon` are accepted on request
+  (`fluid_excision = true`) and were started (`lapse`, two steps, nothing excised) but never run where
+  they act.
 - **Order of the interpolation.** Cubic, whatever the order of the differences.
-- **Refinement criteria.** Unchanged; a criterion that needs particles is not available with the fluid
-  (item C2, not part of this work).
+- **Refinement criteria.** Unchanged; the criterion on particles per cell stops with the fluid (it
+  would derefine every MeshBlock); the others are item C2, not part of this work.
+- **Scalar field with the fluid.** Not implemented (stop).
+- **Prolongation of primitive variables.** Not available with the fluid (stop); the conserved variables
+  are prolongated, AthenaK's default.
 
 ## 9. What was tested, and what was not
 
@@ -175,8 +220,17 @@ directories under `scratch/orch/` with manifests under `tracks/orch/runs/`.
 | F4, the wave across a static level | 6 ranks, 18 MeshBlocks | as the uniform 32-cell run within 0.7 per cent; asymmetric part 4e-5 of the wave; the harmonic measure I planned is not valid on two cell sizes | orch-20261205-004028-eb71c76, -011711-6e406fc |
 | F5, restart | 40 steps against a restart at cycle 18, one rank | 40 of 40 files identical | orch-20261205-002613-ae7e468 |
 | F6, collapse of a peak | four card runs (1.2 and 0.8 delta_c, 256^3 and 64^3 files), 288 MeshBlocks, t = 0 to 60 | above: lapse ratio to 0.027, a trapped shell on the axis from t = 58, **no surface accepted by the horizon finder**; below: lapse ratio back to 0.92, nothing trapped. 9 minutes and 13 GiB per run | orch-20261205-010120-9a8be80, -011023-5ad6e63, -011033-3bf5dac, -011045-e8c2750, analysis -012010-35087dd; start on processors -005011-c3a5340 |
+| After the review: stops (S1) | 37 cases, processor build of d939610b0: the 16 of S0 and 21 for the review's fixes and questions (b), (c), passing cases among them | every stop ends with status 1 and its own message (the data stops with their counts: 576 overshooting cells in the spike case), every passing case with status 0 and its line or WARNING; S0's history files byte for byte | orch-20261211-235648-ee783d8 (first run -235317-3bc8f9a: same outcomes, my script's expected count was wrong) |
+| After the review: bytes without `<mhd>` | as above, serial build of d939610b0 | 46 of 46 and 21 of 21 identical | orch-20261211-235323-cc0f3f3, -235641-138832b, -235308-4b09830 |
+| After the review: F1 | c1 and c2 of F1 again, processor build of d939610b0 | all six history files byte for byte those of the run above (orch-20261205-002553-560a55e); no warning | orch-20261211-235330-0d026bf |
+| After the review: fluid file path | the F4 deck (static level) and the F3 deck from the 64-cell file (every cell interpolated), 4 steps, the executable of 4aa4b7c80 against d939610b0 | all data bytes identical (42 files); the parameter dumps differ by the new default `fluid_file_max_gb = 4` | orch-20261211-235357-7f0b6ca |
 
 Not tested, so not claimed:
+- the review's reductions across ranks (`MPI_Allreduce` of the counts and minima): every stop test ran on
+  one rank; the card build of d939610b0 compiles (no message) but was not run;
+- the excision schemes `lapse` and `horizon` where they act (`lapse` started for two steps with nothing
+  excised; `horizon` not started), and a restart that changes `<mhd> dfloor` (the floor and tracer checks
+  run on a fresh start only);
 - byte identity without `<mhd>` for the MPI build and the card build (serial processor build only), and
   for the release decks `dep` and `os` (their inputs are not on this machine);
 - the stop for `dyn_eos`;
@@ -206,3 +260,29 @@ Not tested, so not claimed:
   9). A trapped surface of a spherical run can be read from an axis slice:
   `tracks/core/analysis/fluid_cosmo/f6_analyse.py`.
 - **Constraint history with a fluid** is meaningful only from this branch on (section 7).
+
+## 11. The review of 2026-12-11: its three questions
+
+The independent review of 4aa4b7c80 asked for nine fixes (sections 2 to 5 and 8 carry them) and asked
+three questions. The answers, with the evidence, are in the journal, entry 14.
+
+**(a) Does any byte baseline on `delta/port` cover the constraint outputs that section 7 changes?** No.
+The release suite (`tracks/core/analysis/release/regress_v04.py`: geo, boris, dep, east, os, jeans,
+binary, c1 to c5) has no deck with `<mhd>` and `<z4c>`: east, os and c4 have `<z4c>` with particles,
+jeans and binary are Newtonian `<hydro>`, the rest have `<adm>` or no metric. AthenaK's own test suite
+(`athenak/tst`) runs `dyn_grmhd` only on `<adm>` (lwave, mub1, st_tab), where `Z4c::ADMConstraints_` is
+not a task, and Z4c only without a fluid. The five decks on `delta/port` with both blocks
+(`athenak/inputs/dyn_grmhd/kadath_bns.athinput`, `sgrid_bns_amr.athinput`,
+`problems/tests/fluid_tov_z4c.athinput`, `tracks/orch/delta/pbh/collapse/decks/f6_peak.athinput`,
+`.../collapse/member/member_p1e-2_peak0.athinput`) have no byte record: the member's `SHA256SUMS` cover
+its input files only. One number quoted from such an output will not repeat: `collisions.md` section 12
+gives the Hamiltonian norm of the `fluid_tov_z4c` smoke run (core-20261115-161726-0656925) as
+8.4e-4 -> 1.5e-4; every value after the first step is now taken with the source at the new time level.
+No code change.
+
+**(b) File size.** A cap: `<problem> fluid_file_max_gb` (default 4) stops a file whose 19 arrays exceed it
+before anything is allocated, with the size in the message (section 8). 256^3 (2.55 GB) passes; 512^3
+(20.4 GB) needs the key raised, and a device that holds it.
+
+**(c) Fluid with a scalar field.** Nothing in this text or in the request says the combination is meant
+to work; section 7 leaves the scalar field out of the constraint fix. It stops now (section 5).

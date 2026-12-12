@@ -625,3 +625,80 @@ log has the tracer line and no warning. Refuted by one byte.
 **P-R4 (file path with varying data).** The F4 deck (the 32-cell wave, a static level, every refined
 cell interpolated) for 4 steps on one rank with the kept executable and the new one: every output file
 identical (the fill kernel's arithmetic did not move when it became a reduction). Refuted by one byte.
+
+## 2026-12-11 18:10 CST, entry 14: outcomes of P-R1 to P-R4; answers to the review's questions (a), (b), (c)
+
+Processor lane 25195569, my runs pinned to cores 80-88 (`reg_run.sh`). Executable: the serial build of
+d939610b0 (`.work/build_cpu_c1`); the scripts as of 2bc0dffb3.
+
+**P-R1 (stops): HOLDS, after a fault of my test script.** First run orch-20261211-235317-3bc8f9a: all 37
+cases ended with the expected status and their own message, and `t_stops.sh` still failed, because its
+text for `interp_rho` read "1024 with rho <= 0" where the code printed 576. 576 is the count predicted
+above (the 24 x 24 cells, ghosts included, of the root plane I = 4); I had typed the script's text before
+doing that arithmetic and did not reconcile the two. Script corrected (2bc0dffb3), whole suite rerun:
+orch-20261211-235648-ee783d8, "every case ended as expected", 37 of 37. Details (the same in both runs):
+- data stops: interp_rho 576 cells with rho <= 0 and 0 in the four other classes; det_gt, alpha_zero and
+  nan_field 4 cells each in their own class (the file cell (18, 6, 1) and its ghost images in three
+  neighbouring MeshBlocks of the 2 x 2 x 2 mesh);
+- rho_below_tracer: rho - D = -6.937e-4 (rho = 0.01 rho_ref, D = 0.5 rho_ref 0.01^(3/4), rho_ref = 0.1194);
+  floor: 1e-11 against 1e-3 of D = 1.194e-9; file_cap: 0.00498 GB against 0.001;
+- floor_ok prints a = 22.85 (I wrote 22.86: cbrt(11936.6) = 22.855, printed as 22.85) and the WARNING for
+  tlim = 99; tracer_warn prints the share 0.0838 at a = 100 and its WARNING; the smoke case prints
+  a = 2.285e10 and 1e5 and no warning;
+- excise_lapse_optin, smr (15 MeshBlocks, one static level), no_integrator (rk2), restart_write and
+  restart_ok end with status 0; restart_rk4 stops with the rk4 message before the first step (before
+  this change a restart read the integrator only in the Driver and would have run rk4);
+- the sixteen cases of entry 5 end with the same status and message text (paths aside) as in
+  orch-20261204-184353-44b61a9, and the history files of smoke, file, file_finer, any_gamma,
+  nofluid_flrw and nofluid_file1 (14 files) have that run's bytes.
+
+**P-R2 (bytes without `<mhd>`): HOLDS.** orch-20261211-235323-cc0f3f3 (geo 2, boris 2, jeans 5, c1 5, c2 3,
+c3 14, c4 4, c5 10 identical) and orch-20261211-235641-138832b (binary alone with 56 GB, as in entry 7: 1
+identical): REGRESSION PASS, 46 items, none "other". orch-20261211-235308-4b09830: east 12/12, east_smr
+9/9 identical.
+
+**P-R3 (F1): HOLDS.** orch-20261211-235330-0d026bf, c1 (12672 steps) and c2 (25344 steps) on 8^3 cells:
+all six history files have the bytes of orch-20261205-002553-560a55e; the log has the tracer line
+(a = 2.285e10 to the floor, 1e5 to a share of 1e-3) and no warning; f1_analyse.py gives the ratios of
+entry 8 (8.066 radiation part, 8.046 alpha sqrt(chi) and Hamiltonian norm).
+
+**P-R4 (file path with varying data): data HOLDS, my clause on the whole files FAILS.** orch-20261211-
+235357-7f0b6ca: F4 deck and F3 deck from the (64, 16, 16) file, 4 steps each with the executable of
+4aa4b7c80 and that of d939610b0: 42 files compared, 18 identical, 24 identical after the parameter dump,
+none different. The dumps differ by one line, `fluid_file_max_gb = 4  # Default value added at run time`,
+which the new cap adds to every fluid run from a file; I did not think of it when I wrote "every output
+file identical". The fill kernel's arithmetic did not move when it became a reduction.
+
+**Card build.** `.work/build_gpu_c1` rebuilt from d939610b0 on the processor lane (74 s, nrpic_cosmo.cpp
+and the link, no message). No card lane was open; nothing was run on a card. No queued task used that
+executable.
+
+**Answers to the review's questions.**
+
+(a) *Does any byte baseline on `delta/port` cover the constraint outputs that the z4c_tasks.cpp change
+alters?* No (searched on origin/delta/port at 3fa6bd9c7). The release suite, `regress_v04.py`, runs geo,
+boris, dep, east, os, jeans, binary and c1 to c5: none has `<mhd>` with `<z4c>` (east, os, c4 have
+`<z4c>` with particles; jeans and binary are Newtonian `<hydro>`; dep, c2, c3, c5 have `<adm>`; geo,
+boris, c1 no metric block). AthenaK's own test suite (`athenak/tst`) runs `dyn_grmhd` only on `<adm>`
+(lwave_dyngrmhd, mub1_dyngrmhd, st_tab_dyngrmhd), where `Z4c::ADMConstraints_` is no task, and Z4c only
+without a fluid (lwave_z4c, lwave_z4c_bc, z4c_boosted). The five decks of the branch with both blocks are
+`athenak/inputs/dyn_grmhd/kadath_bns.athinput`, `sgrid_bns_amr.athinput` (upstream examples, never run
+here), `problems/tests/fluid_tov_z4c.athinput`, the collapse agent's `decks/f6_peak.athinput` and
+`member/member_p1e-2_peak0.athinput`. None has a byte record: `member/SHA256SUMS` lists input files,
+and the run manifests of `fluid_tov_z4c` (core-20261115-161726-0656925, scouting) are no baseline. One
+quoted number moves: `tracks/core/interfaces/collisions.md` section 12 gives that smoke run's Hamiltonian
+norm as "8.4e-4 -> 1.5e-4"; the first value is taken before any step and stays, the second is now taken
+with the source at the new time level. I did not rerun it (it needs a build with
+`PROBLEM=dyn_grmhd/dyngr_tov`). No code change; the answer is in the interface text, section 11.
+
+(b) *File size.* A cap, not only a note: `<problem> fluid_file_max_gb` (default 4) stops before anything
+is allocated, with the size, the cell numbers and the key in the message (case file_cap). 256^3 (2.55 GB)
+passes, 512^3 (20.4 GB) needs the key raised. Interface text sections 2, 8, 11.
+
+(c) *Fluid with a scalar field.* Nothing in the interface text or in the request says it is meant to
+work, and section 7 leaves the scalar field out of the constraint fix; `<scalar_field>` with `<mhd>` now
+stops (case scalar_field). The scalar field with particles and without `<mhd>` (e.g.
+`problems/scalar/flrw_dust_field.athinput`) is not touched.
+
+**Temporary files.** `.work/prereview_4aa4b7c80/` (the kept executable, launcher outputs and this
+draft) is mine and is deleted after this entry is committed.
