@@ -221,7 +221,7 @@ H_i = 1, where Khat is about -3 and alpha up to about 7) and A <= 1e-13 for the 
 A/S large only where S is small. For base: A(alpha) >= 1e-4. Refuted by an absolute difference above
 1e-13 in the new runs, which would point to more than rounding of Khat_ref.
 
-## 2026-12-11 20:49 CST, entry 5: outcome of P-abs; the dumps were single precision; deck A stopped again; predictions P-b3
+## 2026-12-11 20:48 CST, entry 5: outcome of P-abs; the dumps were single precision; deck A stopped again; predictions P-b3
 
 Run orch-20261212-023855-89ec09a (`t_b2.sh`, 20:41 to 20:47, manifest "failed").
 
