@@ -82,16 +82,25 @@ case $s=4$, $\epsilon_2:-7\to1$ is not worked out there, but their argument (Sec
 not use the smallness of the final $\epsilon_2$.
 
 The duality of Case~I is exact only asymptotically, because the template is a sum of two $\tanh$ profiles
-and the tail of the first reaches into the second. With $\delta(N)\equiv7/2-\tfrac74[1+\tanh2N]\simeq
-\tfrac72e^{-4N}$ and before the second join,
+and the tail of the first reaches into the second. Write the template~\eqref{infl:caseI} as
+$\eta_H=\eta_W-\delta$, with $\eta_W\equiv\tfrac32-2\tanh[2(N-\Delta N)]$ the Wands-dual
+profile~\eqref{infl:wands-sol} and $\delta(N)\equiv\tfrac74(1-\tanh2N)\simeq\tfrac72e^{-4N}$ the tail of the
+first join. Then, exactly,
 \begin{equation}\label{infl:m-dev}
- \frac{V_{,\phi\phi}}{H^2}=m(N)\equiv\eta_{H,N}-\eta_H(\eta_H-3)=-\frac74+8\delta-\delta^2
- \simeq-\frac74+28\,e^{-4N}\qquad(\epsilon_1\to0),
+ \frac{V_{,\phi\phi}}{H^2}=m(N)\equiv\eta_{H,N}-\eta_H(\eta_H-3)
+ =-\frac74+(2\eta_W+1)\,\delta-\frac{15}{7}\,\delta^2\qquad(\epsilon_1\to0),
 \end{equation}
-where the first equality is derived in Sec.~\ref{infl:ng-flat}. The deviation from $-7/4$ is $0.51$ at
-$N=1$, $0.069$ at $N=1.5$, $9\times10^{-3}$ at $N=2$ and $1.3\times10^{-3}$ at $N=2.5$. This qualifies the
-program's statement that $V''/H^2=-7/4$ is exact after the first transition, and it is the origin of the
-``bulk'' part of the bispectrum (Sec.~\ref{infl:ng-bulk}).
+where the first equality is derived in Sec.~\ref{infl:ng-flat}. Between the joins $\eta_W\simeq7/2$ and
+the deviation from $-7/4$ is $8\delta\simeq28\,e^{-4N}$; after the second join $2\eta_W+1\to0$ and the
+deviation falls as $e^{-8N}$. Its values at $\Pz^{\max}=10^{-2}$ are $0.487$, $0.0614$,
+$4.9\times10^{-3}$, $1.6\times10^{-4}$ and $3.4\times10^{-6}$ at $N=1$, $1.5$, $2$, $2.5$ and $3$; at
+$10^{-3}$ they are $0.47$, $0.049$, $2.4\times10^{-3}$ and $5.6\times10^{-5}$ at $N=1$ to $2.5$. A finite
+$\epsilon_1$ adds exactly $\epsilon_1(3-\eta_H)$, since $V_{,\phi\phi}/H^2=\eta_{H,N}+(3-\eta_H)(\eta_H+\epsilon_1)$,
+which is below $2\times10^{-5}$ for $N\ge0.5$ and below $10^{-5}$ for $N\ge1$. This qualifies the program's statement that $V''/H^2=-7/4$ is
+exact after the first transition, and it is the whole origin of the ``bulk'' part of the bispectrum
+(Sec.~\ref{infl:ng-bulk}). The deviation is largest just after the first join, but the bulk part is not
+generated there: only about $+0.0008$ of the bulk $\fnl$ at $k_p$ ($-0.0129$) has accrued before $N=0.5$,
+because the source is weighted by the growth of the modes.
 
 \subsection{Cubic action and the in-in formula}\label{infl:ng-inin}
 
@@ -287,7 +296,8 @@ $\eta_V=\Mpl^2V''/V$~\cite{Atal:2018neu,Atal:2019cdz}.
 
 \paragraph*{Conditions, and where they fail for Case~I.} (A1): gradient corrections to the reader are
 $(k/aH)^2\le6\times10^{-4}$ at the end (Sec.~\ref{infl:su-sizes}). (A2): $\epsilon_1$ grows as $e^{N}$ in the
-final phase and reaches $8\times10^{-7}$ at $N=7.2$. (A3) holds to $28e^{-4N_b}$, Eq.~\eqref{infl:m-dev}.
+final phase and reaches $8\times10^{-7}$ at $N=7.2$. (A3) holds to $V''/H^2+7/4=1.6\times10^{-4}$ at
+$N_b=2.5$ and $3.4\times10^{-6}$ at $N_b=3$, Eq.~\eqref{infl:m-dev}.
 We integrated the separate-universe equation~\eqref{infl:su-ode} in the reconstructed potential with the
 full $\epsilon_1$ from $N_b=2.5$, $3$ and $3.5$ to a late surface of constant field. The coefficients of
 $\zeta_g^2,\zeta_g^3,\zeta_g^4$ are $(0.249978,0.083266,0.031111)$ for $N_b=2.5$ and
@@ -392,7 +402,8 @@ $10^{-3}$ & 4 & $+0.00073$ & $+0.0007$ & $0.41740$ & $0.4173$ & 2.35 & $2.83$\\
 \end{ruledtabular}
 \end{table}
 
-Three remarks. (i) The bulk part is at most $8\%$ of $\fnl$ and is larger at lower amplitude, because a
+Three remarks. (i) In the equilateral configuration the bulk part is at most $8\%$ of $\fnl$; it is larger
+at lower amplitude, because a
 shorter USR phase leaves the two joins closer. (ii) The program attributes it to ``the
 $\dd\epsilon_2/\dd N$ vertex of the first join''. In the comoving gauge most of the integral in fact
 accumulates on the second join (for $k=k_p$ at $10^{-2}$: $-0.0029$ before $N=\Delta N/2$ and $-0.0101$
@@ -401,17 +412,32 @@ and the integral accumulates until $N\simeq1.9$. The gauge-independent statement
 effect of the cubic term of the potential between its minimum and its maximum, and it is generated during
 the USR phase, both before and after the modes cross the Hubble radius. (iii) What the program's simulation
 misses is the portion generated before the modes are injected at $k=aH$, the fourth column of
-Table~\ref{infl:tab:bulk}. It is most of the bulk part at and above the peak: $-0.010$ of $-0.013$ at $k_p$
-for $\Pz^{\max}=10^{-2}$, and $-0.028$ of $-0.032$ for $10^{-3}$; only for $k=k_p/2$ is most of it generated on
-the grid. The reason is that the source decays as $e^{-4N}$ while the modes that carry the peak are still
-inside the Hubble radius or crossing it. The non-Gaussianity of the field in Case~I is thus generated
+Table~\ref{infl:tab:bulk}. In the equilateral configuration it is most of the bulk part at and above the
+peak: $-0.0098$ of $-0.0129$ at $k_p$ for $\Pz^{\max}=10^{-2}$, and $-0.028$ of $-0.032$ for $10^{-3}$; only
+for $k=k_p/2$ is most of it generated on the grid. The reason is that the source decays as $e^{-4N}$ while
+the modes that carry the peak are still inside the Hubble radius or crossing it: $66\%$ of the bulk part at
+$k_p$ ($-0.0085$) has accrued before the peak mode crosses the Hubble radius at $N=1.45$. The non-Gaussianity of the field in Case~I is thus generated
 around Hubble crossing, where the classical evolution of a lattice is not reliable either
-(Sec.~\ref{infl:lat-limits}), and the simulation with linear Gaussian injection contains about one quarter
-of it at the peak. The deficit is $\Delta\fnl\simeq-0.010$ at $\Pz^{\max}=10^{-2}$, that is $2.4\%$ of $\fnl$. For
-a threshold at $\zeta=1$ a change of $\lambda$ by $-2.4\%$ moves the threshold in $\zeta_g$ from $0.787$ to $0.791$
-and lowers the probability by about $17\%$. \tbd{Measure the bispectrum of the field on the grid at $N=2.5$
-against the third and fourth columns of Table~\ref{infl:tab:bulk}; then correct the abundance for the
-deficit by reweighting.}
+(Sec.~\ref{infl:lat-limits}); the missed part at $k_p$ contains a purely quantum term, with three commutator
+legs, of $+0.0033$, which no classical lattice reproduces. In the equilateral configuration at the peak the
+simulation with linear Gaussian injection contains about one quarter of the bulk part.
+
+These are values for one configuration. The equilateral one at $k_p$ is the most negative; in squeezed
+triangles the bulk part is close to zero (mean $-0.0003$, range $-0.007$ to $+0.0001$, over the $91$
+triangles of the band with $k_{\min}/k_{\max}<0.13$). What enters the one-point statistics is an average over all triangles. Over the
+$440$ triangles of the band $k_p/4$ to $8k_p$, each weighted by its contribution to the third moment,
+$(k_1k_2k_3)^2(P_1P_2+P_1P_3+P_2P_3)$ on a logarithmic grid, the effective bulk $\fnl$ is $-0.0051$ at
+$\Pz^{\max}=10^{-2}$. This is a skewness $S_3=\tfrac{18}5\fnl=-0.018$ of the field, of the same size as the
+skewness of the field in the program's technical record ($-0.023$ at this amplitude and $-0.018$ at
+$2\times10^{-2}$, with a different weighting).
+The missed part, with the weight $1-W^3$, averages to $-0.0042$, or to $-0.0037$ if the window is applied to
+the two classical legs and not to the response leg. Treated as a shift of $\lambda$ in the map, or as the first Edgeworth term, this lowers the
+probability that $\zeta$ exceeds $1$ at a point by $6$ to $8\%$. (The equilateral value at $k_p$,
+$\Delta\fnl=-0.0098$, inserted in the same estimate gives $-15$ to $-17\%$ and overstates the effect.) Its
+effect on the abundance obtained from the compaction function has not been computed.
+\tbd{Measure the bispectrum of the field on the grid at $N=2.5$ against the third and fourth columns of
+Table~\ref{infl:tab:bulk}; compute the effect of the band-averaged deficit on the compaction-based
+abundance, and correct the abundance for it by reweighting.}
 
 \subsection{Check of the program's numbers}\label{infl:ng-checks}
 
@@ -423,7 +449,8 @@ deficit by reweighting.}
 Program & This note & Verdict \\
 \hline
 $V''/H^2=-7/4$ exact after the first transition & Eq.~\eqref{infl:m-dev} & exact only asymptotically:
-deviation $28e^{-4N}$ ($0.07$ at $N=1.5$, $10^{-3}$ at $2.5$)\\
+deviation $(2\eta_W+1)\delta-\tfrac{15}7\delta^2$, $\simeq28e^{-4N}$ between the joins and falling as $e^{-8N}$
+after the second ($0.061$ at $N=1.5$, $1.6\times10^{-4}$ at $2.5$)\\
 $\zeta=-2\ln(1-\zeta_g/2)$ & Eq.~\eqref{infl:logmap} & confirmed; numerically to $4\times10^{-3}$ for
 $\zeta_g\le1.5$ from $N_b=2.5$\\
 $\fnl=5/12$, $g_{\rm NL}=25/108$, $\tau_{\rm NL}=1/4$ & Eq.~\eqref{infl:local-coeffs} & confirmed\\
@@ -432,8 +459,9 @@ attribution to the first join needs the rewording of Sec.~\ref{infl:ng-bulk}\\
 one-loop power: $P(1+6A_3\sigma^2)+2A_2^2\!\int\!PP$, shift $\sigma^2/2$ & Eq.~\eqref{infl:cumulants} &
 confirmed as the expansion of the map; it holds for the modes of the box, not for modes that left before the
 feature (Sec.~\ref{infl:ng-loops})\\
-field state in the simulation stays linear & Secs.~\ref{infl:ng-flat},~\ref{infl:lat-uv} & expected: the
-potential is quadratic to $28e^{-4N}$; consistent with Refs.~\cite{Braglia:2026fzp,Launay:2025lnc}\\
+field state in the simulation stays linear & Secs.~\ref{infl:ng-flat},~\ref{infl:lat-uv} & expected up to
+the bulk part: $V'''$ acting on the grid gives about $-0.003$ in the equilateral $\fnl$ at $k_p$
+(Eq.~\eqref{infl:m-dev}, Table~\ref{infl:tab:bulk}); consistent with Refs.~\cite{Braglia:2026fzp,Launay:2025lnc}\\
 pole of the map plays no role up to $\Pz^{\max}=2\times10^{-2}$ & Sec.~\ref{infl:ng-tail} & confirmed
 ($14.7\sigma$ at $10^{-2}$)\\
 \end{tabular}
@@ -441,7 +469,7 @@ pole of the map plays no role up to $\Pz^{\max}=2\times10^{-2}$ & Sec.~\ref{infl
 \end{table}
 
 Table~\ref{infl:tab:checks} collects the checks. There is no numerical disagreement. There are two
-corrections of statement (the first and fourth rows), and one of scope (the fifth).
+corrections of statement (the first and fourth rows), and two of scope (the fifth and sixth).
 
 \subsection{The debate on one-loop corrections}\label{infl:ng-loops}
 
@@ -453,8 +481,8 @@ with $\epsilon_{2,\tau}=\Delta\epsilon_2[-\delta(\tau-\tau_s)+\delta(\tau-\tau_e
  \frac{\Delta\mathcal P(p)}{\mathcal P(p)}=\frac14(\Delta\epsilon_2)^2\!\int\!\dd\ln k\;\mathcal P_{\mathcal R}(k,\tau_e)
  \;\simeq\;\frac14(\Delta\epsilon_2)^2\bigl(1.1+\ln\tfrac{k_e}{k_s}\bigr)\Pz^{\max},
 \end{equation}
-independent of $p$. With $\Delta\epsilon_2=6$ and $\Pz^{\max}\sim10^{-2}$ this is of order one, and they
-concluded that perturbation theory fails for the amplitudes needed for black holes. The question is whether
+independent of $p$. With $\Delta\epsilon_2=6$, $\Pz^{\max}=10^{-2}$ and $k_e/k_s\simeq10$ this is about
+$0.3$, and they concluded that perturbation theory fails for the amplitudes needed for black holes. The question is whether
 a correction that does not decrease with the ratio $p/k$ is physical.
 
 \paragraph*{A map estimate.} Equation~\eqref{infl:cumulants} shows what such a term is in the language of
@@ -481,18 +509,25 @@ only; sharp steps; loop momenta from $k_s$ to $k_e$ & Eq.~\eqref{infl:KY}; pertu
 $\Pz^{\max}\ll O(1)/(\Delta\epsilon_2)^2$\\
 Riotto~\cite{Riotto:2023hoz,Riotto:2023gpm}; Firouzjahi, Riotto~\cite{Firouzjahi:2023ahg} & Riotto: modulation of
 the short modes by the long one, through the squeezed bispectrum; Firouzjahi and Riotto: $\delta N$ to third order,
-smooth exit ($h\to0$) & the loop is suppressed by slow-roll factors when the exit is smooth; it can be large for a
-sharp one\\
-Firouzjahi~\cite{Firouzjahi:2023aum,Firouzjahi:2023bkt} & cubic and quartic Hamiltonians; sharp family in
-$h$ & total $\Delta\mathcal P=(6h+54)\,\Delta N\,e^{6\Delta N}\mathcal P_{\rm CMB}^2$; no cancellation except
-at $h=-9$; twice Eq.~\eqref{infl:KY} at $h=-6$\\
+smooth exit ($h\to0$) & Riotto: the loop is suppressed by slow-roll factors when the exit is not sudden, and is
+much reduced even for a sudden one, because an abundance computed from the density contrast needs
+$\Pz\sim10^{-3}$ rather than $10^{-1}$~\cite{Riotto:2023gpm}; Firouzjahi and Riotto: suppressed for a smooth
+exit, possibly large for a sharp one ($|h|\gg1$)\\
+Firouzjahi~\cite{Firouzjahi:2023aum,Firouzjahi:2023bkt} & cubic and quartic Hamiltonians; sharp end of a USR
+plateau, $h\le-6$; the second paper adds the boundary terms & first paper:
+$\Delta\mathcal P=(6/h)(h^2+24h+180)\,\Delta N\,e^{6\Delta N}\mathcal P_{\rm CMB}^2$, $-8$ times
+Eq.~\eqref{infl:KY} at $h=-6$, ``not applicable for $|h|\ll1$''; second paper:
+$(6h+54)\,\Delta N\,e^{6\Delta N}\mathcal P_{\rm CMB}^2$ (the first paper's alternative integration range),
+twice Eq.~\eqref{infl:KY} at $h=-6$, zero at $h=-9$, where the author expects that with subleading terms
+``the one-loop cancellation does not occur''\\
 Motohashi, Tada~\cite{Motohashi:2023syh} & constant roll between steps; vertex~\eqref{infl:S3} at the
 second step only & $\Delta\mathcal P/\mathcal P=\tfrac14(\Delta\epsilon_2)^2\mathcal P_{\rm SR}I$; critical
 peak $O(10^{-2})$ for USR, $O(1)$ for the attractor range; a counterexample to a no-go\\
 Franciolini et al.~\cite{Franciolini:2023agm}; Davies et al.~\cite{Davies:2023hhn} & in-in with the vertex~\eqref{infl:S3};
 instantaneous and smooth transitions; Davies et al.: numerical, smooth potential, loop momenta restricted to the peak
-& the scenario cannot be ruled out by this argument, not even for instantaneous transitions; Davies et al.: loop
-about $3\%$ of the tree-level amplitude for a realistic model, and $26\%$ below the instantaneous model of equal peak\\
+& the scenario cannot be ruled out by this argument, not even for instantaneous transitions; Davies et al.: for
+a peak of $0.01$ the loop at large scales is $3\%$ of the tree-level amplitude in the instantaneous model and
+$26\%$ smaller than that in the potential-driven model of equal peak\\
 Fumagalli~\cite{Fumagalli:2023zzl,Fumagalli:2024jzz}; Tada et al.~\cite{Tada:2023rgp} & cubic terms
 with the boundary (surface) terms; in Fumagalli's second paper also quartic terms and tadpole counterterms;
 Tada et al.: soft theorem & corrections that are not suppressed by the ratio of scales cancel; Maldacena's
@@ -517,10 +552,11 @@ transitions; perturbation theory does not necessarily break down\\
 \end{ruledtabular}
 \end{table}
 
-\paragraph*{Reading of the debate.} Table~\ref{infl:tab:loops} lists the positions. Three points seem
-settled by the later papers. (i) The vertex~\eqref{infl:S3} alone is not the whole one-loop calculation:
-boundary terms, the quartic terms they induce, and the tadpole all enter at the same order
-(Refs.~\cite{Fumagalli:2024jzz,Braglia:2024zsl,Kristiano:2024vst}). (ii) For a long mode that left the
+\paragraph*{Reading of the debate.} Table~\ref{infl:tab:loops} lists the positions. Two points seem
+settled by the later papers, and a third is open. (i) The vertex~\eqref{infl:S3} alone is not the whole
+one-loop calculation: boundary terms~\cite{Fumagalli:2024jzz,Braglia:2024zsl}, the quartic terms they
+induce~\cite{Fumagalli:2024jzz,Kristiano:2024vst}, and the tadpole~\cite{Fumagalli:2024jzz,Inomata:2025bqw}
+all enter at the same order. (ii) For a long mode that left the
 Hubble radius on the attractor long before the feature, the argument of Sec.~\ref{infl:ng-consistency}
 applies to the loop as well: the mode is a rescaling of coordinates for everything that happens later, it
 cannot change the local statistics of the short modes, and their back-reaction on it is a boundary effect
@@ -533,16 +569,24 @@ every patch at equal local time, and Eq.~\eqref{infl:zeta-general} gives
  \zeta=-\frac1{s_1}\ln\bigl[e^{-s_1\zeta_L}(1-s_1\zeta_{g,S})\bigr]=\zeta_L+F(\zeta_{g,S}) .
 \end{equation}
 The two add, and the factor $\langle F'\rangle^2$ does not multiply the long-mode spectrum.
-(iii) Sharp transitions that are not Wands-dual do give large effects at the scales
-of the feature, where there is no such protection.
+(iii) At the scales of the feature there is no such protection, and one might expect sharp transitions that
+are not Wands-dual to give large effects there. This is our reading, not a result of the literature, and the
+two calculations of the loop at the peak contest it. Franciolini et al.\ find a one-loop correction of a few
+per cent of the tree-level spectrum at all scales, the peak included, for an instantaneous end of USR
+($\eta_{\rm II}=3$, $\Delta N_{\rm USR}=2.2$), except at the dip, where the loop
+dominates~\cite{Franciolini:2023agm}. Ballesteros and Egea find the loop near the maximum of the tree-level
+spectrum below the tree level for $\Pz\sim10^{-2}$ when the transitions last more than about $0.1$ e-fold;
+it diverges only in the limit of instantaneous transitions~\cite{Ballesteros:2024zdp}.
 
 \paragraph*{Consequences for Case~I.} First, by Sec.~\ref{infl:ng-flat} and
 Ref.~\cite{Kristiano:2024vst}, the exit of Case~I generates no interaction at all: every loop of Case~I
 comes from the cubic and higher terms of the potential before the exit, which are the small terms of
-Sec.~\ref{infl:ng-bulk}. Firouzjahi's formula does not apply, since it is derived for a jump of
-$\epsilon_2$ at the exit of a flat potential, and Case~I has neither. Second, no paper that we read
-computes the loop at the peak scale itself; Ref.~\cite{Kristiano:2024vst} refers to
-Refs.~\cite{Caravano:2024tlp} and others for it. For the modes of the box the relevant statement is
+Sec.~\ref{infl:ng-bulk}. Firouzjahi's formulas do not apply: they are derived for a sharp end, $h\le-6$,
+of a USR plateau, and Case~I has no plateau ($\eta_H$ rises to $3.37$ and falls back) and no jump of
+$\epsilon_2$. Second, the loop at the peak scale has been computed, but for other models:
+Refs.~\cite{Franciolini:2023agm,Ballesteros:2024zdp} find it small compared with the tree level except at the
+dip or for nearly instantaneous transitions (point (iii) above). It has not been computed for Case~I. For the
+modes of the box the relevant statement is
 Eq.~\eqref{infl:cumulants}: the non-linear map raises the variance by $5\sigma^2/8$ ($1.2\%$ at
 $\Pz^{\max}=10^{-2}$), of which the simulation contains all orders, and the mean-field shift of the
 background from $V'''$ is $2\times10^{-5}$ (Table~\ref{infl:tab:mf}). Third, the program's one-loop
@@ -578,5 +622,7 @@ cannot contain is non-Gaussianity of the field itself, which for Case~I is the b
 Sec.~\ref{infl:ng-bulk}; a perturbative correction of the Edgeworth type is appropriate for that part,
 because it is small and does not grow in the tail faster than the map does. \tbd{Quantify the effect of the
 part of the bulk bispectrum that the simulation misses on the abundance: weight the samples of the Gaussian
-field with the first Edgeworth term built from Eq.~(\ref{infl:Bflat}) with the weight $1-W_k^3$; the estimate
-from the shift of $\fnl$ alone is about $-17\%$ in $\beta$ at $\Pz^{\max}=10^{-2}$ (Sec.~\ref{infl:ng-bulk}).}
+field with the first Edgeworth term built from Eq.~(\ref{infl:Bflat}) with the weight $1-W_k^3$, over all
+triangles of the band. The estimate from the band-averaged deficit, $\Delta\fnl\simeq-0.004$, is $-6$ to
+$-8\%$ in the tail probability at $\zeta=1$ for a point threshold at $\Pz^{\max}=10^{-2}$
+(Sec.~\ref{infl:ng-bulk}); the effect on the compaction-based abundance has not been computed.}

@@ -2,6 +2,9 @@
 \section{The curvature perturbation beyond separate universes}\label{sec:beyond-su}
 \owner{inflation agent}
 
+\noindent Claims of Secs.~\ref{sec:beyond-su}--\ref{sec:lattice} checked by an independent reviewer
+(2026-12-11); corrections applied.
+
 The abundance of primordial black holes is set by the statistics of the curvature perturbation $\zeta$ at
 the end of inflation. Most calculations obtain $\zeta$ from the separate-universe approximation: each region
 larger than the Hubble radius is treated as a homogeneous universe, and $\zeta$ is the perturbation $\delta N$
@@ -225,24 +228,30 @@ gives the constant mode of a mode that left the Hubble radius on the first attra
 \paragraph*{The dip and the rise are gradient effects.} For modes far outside the Hubble radius before the
 feature, Eq.~\eqref{infl:c-def} applies and the spectrum is
 $\mathcal P_{\mathcal R}\propto(1-ck^2)^2$: unchanged for $k\ll c^{-1/2}$, zero at $k_{\rm dip}=c^{-1/2}$,
-and rising as $k^4$ above~\cite{Leach:2001zf,Byrnes:2018txb}. For Case~I at $\Pz^{\max}=10^{-2}$ we find, from
-the part of the outer integral after the onset of the first join, $c=695\,k_{\rm ref}^{-2}$, hence
-$k_{\rm dip}=0.0379\,k_{\rm ref}$; the Mukhanov--Sasaki spectrum has its dip at $0.0383\,k_{\rm ref}$
-(for $10^{-3}$: $0.0678$ against $0.0681$). The full spectrum then rises with slope $3.9$ to the peak at
-$k_p=4.26\,k_{\rm ref}$ and falls as $k^{-1}$ above it; the dip is $5\times10^{-10}$ of the peak and lies at
-$9\times10^{-3}k_p$. So the dip, and the whole rise between it and the peak, are effects of order $k^2$
-amplified by the non-attractor phase. A calculation that drops gradients for these modes is wrong at
-order one, however far outside the Hubble radius they are when the feature begins. The integrand of $c$
-peaks at the second join, so the gradient term matters throughout the non-attractor phase and not only at
-its onset.
+and rising as $k^4$ above~\cite{Leach:2001zf,Byrnes:2018txb}. For Case~I at $\Pz^{\max}=10^{-2}$ the
+Mukhanov--Sasaki spectrum has its dip at $0.03783\,k_{\rm ref}$ ($0.0672\,k_{\rm ref}$ for $10^{-3}$). The
+prediction $c^{-1/2}$ depends on the lower limit $N_1$ of the outer integral in Eq.~\eqref{infl:c-def},
+because on the first attractor its integrand falls only as $e^{-2N}$: with $N_1$ between $-1$ and $0$ (the
+first join), $c=697$ to $701\,k_{\rm ref}^{-2}$ and $c^{-1/2}=0.0378$ to $0.0379\,k_{\rm ref}$ ($0.0669$ to
+$0.0674$ for $10^{-3}$), in agreement with the dip; with $N_1=-2$ and $-3$ it is $0.0372$ and $0.0335\,k_{\rm ref}$ (the
+dip mode itself crosses the Hubble radius at $N\simeq-3.3$). The full spectrum then rises with slope $3.9$ to
+the peak at $k_p=4.26\,k_{\rm ref}$ and falls as $k^{-1}$ above it; the dip is $3.8\times10^{-10}$ of the peak
+and lies at $9\times10^{-3}k_p$. So the dip, and the whole rise between it and the peak, are effects of order
+$k^2$ amplified by the non-attractor phase. A calculation that drops gradients for these modes is wrong at
+order one, however far outside the Hubble radius they are when the feature begins. The integrand of the
+outer integral peaks at $N=2.02$, the centre of the second join, so the gradient term matters throughout the
+non-attractor phase and not only at its onset.
 
 \paragraph*{Matching to separate universes.} A separate-universe calculation takes over the linear mode at
 $k=\sigma aH$ and continues it with the $k\to0$ equation (``homogeneous matching''; this is what
 $\delta N$ and stochastic inflation do at linear order~\cite{Jackson:2023obv}). Table~\ref{infl:tab:su-err}
-gives the error in the final power for Case~I. For the modes of the box the error is $\sigma^2/4$: $31\%$ at
-$\sigma=1$ and $0.25\%$ at $\sigma=0.1$. This is the $k^2$ term of the growing mode: for $z^2\propto a^n$ its
-relative size in amplitude is $-\sigma^2/[2(n+1)]$~\cite{Briaud:2025ayt}, that is $+\sigma^2/8$ for the
-phase $\eta_H=7/2$ ($n=-5$). For modes that are taken over before the feature the error is of order one to
+gives the error in the final power for Case~I. For the modes of the box the error is $\sigma^2/4$ at leading
+order: $25\%$ at $\sigma=1$, against a full value of $31\%$ for the modes that cross after $N\simeq0.8$ and
+$15\%$ for the fundamental mode $k_p/4$, which crosses at the first join; and $0.25\%$ at $\sigma=0.1$. This
+is the $k^2$ term of the growing mode. For $z^2\propto a^n$ with $n<-1$ its relative size in amplitude is
+$-\sigma^2/[2(n+1)]$~\cite{Briaud:2025ayt}, that is $+\sigma^2/8$ for the phase $\eta_H=7/2$ ($n=-5$); in the
+dual phase $\eta_H=-1/2$ ($n=3$), where the growing mode is the constant one, the same expansion also gives
+$+\sigma^2/8$, so the leading error in power is $\sigma^2/4$ in both. For modes that are taken over before the feature the error is of order one to
 ten, and it stays so for $\sigma$ as small as $0.1$. Keeping the bracket of Eq.~\eqref{infl:k2}
 (``$k^2$-corrected matching'') removes most of it.
 
@@ -491,8 +500,9 @@ in the tail~\cite{Pattison:2017mbe}.
 
 \subsubsection{Case~I as an exactly solvable stochastic system}\label{infl:stoch-caseI}
 
-After the first join the potential of Case~I is quadratic (to $28e^{-4N}$, Eq.~\eqref{infl:m-dev}) and
-$\epsilon_1\to0$, so the drift of Eq.~\eqref{infl:langevin} is linear. In the coordinates
+After the first join the potential of Case~I is nearly quadratic ($V''/H^2+7/4\simeq28e^{-4N}$ between the
+joins, falling as $e^{-8N}$ after the second; Eq.~\eqref{infl:m-dev}) and $\epsilon_1\to0$. Treating it as
+quadratic, the drift of Eq.~\eqref{infl:langevin} is linear. In the coordinates
 $U,D$ of Eq.~\eqref{infl:normal}, and with the noise~\eqref{infl:noise-nu}, for which
 $\xi_\pi=(\nu-\tfrac32)\xi_\phi=s_1\xi_\phi$,
 \begin{equation}\label{infl:langevin-UD}
@@ -517,8 +527,13 @@ inflation, provided the momentum perturbation is included; Ref.~\cite{Tomberg:20
 constant roll at a hilltop is the one case where the Markovian approximation is exact. What stochastic
 inflation adds to the map are the trajectories that cross the maximum backwards
 (Sec.~\ref{infl:ng-tail}), at the per-cent level in the model of Ref.~\cite{Ballesteros:2024pwn} and
-negligible in Case~I. The corrections to Eq.~\eqref{infl:stoch-map} are those of the previous subsections:
-$O(\sigma^2)$ from gradients and the departure of the potential from a parabola before $N\simeq2$.
+negligible in Case~I. The corrections to Eq.~\eqref{infl:stoch-map} are those of the previous subsections.
+The independence of $\sigma$ holds only for modes far outside the Hubble radius: at the program's $\sigma=1$
+the continuation of a mode with the $k\to0$ equation is off by $25$ to $31\%$ in power
+(Table~\ref{infl:tab:su-err}), so the identity of stochastic $\delta N$, classical $\delta N$ and the map
+holds up to $O(\sigma^2)$. It also holds only up to the bulk part of the bispectrum
+(Sec.~\ref{infl:ng-bulk}), which comes from the departure of the potential from a parabola while the modes
+of the box cross the Hubble radius, $N\simeq0.06$ to $3.5$.
 
 \subsubsection{Extensions and their status}
 
@@ -568,7 +583,7 @@ $\tilde A_{ij}$ that Eqs.~\eqref{infl:shear-needed} and~\eqref{infl:shear-lo} re
 Rigopoulos and Shellard~\cite{Launay:2024qsm,Launay:2025lnc,Launay:2026tae}, the subject of
 Secs.~\ref{sec:sigr} and~\ref{sec:sigr-status}. Because it keeps the gradients of the IR fields, $\sigma$
 need not be small there, and the injection at $\sigma=1$ is not a separate-universe approximation: the
-$31\%$ of Table~\ref{infl:tab:su-err} does not apply to it.
+$25$ to $31\%$ of Table~\ref{infl:tab:su-err} does not apply to it.
 
 \subsection{Where each approximation fails, and what full relativity adds for Case~I}\label{infl:su-sizes}
 
@@ -594,7 +609,8 @@ separate universes. Sizes are relative to the quantity named. Our estimates unle
 Effect & Omitted by & Size for Case~I \\
 \hline
 Gradients of modes taken over at $k=\sigma aH$, box modes & SU, stochastic $\delta N$, STOLAS
- & power: $\sigma^2/4$ ($31\%$ at $\sigma=1$, $0.25\%$ at $0.1$); Table~\ref{infl:tab:su-err}\\
+ & power: $\sigma^2/4$ at leading order ($25$ to $31\%$ at $\sigma=1$, $15\%$ for $k_p/4$; $0.25\%$ at
+ $0.1$); Table~\ref{infl:tab:su-err}\\
 Gradients of modes outside the Hubble radius before the feature ($k\lesssim0.1k_p$) & the same
  & power: order one to ten for $\sigma\ge0.1$; these modes carry $<10^{-3}$ of the variance\\
 Metric perturbations in the field equation (lapse, shift) & fixed-metric lattices
@@ -608,11 +624,16 @@ Non-linear gravitational coupling of the field & all but NR & $O(\epsilon_1\zeta
 Gradient correction to the $\delta N$ reader at $N=7.2$ & any $\delta N$ reader
  & $(k/aH)^2=6\times10^{-7}$ (lowest mode), $9\times10^{-6}$ (peak), $6\times10^{-4}$ (highest mode of $128^3$)\\
 Non-Gaussianity of the field generated before injection & stochastic schemes with linear noise, incl.\ this program
- & $\Delta\fnl=-0.010$ of $0.417$ at the peak ($-0.028$ at $\Pz^{\max}=10^{-3}$); about $-17\%$ in the abundance; Sec.~\ref{infl:ng-bulk}\\
+ & equilateral $\Delta\fnl=-0.010$ at $k_p$ ($-0.028$ at $\Pz^{\max}=10^{-3}$), the most negative
+ configuration; $-0.004$ averaged over the band, against $5/12$; $-6$ to $-8\%$ in the tail probability at
+ $\zeta=1$ for a point threshold; effect on the compaction-based abundance not computed;
+ Sec.~\ref{infl:ng-bulk}\\
 Cubic term of the potential after injection & the map alone; kept by any lattice
- & potential quadratic to $28e^{-4N}$; mean-field shift $2\times10^{-5}$, Table~\ref{infl:tab:mf}\\
+ & $V''/H^2+7/4$ from $0.49$ at $N=1$ to $1.6\times10^{-4}$ at $2.5$, Eq.~\eqref{infl:m-dev}; about $-0.003$ in
+ the equilateral $\fnl$ at $k_p$; mean-field shift $2\times10^{-5}$, Table~\ref{infl:tab:mf}\\
 Vacuum modes inside the Hubble radius & stochastic schemes (by design)
- & if kept classically: cut-off dependent, $0.4\%$ to order one~\cite{Braglia:2026fzp}; after subtraction $\le10^{-3}$\\
+ & if kept classically: cut-off dependent, $0.4\%$ to order one~\cite{Braglia:2026fzp}; after subtraction
+ per cent in Case~I at $\Pz^{\max}=1$, $\le10^{-3}$ in that paper's own USR benchmark\\
 Modes above the band ($k>8k_p$) & this program at $128^3$ & about $7\%$ of the variance of $\zeta_g$
  ($\mathcal P\propto k^{-1}$ above the peak)\\
 Trapped regions ($\zeta_g>2$) & maps of the field & $14.7\sigma$: negligible at this amplitude\\
@@ -624,11 +645,22 @@ Trapped regions ($\zeta_g>2$) & maps of the field & $14.7\sigma$: negligible at 
 of Table~\ref{infl:tab:sizes} small, and none is generic. (i) $\epsilon_1$ is tiny throughout the feature.
 (ii) The exit is Wands-dual, so the potential is quadratic and the field free. (iii) The coefficient of the
 map is small, $\lambda=1/2$: a sharp end of USR has $\lambda=3$, with $\fnl$ six times larger and the pole
-at $\zeta_g=1/3$, inside the range that matters for collapse. (iv) The cubic term of the potential acts mostly
-while the modes are near or outside the Hubble radius, so that injecting linear modes at $\sigma=1$ loses little. A model without (ii), such
+at $\zeta_g=1/3$, inside the range that matters for collapse. (iv) The cubic term of the potential is
+confined to the first join and its tail, and its effect is small. For the modes of the peak it acts mostly
+before they cross the Hubble radius, so that injecting linear modes at $\sigma=1$ misses most of the bulk
+bispectrum in the equilateral configuration ($-0.0098$ of $-0.0129$ at $k_p$; Sec.~\ref{infl:ng-bulk}); but
+averaged over the band the missed part is about $-0.004$ against $\fnl=5/12$, $-6$ to $-8\%$ in the tail
+probability at $\zeta=1$. A model without (ii), such
 as Case~II or III of Ref.~\cite{Caravano:2024moy} or an inflection-point potential, has a cubic vertex at
-the exit and a field that does not stay Gaussian; the lattice finds skewed fields and a map that needs a
-fitted parameter or fails~\cite{Caravano:2025diq}. The statement that the simulation reproduces linear
-theory and the map should therefore be read as a validation of the code and of the reader on a solvable
-model, not as a result about USR models in general. \tbd{Run Case~III, or a model with a sharp exit, as
+the exit and a field that does not stay Gaussian; the lattice finds skewed fields and a map that fails in
+the tail or fits it only with an adjusted parameter~\cite{Caravano:2025diq}. The statement that the
+simulation reproduces linear theory and the map should therefore be read as a validation of the code and of
+the reader for the inflationary stage, not as a result about USR models in general. Even for Case~I it is a
+statement with stated tolerances: the potential is not exactly quadratic while the modes of the box cross
+the Hubble radius ($N\simeq0.06$ to $3.5$; Eq.~\eqref{infl:m-dev}); at the program's $\sigma=1$ the
+separate-universe continuation is off by $25$ to $31\%$ in power (Table~\ref{infl:tab:su-err}), so that
+``stochastic $\delta N$ = classical $\delta N$ = lattice map'' holds only up to $O(\sigma^2)$ and up to the
+bulk part (Sec.~\ref{infl:stoch-caseI}); and the departures that a simulation in full general relativity
+could show are about $-0.003$ in the equilateral $\fnl$ at $k_p$, from $V'''$ acting on the grid, and at
+most $10^{-3}$ from terms of order $\epsilon_1$. \tbd{Run Case~III, or a model with a sharp exit, as
 the first case where the simulation is expected to differ from the map.}
