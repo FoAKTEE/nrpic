@@ -1231,3 +1231,29 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
     I's fit.
 - Open markers: 5 \tbd (one is the user's decision on phase E) and 10 \verify.
 - Compiled 93 pages, no undefined reference. Copy: scratch/orch/roadmap-reviewed-20261211.pdf.
+
+## 2026-12-12 01:40 CST, entry 56: phase B prepared and queued; a gauge limitation
+
+- Bench agent (delta/pbh-bench at 2c2d53cca, merged).
+  - Profiles checked:
+    - G (Ning): zeta = mu exp(-r^2/r_m^2), conformally flat coordinate, start eps = 0.1.
+    - Q1 (Escriva q = 1): mapped to zeta through collapse/qfamily.py; C(r_m) = delta_m to 1e-11, and on
+      3D data to O(eps^2).
+    - Q1 has an exponential Fourier tail, so it uses 256^3 files and does not meet k_max/(aH) <= 0.3 at
+      Escriva's start.
+  - Decision rule on axis slices (both expansions negative at >= 2 cells, two consecutive slices). The
+    finder is not used for the yes/no. Rule checked on F6.
+  - Deck M16 (F6 mesh, C1 corrections, cfl 0.2 so H dt <= 0.018). Shell refinement only approximate: r_m/56
+    out to 1.5 r_m would need 7e6 cells. Decks M20/M24 are ready for the resolution study.
+  - Queued: 11-bench-1-w01..w08-G16 and -Q16. Shared bisection to 1e-3; at most 14 runs and about 5
+    card-hours each.
+  - Predictions (bench entry 5): G midpoint 0.799 +- 0.003; Q1 0.501 +- 0.004. Both shifted up by coarse
+    resolution.
+- Code limitation found:
+  - The lapse driver -mu alpha_max alpha (K^ - <K^>_V) in z4c_calcrhs.cpp reduces the mean and the maximum
+    over the rank's own MeshBlocks, with no MPI reduction. Collapse runs must stay on one rank until it is
+    fixed.
+  - The fix is a core item (small: two MPI_Allreduce calls, plus a byte test on one rank). It is needed
+    before any multi-card collapse run.
+- No card lane yet (A100 interactive projected 2026-12-12 20:57). The H200 lane needs a HOPPER90 build of the
+  fluid executable.
