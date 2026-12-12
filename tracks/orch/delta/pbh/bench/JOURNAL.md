@@ -209,7 +209,7 @@ max_runs 2, forced decision at t >= 1) runs two segments, TC-01 at 0.8 and TC-02
 verified lower end 0.8), both recorded DISPERSAL, then logs "max_runs 2 spent" and ends with status 0.
 Refuted by another sequence.
 
-## 2026-12-11 19:15 CST, entry 4: outcomes of P-T2, P-T3, P-T4
+## 2026-12-11 19:12 CST, entry 4: outcomes of P-T2, P-T3, P-T4
 
 **P-T2: HOLDS** (run orch-20261212-005943-202b021; the second attempt orch-20261212-005804-7ec4edf failed
 because my script gave AthenaK the deck by a path relative to the run directory). All three cases start with
@@ -246,7 +246,7 @@ two runs and "max_runs 2": the test's state used the common configuration of the
 I misread; with the lower end at 0.9 and no collapse the third amplitude is one step (0.1) above, as the rule
 says.
 
-## 2026-12-11 19:20 CST, entry 5: predictions for steps 1 and 2 (1e-2, then 1e-3) of G and Q1; what is queued
+## 2026-12-11 19:13 CST, entry 5: predictions for steps 1 and 2 (1e-2, then 1e-3) of G and Q1; what is queued
 
 Both benchmarks are bisected on the coarse mesh M16 by the card queue (README section 4): one state per
 benchmark, the 1e-2 bracket being the stage the bisection passes on its way to 1e-3 (same mesh, files and
